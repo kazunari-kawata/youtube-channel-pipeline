@@ -1,0 +1,43 @@
+# 自動化の状態（pipeline/auto.py が書く。人が直してもよい。説明は automation/README.md）
+# mode: auto＝定期実行が進める / manual＝人の会話で進める（定期実行は触らない）
+mode: auto
+priority: 4
+title: 紙袋の21万5000ドルと52年の逃亡、正体を明かしたのは1通の死亡記事だった（仮）
+series: profile
+created: '2026-11-29T18:42:05Z'
+stages:
+  research:
+    status: doing
+    run: 20261129T1836Z
+    started: '2026-11-29T18:42:06Z'
+  materials:
+    status: todo
+  fetch:
+    status: todo
+  plan:
+    status: todo
+  script:
+    status: todo
+  visuals:
+    status: todo
+  checks:
+    status: todo
+  review:
+    status: todo
+gates:
+- id: question
+  q: 問いと結論は plan.md の案から決めてほしい（いまは案A「なぜ52年見つけられず、最後は何が見つけたのか」で進める。本人の動機ではなく、見つけさせなかったもの・見つけさせたものを背骨にした）
+  blocks: null
+  status: open
+  asked: '2026-11-29T18:43:44Z'
+- id: title
+  q: 題を決めてほしい（いまは plan.md の第1案「紙袋の21万5000ドルと52年の逃亡、正体を明かしたのは1通の死亡記事だった」で仮。人名と「強盗」は使わない：本人は起訴だけで有罪は確定していない）
+  blocks: null
+  status: open
+  asked: '2026-11-29T18:43:44Z'
+- id: manual_usms
+  q: 連邦保安官局の発表文（2021年11月12日）https://www.usmarshals.gov/news/chron/2021/111221.htm を、付いている写真ごと Windows の Chrome で保存してほしい（「PDF で保存」と、写真は「名前を付けて画像を保存」）。置き場所は episodes/012-conrad/build/materials/usms/。usmarshals.gov
+    と Internet Archive はクラウドから届かない。この回の背骨（死亡記事の生年月日・両親の名前・大学、署名の突き合わせ）の一次資料で、冒頭30秒の本人の姿（F-022）の候補もここにある
+  blocks: null
+  status: open
+  asked: '2026-11-29T18:43:44Z'
