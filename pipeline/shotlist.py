@@ -357,7 +357,8 @@ def main():
         if v["kind"] == "insert":
             if sh["dur"] > INSERT_MAX:
                 warn.append(f"{sh['id']}：イメージ映像が {sh['dur']}秒（{INSERT_MAX:.0f}秒まで）")
-            if i > 0 and shots[i - 1]["v"]["kind"] == "insert" and shots[i - 1]["v"]["scene"] == v["scene"]:
+            # 同じ場所で続く1つの動き（声をかける → 並んで歩く など）は、visual.cont に理由を書けば続けてよい（F-074）
+            if i > 0 and shots[i - 1]["v"]["kind"] == "insert" and shots[i - 1]["v"]["scene"] == v["scene"] and not str(v.get("cont", "")).strip():
                 warn.append(f"{sh['id']}：同じイメージ映像（{v['scene']}）が続いている")
         elif v["kind"] in ("doc", "photo", "card") and sh["still"] > STILL_MAX:
             warn.append(f"{sh['id']}：静止画が {sh['still']}秒動かない（{STILL_MAX:.0f}秒を超えたら分けるか動きを足す）")

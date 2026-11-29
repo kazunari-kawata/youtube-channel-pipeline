@@ -35,6 +35,12 @@ export type Build = {
   skirt?: string;
   /** 髪を後ろでまとめる（女性。髪の色は hair） */
   bun?: boolean;
+  /** 肩までの髪（女性。F-074）。後頭部から肩の上まで、髪の色で包む */
+  longHair?: boolean;
+  /** 右手に持つ財布（バッジ入り）の色（004 のユタのモール。F-074） */
+  wallet?: string;
+  /** 左腕のつり布の色（004 の本人。F-074）。前腕を包む布と、首にかける帯。腕の形は Figure の fixed で決める */
+  sling?: string;
 };
 
 // 痩せ型の成人男性、90年代の私服（ジャケットとジーンズ）
@@ -626,9 +632,13 @@ export type FigureProps = {
   pose?: Record<string, [number, number, number]>;
   /** 制帽の色（警官）。指定しなければかぶらない */
   hat?: string;
+  /** 骨の回転を、動きに足すのではなく置き換える（骨の名前 → [x, y, z] ラジアン）。つり布の腕のように、動きの中でも形を変えない所（F-074） */
+  fixed?: Record<string, [number, number, number]>;
+  /** 動きの速さ（1 = そのまま）。近くを歩く人物は少し遅くすると、脚の振りの明滅（チラつき）が減る（F-074）。path の速さも合わせる */
+  rate?: number;
 };
 
-export const Figure: React.FC<FigureProps> = ({ clip, position = [0, 0, 0], rotationY = 0, path, timeOffset = 0, glasses = true, build = SLIM_90S, freeze, tilt, pose, hat }) => {
+export const Figure: React.FC<FigureProps> = ({ clip, position = [0, 0, 0], rotationY = 0, path, timeOffset = 0, glasses = true, build = SLIM_90S, freeze, tilt, pose, hat, fixed, rate = 1 }) => {
   const { advance } = useThree();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -679,6 +689,29 @@ export const Figure: React.FC<FigureProps> = ({ clip, position = [0, 0, 0], rota
       bun.scale.set(1.1, 0.9, 0.85);
       head.add(bun);
     }
+    if (head && build.longHair && build.hair !== "none") {
+      // 肩までの髪：後頭部から首の後ろを通って肩の上まで下がる、平たい楕円の塊。頭の骨の子にして一緒に動かす
+      const hi = main.skeleton.bones.findIndex((b) => b.name === "DEF-head");
+      const c = hbox.getCenter(new THREE.Vector3());
+      const size = hbox.getSize(new THREE.Vector3());
+      const mat = new THREE.MeshStandardMaterial({ color: build.hair, roughness: 0.9 });
+      const g = new THREE.Group();
+      const back = new THREE.Mesh(new THREE.SphereGeometry(0.5, 20, 14), mat);
+      back.scale.set(size.x * 1.12, size.y * 1.25, size.z * 0.62);
+      back.position.set(0, -size.y * 0.3, -size.z * 0.24);
+      const sideL = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 10), mat);
+      sideL.scale.set(size.x * 0.28, size.y * 0.95, size.z * 0.55);
+      sideL.position.set(size.x * 0.46, -size.y * 0.28, -size.z * 0.02);
+      const sideR = sideL.clone();
+      sideR.position.x = -size.x * 0.46;
+      for (const m of [back, sideL, sideR]) {
+        m.castShadow = true;
+        g.add(m);
+      }
+      const local = new THREE.Matrix4().copy(main.skeleton.boneInverses[hi]).multiply(new THREE.Matrix4().makeTranslation(c.x, c.y, c.z));
+      local.decompose(g.position, g.quaternion, new THREE.Vector3());
+      head.add(g);
+    }
     if (head && glasses) {
       // 眼鏡は静止姿勢の座標で目の高さ・顔の前に置き、頭の骨の子にして一緒に動かす
       const hi = main.skeleton.bones.findIndex((b) => b.name === "DEF-head");
@@ -696,6 +729,47 @@ export const Figure: React.FC<FigureProps> = ({ clip, position = [0, 0, 0], rota
       local.decompose(cap.position, cap.quaternion, cap.scale);
       head.add(cap);
     }
+    // つり布（F-074）：前腕を包む白い布（前腕の骨の子）と、首にかける帯（毎フレーム、手首・肘・首の位置から作り直す）
+    let sling: { strap: THREE.Mesh } | null = null;
+    if (build.sling) {
+      const fi = main.skeleton.bones.findIndex((b) => b.name === "DEF-forearmL");
+      const hi2 = main.skeleton.bones.findIndex((b) => b.name === "DEF-handL");
+      const fore = main.skeleton.bones[fi];
+      if (fi >= 0 && hi2 >= 0) {
+        const pf = new THREE.Vector3().setFromMatrixPosition(main.skeleton.boneInverses[fi].clone().invert());
+        const ph = new THREE.Vector3().setFromMatrixPosition(main.skeleton.boneInverses[hi2].clone().invert());
+        const len = pf.distanceTo(ph);
+        const mat = new THREE.MeshStandardMaterial({ color: build.sling, roughness: 1 });
+        // 骨の向きは +Y。肘の少し先から手の甲の途中までを、少しふくらんだ筒で包む
+        const pts: THREE.Vector2[] = [];
+        for (let i = 0; i <= 10; i++) {
+          const u = i / 10;
+          pts.push(new THREE.Vector2(0.06 + 0.012 * Math.sin(Math.PI * u), -0.02 + u * (len + 0.1)));
+        }
+        const cloth = new THREE.Mesh(new THREE.LatheGeometry(pts, 18), mat);
+        cloth.castShadow = true;
+        fore.add(cloth);
+        const strap = new THREE.Mesh(new THREE.BufferGeometry(), mat);
+        strap.castShadow = true;
+        strap.frustumCulled = false;
+        obj.add(strap);
+        sling = { strap };
+      }
+    }
+    if (build.wallet) {
+      // 右手の財布：手の骨の子。開いた二つ折り（暗い革）と、片側に小さな金色の板（バッジ。しるし・文字は付けない）
+      const hand = main.skeleton.bones.find((b) => b.name === "DEF-handR");
+      if (hand) {
+        const w = new THREE.Group();
+        const leather = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.085, 0.014), new THREE.MeshStandardMaterial({ color: build.wallet, roughness: 0.7 }));
+        const badge = new THREE.Mesh(new THREE.CircleGeometry(0.022, 16), new THREE.MeshStandardMaterial({ color: "#b8995a", roughness: 0.45, metalness: 0.6 }));
+        badge.position.set(0.02, 0, 0.008);
+        leather.castShadow = true;
+        w.add(leather, badge);
+        w.position.set(0, 0.09, 0.03);
+        hand.add(w);
+      }
+    }
     // 骨の名前は読み込み時に "." が消える（DEF-upper_arm.L → DEF-upper_armL）
     const arms: THREE.Object3D[] = [];
     obj.traverse((o) => { if (/^DEF-upper_arm[LR]$/.test(o.name)) arms.push(o); });
@@ -707,7 +781,7 @@ export const Figure: React.FC<FigureProps> = ({ clip, position = [0, 0, 0], rota
     obj.traverse((o) => { if (o.name.startsWith("DEF-")) bones[o.name] = o; });
     // 前のフレームで足した変更（肩幅・pose）。次のフレームの頭で取り消す（下のコメント）
     const applied = { done: false, pose: [] as [THREE.Object3D, THREE.Quaternion][] };
-    return { obj, mixer, arms, bones, duration: anim!.duration, applied };
+    return { obj, mixer, arms, bones, duration: anim!.duration, applied, sling };
   }, [gltf, clip, build, glasses, hat]);
 
   useLayoutEffect(() => {
@@ -721,7 +795,7 @@ export const Figure: React.FC<FigureProps> = ({ clip, position = [0, 0, 0], rota
       for (const a of rig.arms) a.position.divideScalar(build.shoulder);
       for (const [b, q] of ap.pose) b.quaternion.multiply(q.clone().invert());
     }
-    rig.mixer.setTime(freeze === "end" ? rig.duration - 0.001 : freeze !== undefined ? freeze : t + timeOffset);
+    rig.mixer.setTime(freeze === "end" ? rig.duration - 0.001 : freeze !== undefined ? freeze : t * rate + timeOffset);
     // 肩幅を狭める（動きが骨の位置を書き戻したあとで掛ける）
     for (const a of rig.arms) a.position.multiplyScalar(build.shoulder);
     ap.pose = [];
@@ -735,12 +809,41 @@ export const Figure: React.FC<FigureProps> = ({ clip, position = [0, 0, 0], rota
       }
     }
     ap.done = true;
+    // fixed：骨の回転を置き換える（毎フレーム置くので、取り消しは要らない）
+    if (fixed) {
+      for (const [name, e] of Object.entries(fixed)) {
+        const b = rig.bones[name];
+        if (b) b.quaternion.setFromEuler(new THREE.Euler(e[0], e[1], e[2]));
+      }
+    }
     const p = path ? path(t) : position;
     rig.obj.position.set(p[0], p[1], p[2]);
     rig.obj.rotation.order = "YXZ"; // 先に x・z で倒し、そのあと y で向きを変える
     rig.obj.rotation.set(tilt?.[0] ?? 0, rotationY, tilt?.[1] ?? 0);
     rig.obj.updateMatrixWorld(true);
-  }, [rig, frame, fps, path, position, rotationY, timeOffset, build, freeze, tilt, pose]);
+    if (rig.sling) {
+      // 帯：手首 → 首の後ろの右寄り → 肘。人物の座標で作る
+      const inv = rig.obj.matrixWorld.clone().invert();
+      const at = (n: string) => new THREE.Vector3().setFromMatrixPosition(rig.bones[n].matrixWorld).applyMatrix4(inv);
+      const elbow = at("DEF-forearmL");
+      const wrist = at("DEF-handL");
+      const neck = at("DEF-neck");
+      const chest = at("DEF-spine003");
+      const fwd = new THREE.Vector3(0, 0, 1);
+      const up = (v: THREE.Vector3, k: number) => v.clone().add(new THREE.Vector3(0, k, 0));
+      const curve = new THREE.CatmullRomCurve3([
+        wrist.clone().add(fwd.clone().multiplyScalar(0.02)),
+        up(wrist.clone().lerp(chest, 0.45), 0.16).add(fwd.clone().multiplyScalar(0.09)),
+        neck.clone().add(new THREE.Vector3(-0.07, 0.02, 0.03)),
+        neck.clone().add(new THREE.Vector3(0.0, 0.03, -0.07)),
+        neck.clone().add(new THREE.Vector3(0.07, 0.0, 0.0)),
+        up(elbow.clone().lerp(chest, 0.35), 0.2).add(fwd.clone().multiplyScalar(0.06)),
+        elbow.clone().add(fwd.clone().multiplyScalar(0.03)),
+      ]);
+      rig.sling.strap.geometry.dispose();
+      rig.sling.strap.geometry = new THREE.TubeGeometry(curve, 60, 0.022, 8, false);
+    }
+  }, [rig, frame, fps, path, position, rotationY, timeOffset, build, freeze, tilt, pose, fixed, rate]);
 
   useEffect(() => {
     if (!rig) return;
