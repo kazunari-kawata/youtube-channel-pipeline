@@ -24,6 +24,10 @@
 # - 2026-11-29（定期実行の materials）：クラウドのシェルから、nbcnews.com・npr.org・cbsnews.com・cleveland.com（2021年の記事）・news5cleveland.com・aetv.com・en.wikipedia.org の原文、
 #   Wikimedia Commons（HABS の写真。API は 429 が続き、何度か待って読めた）を取れることを確かめた。届かなかったもの：usmarshals.gov（403）、
 #   www.loc.gov（ボットよけの確認ページ。HABS は Commons の写しで取る）、cleveland.com の2008年の記事（403）。Internet Archive に FBI の手配書の写しは見つからなかった
+# - 2026-11-29（定期実行の fetch）：取れるものを build/materials/ に取り、cuts.yaml で切り出した（remotion/public/012/ に18枚）。
+#   Commons は API・縮小版とも 429 が多い（HABS は待ちながら幅1280 の縮小版で取れた）。DOCUMERICA は国立公文書館の原本（catalog.archives.gov/medialz の TIFF）から取った。
+#   国立公文書館の目録は catalog.archives.gov/proxy/records/search?naId=<番号> でクラウドから読める（題・撮影年月・撮影者・利用制限）。
+#   cleveland.com の2021年の記事は、この実行では 403（materials の実行では読めた。中身は ref_cleveland_com_2021 の note と timeline.md に残してある）
 
 case: Theodore John Conrad（1969年7月11日、オハイオ州クリーブランドのソサエティ・ナショナル銀行の本店から21万5000ドル。2021年11月12日、連邦保安官局がマサチューセッツ州リンフィールドで同年5月に亡くなった「トーマス・ランデル」と同一人物と発表）
 series: profile
@@ -79,7 +83,7 @@ items:
     url: https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Historic_American_Buildings_Survey%2C_Martin_Linsey%2C_Photographer_September_20%2C_1965_GENERAL_EXTERIOR_VIEW_FROM_THE_SOUTH._-_Society_National_Bank_Building%2C_127-145_Public_Square%2C_HABS_OHIO%2C18-CLEV%2C14-1.tif/lossy-page1-1280px-thumbnail.tif.jpg
     original: https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_Martin_Linsey,_Photographer_September_20,_1965_GENERAL_EXTERIOR_VIEW_FROM_THE_SOUTH._-_Society_National_Bank_Building,_127-145_Public_Square,_HABS_OHIO,18-CLEV,14-1.tif
     status: pd_federal
-    note: "国立公園局の歴史的アメリカ建築調査（HABS）の記録写真。Commons の表示は Public domain（議会図書館の HABS は「No known restrictions」。fetch で議会図書館の権利の欄を確かめられたら note に足す）。2026-11-29 に縮小版で中身を確かめた：パブリック・スクエアの角に立つ赤い石の10階建て、屋上に「Society NATIONAL BANK」の看板、手前に当時の車。事件の4年前の、その銀行の本店そのもの。最初に銀行を見せる絵の第1候補。画面に「1965年の銀行の本店」と出す。原本は 4013×4966"
+    note: "国立公園局の歴史的アメリカ建築調査（HABS）の記録写真。Commons の表示は Public domain（議会図書館の HABS は「No known restrictions」）。2026-11-29（fetch）：議会図書館はボットよけで読めないが、Commons のファイルの頁（14-113 で確かめた）の権利の欄は「国立公園局の職員が職務で作ったもの（米連邦政府の著作物）でパブリックドメイン」、出どころは loc.gov/pictures/item/oh0011.photos.*。撮影年はのちの調査の写真には書いていない。2026-11-29 に縮小版で中身を確かめた：パブリック・スクエアの角に立つ赤い石の10階建て、屋上に「Society NATIONAL BANK」の看板、手前に当時の車。事件の4年前の、その銀行の本店そのもの。最初に銀行を見せる絵の第1候補。画面に「1965年の銀行の本店」と出す。原本は 4013×4966"
   - id: habs_1965_southeast
     title: HABS「GENERAL EXTERIOR VIEW FROM THE SOUTHEAST」（1965年10月2日、Martin Linsey。14-2）
     file: habs/habs_02_southeast_1965.jpg
