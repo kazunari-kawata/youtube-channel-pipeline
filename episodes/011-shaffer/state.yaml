@@ -35,7 +35,9 @@ stages:
       f022・rights_cctv）。時間の後戻りを直した（閉店のあとの録画の話を2時の場面へ）。visuals への申し送り：rights_cctv が blocks visuals。新しい場面10・59角度（plan.md の一覧。ビルの中は1つのセット、通りも1つのセットにまとめると速い）、本人の人物（Figure-Check でユーザーの OK）、地図2つ（columbus、hilliard）、FBI
       の切り出し3つは manual_fbi 待ち。config/sfx.yaml にこの回の場面の環境音の決まりを足した。画面の内訳はイメージ映像77%（使える資料が少ない）。Commons の当時の写真の候補はまた 429 で確かめられなかった
   visuals:
-    status: todo
+    status: doing
+    run: conv-20261129T1132Z
+    started: '2026-11-29T11:32:42Z'
   checks:
     status: todo
   review:

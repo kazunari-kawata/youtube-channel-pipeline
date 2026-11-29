@@ -5,6 +5,7 @@ import { Ep003 } from "./ep003-db-cooper";
 import { Ep004 } from "./ep004-bundy";
 import { Ep006 } from "./ep006-alcatraz";
 import { Ep009 } from "./ep009-gardner";
+import { Ep011 } from "./ep011-shaffer";
 
 /** 回のID（episodes/ のフォルダ名）→ その回の動画。新しい回を作ったらここに1行足す */
 export const EPISODES: Record<string, React.FC> = {
@@ -14,4 +15,5 @@ export const EPISODES: Record<string, React.FC> = {
   "004-bundy": Ep004,
   "006-alcatraz": Ep006,
   "009-gardner": Ep009,
+  "011-shaffer": Ep011,
 };
