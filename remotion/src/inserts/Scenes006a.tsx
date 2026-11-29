@@ -388,7 +388,8 @@ const waveNormals = () => {
   const hgt = new Float32Array(N * N);
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
     const x = (i / N) * P, y = (j / N) * P;
-    hgt[j * N + i] = pnoise(x, y * 2.2, P) * 0.6 + pnoise(x * 2, y * 4.4, P * 2) * 0.3 + pnoise(x * 4, y * 8.8, P * 4) * 0.1;
+    // 縦に詰める倍率は整数にする（2.2 だと縦の端で模様がつながらず、昼の水面に細い線が走った。swim_rescue で見つけた）
+    hgt[j * N + i] = pnoise(x, y * 2, P) * 0.6 + pnoise(x * 2, y * 4, P * 2) * 0.3 + pnoise(x * 4, y * 8, P * 4) * 0.1;
   }
   const cv = document.createElement("canvas");
   cv.width = cv.height = N;

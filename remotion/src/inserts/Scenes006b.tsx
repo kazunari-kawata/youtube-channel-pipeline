@@ -5,7 +5,8 @@
  *   beach_day：曇りの午後の外海の浜（a 波打ち際と流木、b 灰色の水平線とうねり）
  *   patrol_boat：夜の湾の灰色の小型艇（a 横から遠景、探照灯はゆっくり、b 船尾から前を見る。乗員の後ろ姿）
  *   angel_search：エンジェル島の草の斜面を横切って捜す兵士たち（遠目。顔・武器・記章なし）
- * いかだ・救命胴衣・櫂・遺体・泳ぐ人は描かない（台本の note）。艇に標章・文字は入れない。
+ *   swim_rescue：1962年に新聞社とテレビ局が試させた泳ぎの達人2人。エンジェル島の岩場は波が打ちつけ、手前に渦。岸に上がれず、付き添いの船に引き上げられる（F-070。曇りの昼）
+ * いかだ・救命胴衣・櫂・遺体は描かない。泳ぐ人は swim_rescue の2人だけ（脱獄した3人ではない）。艇に標章・文字は入れない。
  * 動く光はゆっくり（探照灯は大きく振らない。速い明暗の変化はチラつきになる）。赤い光は使わない。
  * 方角は Scenes006a と同じ（北が -z）。空と遠くの丘は Scenes006a の BaySurround。
  */
@@ -38,6 +39,8 @@ const useP = () => {
 
 /** 1962年の陸軍の兵士（作業服。帽子をかぶる）。遠目にしか映さない */
 export const SOLDIER_62: Build = { shoulder: 0.92, width: 1.08, jacket: "#4d5239", trousers: "#474b35", shoes: "#1a1611", skin: "#16110e", hair: "none" };
+/** 泳いだ2人（1962年、泳ぎの達人）。水から出るのは頭と肩だけ。暗い水着の色のシルエットで、髪は描かない（水泳帽の頭） */
+export const SWIMMER_62: Build = { shoulder: 0.98, width: 1.0, jacket: "#2b2a2c", trousers: "#2b2a2c", shoes: "#1a1816", skin: "#16110e", hair: "none" };
 /** 沿岸警備隊の艇の乗員（紺の上着と帽子）。後ろ姿だけ */
 export const CREW_62: Build = { shoulder: 0.9, width: 1.0, jacket: "#1e2433", trousers: "#1b1e27", shoes: "#0e0e10", skin: "#16110e", hair: "none" };
 
@@ -622,5 +625,254 @@ export const InsertAngelSearch006: React.FC<SceneProps> = () => {
           path={(s) => { const z = m.z0 - s * 1.0; return [m.x, slopeH(m.x, z), z]; }} />
       ))}
     </Stage>
+  );
+};
+
+/* ---------- 6. 泳いだ2人（1962年。新聞社とテレビ局の試み） ---------- */
+// FBI本部の要約メモ（1962年6月）：泳ぎの達人2人がエンジェル島まで53分。渦と、岩に打ちつける波のため、船で水から引き上げられた。
+// 曇りの昼。海の側（-z）から、エンジェル島の岩場（z = 0 から陸）を見る。手前に付き添いの船と2人、その先に渦、奥の岩に白い波。
+// 泳ぐ人は、白い水泳帽の頭と、水から出た肩だけ（顔は描かない）。腕を速く回すと小さな物の明暗が入れ替わってちらつくので、腕はゆっくり
+
+/** 付き添いの小さな船の船体：船尾（-x）から舳先（+x）へ、U字の断面を並べる。内側も見えるように両面で描く */
+const launchHull = (L: number, B: number, D: number, sheer: number) => {
+  const N = 14, pos: number[] = [], idx: number[] = [];
+  for (let i = 0; i <= N; i++) {
+    const s = i / N, x = -L / 2 + s * L;
+    const w = (B / 2) * (s < 0.55 ? 1 : Math.sqrt(Math.max(0, 1 - ((s - 0.55) / 0.45) ** 2)));
+    const top = sheer + 0.18 * s * s; // 舳先へ少し反り上がる
+    const keel = -D * (s < 0.8 ? 1 : 1 - (s - 0.8) / 0.2 * 0.7);
+    // 左の船べり、左の角、竜骨、右の角、右の船べり
+    pos.push(x, top, -w, x, keel * 0.35, -w * 0.88, x, keel, 0, x, keel * 0.35, w * 0.88, x, top, w);
+  }
+  for (let i = 0; i < N; i++) for (let k = 0; k < 4; k++) {
+    const a = i * 5 + k, b = a + 1, c = a + 5, d = c + 1;
+    idx.push(a, c, b, b, c, d);
+  }
+  // 船尾の板（扇形にふさぐ）
+  idx.push(0, 1, 2, 0, 2, 3, 0, 3, 4);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+};
+
+const Launch: React.FC<{ roll: number; pitch: number }> = ({ roll, pitch }) => {
+  const hull = useMemo(() => launchHull(7.2, 2.5, 0.75, 0.55), []);
+  return (
+    <group rotation={[roll, 0, pitch]}>
+      <mesh geometry={hull} castShadow receiveShadow>
+        <meshStandardMaterial color="#d6d3ca" roughness={0.6} side={THREE.DoubleSide} />
+      </mesh>
+      {/* 床 */}
+      <mesh position={[-0.6, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[5.2, 2.1]} />
+        <meshStandardMaterial color="#8a7d68" roughness={0.9} />
+      </mesh>
+      {/* 小さな操舵室（船の中ほど）。窓は暗いガラス */}
+      <mesh position={[0.4, 0.75, 0]} castShadow>
+        <boxGeometry args={[1.5, 1.2, 1.7]} />
+        <meshStandardMaterial color="#c9c5bb" roughness={0.65} />
+      </mesh>
+      <mesh position={[1.16, 0.95, 0]} rotation={[0, Math.PI / 2, 0]}>
+        <planeGeometry args={[1.4, 0.45]} />
+        <meshStandardMaterial color="#2c3034" roughness={0.2} />
+      </mesh>
+      {[-1, 1].map((sd) => (
+        <mesh key={sd} position={[0.4, 0.95, sd * 0.86]} rotation={[0, sd > 0 ? 0 : Math.PI, 0]}>
+          <planeGeometry args={[1.1, 0.42]} />
+          <meshStandardMaterial color="#2c3034" roughness={0.2} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+/** 渦：らせんの泡の模様を、水面の上でゆっくり回す（1周約50秒。速く回すと筋がちらつく） */
+let swirlCache: THREE.CanvasTexture | null = null;
+const swirlTex = () => {
+  if (swirlCache) return swirlCache;
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 512;
+  const c = cv.getContext("2d")!;
+  c.clearRect(0, 0, 512, 512);
+  for (let arm = 0; arm < 3; arm++) {
+    for (let i = 0; i < 700; i++) {
+      const u = random(`sw${arm}_${i}`);
+      const r = 18 + u * 230;
+      const a = arm * ((Math.PI * 2) / 3) + u * 5.2 + (random(`swj${arm}_${i}`) - 0.5) * 0.5;
+      const x = 256 + Math.cos(a) * r, y = 256 + Math.sin(a) * r;
+      const rr = 4 + random(`swr${arm}_${i}`) * 10;
+      const fade = Math.sin(Math.min(1, u * 1.15) * Math.PI);
+      const g = c.createRadialGradient(x, y, 0, x, y, rr);
+      g.addColorStop(0, `rgba(255,255,255,${0.42 * fade})`); g.addColorStop(1, "rgba(255,255,255,0)");
+      c.fillStyle = g; c.fillRect(x - rr, y - rr, rr * 2, rr * 2);
+    }
+  }
+  swirlCache = new THREE.CanvasTexture(cv);
+  swirlCache.colorSpace = THREE.SRGBColorSpace;
+  return swirlCache;
+};
+const Whirl: React.FC<{ t: number; x: number; z: number; r: number; k: number }> = ({ t, x, z, r, k }) => (
+  <mesh position={[x, 0.27, z]} rotation={[-Math.PI / 2, 0, -t * 0.12]} frustumCulled={false}>
+    <circleGeometry args={[r, 48]} />
+    <meshBasicMaterial map={swirlTex()} color="#eef1f2" transparent opacity={k} depthWrite={false} />
+  </mesh>
+);
+
+/** 岩に打ちつけて上がる白いしぶき（縦の板。ゆっくり高くなって消える。周期5〜6秒） */
+let sprayCache: THREE.CanvasTexture | null = null;
+const sprayTex = () => {
+  if (sprayCache) return sprayCache;
+  const cv = document.createElement("canvas");
+  cv.width = 256; cv.height = 256;
+  const c = cv.getContext("2d")!;
+  // 下が濃く広く、上ほど細く薄い（岩に当たって立ち上がるしぶき）。縁はぼかす
+  for (let i = 0; i < 900; i++) {
+    const v = random(`sp${i}`) ** 1.6;
+    const y = 250 - v * 230;
+    const spread = 95 * (1 - v * 0.55) * (0.6 + 0.4 * random(`sps${i}`));
+    const x = 128 + (random(`spx${i}`) - 0.5) * spread * 2;
+    const rr = 7 + random(`spr${i}`) * 16 * (1 - v * 0.5);
+    const g = c.createRadialGradient(x, y, 0, x, y, rr);
+    g.addColorStop(0, `rgba(255,255,255,${0.32 * (1 - v * 0.7)})`); g.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = g; c.fillRect(x - rr, y - rr, rr * 2, rr * 2);
+  }
+  sprayCache = new THREE.CanvasTexture(cv);
+  sprayCache.colorSpace = THREE.SRGBColorSpace;
+  return sprayCache;
+};
+const Spray: React.FC<{ x: number; z: number; w: number; hMax: number; t: number; period: number; phase: number; face: number }> = ({ x, z, w, hMax, t, period, phase, face }) => {
+  const k = (((t + phase) % period) + period) % period / period;
+  const up = sstep(0, 0.35, k) * (1 - sstep(0.45, 1, k));
+  const h = 0.6 + hMax * sstep(0, 0.4, k);
+  return (
+    <mesh position={[x, 0.3 + h / 2, z]} rotation={[0, face, 0]} frustumCulled={false}>
+      <planeGeometry args={[w, h]} />
+      <meshBasicMaterial map={sprayTex()} color="#f4f6f7" transparent opacity={0.85 * up} depthWrite={false} side={THREE.DoubleSide} />
+    </mesh>
+  );
+};
+
+/** 泳ぐ人のまわりの白い波（小さな輪） */
+let ringCache: THREE.CanvasTexture | null = null;
+const ringTex = () => {
+  if (ringCache) return ringCache;
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 256;
+  const c = cv.getContext("2d")!;
+  for (let i = 0; i < 260; i++) {
+    const a = random(`rg${i}`) * Math.PI * 2, r = 70 + (random(`rgr${i}`) - 0.5) * 50;
+    const x = 128 + Math.cos(a) * r, y = 128 + Math.sin(a) * r, rr = 5 + random(`rgs${i}`) * 9;
+    const g = c.createRadialGradient(x, y, 0, x, y, rr);
+    g.addColorStop(0, "rgba(255,255,255,0.45)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = g; c.fillRect(x - rr, y - rr, rr * 2, rr * 2);
+  }
+  ringCache = new THREE.CanvasTexture(cv);
+  ringCache.colorSpace = THREE.SRGBColorSpace;
+  return ringCache;
+};
+const SwimRing: React.FC<{ x: number; z: number; t: number; phase: number }> = ({ x, z, t, phase }) => (
+  <mesh position={[x, 0.26, z]} rotation={[-Math.PI / 2, 0, 0]} frustumCulled={false}>
+    <planeGeometry args={[1.1, 1.1]} />
+    <meshBasicMaterial map={ringTex()} transparent opacity={0.4 + 0.15 * Math.sin(((t + phase) / 2.6) * Math.PI * 2)} depthWrite={false} />
+  </mesh>
+);
+
+/** エンジェル島の岸の斜面（swim_rescue）：水ぎわの岩の灰色から、上の乾いた草の黄土色と緑へ。カシの木と茂み */
+const ISLAND_HILL = 22;
+/** 岸から尾根（約18m）へ上がり、その先で下がる。尾根の上に空が見えるように（shoreH のままだと奥へ上がり続け、画面の上を斜面が埋めて空と見分けがつかなかった） */
+const islandH = (x: number, z: number) => {
+  const base = -0.5 + 0.28 * Math.min(z, 8) + (fbm(x / 5 + 2, z / 5 - 3) - 0.5) * 1.4;
+  const ridge = (16 + (fbm(x / 26 + 5, 1.7) - 0.5) * 10) * sstep(6, 34, z) * (1 - sstep(48, 80, z));
+  return Math.max(-2.5, base + ridge + (fbm(x / 14, z / 14) - 0.5) * 3 * sstep(8, 24, z));
+};
+const IslandSlope: React.FC = () => {
+  const geo = useMemo(() => {
+    const W = 240, D = 120, NX = 160, NZ = 90;
+    const pos: number[] = [], col: number[] = [];
+    const rock = new THREE.Color("#5f5d57"), a = new THREE.Color("#8d8858"), b = new THREE.Color("#58603a"), dry = new THREE.Color("#a59b6c"), shade = new THREE.Color("#3a4128");
+    for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) {
+      const x = -W / 2 + (W * i) / NX, z = -8 + (D * j) / NZ;
+      pos.push(x, islandH(x, z), z);
+      const grass = a.clone().lerp(b, fbm(x / 12, z / 12) * 0.9).lerp(dry, fbm(x / 30 + 7, z / 30) * 0.6);
+      // 木の下の暗い所をまだらに（明るい一枚の面だと、空と見分けがつかなかった）
+      grass.lerp(shade, sstep(0.45, 0.7, fbm(x / 9 + 3, z / 9 - 2)) * 0.8);
+      const c = rock.clone().lerp(grass, sstep(4, 12, z + (fbm(x / 8, 3) - 0.5) * 6));
+      col.push(c.r, c.g, c.b);
+    }
+    const idx: number[] = [];
+    for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
+      const q = j * (NX + 1) + i, r = q + 1, s2 = q + NX + 1, u = s2 + 1;
+      idx.push(q, s2, r, r, s2, u);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    return g;
+  }, []);
+  const plants = useMemo(() => Array.from({ length: 170 }, (_, i) => {
+    const x = -90 + random(`isx${i}`) * 180, z = 10 + random(`isz${i}`) * 34;
+    const oak = random(`iso${i}`) < 0.55;
+    return { p: [x, islandH(x, z) - 0.2, z] as V3, s: oak ? 3.5 + random(`iss${i}`) * 3 : 1 + random(`iss${i}`) * 1.4, oak, seed: i + 500 };
+  }), []);
+  return (
+    <group>
+      <mesh geometry={geo} receiveShadow>
+        <meshStandardMaterial vertexColors roughness={1} />
+      </mesh>
+      {plants.map((b) => (b.oak ? <Oak key={b.seed} p={b.p} s={b.s} seed={b.seed} /> : <Shrub key={b.seed} p={b.p} s={b.s} seed={b.seed} />))}
+    </group>
+  );
+};
+
+export const InsertSwimRescue006: React.FC<SceneProps> = ({ variant = "a" }) => {
+  const t = useT();
+  const rocks = useMemo(() => shoreRocks("sr", 90, -50, 50, -7, 6, 0.6, 3.2, ISLAND_HILL), []);
+  // 海の側の少し高い所（もう1隻の付き添いの船の上の高さ）から、船と2人、その先の渦と岩場を見る。カメラはほとんど動かさない
+  const cams: Record<string, [CamKey, CamKey]> = {
+    // 船と2人を画面の下3分の1、岩場の白い波を真ん中、尾根と空を上に
+    a: [{ pos: [-4.5, 3.3, -46], target: [1.2, 3.4, -31.5], fov: 34 }, { pos: [-4.1, 3.3, -45.8], target: [1.4, 3.4, -31.5], fov: 34 }],
+  };
+  const [from, to] = cams[variant] ?? cams.a;
+  const face = Math.atan2(to.pos[0], to.pos[2]);
+  const roll = 0.03 * Math.sin((t / 4.2) * Math.PI * 2), pitch = 0.015 * Math.sin((t / 5.3) * Math.PI * 2 + 0.8);
+  // 船は岩場の手前約23m。2人は船のこちら側の水の中。1人は船べりの下で、乗員がかがんで手を伸ばしている
+  const boat: V3 = [3, 0, -30];
+  const by = 0.25;
+  const local = (lx: number, lz: number): [number, number] => [boat[0] + lx * Math.cos(by) + lz * Math.sin(by), boat[2] - lx * Math.sin(by) + lz * Math.cos(by)];
+  const [s1x, s1z] = local(-1.3, -1.75);
+  // 岩の手前で白く立ち上がる波（低く広く。ゆっくり）
+  const sprays = [-30, -21, -12, -4, 5, 13, 22, 31].map((x, i) => ({ x, z: -8 - (i % 2) * 0.8, w: 8 + (i % 3) * 1.5, h: 1.3 + (i % 3) * 0.6, period: 5 + (i % 3) * 0.7, phase: i * 1.7 }));
+  const bob = (ph: number) => 0.05 * Math.sin(((t + ph) / 2.6) * Math.PI * 2);
+  return (
+    <NightWorld look="overcast" from={from} to={to} fog={0.0005} hemi={1.15}>
+      {/* 岸の斜面を海の側から照らす（後ろからの光だけでは斜面が黒くつぶれた） */}
+      <directionalLight position={[180, 420, -700]} intensity={0.85} color="#eceef0" />
+      <IslandSlope />
+      <Rocks items={rocks} dry="#77746c" wet="#47474a" />
+      <BayWater t={t} color="#2c3536" env={ENV.overcast} rot={rotOf(to)} drift={1.4} waves={0.5} />
+      {/* 岩に打ちつける波：岩の手前の白い帯と、ゆっくり立ち上がるしぶき */}
+      <Foam t={t} z={-8.2} w={120} d={3.6} k={0.85} period={5.0} />
+      <Foam t={t} z={-11.0} w={120} d={2.8} k={0.55} period={6.0} phase={2.1} />
+      {sprays.map((sp, i) => <Spray key={i} x={sp.x} z={sp.z} w={sp.w} hMax={sp.h} t={t} period={sp.period} phase={sp.phase} face={face} />)}
+      {/* 渦（船と岩場の間） */}
+      <Whirl t={t} x={-6} z={-18} r={6.5} k={0.8} />
+      <group position={boat} rotation={[0, by, 0]}>
+        <Launch roll={roll} pitch={pitch} />
+        {/* 乗員：こちら側の船べりでかがむ人と、立って見ている人（顔なし） */}
+        <group rotation={[roll, 0, pitch]}>
+          <Figure clip="Crouch_Idle_Loop" position={[-1.3, 0.04, -0.7]} rotationY={Math.PI} build={CREW_62} glasses={false} />
+          <Figure clip="Idle_Loop" position={[-2.6, 0.04, 0.35]} rotationY={Math.PI + 0.5} build={CREW_62} glasses={false} timeOffset={0.7} />
+        </group>
+      </group>
+      {/* 泳いだ2人：立ち泳ぎ。肩から下は水の中 */}
+      <Figure clip="Swim_Idle_Loop" position={[s1x, -1.38 + bob(0), s1z]} rotationY={by} build={SWIMMER_62} glasses={false} />
+      <SwimRing x={s1x} z={s1z} t={t} phase={0} />
+      <Figure clip="Swim_Idle_Loop" position={[-1.2, -1.38 + bob(1.3), -34.2]} rotationY={0.6} build={SWIMMER_62} glasses={false} timeOffset={0.9} />
+      <SwimRing x={-1.2} z={-34.2} t={t} phase={1.3} />
+    </NightWorld>
   );
 };

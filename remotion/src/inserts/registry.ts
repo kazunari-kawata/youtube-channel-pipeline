@@ -12,7 +12,7 @@ import { InsertAirportWait003, InsertAirportWalk003, InsertCabinSeat003, InsertF
 import { InsertIslandBoat006, InsertIslandFar006 } from "./Scenes006a";
 import { InsertCellEvening006, InsertCellFront006, InsertCellhouse006, InsertCellVent006, InsertFigures006, InsertPipeCorridor006, InsertTierCount006 } from "./Scenes006c";
 import { InsertSfOffice006 } from "./Scenes006d";
-import { InsertAngelSearch006, InsertBayNight006, InsertBeachDay006, InsertPatrolBoat006, InsertShoreNight006 } from "./Scenes006b";
+import { InsertAngelSearch006, InsertBayNight006, InsertBeachDay006, InsertPatrolBoat006, InsertShoreNight006, InsertSwimRescue006 } from "./Scenes006b";
 import { InsertCampaign004, InsertCampus004, InsertCarSeat004, InsertCollegeStreet004, InsertCourtroom004, InsertCourtroomFed004, InsertFigures004, InsertHotline004, InsertLakePark004, InsertMall004, InsertWinterJail004 } from "./Scenes004";
 import { InsertExitDiagram003, InsertForestFloor003, InsertPlaneClouds003, InsertRainForest003, InsertRainWindow003, InsertRiverBank003 } from "./Scenes003b";
 
@@ -51,6 +51,7 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   beach_day: InsertBeachDay006,
   patrol_boat: InsertPatrolBoat006,
   angel_search: InsertAngelSearch006,
+  swim_rescue: InsertSwimRescue006, // F-070：泳いだ2人が岸に上がれず船に引き上げられる
   cellhouse: InsertCellhouse006,
   cell_front: InsertCellFront006,
   cell_evening: InsertCellEvening006,

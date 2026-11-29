@@ -141,7 +141,7 @@ const ShotView: React.FC<{ v: Visual; reveal?: Reveal }> = ({ v, reveal }) => {
       return <PaperShot src={`${DIR}/${name}.jpg`} meta={meta} photo={v.kind === "photo"} aspect={size[0] / size[1]} ja={v.ja} />;
     }
     case "map":
-      return <Map006 file={`${DIR}/map_${v.view}.json`} points={v.points ?? []} route={v.route} reveal={reveal} hl={v.hl} labels={v.labels} />;
+      return <Map006 file={`${DIR}/map_${v.view}.json`} points={v.points ?? []} route={v.route} line={v.line} reveal={reveal} hl={v.hl} labels={v.labels} />;
     case "insert": {
       const Scene = INSERT_SCENES[v.scene];
       if (!Scene) return <Pending what="イメージ映像" id={`${v.scene}:${v.var}`} note={v.note} />;

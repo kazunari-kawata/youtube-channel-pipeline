@@ -53,6 +53,7 @@ RULES = {
     "insert/tier_count":   [{"key": "amb_cellhouse", "at": 0.0}],
     "insert/cell_evening": [{"key": "amb_cell", "at": 0.0}],
     "insert/shore_night":  [{"key": "amb_shore", "at": 0.0}],
+    "insert/swim_rescue":  [{"key": "amb_shore", "at": 0.0}],   # 岩に打ちつける波（F-070）
     "insert/bay_night":    [{"key": "amb_bay", "at": 0.0}],
     "insert/patrol_boat":  [{"key": "amb_boat", "at": 0.0}],
     "insert/beach_day":    [{"key": "amb_beach", "at": 0.0}],

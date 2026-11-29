@@ -6,6 +6,7 @@
  *   ・areas：薄い赤の面と赤い線（F-055）。捜索の範囲（模式図）も同じ描き方
  *   ・route：3点以上の矢印（潮の向きの模式図）。区切りごとに順に出し、先に矢じりを付ける。線は伸ばさず、なめらかに現す（動きの速い線はちらつく）
  *   ・route_note：矢印を出すときだけ注記に足す文
+ *   ・line：2点を結ぶ点線（距離を見せる。F-068）。経路ではないので矢じりは付けない。点の手前で止め、両方の点が出てからなめらかに現す
  * 地図は拡大・移動しない。点・範囲・矢印を順に出すだけ（CLAUDE.md）。
  */
 import React, { useEffect, useState } from "react";
@@ -45,8 +46,8 @@ const arrow = (p: Pt, q: Pt) => {
   return { line, tip };
 };
 
-export const Map006: React.FC<{ file: string; points: string[]; route?: string[]; reveal?: Reveal; hl?: string[]; labels?: Record<string, string> }> = ({
-  file, points, route, reveal, hl = [], labels = {},
+export const Map006: React.FC<{ file: string; points: string[]; route?: string[]; line?: [string, string]; reveal?: Reveal; hl?: string[]; labels?: Record<string, string> }> = ({
+  file, points, route, line, reveal, hl = [], labels = {},
 }) => {
   const frame = useCurrentFrame();
   const [data, setData] = useState<MapData | null>(null);
@@ -66,6 +67,17 @@ export const Map006: React.FC<{ file: string; points: string[]; route?: string[]
   const routeStart = reveal ? reveal.frame : pointsDone;
   const segsR = route && route.length >= 2 ? route.slice(1).map((k, i) => ({ ...arrow(data.points[route[i]], data.points[k]), i })) : [];
   const note = data.note + (segsR.length && data.route_note ? data.route_note : "");
+  // 2点を結ぶ点線（F-068）。点の丸に重ならないよう両端を少し縮める。点線の模様は動かさない（流すとちらつく）
+  const dash = (() => {
+    if (!line) return null;
+    const [a, b] = line.map((k) => data.points[k]);
+    if (!a || !b) return null;
+    const ia = points.indexOf(line[0]), ib = points.indexOf(line[1]);
+    const t0 = Math.max(revealStart(Math.max(0, ia), 8, 14, reveal), revealStart(Math.max(0, ib), 8, 14, reveal)) + 10;
+    const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1, gap = 22;
+    return { x1: a.x + (dx / l) * gap, y1: a.y + (dy / l) * gap, x2: b.x - (dx / l) * gap, y2: b.y - (dy / l) * gap,
+      o: interpolate(frame, [t0, t0 + 18], [0, 1], { ...clamp, easing: ease }) };
+  })();
   const searchArea = data.areas.find((a) => a.key === "search");
   const pointAreas = data.areas.filter((a) => a.key !== "search" && points.includes(a.key));
   return (
@@ -92,6 +104,9 @@ export const Map006: React.FC<{ file: string; points: string[]; route?: string[]
               </g>
             );
           })}
+          {dash ? (
+            <line x1={dash.x1} y1={dash.y1} x2={dash.x2} y2={dash.y2} stroke={C.cream} strokeWidth={4} strokeDasharray="14 11" strokeLinecap="round" opacity={dash.o * 0.9} />
+          ) : null}
           {segsR.map((s) => {
             const t0 = routeStart + s.i * 18;
             const o = interpolate(frame, [t0, t0 + 16], [0, 1], { ...clamp, easing: ease });

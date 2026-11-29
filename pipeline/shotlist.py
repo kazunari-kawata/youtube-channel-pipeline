@@ -220,6 +220,39 @@ def lead_warnings(episode: str, cfg: dict) -> list[str]:
     return out
 
 
+DIST_RE = re.compile(r"約?\s*[\d.,]+\s*(km|キロ|マイル|メートル|m)(?![a-zA-Z])")
+
+
+def distance_warnings(shots: list[dict]) -> list[str]:
+    """地図で2地点の距離（「約2km」など）を文字で出すのに、2点を結ぶ点線（visual.line）がない所（F-068）。
+    文字だけでは距離の感じがつかめない。経路が分かっていないときも、直線の距離として点線で結ぶ（矢じりは付けない）"""
+    out = []
+    for sh in shots:
+        v = sh["v"]
+        if v.get("kind") != "map" or v.get("line"):
+            continue
+        hit = [str(t) for t in (v.get("labels") or {}).values() if DIST_RE.search(str(t))]
+        if hit and len(v.get("points", [])) >= 2:
+            out.append(f"{sh['id']}：地図に距離（{hit[0]}）を書いているのに、2点を結ぶ点線（visual.line）がない（F-068）")
+    return out
+
+
+def name_warnings(shots: list[dict], cfg: dict) -> list[str]:
+    """画面と声に出す言葉に、使わない呼び方（config/channel.yaml の names）が残っていないか（F-069。金門橋 → ゴールデンゲートブリッジ）"""
+    names = cfg.get("names", {}) or {}
+    out, seen = [], set()
+    for sh in shots:
+        v = sh["v"]
+        texts = [s.get("caption", "") for s in sh["segs"]] + [s.get("read", "") for s in sh["segs"]]
+        texts += [str(x) for x in (v.get("labels") or {}).values()] + [str(x) for x in (v.get("ja") or [])]
+        texts += [str(v.get(k, "")) for k in ("text", "sub", "label", "title")]
+        for bad, good in names.items():
+            if (sh["id"], bad) not in seen and any(bad in t for t in texts):
+                seen.add((sh["id"], bad))
+                out.append(f"{sh['id']}：「{bad}」ではなく「{good}」と書く・読む（F-069）")
+    return out
+
+
 def year_warnings(shots: list[dict]) -> list[str]:
     """文字カードの年と、カードと同時に読むナレーションの年が食い違っていないか（F-025）。
     カードに「1988〜1990」のような期間があるのに、ナレーションが期間の外の年（1991年など）から始まると、時間が飛んだように見える"""
@@ -333,6 +366,8 @@ def main():
     warn += reuse_warnings(shots, cfg)
     warn += year_warnings(shots)
     warn += lead_warnings(a.episode, cfg)
+    warn += distance_warnings(shots)
+    warn += name_warnings(shots, cfg)
     lib = load_sfx()
     cues, dropped, gaps = plan_sfx(shots, lib, scfg, shots[-1]["segs"][-1]["end"])
     for sh in shots:
