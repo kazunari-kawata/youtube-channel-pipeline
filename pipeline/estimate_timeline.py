@@ -3,6 +3,7 @@
   python pipeline/estimate_timeline.py 002-dahmer
 
 本番は tts_elevenlabs.py が実際の声の長さで timeline.json を作り直す（この見積もりは上書きされる）。
+区間の hold（秒）は、声のあとに実写の映像の音を流す時間。次の区間の声はそのあとから始まる（F-076）。
 見積もりの速さは config/channel.yaml の estimate.chars_per_sec（読みの文字数／秒。読点も1文字に数える）。
 """
 import argparse
@@ -40,7 +41,7 @@ def main():
         dur = max(1.2, len(text) / cps)
         out.append({**s, "start": round(pos, 3), "end": round(pos + dur, 3),
                     "startFrame": int(round(pos * fps)), "endFrame": int(round((pos + dur) * fps))})
-        pos += dur
+        pos += dur + float(s.get("hold", 0))  # hold：声のあとに実写の映像の音を流す秒数（F-076）
     pos += t["tail"]
     write_json(d / "timeline.json", {"fps": fps, "totalSeconds": round(pos, 3), "totalFrames": int(round(pos * fps)),
                                      "estimated": True, "segments": out})

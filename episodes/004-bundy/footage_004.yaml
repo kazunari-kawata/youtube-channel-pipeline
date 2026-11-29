@@ -1,0 +1,42 @@
+# 004 の実際の映像（1979年の裁判の中継）の切り出し（F-076）
+#
+#   python episodes/004-bundy/prepare_footage_004.py        # 元の映像から切り出して remotion/public/004/footage/ に置き、ep004-footage.json を作り直す
+#
+# 権利：素材台帳の trial_tv_footage（fair_use。2026-11-29 ユーザーの判断）。放送局の著作物
+# 元の映像は Git に入れない（大きい）。episodes/004-bundy/build/footage_src/ に置く（取得元は sources の url）。
+# 取得元は Internet Archive の「Ted Bundy Trial Full」（第三者が YouTube から集めた写し）。写した人の加工（透かし・時刻・ロゴ・枠）が
+# 焼き込まれたものは使わない（2026-11-29 に6本を確かめ、4本は加工入りだった）。ここに挙げたのは加工のないもの。
+# 映像の中の声：被告人（本人）・判事・証人（歯科医）。被害者・遺族・目撃者の顔は映さない（映る区間は使わない）。
+# 生々しい話（電気椅子のしくみ、遺体の傷）の区間は、音を出さない（audio: false で絵だけ）。
+
+sources:
+  ia_pbs:
+    file: Ted Bundy 1979 PBS Court Footage-PbOrvEyREjI.mp4
+    url: https://archive.org/download/ted-bundy-trial-full/Ted%20Bundy%201979%20PBS%20Court%20Footage-PbOrvEyREjI.mp4
+    note: 1979年7月のマイアミの裁判。シアトルの公共テレビ KCTS の報道（記者の声入り）と、地元局の報道。法廷の中は中継のカメラの映像
+  ia_fate:
+    file: 07⧸30⧸1979 Ted Bundy listens to his fate in Electric Chair 10 yrs earlier (preview) see description-iyO6n57PdWQ.mp4
+    url: https://archive.org/download/ted-bundy-trial-full/07%E2%A7%B830%E2%A7%B81979%20Ted%20Bundy%20listens%20to%20his%20fate%20in%20Electric%20Chair%2010%20yrs%20earlier%20%28preview%29%20see%20description-iyO6n57PdWQ.mp4
+    note: 1979年7月30日、量刑の審理。証人が電気椅子のしくみを話す（音は使わない）。本人の横顔の寄りの映像
+  ia_judge:
+    file: Judge's Final Words to Ted Bundy After the Death Sentence-s9fKEVyMTlQ.mp4
+    url: https://archive.org/download/ted-bundy-trial-full/Judge%27s%20Final%20Words%20to%20Ted%20Bundy%20After%20the%20Death%20Sentence-s9fKEVyMTlQ.mp4
+    note: 1979年7月31日、死刑の言い渡しのあとのエドワード・カワート判事の言葉（17秒）
+
+clips:
+  # 冒頭：法廷で判事に訴える本人（引き）。声の下で絵だけ
+  trial_wide_bundy: {source: ia_pbs, start: 236.0, end: 247.0, note: 法廷で立って判事に話す本人（濃い色のスーツ、右手を動かす）}
+  # 冒頭：本人の顔（横顔の寄り）。声の下で絵だけ。元の音は電気椅子の説明なので使わない
+  trial_face_a: {source: ia_fate, start: 66.0, end: 82.0, note: 本人の横顔の寄り（1979年7月30日）}
+  trial_face_b: {source: ia_fate, start: 120.0, end: 136.0, note: 本人の横顔の寄り、別の区間（1979年7月30日）}
+  # 第5章：法廷の引き（テレビカメラが入った、の所）。声の下で絵だけ
+  trial_wide_court: {source: ia_pbs, start: 183.0, end: 195.0, note: 法廷の引き。判事席と、検察・弁護の机}
+  # 第5章：本人が判事に訴える（音あり。訳を画面に）
+  trial_bundy_speaks: {source: ia_pbs, start: 0.0, end: 9.0, note: 本人の訴え「私への扱いには何の正当な理由もない」（音あり）}
+  # 第5章：歯科医の証言「その歯が跡を付けた」（音あり）。画面は証言台の歯科医だけ（写真は映らない区間）
+  trial_dentist_q: {source: ia_pbs, start: 386.0, end: 394.6, note: 証言台の歯科医（問われている所。音は出さない。383秒までは歯の跡の写真なので入れない）}
+  trial_dentist: {source: ia_pbs, start: 394.6, end: 402.6, note: 歯科医リチャード・スーヴロンの証言（音あり）}
+  # 第5章：判事の言葉の前（声の下）。本人の横顔、別の区間
+  trial_face_c: {source: ia_fate, start: 140.0, end: 158.0, note: 本人の横顔の寄り、3つ目の区間（1979年7月30日）}
+  # 第5章：判事の最後の言葉（音あり）
+  trial_judge_words: {source: ia_judge, start: 0.0, end: 16.9, note: 判事の言葉「君は良い弁護士になれただろう」（音あり）}

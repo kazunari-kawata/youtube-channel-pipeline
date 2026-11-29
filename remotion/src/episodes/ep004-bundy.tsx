@@ -17,9 +17,11 @@ import { InsertDuration } from "../inserts/Inserts";
 import { INSERT_SCENES } from "../inserts/registry";
 import { FONT } from "../lib/font";
 import { H, W } from "../lib/geo";
+import { FootageShot, FootageV, holdWindows } from "../lib/footage";
 import { C, CardShot, CardV, DocMeta, FilmFrame, MapShot, PaperShot, Reveal } from "../lib/shots";
 import { Seg, segs, TL } from "../lib/timeline";
 import SIZES from "./ep004-assets.json";
+import FOOTAGE from "./ep004-footage.json";
 
 const DIR = "004";
 const XF = 12; // カットの切り替え（クロスフェード）
@@ -128,6 +130,12 @@ const ShotView: React.FC<{ v: Visual; reveal?: Reveal }> = ({ v, reveal }) => {
     }
     case "map":
       return <MapShot file={`${DIR}/map_${v.view}.json`} points={v.points ?? []} route={v.route} reveal={reveal} hl={v.hl} labels={v.labels} />;
+    case "footage": {
+      // 1979年の裁判の中継など、実際の映像（F-076）。切り出しは prepare_materials_004.py
+      const clipDur = (FOOTAGE as Record<string, number>)[v.src];
+      if (!clipDur) return <Pending what="実際の映像" id={v.src} note={v.note} />;
+      return <FootageShot dir={DIR} v={v as unknown as FootageV} clipDur={clipDur} />;
+    }
     case "insert": {
       const Scene = INSERT_SCENES[v.scene];
       if (!Scene) return <Pending what="イメージ映像" id={`${v.scene}:${v.var}`} note={v.note} />;
@@ -175,7 +183,11 @@ const Sound: React.FC = () => {
   const voice = !(TL as any).estimated && files.includes("narration.wav");
   const withBgm = cur.bgm === true && files.includes("bgm.wav");
   const { bgmSpeech, bgmGap, duckFrames } = cur.mix;
+  // 実際の映像の音を流す間（区間の hold）は、声のある時と同じに下げる（F-076）
+  const holds = holdWindows(segs as any, TL.fps);
+  const inHold = (f: number) => holds.some(([a, b]) => f >= a - duckFrames && f <= b + duckFrames);
   const vol = (f: number) => {
+    if (inHold(f)) return bgmSpeech;
     if (!voice) return bgmGap;
     let d = Infinity;
     for (const s of segs) {
