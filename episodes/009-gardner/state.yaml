@@ -15,7 +15,9 @@ stages:
     finished: '2026-11-28T00:00:00Z'
     note: 台帳と時系列の初回（2026-11-28、人の会話）。原本はまだ保存していない。WebFetch が通らず、検索の抜粋で書いた所は note に書いてある
   fetch:
-    status: todo
+    status: doing
+    run: 20261129T0436Z
+    started: '2026-11-29T04:36:45Z'
   plan:
     status: done
     finished: '2026-11-28T00:00:00Z'
