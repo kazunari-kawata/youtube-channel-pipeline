@@ -55,10 +55,10 @@
 # ---------- 議会図書館 HABS の解説（Data Pages。連邦の文章） ----------
 - {name: habs_data_will, file: habs/ma1748data.pdf, page: 11, dpi: 200, crop: [0.19, 0.46, 0.88, 0.553]}   # 1924年7月17日に死去、遺言の条件（並べたとおりに保つ。変えたらハーバード大学へ、パリで売る）。出どころは注7（New York Times 1924年7月23日）
 # 2026-11-29（定期実行の script）：台本で使う段落を足した（60dpi の画で範囲を決めた。visuals で見直す）
-- {name: habs_data_title, file: habs/ma1748data.pdf, page: 1, dpi: 200, crop: [0.03, 0.0, 0.9, 0.45]}   # 表紙：FENWAY COURT (Isabella Stewart Gardner Museum)、ボストン。F-039（名前が初めて出る所）
+- {name: habs_data_title, file: habs/ma1748data.pdf, page: 1, dpi: 200, crop: [0.03, 0.005, 0.9, 0.11]}   # 2026-11-29 checks：表紙の上の題の行だけ（全体だと白い所が多く、題が小さくて読めなかった）。表紙：FENWAY COURT (Isabella Stewart Gardner Museum)、ボストン。F-039（名前が初めて出る所）
 - {name: habs_data_collection, file: habs/ma1748data.pdf, page: 14, dpi: 200, crop: [0.12, 0.13, 0.88, 0.313]}   # Page 13 の第1段落：父の遺産のあと買い集める。1892年にフェルメール「合奏」
 - {name: habs_data_home, file: habs/ma1748data.pdf, page: 7, dpi: 200, crop: [0.1, 0.415, 0.9, 0.585]}   # Page 6：1902年に4階に住み、1903年1月1日に公開。1924年7月17日に死去
-- {name: habs_data_open, file: habs/ma1748data.pdf, page: 15, dpi: 200, crop: [0.12, 0.46, 0.88, 0.572]}   # Page 14：1903年1月1日の夜の内覧会と演奏、一般の公開は2月23日（入館料1ドル）
+- {name: habs_data_open, file: habs/ma1748data.pdf, page: 15, dpi: 200, crop: [0.12, 0.46, 0.88, 0.563]}   # Page 14：1903年1月1日の夜の内覧会と演奏、一般の公開は2月23日（入館料1ドル）
 
 # ---------- 前夜の監視カメラ映像の静止画（連邦検事局のページ。2026-11-29 にユーザーが fair_use と判断。小さい画像なので大きく引き伸ばさない） ----------
 - {name: usao_still_car1, file: usao/still1.jpg}   # 裏口の横に止まった車（ライト）

@@ -200,7 +200,8 @@ const GoldFrame: React.FC<{ position: V3; w: number; h: number; rotY?: number; e
 
 /** 石の暖炉（HABS の写真 12 を手本に：台、暗い火床、上に向かって細くなる石のフード） */
 const Fireplace: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => {
-  const stone = useMemo(() => new THREE.MeshStandardMaterial({ color: "#a39a88", roughness: 0.95 }), []);
+  // 昼の窓の光で白く飛んだので、石の色を落とす（2026-11-29 checks）
+  const stone = useMemo(() => new THREE.MeshStandardMaterial({ color: "#8a8272", roughness: 0.95 }), []);
   return (
     <group position={position} rotation={[0, rotY, 0]}>
       <mesh position={[-0.8, 0.75, 0.3]} material={stone}><boxGeometry args={[0.35, 1.5, 0.6]} /></mesh>
@@ -316,7 +317,8 @@ const GuardRoom: React.FC<{ guard?: boolean }> = ({ guard = false }) => {
 export const InsertGuardDesk009: React.FC<SceneProps> = ({ variant = "a" }) => {
   const cams: Record<string, [CamKey, CamKey]> = {
     a: [{ pos: [1.0, 1.55, 1.5], target: [-0.1, 1.05, -1.6], fov: 40 }, { pos: [0.92, 1.53, 1.35], target: [-0.1, 1.05, -1.6], fov: 39.5 }],
-    b: [{ pos: [-0.15, 1.12, -0.25], target: [-0.35, 0.98, -1.5], fov: 38 }, { pos: [-0.17, 1.11, -0.33], target: [-0.35, 0.98, -1.5], fov: 37.5 }],
+    // 2026-11-29 checks：モニターが上で切れていたので、少し上を向ける
+    b: [{ pos: [-0.15, 1.18, -0.25], target: [-0.3, 1.08, -1.5], fov: 40 }, { pos: [-0.17, 1.17, -0.33], target: [-0.3, 1.08, -1.5], fov: 39.5 }],
     c: [{ pos: [1.05, 1.35, 0.3], target: [2.25, 1.25, -0.6], fov: 38 }, { pos: [1.15, 1.34, 0.22], target: [2.25, 1.25, -0.6], fov: 37.5 }],
     // 確認用（台本では使わない）：座った人物を真横から。上体が背もたれや机に入っていないか（F-053）
     side: [{ pos: [1.7, 0.95, -0.65], target: [0, 0.85, -0.65], fov: 40 }, { pos: [1.7, 0.95, -0.65], target: [0, 0.85, -0.65], fov: 40 }],
