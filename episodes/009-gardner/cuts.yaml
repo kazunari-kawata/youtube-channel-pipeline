@@ -5,7 +5,7 @@
 # 2026-11-29（定期実行の fetch）に画像で読んで範囲を決めた。台本で使う所が決まったら足す・直す。
 # 黒塗りの要るもの（人の名前・住所・電話番号）は、いまの切り出しには入っていない（HABS の図の署名は図を描いた人の名前で、切り出しの外）。
 
-# ---------- 盗まれた作品（連邦検事局の画像。平面の作品だけ。青銅の器と鷲の飾りは check なので切り出さない） ----------
+# ---------- 盗まれた作品（連邦検事局の画像。平面の11点は pd_other、立体2点は 2026-11-29 にユーザーが fair_use と判断） ----------
 - {name: art_vermeer_concert, file: usao/art/vermeer_theconcert.jpg}
 - {name: art_rembrandt_storm, file: usao/art/rembrandt_stormontheseaofgalilee.jpg}
 - {name: art_rembrandt_couple, file: usao/art/rembrandt_aladyandgentlemaninblack.jpg}
@@ -17,14 +17,18 @@
 - {name: art_degas_jockeys, file: usao/art/degas_threemountedjockeys.jpg}
 - {name: art_degas_program1, file: usao/art/degas_programforanartistic_1.jpg}
 - {name: art_degas_program2, file: usao/art/degas_programforanartistic.jpg}
+- {name: art_gu, file: usao/art/chinese_bronze_beaker_ku.jpg}
+- {name: art_finial, file: usao/art/finial.jpg}   # 450×750 しかない
 
-# ---------- 連邦検事局のまとめの PDF（盗まれた13点の一覧。資料の画面として。立体の写真のある所は入れない） ----------
+# ---------- 連邦検事局のまとめの PDF（盗まれた13点の一覧。資料の画面として） ----------
 - {name: usao_summary_p1, file: usao/stolen_artwork_summary.pdf, page: 1}   # 1) フェルメール「合奏」 2) レンブラント「黒い服の婦人と紳士」
 - {name: usao_summary_p2, file: usao/stolen_artwork_summary.pdf, page: 2}   # 3) 「ガリラヤの海の嵐」 4) 自画像（エッチング）
-- {name: usao_summary_p3, file: usao/stolen_artwork_summary.pdf, page: 3, crop: [0.0, 0.0, 1.0, 0.43]}   # 5) フリンクだけ（下の 6) 青銅の器は見出しも写真も入れない。立体の写真なので）
+- {name: usao_summary_p3, file: usao/stolen_artwork_summary.pdf, page: 3, crop: [0.0, 0.0, 1.0, 0.43]}   # 5) フリンクだけ
+- {name: usao_summary_p3__gu, file: usao/stolen_artwork_summary.pdf, page: 3, crop: [0.0, 0.43, 1.0, 0.82]}   # 6) 殷の青銅の器（立体の写真。fair_use）
 - {name: usao_summary_p4, file: usao/stolen_artwork_summary.pdf, page: 4}   # 7)・8) ドガ
 - {name: usao_summary_p5, file: usao/stolen_artwork_summary.pdf, page: 5}   # 9)・10) ドガ
 - {name: usao_summary_p6, file: usao/stolen_artwork_summary.pdf, page: 6}   # 11) ドガ 12) マネ「トルトーニにて」
+- {name: usao_summary_p7, file: usao/stolen_artwork_summary.pdf, page: 7, crop: [0.0, 0.0, 1.0, 0.40]}   # 13) ナポレオンの旗の鷲の飾り（立体の写真。fair_use）
 
 # ---------- 議会図書館 HABS の実測図（2008年。prepare_materials.py が 1/3 に縮めた PNG から） ----------
 - {name: habs_floor1, file: habs/sheet03.png, crop: [0.07, 0.05, 0.47, 0.95]}   # 1階の平面図（左の図）と題
@@ -48,3 +52,9 @@
 
 # ---------- 議会図書館 HABS の解説（Data Pages。連邦の文章） ----------
 - {name: habs_data_will, file: habs/ma1748data.pdf, page: 11, dpi: 200, crop: [0.19, 0.46, 0.88, 0.553]}   # 1924年7月17日に死去、遺言の条件（並べたとおりに保つ。変えたらハーバード大学へ、パリで売る）。出どころは注7（New York Times 1924年7月23日）
+
+# ---------- 前夜の監視カメラ映像の静止画（連邦検事局のページ。2026-11-29 にユーザーが fair_use と判断。小さい画像なので大きく引き伸ばさない） ----------
+- {name: usao_still_car1, file: usao/still1.jpg}   # 裏口の横に止まった車（ライト）
+- {name: usao_still_car2, file: usao/still2.jpg}   # 止まった車
+- {name: usao_still_man, file: usao/still3.jpg}   # 連邦検事局が身元を探している男の横顔
+# 静止画4（机の前の人物。警備員の可能性）は、ぼかして出す決まり。cut_materials.py は黒塗りしかできないので、ぼかしを作るまで切り出さない
