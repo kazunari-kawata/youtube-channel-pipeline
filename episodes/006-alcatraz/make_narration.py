@@ -54,6 +54,18 @@ def read_of(t: str) -> str:
     return t.replace("「", "").replace("」", "")
 
 
+# 読みが2通りある漢字（F-056）。その語だけひらがなにして tts に渡す（数字や他の語は台本のまま。F-018）
+# 房＝ぼう（刑務所の部屋。ふさ と読まれないように）、櫂＝かい（かじ と読まれないように）
+TTS_READ = [("房棟", "ぼうとう"), ("房", "ぼう"), ("櫂", "かい")]
+
+
+def tts_of(caption: str) -> str | None:
+    t = caption
+    for w, r in TTS_READ:
+        t = t.replace(w, r)
+    return t if t != caption else None
+
+
 def seg(i, scene, caption, visual, **kw):
     d = {"id": i, "scene": scene}
     if "chapter" in kw:
@@ -62,6 +74,8 @@ def seg(i, scene, caption, visual, **kw):
         d["title"] = kw.pop("title")
     d["caption"] = caption
     d["read"] = read_of(caption)
+    if tts_of(caption) and "tts" not in kw:
+        d["tts"] = tts_of(caption)
     d["visual"] = visual
     d.update(kw)
     return d
