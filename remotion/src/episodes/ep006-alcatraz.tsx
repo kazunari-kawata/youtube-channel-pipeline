@@ -57,7 +57,7 @@ const META: Record<string, DocMeta> = {
   fbi_dummy_head_side: { title: "人形の頭", source: FBI_WEB },
   fbi_dummy_head_bed: { title: "房の寝台に置かれていた人形の頭", source: FBI_WEB },
   fbi_mugshots: { title: "3人の顔写真", source: "出典：FBI、連邦保安官局（クラレンスの写真は手配書から）" },
-  fbi_ev_vent_grille: { title: "房の奥の通気口", source: FBI_WEB },
+  fbi_ev_vent_grille: { title: "房の奥の壁、洗面台の下の通気口と格子", sub: "黒い四角が通気口、その中の網目が格子", source: FBI_WEB },
   fbi_ev_roof_vent: { title: "屋根の通気口", source: FBI_WEB },
   fbi_ev_shore_aerial: { title: "島の北東の岸", source: FBI_WEB },
   fbi_ev_raft: { title: "いかだの一部", source: FBI_WEB },

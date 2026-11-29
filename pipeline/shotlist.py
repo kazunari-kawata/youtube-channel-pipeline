@@ -253,6 +253,25 @@ def name_warnings(shots: list[dict], cfg: dict) -> list[str]:
     return out
 
 
+CREDIT_END = re.compile(r"(提供|撮影|資料|公開|館|局|省|庁|署|FBI|ＦＢＩ)$")
+
+
+def photo_label_warnings(shots: list[dict]) -> list[str]:
+    """写真の左上（visual.label）が、出典や撮った年だけになっていないか（F-073。006 で「FBI提供　1962年」だけを出し、何の写真か分からなかった）。
+    label は左上の題名を置き換えるので、何が写っているか（「手作りの櫂」など）を先に書き、出典は括弧で添える"""
+    out = []
+    for sh in shots:
+        v = sh["v"]
+        if v.get("kind") != "photo" or not v.get("label"):
+            continue
+        t = re.sub(r"[（(][^）)]*[）)]", "", str(v["label"]))
+        t = re.sub(r"[0-9０-９]+年([0-9０-９]+月)?([0-9０-９]+日)?", "", t)
+        t = re.sub(r"[\s　・、。：:]", "", t)
+        if not t or CREDIT_END.search(t):
+            out.append(f"{sh['id']}：写真の左上が出典だけ（「{v['label']}」）。何が写っているかを書き、出典は括弧で添える（F-073）")
+    return out
+
+
 def year_warnings(shots: list[dict]) -> list[str]:
     """文字カードの年と、カードと同時に読むナレーションの年が食い違っていないか（F-025）。
     カードに「1988〜1990」のような期間があるのに、ナレーションが期間の外の年（1991年など）から始まると、時間が飛んだように見える"""
@@ -368,6 +387,7 @@ def main():
     warn += lead_warnings(a.episode, cfg)
     warn += distance_warnings(shots)
     warn += name_warnings(shots, cfg)
+    warn += photo_label_warnings(shots)
     lib = load_sfx()
     cues, dropped, gaps = plan_sfx(shots, lib, scfg, shots[-1]["segs"][-1]["end"])
     for sh in shots:

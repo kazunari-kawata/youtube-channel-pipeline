@@ -39,10 +39,14 @@ const Source: React.FC<{ text?: string }> = ({ text }) =>
     <div style={{ position: "absolute", right: 34, bottom: 24, fontFamily: FONT, fontSize: 15, color: "rgba(239,228,208,0.62)", letterSpacing: 1 }}>{text}</div>
   ) : null;
 
-const Label: React.FC<{ kind: string; title?: string }> = ({ kind, title }) => (
-  <div style={{ position: "absolute", left: 40, top: 30, display: "flex", alignItems: "center", gap: 14, fontFamily: FONT }}>
-    <span style={{ fontSize: 14, color: C.bg, background: C.amber, padding: "3px 10px", letterSpacing: 3, fontWeight: 700 }}>{kind}</span>
-    {title ? <span style={{ fontSize: 19, color: C.cream, letterSpacing: 1, textShadow: "0 1px 6px rgba(0,0,0,0.8)" }}>{title}</span> : null}
+/** 左上の種類と題名。sub は題名の下の短い説明（写っている物のどこが何か。F-073） */
+const Label: React.FC<{ kind: string; title?: string; sub?: string }> = ({ kind, title, sub }) => (
+  <div style={{ position: "absolute", left: 40, top: 30, fontFamily: FONT }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+      <span style={{ fontSize: 14, color: C.bg, background: C.amber, padding: "3px 10px", letterSpacing: 3, fontWeight: 700 }}>{kind}</span>
+      {title ? <span style={{ fontSize: 19, color: C.cream, letterSpacing: 1, textShadow: "0 1px 6px rgba(0,0,0,0.8)" }}>{title}</span> : null}
+    </div>
+    {sub ? <div style={{ marginTop: 6, fontSize: 17, color: C.cream, letterSpacing: 1, textShadow: "0 1px 6px rgba(0,0,0,0.9)", opacity: 0.92 }}>{sub}</div> : null}
   </div>
 );
 
@@ -177,7 +181,7 @@ export const CardShot: React.FC<{ v: CardV; reveal?: Reveal }> = ({ v, reveal })
 
 /* ---------- 資料・写真 ---------- */
 
-export type DocMeta = { title: string; source: string; kind?: string };
+export type DocMeta = { title: string; source: string; kind?: string; sub?: string };
 
 /**
  * 資料に書かれていることの日本語の説明（訳）。資料と重ならない空いた所に置く（F-020）。
@@ -213,7 +217,9 @@ export const PaperShot: React.FC<{ src: string; meta: DocMeta; photo?: boolean; 
   const tall = aspect < 1.2;
   // 横長の切り出し（資料の数行）は幅で、縦長（表紙・写真）は高さで合わせる。説明を出すときは資料を小さめにして場所を空ける
   const maxW = photo ? 1000 : note ? (tall ? 1120 : 1080) : 1120;
-  const maxH = photo ? 540 : note ? (tall ? 540 : 300) : 560;
+  // 左上に2行目の説明（meta.sub）を出す写真は、少し小さくして下げ、説明と重ならないようにする（F-073）
+  const sub = photo && !!meta.sub;
+  const maxH = photo ? (sub ? 480 : 540) : note ? (tall ? 540 : 300) : 560;
   let w = maxW;
   let h = w / aspect;
   if (h > maxH) {
@@ -222,7 +228,7 @@ export const PaperShot: React.FC<{ src: string; meta: DocMeta; photo?: boolean; 
   }
   // 説明の置き場所：縦長は資料を左へ寄せて右に、横長は資料を上へ寄せて下に
   const dx = note && tall ? -190 : 0;
-  const dy = note && !tall ? -Math.min(110, Math.max(40, (560 - h) / 2 - 20)) : 0;
+  const dy = note && !tall ? -Math.min(110, Math.max(40, (560 - h) / 2 - 20)) : sub ? 24 : 0;
   const cy = H / 2 + dy;
   const s = 1 + t * 0.06;
   return (
@@ -244,7 +250,7 @@ export const PaperShot: React.FC<{ src: string; meta: DocMeta; photo?: boolean; 
           <DocNote lines={ja!} side="below" left={(W - Math.min(w, 1000)) / 2} top={cy + (h * 1.06) / 2 + 26} width={Math.min(w, 1000)} />
         )
       ) : null}
-      <Label kind={meta.kind ?? (photo ? "写真" : "資料")} title={meta.title} />
+      <Label kind={meta.kind ?? (photo ? "写真" : "資料")} title={meta.title} sub={meta.sub} />
       <Source text={meta.source} />
     </FilmFrame>
   );
