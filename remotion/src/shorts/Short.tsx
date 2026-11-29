@@ -12,6 +12,8 @@ import { AbsoluteFill, Audio, CalculateMetadataFunction, Easing, Img, interpolat
 import { ASSETS as ASSETS_002, JA as JA_002 } from "../episodes/ep002-dahmer";
 import { META as META_003 } from "../episodes/ep003-db-cooper";
 import SIZES_003 from "../episodes/ep003-assets.json";
+import { META as META_006 } from "../episodes/ep006-alcatraz";
+import SIZES_006 from "../episodes/ep006-assets.json";
 import { FILM_GRADE, InsertDuration, PortraitAim, PortraitZoom } from "../inserts/Inserts";
 import { INSERT_SCENES } from "../inserts/registry";
 import { FONT } from "../lib/font";
@@ -37,9 +39,17 @@ const ASSETS_003: Record<string, AssetMeta> = Object.fromEntries(
     return [k, { title: m?.title ?? k, source: m?.source ?? "", aspect: w / h }];
   }),
 );
+/** 006：003 と同じ作り（題と出典は ep006 の META、縦横比は切り出した画像の大きさ） */
+const ASSETS_006: Record<string, AssetMeta> = Object.fromEntries(
+  Object.entries(SIZES_006 as unknown as Record<string, [number, number]>).map(([k, [w, h]]) => {
+    const m = META_006[k.split("__")[0]];
+    return [k, { title: m?.title ?? k, source: m?.source ?? "", aspect: w / h }];
+  }),
+);
 const DOCS: Record<string, { assets: Record<string, AssetMeta>; ja: Record<string, string[]> }> = {
   "002": { assets: ASSETS_002, ja: JA_002 },
   "003": { assets: ASSETS_003, ja: {} },
+  "006": { assets: ASSETS_006, ja: {} },
 };
 /** 台本の src と focus から、出す画像の名前（同じ資料の別の所は <src>__<focus>） */
 const imgName = (dir: string, v: Visual) => (v.focus && DOCS[dir].assets[`${v.src}__${v.focus}`] ? `${v.src}__${v.focus}` : v.src);
@@ -244,12 +254,15 @@ const DocV: React.FC<{ v: Visual; dir: string }> = ({ v, dir }) => {
   );
 };
 
-/** 写真：縦長の写真を大きく。動かさない */
-const PhotoV: React.FC<{ v: Visual; dir: string }> = ({ v, dir }) => {
+/** 写真：縦長の写真を大きく。ふつうは動かさない。
+ * push（例 0.1）を書いた写真だけ、カットの長さでゆっくり寄る（最初のカットを写真にするとき、0秒から絵が動くように。F-059、006 のショートA） */
+const PhotoV: React.FC<{ v: Visual; dir: string; dur?: number }> = ({ v, dir, dur = 90 }) => {
+  const f = useCurrentFrame();
+  const push = v.push ? 1 + v.push * interpolate(f, [0, dur], [0, 1], { ...clamp, easing: Easing.out(Easing.quad) }) : 1;
   const name = imgName(dir, v);
   const meta = DOCS[dir].assets[name];
   // 写真は、題（ラベル）の下から字幕の帯（y 750〜）の手前までの枠に収める。縦長は高さで、横長は幅 580 で合わせる
-  const top0 = v.label ? 292 : 210;
+  const top0 = v.label ? (v.sub ? 330 : 292) : 210;
   const boxH = 712 - top0;
   let h = boxH;
   let w = h * meta.aspect;
@@ -260,8 +273,8 @@ const PhotoV: React.FC<{ v: Visual; dir: string }> = ({ v, dir }) => {
   const top = top0 + (boxH - h) / 2;
   return (
     <Film bg="radial-gradient(ellipse at 50% 40%, #2a2420 0%, #110e0c 75%)">
-      {v.label ? <Label kind="写真" title={v.label} /> : null}
-      <div style={{ position: "absolute", left: (720 - w) / 2 - 20, top, width: w, height: h, padding: 12, background: "#f4efe4", boxShadow: "0 18px 50px rgba(0,0,0,0.7)", transform: "rotate(0.8deg)" }}>
+      {v.label ? <Label kind="写真" title={v.label} sub={v.sub} /> : null}
+      <div style={{ position: "absolute", left: (720 - w) / 2 - 20, top, width: w, height: h, padding: 12, background: "#f4efe4", boxShadow: "0 18px 50px rgba(0,0,0,0.7)", transform: `rotate(0.8deg) scale(${push})` }}>
         <Img src={staticFile(`${dir}/${name}.jpg`)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
       </div>
       {v.caption ? <div style={{ position: "absolute", left: 40, top: Math.min(top + h + 30, 718), fontFamily: FONT, fontSize: 18, color: "rgba(239,228,208,0.8)" }}>{v.caption}</div> : null}
@@ -297,7 +310,7 @@ const ShotView: React.FC<{ s: Shot; dir: string }> = ({ s, dir }) => {
   const v = s.visual;
   if (v.kind === "insert") return <InsertV v={v} dur={s.to - s.from + XF} />;
   if (v.kind === "doc") return <DocV v={v} dir={dir} />;
-  if (v.kind === "photo") return <PhotoV v={v} dir={dir} />;
+  if (v.kind === "photo") return <PhotoV v={v} dir={dir} dur={s.to - s.from + XF} />;
   return <CardV v={v} />;
 };
 

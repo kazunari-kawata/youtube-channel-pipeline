@@ -74,18 +74,30 @@ def load_alignment(build: Path) -> list[dict]:
     return out
 
 
-def char_times(caption: str, seg_audio: np.ndarray, chunks: list[dict]) -> tuple[list[float], list[float]]:
-    """区間の台本の1文字ごとの、区間の音声の中での開始・終了の時刻（秒）"""
+def char_times(caption: str, seg_audio: np.ndarray, chunks: list[dict], tts: str | None = None) -> tuple[list[float], list[float]]:
+    """区間の台本の1文字ごとの、区間の音声の中での開始・終了の時刻（秒）。
+    声に渡した文（tts）が台本と違う区間（006 の「房」→「ぼう」など）は、tts の文字の時刻を台本の文字に対応させる"""
+    said = tts or caption
     for c in chunks:
-        i = c["text"].find(caption)
+        i = c["text"].find(said)
         if i < 0:
             continue
         off = find_offset(seg_audio, c["audio"])
-        st = c["al"]["character_start_times_seconds"][i : i + len(caption)]
-        en = c["al"]["character_end_times_seconds"][i : i + len(caption)]
-        if len(st) == len(caption):
-            return [t - off for t in st], [t - off for t in en]
-    sys.exit(f"文字ごとの時刻が見つかりません：{caption[:20]}…")
+        st = c["al"]["character_start_times_seconds"][i : i + len(said)]
+        en = c["al"]["character_end_times_seconds"][i : i + len(said)]
+        if len(st) != len(said):
+            continue
+        if said != caption:
+            import difflib
+            sm = difflib.SequenceMatcher(None, caption, said, autojunk=False)
+            pairs = [(b.a + k, b.b + k) for b in sm.get_matching_blocks() for k in range(b.size)]
+            def m(k: int) -> int:
+                best = min(pairs, key=lambda p: abs(p[0] - k)) if pairs else (k, k)
+                return max(0, min(len(said) - 1, best[1] + (k - best[0])))
+            st = [st[m(k)] for k in range(len(caption))]
+            en = [en[m(k)] for k in range(len(caption))]
+        return [t - off for t in st], [t - off for t in en]
+    sys.exit(f"文字ごとの時刻が見つかりません：{said[:20]}…")
 
 
 def voiced_runs(a: np.ndarray, thr_db: float = -42.0, min_gap: float = 0.09) -> list[tuple[float, float]]:
@@ -279,7 +291,7 @@ def main():
         a = sf.read(build / "segments" / f"{s['id']}.wav", dtype="float32")[0]
         if a.ndim > 1:
             a = a.mean(axis=1)
-        st, en = char_times(cap, a, chunks)
+        st, en = char_times(cap, a, chunks, narr[s["id"]].get("tts"))
         b0, b1 = speech_bounds(a)
         ct = asr_times(cap, a, fix_times(cap, a, st, en))
         if s.get("sentences"):
@@ -296,6 +308,10 @@ def main():
                 sys.exit(f"{s['id']} の skip「{s['skip']}」が台本の文頭と合いません")
             k0 = len(s["skip"])
             b0 = max(b0, int((ct[k0] - 0.03) * SR))
+            # 落とした文のあとの間を残さない：残す文の最初の声の始まりから使う（006 のショートで、ここが 0.5秒の途切れになった）
+            after = [g for g in voiced_runs(a) if g[1] > ct[k0] - 0.05]
+            if after:
+                b0 = max(b0, int((after[0][0] - 0.03) * SR))
         a0, a1 = max(0, b0 - int(0.04 * SR)), min(len(a), b1 + int(0.12 * SR))
         clip = a[a0:a1].copy()
         fade = int(0.015 * SR)

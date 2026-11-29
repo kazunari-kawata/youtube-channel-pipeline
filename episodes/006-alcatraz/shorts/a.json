@@ -1,0 +1,411 @@
+{
+ "note": "ショートA：寝ていたのは人形だった。本編の声だけを使い、区間の中の間を詰めて1.2倍に（作り直しなし）。根拠は episodes/006-alcatraz/shorts_plan.md（F-059、F-062、F-064）",
+ "title": "寝ていたのは人形だった",
+ "speed": 1.2,
+ "max_pause": 0.12,
+ "gap_sec": 0.14,
+ "lead_sec": 0.12,
+ "max_shot_sec": 3,
+ "hook": {
+  "tag": "1962年 アルカトラズ",
+  "lines": [
+   "寝ていたのは",
+   "人形だった"
+  ],
+  "hl": [
+   "人形"
+  ]
+ },
+ "end": {
+  "sec": 1.6,
+  "text": "本編はこの下のリンクから"
+ },
+ "bgm": "assets/bgm/red_shift.mp3",
+ "segments": [
+  {
+   "id": "s001",
+   "visual": {
+    "kind": "photo",
+    "src": "fbi_dummy_head_bed",
+    "push": 0.12
+   },
+   "sfx": [
+    {
+     "file": "low_hit_1.wav",
+     "level": "mid",
+     "at": 0.0
+    },
+    {
+     "file": "amb_cellhouse_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions_off": true,
+   "captions": [
+    "看守が",
+    "起きてこない受刑者の",
+    "頭をたたくと",
+    "頭は床に転がりました"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "photo",
+     "src": "fbi_dummy_head_side"
+    }
+   }
+  },
+  {
+   "id": "s002",
+   "visual": {
+    "kind": "insert",
+    "scene": "cellhouse",
+    "var": "c",
+    "zoom": 0.6
+   },
+   "sfx": [
+    {
+     "file": "amb_cellhouse_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "1962年",
+    "アルカトラズ刑務所から",
+    "3人が消えた朝です"
+   ],
+   "hl": [
+    "3人が消えた"
+   ],
+   "cut": {
+    "at": 0.45,
+    "visual": {
+     "kind": "photo",
+     "src": "fbi_mugshots",
+     "label": "3人の顔写真　左からジョン、クラレンス、モリス"
+    }
+   }
+  },
+  {
+   "id": "s016",
+   "visual": {
+    "kind": "photo",
+    "src": "fbi_ev_vent_grille",
+    "label": "房の奥の壁、洗面台の下の通気口と格子",
+    "sub": "黒い四角が通気口、その中の網目が格子"
+   },
+   "sfx": [
+    {
+     "file": "photo_1.wav",
+     "level": "light",
+     "at": 0.1
+    }
+   ],
+   "captions": [
+    "房の奥",
+    "通気口のまわりの壁に穴",
+    "偽の格子で",
+    "隠されていました"
+   ],
+   "hl": [
+    "偽の格子"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "insert",
+     "scene": "cell_vent",
+     "var": "a",
+     "zoom": 0.75
+    }
+   }
+  },
+  {
+   "id": "s019",
+   "visual": {
+    "kind": "insert",
+    "scene": "shore_night",
+    "var": "a",
+    "zoom": 0.8
+   },
+   "sfx": [
+    {
+     "file": "amb_shore_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "持ち出したのは",
+    "レインコートで作った",
+    "いかだと救命胴衣でした"
+   ],
+   "hl": [
+    "レインコート"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "photo",
+     "src": "fbi_ev_lifevest",
+     "label": "回収された手作りの救命胴衣"
+    }
+   }
+  },
+  {
+   "id": "s053",
+   "skip": "FBI本部は、捜索3日目のメモに、すでにこう書いていました。",
+   "visual": {
+    "kind": "doc",
+    "src": "fbi_v02_p005",
+    "focus": "price",
+    "ja": [
+     "FBI本部のメモ（1962年6月14日）",
+     "3人が本土にたどり着いたことを示す証拠は、まだ得られていない。",
+     "同じく、たどり着かなかったことを示す情報もない。"
+    ]
+   },
+   "sfx": [
+    {
+     "file": "paper_1.wav",
+     "level": "light",
+     "at": 0.1
+    }
+   ],
+   "captions": [
+    "本土に着いた証拠は",
+    "まだない",
+    "同じく",
+    "着かなかったことを",
+    "示す情報もない"
+   ],
+   "hl": [
+    "証拠は",
+    "まだない"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "insert",
+     "scene": "bay_night",
+     "var": "a",
+     "zoom": 0.32,
+     "aim": [
+      0,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "id": "s005",
+   "visual": {
+    "kind": "insert",
+    "scene": "sf_office",
+    "var": "b",
+    "zoom": 0.75
+   },
+   "sfx": [
+    {
+     "file": "amb_office_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "FBIの支局は1971年",
+    "こう書きました",
+    "3人は",
+    "間違いなく死亡している"
+   ],
+   "hl": [
+    "間違いなく死亡"
+   ],
+   "cut": [
+    {
+     "at": 0.5,
+     "visual": {
+      "kind": "doc",
+      "src": "fbi_v15_p041",
+      "focus": "para1",
+      "ja": [
+       "FBIサンフランシスコ支局の報告（1971年10月29日）",
+       "27冊の記録を見直したが、3人が本土に着いたことを示す具体的な情報は一つもない。",
+       "3人は、間違いなく死亡している。"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "s061",
+   "visual": {
+    "kind": "insert",
+    "scene": "sf_office",
+    "var": "f",
+    "zoom": 0.75
+   },
+   "sfx": [
+    {
+     "file": "amb_office_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "2週間後",
+    "本部の返事が届きます",
+    "3人は",
+    "手配書の出ている",
+    "逃亡者である",
+    "終結ではなく",
+    "保留に戻すこと"
+   ],
+   "hl": [
+    "逃亡者",
+    "保留"
+   ],
+   "cut": [
+    {
+     "at": 0.3,
+     "visual": {
+      "kind": "doc",
+      "src": "fbi_v15_p049",
+      "focus": "body",
+      "ja": [
+       "FBI本部から支局へ（1971年11月12日）",
+       "支局は10月29日の報告で、この件を終結とした。",
+       "3人は手配書の出ている逃亡者なので、保留に戻し、1年後に見直すこと。"
+      ]
+     }
+    },
+    {
+     "at": 0.68,
+     "visual": {
+      "kind": "insert",
+      "scene": "sf_office",
+      "var": "d",
+      "zoom": 0.75
+     }
+    }
+   ]
+  },
+  {
+   "id": "s066",
+   "visual": {
+    "kind": "doc",
+    "src": "usms_release_2012",
+    "focus": "pledge",
+    "ja": [
+     "連邦保安官局の発表（2012年6月7日）",
+     "保安官局は、3人が逮捕されるか、死亡が確かめられるか、",
+     "99歳に達するまで、追い続ける。"
+    ]
+   },
+   "sfx": [
+    {
+     "file": "paper_2.wav",
+     "level": "light",
+     "at": 0.1
+    }
+   ],
+   "captions": [
+    "3人が逮捕されるか",
+    "死亡が確かめられるか",
+    "99歳になるまで",
+    "追い続ける"
+   ],
+   "hl": [
+    "99歳"
+   ],
+   "cut": {
+    "at": 0.55,
+    "visual": {
+     "kind": "doc",
+     "src": "usms_poster_john",
+     "focus": "age",
+     "ja": [
+      "連邦保安官局の手配書（2014年の版）",
+      "ジョン・ウィリアム・アングリン。1958年、銀行強盗で10年の刑。",
+      "下は、FBIが作った、年齢を進めた顔の絵（2014年の版）。"
+     ]
+    }
+   }
+  },
+  {
+   "id": "s069",
+   "visual": {
+    "kind": "doc",
+    "src": "usms_poster_morris",
+    "focus": "age",
+    "ja": [
+     "連邦保安官局の手配書（2014年の版）",
+     "フランク・リー・モリス。1956年、銀行への侵入盗で14年の刑。",
+     "下は、FBIが作った、年齢を進めた顔の絵（2014年の版。88歳の想定で、100歳の姿ではない）。"
+    ]
+   },
+   "sfx": [
+    {
+     "file": "paper_3.wav",
+     "level": "light",
+     "at": 0.1
+    }
+   ],
+   "captions": [
+    "フランク・モリスは",
+    "同じ記録で数えると",
+    "99歳を過ぎ",
+    "2026年9月に",
+    "100歳です"
+   ],
+   "hl": [
+    "100歳"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "photo",
+     "src": "loc_habs_cellhouse",
+     "label": "閉鎖後の房棟の内部（1986年撮影、議会図書館）"
+    }
+   }
+  },
+  {
+   "id": "s006",
+   "visual": {
+    "kind": "insert",
+    "scene": "island_far",
+    "var": "b",
+    "zoom": 0.32,
+    "aim": [
+     0,
+     5
+    ]
+   },
+   "sfx": [
+    {
+     "file": "amb_bay_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "3人の手配は",
+    "なぜ64年たっても",
+    "消えないのか"
+   ],
+   "hl": [
+    "なぜ64年"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "doc",
+     "src": "usms_profiles_list",
+     "focus": "list",
+     "ja": [
+      "連邦保安官局のサイト（2026年11月28日に保存）",
+      "カリフォルニア北部地区の手配の一覧に、",
+      "クラレンス・アングリン、フランク・リー・モリス、ジョン・ウィリアム・アングリンの3人が載っている。"
+     ]
+    }
+   }
+  }
+ ]
+}

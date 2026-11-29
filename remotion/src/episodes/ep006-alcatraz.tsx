@@ -32,7 +32,7 @@ const USMS = "出典：連邦保安官局";
 const LOC = "出典：米議会図書館（HABS）";
 
 /** 画面に出す素材の見出しと出典（台帳 materials.yaml の id ごと）。縦横比は ep006-assets.json（episodes/006-alcatraz/prepare_materials_006.py が書く） */
-const META: Record<string, DocMeta> = {
+export const META: Record<string, DocMeta> = {
   // FBI の捜査ファイル（FBI Vault「Alcatraz Escape」。分冊とページは素材台帳）
   fbi_v15_p041: { title: "FBIサンフランシスコ支局の報告（1971年10月29日）", source: FBI },
   fbi_v15_p042: { title: "FBIサンフランシスコ支局の報告（1971年10月29日）の結び", source: FBI },
