@@ -126,3 +126,8 @@
   cite: "589 P.2d 760"
   paras:
     - "[...] described by her as a Volkswagen with a rip on the top of the backseat [...], rust spots on the front, no license plate, and of light color, either white or beige."
+
+# ---------- 写真と画面の写し（2026-11-29。Windows の Chrome で開き、原寸で画面を写した。build/materials/ に置く） ----------
+- {name: fbi_top_ten_360, src: fbi_top_ten_360, crop: [0, 0, 1, 1]}           # FBI の手配書の写真と名前（原寸 620×744）
+- {name: fm_144978, src: fm_144978, crop: [0, 0, 1, 1]}                       # フロリダ州矯正局の写真（名札の番号と日付ごと。原寸 600×849）
+- {name: fbi_foia_web__count, src: fbi_foia_web, crop: [0.0, 0.0, 0.725, 1.0]} # FBI の頭、題、説明の段落（右の目次は入れない）
