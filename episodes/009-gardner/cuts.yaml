@@ -45,3 +45,6 @@
 # ---------- 議会図書館の1904年の写真（Detroit Publishing。下の題と著作権表示の帯、黒い縁は落とす） ----------
 - {name: loc_1904_fens, file: loc/det_4a11389.jpg, crop: [0.015, 0.015, 0.985, 0.87]}
 - {name: loc_1904_street, file: loc/det_4a11390.jpg, crop: [0.015, 0.015, 0.985, 0.87]}
+
+# ---------- 議会図書館 HABS の解説（Data Pages。連邦の文章） ----------
+- {name: habs_data_will, file: habs/ma1748data.pdf, page: 11, dpi: 200, crop: [0.19, 0.46, 0.88, 0.553]}   # 1924年7月17日に死去、遺言の条件（並べたとおりに保つ。変えたらハーバード大学へ、パリで売る）。出どころは注7（New York Times 1924年7月23日）

@@ -47,3 +47,19 @@ gates:
   q: fbi.gov の素材（容疑者の似顔絵 fbi_suspect_sketches、ガードナーのページ、ボストン支局の発表文）を Windows の Chrome で保存してほしい。冒頭30秒の本人の姿（F-022）に使う
   status: open
   asked: '2026-11-28T00:00:00Z'
+- id: manual_pr
+  q: 連邦検事局の発表文2本を Windows の Chrome で保存してほしい（クラウドからはボットよけの確認ページが出て読めない）：2013年3月18日 https://www.justice.gov/usao-ma/pr/fbi-provides-new-information-regarding-1990-isabella-stewart-gardner-museum-art と、2015年8月6日
+    https://www.justice.gov/usao-ma/pr/historic-footage-connected-gardner-museum-burglary-released-public-assistance-sought 。台本の背骨（「犯人は特定」「コネチカットとフィラデルフィア」「前夜の男と車」）が、いまは検索の抜粋だけで◎になっている（timeline.md の†）。資料の画面にも使う
+  blocks: null
+  status: open
+  asked: '2026-11-29T04:56:10Z'
+- id: rights_usao_video
+  q: 前夜の監視カメラ映像（usao_2015_video、6分40秒）と静止画4枚を使うか。撮ったのは美術館のカメラで、公開したのは連邦検事局と FBI（2015年）。連邦の著作物ではないので、使うなら fair_use と日付を台帳に書く。机の前の人物（警備員の可能性、静止画4）はぼかす案。案：使う（冒頭と第4章。使わないなら 3D の裏口で組む）。いまは使わない前提で台本を組む
+  blocks: null
+  status: open
+  asked: '2026-11-29T04:56:10Z'
+- id: rights_objects
+  q: 立体の作品（殷の青銅の器、ナポレオンの旗の鷲の飾り）の写真を使うか。連邦検事局のページの写真だが、撮った人（美術館の可能性）に権利がある。案：使わず、3D の模式図で形だけ見せる（平面の11点は連邦検事局の画像を pd_other にした。理由は台帳の note：Bridgeman v. Corel）
+  blocks: null
+  status: open
+  asked: '2026-11-29T04:56:10Z'
