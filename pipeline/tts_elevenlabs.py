@@ -150,7 +150,7 @@ def build_segmentwise(segs, t, fps, key, cache, seg_dir, only):
     timeline, billed = [], 0
     for i, s in enumerate(segs):
         if i > 0:
-            g = t["chapter_gap"] if s.get("chapter") else t["gap"]
+            g = (t["chapter_gap"] if s.get("chapter") else t["gap"]) + float(segs[i - 1].get("hold", 0))
             pieces.append(np.zeros(int(g * SR), np.float32))
             pos += g
         text = tts_text(s)
@@ -175,7 +175,7 @@ def build_segmentwise(segs, t, fps, key, cache, seg_dir, only):
                          "startFrame": int(round(pos * fps)), "endFrame": int(round((pos + dur) * fps))})
         print(f"{s['id']} {dur:5.2f}s [{tag}] {s['caption'][:28]}")
         pos += dur
-    pieces.append(np.zeros(int(t["tail"] * SR), np.float32))
+    pieces.append(np.zeros(int((t["tail"] + float(segs[-1].get("hold", 0))) * SR), np.float32))
     pos += t["tail"]
 
     # 区間の音量をそろえる（無音の間は pieces の偶数番目、声は奇数番目）
@@ -196,11 +196,12 @@ VOICE_DB = -45              # 声の始まり・終わりとみなす音量
 
 
 def plan_chunks(segs, limit):
-    """章の始まりで分け、limit 字を超える章は区間の切れ目で分ける"""
+    """章の始まりで分け、limit 字を超える章は区間の切れ目で分ける。
+    hold（声のあとに実写の映像の音を流す秒数。F-076）のある区間のあとでも分ける（まとまりの間に無音を入れるため）"""
     chunks, cur, n = [], [], 0
     for s in segs:
         m = len(tts_text(s))
-        if cur and (s.get("chapter") or n + m > limit):
+        if cur and (s.get("chapter") or n + m > limit or cur[-1].get("hold")):
             chunks.append(cur)
             cur, n = [], 0
         cur.append(s)
@@ -363,7 +364,7 @@ def build_chunked(segs, t, fps, key, cache, seg_dir, only, max_new=None):
     audios = level_segments(audios)
     for k, (x, (ch, spans, s_keep)) in enumerate(zip(audios, metas)):
         if k > 0:
-            g = t["chapter_gap"] if ch[0].get("chapter") else t["gap"]
+            g = (t["chapter_gap"] if ch[0].get("chapter") else t["gap"]) + float(metas[k - 1][0][-1].get("hold", 0))
             pieces.append(np.zeros(int(g * SR), np.float32))
             pos += g
         for s, (s0, s1) in zip(ch, spans):
@@ -373,7 +374,7 @@ def build_chunked(segs, t, fps, key, cache, seg_dir, only, max_new=None):
                              "startFrame": int(round(a0 * fps)), "endFrame": int(round(a1 * fps))})
         pieces.append(x)
         pos += len(x) / SR
-    pieces.append(np.zeros(int(t["tail"] * SR), np.float32))
+    pieces.append(np.zeros(int((t["tail"] + float(segs[-1].get("hold", 0))) * SR), np.float32))
     return pieces, timeline, billed
 
 

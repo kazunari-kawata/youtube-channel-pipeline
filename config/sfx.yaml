@@ -55,6 +55,7 @@ rules:
   card/timeline:    [{key: pin, at: 0.35}]
   card/recount:     [{key: paper, at: 0.3}]
   card/quote:       []                              # 遺族・関係者の言葉には音を付けない
+  footage:          []                              # 実写の映像は、映像の音のまま（F-076）
   card/title:       [{key: low_hit, at: 0.0}]
   insert/night_walk:   [{key: amb_street, at: 0.0}]
   insert/bus_stop:     [{key: amb_street, at: 0.0}]

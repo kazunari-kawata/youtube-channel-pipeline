@@ -37,7 +37,7 @@ import yaml  # noqa: E402
 
 from common import ROOT, build_dir, episode_dir, load_config, load_narration, write_json  # noqa: E402
 
-KIND_JA = {"card": "文字カード", "doc": "資料", "photo": "写真", "aerial": "航空写真", "map": "地図", "insert": "イメージ映像"}
+KIND_JA = {"card": "文字カード", "doc": "資料", "photo": "写真", "aerial": "航空写真", "map": "地図", "insert": "イメージ映像", "footage": "実写の映像"}
 INSERT_MAX = 10.0
 STILL_MAX = 16.0
 
@@ -189,6 +189,9 @@ def status(ep: str, v: dict) -> str:
     if k in ("doc", "photo", "aerial"):
         f = ROOT / "remotion" / "public" / ep.split("-")[0] / f"{v['src']}.jpg"
         return "あり" if f.exists() else "切り出し待ち"
+    if k == "footage":  # 実写の映像（F-076）。切り出した区間を public/<回>/footage/<src>.mp4 に置く
+        f = ROOT / "remotion" / "public" / ep.split("-")[0] / "footage" / f"{v['src']}.mp4"
+        return "あり" if f.exists() else "切り出し待ち"
     if k == "insert":
         reg = ROOT / "remotion" / "src" / "inserts" / "registry.ts"
         txt = reg.read_text(encoding="utf-8") if reg.exists() else ""
@@ -205,6 +208,8 @@ def material_key(v: dict) -> str | None:
         return f"map:{v.get('view')}:{','.join(v.get('points', []))}"
     if k == "insert":
         return f"insert:{v.get('scene')}.{v.get('var', '')}"
+    if k == "footage":  # 同じ映像の同じ区間（切り出しの名前）。別の区間は別の素材として数える
+        return f"footage:{v.get('src')}"
     return None
 
 

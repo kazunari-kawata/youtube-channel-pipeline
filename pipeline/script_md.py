@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from common import build_dir, episode_dir, load_narration  # noqa: E402
 
-KIND_JA = {"card": "文字", "doc": "資料", "photo": "写真", "aerial": "航空写真", "map": "地図", "insert": "イメージ映像"}
+KIND_JA = {"card": "文字", "doc": "資料", "photo": "写真", "aerial": "航空写真", "map": "地図", "insert": "イメージ映像", "footage": "実写の映像"}
 
 
 def screen(v) -> str:
@@ -32,6 +32,12 @@ def screen(v) -> str:
         s = f"航空写真：{v.get('label') or v.get('src')}"
     elif k == "map":
         s = f"地図：{v.get('note') or v.get('view')}"
+    elif k == "footage":  # 実写の映像（F-076）。映像の音を流すときは、画面に出す訳も並べる
+        s = f"実写の映像：{v.get('note') or v.get('src')}"
+        if v.get("audio"):
+            s += "（映像の音を流す）"
+        if v.get("subs"):
+            s += "　訳：" + " ／ ".join(f"「{x['ja']}」" for x in v["subs"])
     else:
         s = f"{KIND_JA.get(k, k)}：{v.get('note') or v.get('title') or v.get('src')}"
     if v.get("source"):
