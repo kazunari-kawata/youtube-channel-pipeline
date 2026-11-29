@@ -46,6 +46,7 @@
 - {name: fbi_v15_p042__last,     src: fbi_v15_p042, crop: [0.18, 0.525, 0.91, 0.625]}   # 最後の段落だけ（親族の段落は入れない）
 - {name: fbi_v15_p049__body,     src: fbi_v15_p049, crop: [0.18, 0.473, 0.9, 0.616]}   # 本文の2段落
 - {name: fbi_v15_p049__reason,   src: fbi_v15_p049, crop: [0.18, 0.517, 0.9, 0.616]}   # 理由の1行（Identification Order fugitives）
+- {name: fbi_v15_p079__presumed, src: fbi_v15_p079, crop: [0.18, 0.247, 0.89, 0.347]}   # 「死亡と推定」「1年の保留」の段落（2026-11-29）
 - {name: fbi_v15_p087__body,     src: fbi_v15_p087, crop: [0.145, 0.526, 0.875, 0.648]}   # DISCONTINUE からの4行
 
 # ---------- 連邦保安官局 ----------

@@ -37,6 +37,7 @@ const META: Record<string, DocMeta> = {
   fbi_v15_p041: { title: "FBIサンフランシスコ支局の報告（1971年10月29日）", source: FBI },
   fbi_v15_p042: { title: "FBIサンフランシスコ支局の報告（1971年10月29日）の結び", source: FBI },
   fbi_v15_p049: { title: "FBI本部から支局へ（1971年11月12日）", source: FBI },
+  fbi_v15_p079: { title: "FBI支局から本部へ（1979年1月19日）2ページ目", source: FBI },
   fbi_v15_p087: { title: "FBI本部から全支局へ（1980年1月8日）", source: FBI },
   fbi_v06_p115: { title: "FBIの聞き取りの記録（朝の点検にいた職員）", source: FBI },
   fbi_v02_p035: { title: "FBIの捜査概要報告（1962年6月19日）", source: FBI },

@@ -6,6 +6,7 @@
 見積もりの速さは config/channel.yaml の estimate.chars_per_sec（読みの文字数／秒。読点も1文字に数える）。
 """
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -22,6 +23,13 @@ def main():
     est = cfg.get("estimate") or {}
     cps = est.get("chars_per_sec", 6.0)
     pause = est.get("pause_sec", t["gap"])  # 文と文の間（章ごとにまとめて生成する v3 は、モデルの自然な間になる）
+    d = build_dir(a.episode)
+    # 本番の声の尺（tts_elevenlabs.py が書いた timeline.json）を、見積もりで上書きしない
+    if (d / "narration.wav").exists() and (d / "timeline.json").exists():
+        old = json.loads((d / "timeline.json").read_text(encoding="utf-8"))
+        if not old.get("estimated"):
+            print(f"本番の声の尺があるので、見積もりは作りません（{d / 'timeline.json'}）")
+            return
     segs = load_narration(a.episode)
     pos = t["lead"]
     out = []
@@ -34,7 +42,6 @@ def main():
                     "startFrame": int(round(pos * fps)), "endFrame": int(round((pos + dur) * fps))})
         pos += dur
     pos += t["tail"]
-    d = build_dir(a.episode)
     write_json(d / "timeline.json", {"fps": fps, "totalSeconds": round(pos, 3), "totalFrames": int(round(pos * fps)),
                                      "estimated": True, "segments": out})
     print(f"仮の尺：{len(out)}区間、{pos / 60:.1f}分（{cps}文字/秒で見積もり）→ {d / 'timeline.json'}")

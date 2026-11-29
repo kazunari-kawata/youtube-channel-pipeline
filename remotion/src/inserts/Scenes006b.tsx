@@ -229,6 +229,8 @@ export const InsertBayNight006: React.FC<SceneProps> = ({ variant = "a" }) => {
     b: [{ pos: [0, 1.8, 0], target: [-1000, 0, 60], fov: 42 }, { pos: [0, 1.8, -4], target: [-1000, 0, 90], fov: 42 }],
     // エンジェル島の岩場：海の側から岸を見る
     c: [{ pos: [-4, 2.4, -26], target: [2, 3, 10], fov: 44 }, { pos: [-1, 2.4, -25], target: [4, 3, 10], fov: 43 }],
+    // 北西（ゴールデンゲートの方角）の暗い水面。ゆっくり（結びの「64年間、そうした物が出たという発表は、ありません」。2026-11-29）
+    d: [{ pos: [0, 1.9, 0], target: [-1000, 6, -520], fov: 42 }, { pos: [-1.5, 1.9, -2.5], target: [-1000, 6, -480], fov: 42 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   if (variant === "c") {
@@ -246,7 +248,7 @@ export const InsertBayNight006: React.FC<SceneProps> = ({ variant = "a" }) => {
   }
   return (
     <NightWorld look="night" from={from} to={to} fog={0.00035}>
-      <BayWater t={t} color="#0b0f10" env={ENV.night} rot={rotOf(to)} waves={variant === "b" ? 0.55 : 0.4} tile={variant === "b" ? 60 : 40} />
+      <BayWater t={t} color="#0b0f10" env={ENV.night} rot={rotOf(to)} waves={variant === "b" || variant === "d" ? 0.55 : 0.4} tile={variant === "b" || variant === "d" ? 60 : 40} />
     </NightWorld>
   );
 };

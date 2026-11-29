@@ -421,6 +421,8 @@ export const InsertCellhouse006: React.FC<SceneProps> = ({ variant = "a" }) => {
     // 通路の高さから、並んだ房の鉄格子を正面に（ゆっくり横へ）
     // 止めたカメラ：細かい格子を正面から横へ流すと、縦の棒の並びが画面の画素と干渉してチラつきと判定された
     b: [{ pos: [-3.3, 1.6, -1.4], target: [-3.3, 2.6, 8], fov: 52 }, { pos: [-3.3, 1.6, -1.4], target: [-3.3, 2.6, 8], fov: 52 }],
+    // 通路の端から、だれもいない通路の奥を見通す（止めたカメラ。結び「なぜ、そこで終わらなかったのか」。2026-11-29）
+    c: [{ pos: [-16, 1.7, -0.6], target: [14, 2.2, -0.4], fov: 46 }, { pos: [-16, 1.7, -0.6], target: [14, 2.2, -0.4], fov: 46 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   return <Cellhouse from={from} to={to} day={1} />;
