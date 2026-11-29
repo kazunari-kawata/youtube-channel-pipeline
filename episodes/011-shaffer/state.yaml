@@ -45,6 +45,9 @@ stages:
     status: doing
     run: conv-20261129T1132Z
     started: '2026-11-29T12:18:44Z'
+    note: 会話（2026-11-29）。79カットの真ん中の静止画は visuals で見て直した。チラつき：動くものがある19角度を scene_clips.mjs で書き出して 006 の check_scenes.py で検査し、0件にした（直したもの：通りの場面はカメラを止めた、ロビーの客は真ん中で止まる、歩く本人は約16m 離して車の上から。CLAUDE.md のチラつきの例に足した）。残り：止まった物だけの39角度のチラつき検査（長さは香盤表のカットの長さ。gateway_lobby:c,high_street:a,gateway_model:a,high_street:b,bar_inside:b,phone_2006:a,airport_2006:a,detective_desk:a,gateway_model:b,gateway_model:c,gateway_lobby:m,gateway_model:d,gateway_lobby:j,gateway_model:f,construction_zone:a,construction_zone:d,gateway_model:h,high_street:j,gateway_model:i,construction_zone:e,gateway_lobby:i,high_street:f,columbus_day:c,high_street:k,detective_desk:b,airport_2006:b,columbus_day:d,phone_2006:b,phone_2006:c,columbus_day:e,detective_desk:c,gateway_lobby:k,columbus_day:g,detective_desk:f,gateway_model:j,construction_zone:f,high_street:h,gateway_lobby:l,columbus_day:h）。plan.md
+      の「確認してほしいこと」は書いてある。本人の人物は figure_shaffer の返事待ち（いまは案A）
+    updated: '2026-11-29T13:20:51Z'
   review:
     status: todo
 gates:
