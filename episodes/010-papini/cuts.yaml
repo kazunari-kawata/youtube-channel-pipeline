@@ -21,3 +21,13 @@
 - {name: usao_plea_factual, file: usao/plea_agreement_2022-04.pdf, page: 13, dpi: 200, crop: [0.05, 0.08, 0.97, 0.298]}   # 見出しと1段：自分の偽の誘拐を計画した、2015年12月から元交際相手と連絡、プリペイドの携帯電話
 - {name: usao_plea_factual__return, file: usao/plea_agreement_2022-04.pdf, page: 13, dpi: 200, crop: [0.05, 0.562, 0.97, 0.632]}   # 3週間あまり元交際相手の家にいた、11月23〜24日に車で北へ、ウッドランドのそばの州間高速5号線の近くで降ろされた
 - {name: usao_plea_factual__interview, file: usao/plea_agreement_2022-04.pdf, page: 13, dpi: 200, crop: [0.05, 0.822, 0.97, 0.925]}   # 2020年8月13日の事情聴取での虚偽の供述（元交際相手の関与を否定）
+
+# ---------- 2026-11-29（定期実行の script）：台本で使う切り出しを足した ----------
+# 範囲は pdftotext -bbox-layout の行の位置から決めた。visuals の工程で画像を見て、はみ出し・切れを確かめる
+- {name: usao_info_story, file: usao/information_2022-04-12.pdf, page: 5, dpi: 200, crop: [0.05, 0.283, 0.97, 0.678]}   # 9 l〜m：見つかった日の聴取（2人の女性）、その後の15の日付、FBI の似顔絵の担当者と手配書
+- {name: usao_info_calvcb, file: usao/information_2022-04-12.pdf, page: 2, dpi: 200, crop: [0.05, 0.705, 0.97, 0.830]}   # 6段：補償の委員会に誘拐の被害者として申請、ブラインド・救急車・セラピストの費用
+- {name: usao_affidavit_familial, file: usao/affidavit_2022-03.pdf, page: 30, dpi: 200, crop: [0.06, 0.803, 0.97, 0.897]}   # 32段：2020年3月19日、親族の候補（Person 2）、息子の1人が元交際相手。31段（下着の語がある行）は入れない
+- {name: usao_affidavit_bottle, file: usao/affidavit_2022-03.pdf, page: 31, dpi: 200, crop: [0.06, 0.296, 0.97, 0.476]}   # 35段：6月9日にごみ箱から瓶を回収、7月10日に一致。34段（テーブルの段）は入れない
+- {name: usao_affidavit_rental, file: usao/affidavit_2022-03.pdf, page: 40, dpi: 200, crop: [0.06, 0.082, 0.97, 0.325]}   # 40〜41段：2台のレンタカーの日時、2台目の927マイル
+- {name: usao_plea_p1, file: usao/plea_agreement_2022-04.pdf, page: 1, dpi: 200, crop: [0.03, 0.330, 0.97, 0.560]}   # 連邦地裁の名、合衆国 対 シェリー・パピーニ、PLEA AGREEMENT
+- {name: usao_affidavit_end, file: usao/affidavit_2022-03.pdf, page: 46, dpi: 200, crop: [0.06, 0.112, 0.97, 0.292]}   # 49段の終わり：聴取の最後まで2人の女性の話を取り消さず、元交際相手の家にいたことも認めなかった。次の見出し（寄付の段）は入れない

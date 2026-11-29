@@ -100,6 +100,20 @@ rules:
   insert/phone_2006:        [{key: amb_room, at: 0.0}]      # 呼び出し音・話し声は入れない
   insert/airport_2006:      [{key: amb_airport, at: 0.0}]
   insert/detective_desk:    [{key: amb_office, at: 0.0}]
+  # 010 偽装誘拐（2016〜2022年のカリフォルニア州）。いまある環境音を使い回す（人の声・無線・サイレン・電話の呼び出し音は入れない）
+  insert/interview_room:    [{key: amb_room, at: 0.0}]      # 2020年の聴取の部屋（静かな室内）
+  insert/sheriff_office:    [{key: amb_court, at: 0.0}]     # 役所の建物の外
+  insert/redding_hills:     [{key: amb_road, at: 0.0}]      # 乾いた丘と松の郊外の道
+  insert/i5_dawn:           [{key: amb_road, at: 0.0}]      # 夜明け前の高速道路のそば（止めたトラックは台本で amb_idle に替える）
+  insert/sketch_desk:       [{key: amb_room, at: 0.0}]      # 2017年の FBI の事務所（タイプライターの音の amb_office は使わない）
+  insert/redding_town:      [{key: amb_street, at: 0.0}]
+  insert/dna_lab:           [{key: amb_room, at: 0.0}]
+  insert/costa_street:      [{key: amb_street, at: 0.0}]
+  insert/costa_window:      [{key: amb_room, at: 0.0}]
+  insert/rental_car:        [{key: amb_street, at: 0.0}]
+  insert/prepaid_phone:     [{key: amb_room, at: 0.0}]      # 呼び出し音・着信音は入れない
+  insert/redding_roadside:  [{key: amb_road, at: 0.0}]      # 道ばたの携帯電話
+  insert/i5_truck:          [{key: amb_idle, at: 0.0}]      # 路肩に止まったトラック（無線の声は入れない）
 
 # 使わない音（台帳に足すときも、ファイル名・検索語に入っていたら香盤表が止める）
 forbidden:
