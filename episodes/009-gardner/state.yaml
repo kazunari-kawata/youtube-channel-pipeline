@@ -15,9 +15,13 @@ stages:
     finished: '2026-11-28T00:00:00Z'
     note: 台帳と時系列の初回（2026-11-28、人の会話）。原本はまだ保存していない。WebFetch が通らず、検索の抜粋で書いた所は note に書いてある
   fetch:
-    status: doing
+    status: done
     run: 20261129T0436Z
     started: '2026-11-29T04:36:45Z'
+    finished: '2026-11-29T04:57:03Z'
+    note: 原本を取って切り出した（build_assets.py で作り直せる。prepare_materials.py が HABS と1904年の大きな TIFF を縮める）。使用可：連邦検事局の平面の11点（pd_other、Bridgeman）とまとめの PDF、HABS の実測図（1階・2階、部屋の切り出し）・写真7枚・解説（遺言の段落 habs_data_will）、1904年の写真2枚。時系列は
+      HABS（開館1903-01-01、遺言）と美術館の2018年の発表（懸賞金の経過）で◎に。連邦検事局の発表文2本はクラウドから読めず（†の行、manual_pr）。前夜の映像（400.5秒）と静止画4枚は取得済みだが check（rights_usao_video）。立体2点は check（rights_objects）。残り：サージェントの肖像（Commons の API が429で探せなかった）、USGS
+      の1990年前後の航空写真（EarthExplorer は要ログイン）。次の script では、部屋と13点の対応・通用口の位置・時刻（1:24、2:45）を要確認のまま言い方で逃がすか、確かめた事実だけで組む
   plan:
     status: done
     finished: '2026-11-28T00:00:00Z'
