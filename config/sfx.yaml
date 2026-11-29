@@ -81,6 +81,14 @@ rules:
   insert/field_office: [{key: amb_office, at: 0.0}]
   insert/fbi_lab:      [{key: amb_room, at: 0.0}]   # 2001年の FBI の研究所（静かな室内。003 の DNA の試料の場面）
   insert/exit_diagram: [{key: pin, at: 1.2}]   # 727 の模式図で、赤い部分が出るところに印の音（003）
+  # 009 ガードナー美術館（1990年のボストン）。いまある環境音を使い回す（無線・電話・人の声は入れない）
+  insert/museum_side:   [{key: amb_street, at: 0.0}]   # 夜の通用口
+  insert/fenway_night:  [{key: amb_street, at: 0.0}]
+  insert/guard_desk:    [{key: amb_room, at: 0.0}]     # 守衛室
+  insert/basement_hall: [{key: amb_room, at: 0.0}]
+  insert/museum_hall:   [{key: amb_room, at: 0.0}]     # 中庭と回廊
+  insert/dutch_room:    [{key: amb_room, at: 0.0}]
+  insert/case_room:     [{key: amb_room, at: 0.0}]     # 2010年代の事務所
 
 # 使わない音（台帳に足すときも、ファイル名・検索語に入っていたら香盤表が止める）
 forbidden:

@@ -11,3 +11,7 @@ bgm:
 # 2026-11-29（定期実行の script）：似顔絵は未取得・要確認なので、冒頭は連邦検事局が身元を探している前夜の男の静止画（usao_still_man、使用可）を出す。
 # 似顔絵が使えるようになったら、冒頭の s004（警官の服装の2人）のあとに足す（state.yaml の f022 の質問）
 person_photos: [fbi_suspect_sketches, usao_still_man]
+
+# 素材から画面用のファイルまで（pipeline/build_assets.py が順に実行する。Windows でも同じものを作るため）
+#   地図は回の make_maps_009.py（米国勢調査局の境界。shapely が要る）、平面図の印と ep009-assets.json は assets_009.py
+assets_steps: ["fetch", "episodes/009-gardner/prepare_materials.py", "cut", "episodes/009-gardner/make_maps_009.py", "episodes/009-gardner/assets_009.py", "clips"]

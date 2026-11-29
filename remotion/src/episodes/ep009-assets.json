@@ -1,0 +1,194 @@
+{
+ "art_degas_cortege": [
+  2084,
+  1606
+ ],
+ "art_degas_jockeys": [
+  1970,
+  2459
+ ],
+ "art_degas_paddock": [
+  2602,
+  1659
+ ],
+ "art_degas_program1": [
+  1630,
+  1229
+ ],
+ "art_degas_program2": [
+  1502,
+  1148
+ ],
+ "art_finial": [
+  450,
+  750
+ ],
+ "art_flinck": [
+  2748,
+  2115
+ ],
+ "art_gu": [
+  3418,
+  4667
+ ],
+ "art_manet": [
+  2979,
+  2235
+ ],
+ "art_rembrandt_couple": [
+  2631,
+  3159
+ ],
+ "art_rembrandt_etching": [
+  1000,
+  1185
+ ],
+ "art_rembrandt_storm": [
+  2286,
+  2841
+ ],
+ "art_vermeer_concert": [
+  2222,
+  2496
+ ],
+ "art_vermeer_concert__trio": [
+  1333,
+  1248
+ ],
+ "habs_cloister": [
+  953,
+  743
+ ],
+ "habs_courtyard": [
+  766,
+  916
+ ],
+ "habs_courtyard_s": [
+  764,
+  916
+ ],
+ "habs_data_collection": [
+  1309,
+  405
+ ],
+ "habs_data_home": [
+  1370,
+  375
+ ],
+ "habs_data_open": [
+  1304,
+  248
+ ],
+ "habs_data_title": [
+  1395,
+  990
+ ],
+ "habs_data_will": [
+  1179,
+  205
+ ],
+ "habs_dutch_fireplace": [
+  760,
+  916
+ ],
+ "habs_floor1": [
+  1921,
+  2880
+ ],
+ "habs_floor1__front": [
+  1873,
+  704
+ ],
+ "habs_floor1__front__hl": [
+  1873,
+  704
+ ],
+ "habs_floor2": [
+  1945,
+  2880
+ ],
+ "habs_floor2__dutch": [
+  912,
+  704
+ ],
+ "habs_floor2__front": [
+  1729,
+  704
+ ],
+ "habs_floor2__front__hl": [
+  1729,
+  704
+ ],
+ "habs_floor2__hl": [
+  1945,
+  2880
+ ],
+ "habs_north": [
+  953,
+  738
+ ],
+ "habs_nw": [
+  953,
+  733
+ ],
+ "habs_west": [
+  835,
+  735
+ ],
+ "loc_1904_fens": [
+  4989,
+  3469
+ ],
+ "loc_1904_street": [
+  5002,
+  3477
+ ],
+ "usao_still_car1": [
+  273,
+  198
+ ],
+ "usao_still_car2": [
+  279,
+  236
+ ],
+ "usao_still_man": [
+  385,
+  409
+ ],
+ "usao_summary_p1": [
+  1275,
+  1650
+ ],
+ "usao_summary_p1__vermeer": [
+  1020,
+  644
+ ],
+ "usao_summary_p2": [
+  1275,
+  1650
+ ],
+ "usao_summary_p3": [
+  1275,
+  709
+ ],
+ "usao_summary_p3__gu": [
+  1275,
+  644
+ ],
+ "usao_summary_p4": [
+  1275,
+  1650
+ ],
+ "usao_summary_p5": [
+  1275,
+  1650
+ ],
+ "usao_summary_p6": [
+  1275,
+  1650
+ ],
+ "usao_summary_p7": [
+  1275,
+  660
+ ]
+}

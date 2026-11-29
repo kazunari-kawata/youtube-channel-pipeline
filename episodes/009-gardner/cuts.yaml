@@ -19,9 +19,11 @@
 - {name: art_degas_program2, file: usao/art/degas_programforanartistic.jpg}
 - {name: art_gu, file: usao/art/chinese_bronze_beaker_ku.jpg}
 - {name: art_finial, file: usao/art/finial.jpg}   # 450×750 しかない
+- {name: art_vermeer_concert__trio, file: usao/art/vermeer_theconcert.jpg, crop: [0.32, 0.26, 0.92, 0.76]}   # 2026-11-29（visuals）：同じ絵の細部（演奏する3人）。台本 s031 の2つ目のカット
 
 # ---------- 連邦検事局のまとめの PDF（盗まれた13点の一覧。資料の画面として） ----------
 - {name: usao_summary_p1, file: usao/stolen_artwork_summary.pdf, page: 1}   # 1) フェルメール「合奏」 2) レンブラント「黒い服の婦人と紳士」
+- {name: usao_summary_p1__vermeer, file: usao/stolen_artwork_summary.pdf, page: 1, crop: [0.1, 0.03, 0.9, 0.42]}   # 2026-11-29（visuals）：1ページ目の上（フェルメール「合奏」と題）。台本 s013
 - {name: usao_summary_p2, file: usao/stolen_artwork_summary.pdf, page: 2}   # 3) 「ガリラヤの海の嵐」 4) 自画像（エッチング）
 - {name: usao_summary_p3, file: usao/stolen_artwork_summary.pdf, page: 3, crop: [0.0, 0.0, 1.0, 0.43]}   # 5) フリンクだけ
 - {name: usao_summary_p3__gu, file: usao/stolen_artwork_summary.pdf, page: 3, crop: [0.0, 0.43, 1.0, 0.82]}   # 6) 殷の青銅の器（立体の写真。fair_use）
