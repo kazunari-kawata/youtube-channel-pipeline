@@ -89,6 +89,17 @@ rules:
   insert/museum_hall:   [{key: amb_room, at: 0.0}]     # 中庭と回廊
   insert/dutch_room:    [{key: amb_room, at: 0.0}]
   insert/case_room:     [{key: amb_room, at: 0.0}]     # 2010年代の事務所
+  # 011 オハイオの医学生（2006年のコロンバス）。いまある環境音を使い回す（店の音楽・人の声・電話の呼び出し音は入れない）
+  insert/gateway_model:     [{key: pin, at: 1.2}]          # 模式図で青の扇形・赤い線が出るところに印の音（003 の exit_diagram と同じ）
+  insert/gateway_escalator: [{key: amb_concourse, at: 0.0}] # 夜のビルの中（通りから2階へのエスカレーター）
+  insert/gateway_lobby:     [{key: amb_concourse, at: 0.0}] # 2階のロビーと店の入口の前
+  insert/bar_inside:        [{key: amb_concourse, at: 0.0}] # 店の中（店の音楽・話し声は入れない）
+  insert/high_street:       [{key: amb_street, at: 0.0}]
+  insert/construction_zone: [{key: amb_room, at: 0.0}]      # 工事中の区画（静かな室内）
+  insert/columbus_day:      [{key: amb_street, at: 0.0}]    # 川の岸は台本で amb_river に替える
+  insert/phone_2006:        [{key: amb_room, at: 0.0}]      # 呼び出し音・話し声は入れない
+  insert/airport_2006:      [{key: amb_airport, at: 0.0}]
+  insert/detective_desk:    [{key: amb_office, at: 0.0}]
 
 # 使わない音（台帳に足すときも、ファイル名・検索語に入っていたら香盤表が止める）
 forbidden:

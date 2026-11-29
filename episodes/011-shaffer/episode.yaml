@@ -7,5 +7,5 @@ bgm:
   # 2026-11-28：構成案の段階。曲はユーザーに選んでもらうまで、002 用に記録済みの曲を仮で入れた
   tracks: [assets/bgm/aether.mp3, assets/bgm/red_shift.mp3]
 
-# 本人の姿（F-022）。コロンバス市警が公開した防犯カメラの静止画を候補にする（素材台帳では要確認）
-person_photos: [cpd_cctv_stills]
+# 本人の姿（F-022）。コロンバス市警が公開した防犯カメラの静止画（1時55分）を候補にする（素材台帳では要確認。make_narration.py の CCTV を True にしたときの名前）
+person_photos: [cpd_cctv_stills__0155]
