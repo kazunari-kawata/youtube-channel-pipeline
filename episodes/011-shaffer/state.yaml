@@ -42,12 +42,13 @@ stages:
     note: 会話（2026-11-29）。地図2枚（make_maps_011.py、米国勢調査局の境界）、場面10・59角度（Scenes011a.tsx：模式図・エスカレーター・ロビー・店・工事中の区画、Scenes011b.tsx：通り・昼の町・携帯電話・空港・事務所。registry 登録済み）、本人の人物（People011.tsx。2案、返事待ち：figure_shaffer）、ep011-shaffer.tsx
       と index.ts（tsc 通過）、assets_011.py。build_assets.py 011-shaffer が通り、香盤表の注意0件。79カットの真ん中の静止画をすべて見て直した。残り：FBI の警報とページ（manual_fbi。いまは素材待ちの画面）。checks への申し送り：新しい角度のチラつき検査（会話で危ない19角度から始めた）、暗さは静止画で上位10%の明るさ18以上
   checks:
-    status: doing
+    status: done
     run: 20261129T1437Z
     started: '2026-11-29T12:18:44Z'
-    note: 定期実行 20261129T1437Z。止まった物だけの39角度を scene_clips.mjs で本編のカットの長さに書き出し、006 の check_scenes.py で検査中。24角度はチラつき0件・真っ黒0・明るさp90は37以上（gateway_lobby:c,m,i,j、high_street:a,b,f,j,k、gateway_model:a,b,c,d,f,h,i、bar_inside:b、phone_2006:a、airport_2006:a、detective_desk:a、construction_zone:a,d,e、columbus_day:c）。残り15角度：airport_2006:b,columbus_day:d,e,g,h,phone_2006:b,c,detective_desk:b,c,f,gateway_model:j,construction_zone:f,high_street:h,gateway_lobby:k,l。plan.md
-      の「確認してほしいこと」は書いてある。本人の人物は figure_shaffer の返事待ち（いまは案A）
+    note: 定期実行 20261129T1437Z。止まった物だけの39角度を本編のカットの長さで書き出して（scene_clips.mjs）006 の check_scenes.py で検査し、すべてチラつき0件・真っ黒0・明るさp90は37以上。2回使う gateway_escalator:l は短い8.1秒でも0件。会話の19角度とあわせて、使っている58角度すべて検査済み。香盤表の注意0件（見積もりの尺）。plan.md
+      の「確認してほしいこと」を更新。review への申し送り：Windows の draft_review.ps1 で仮編集を見てもらう。開いている質問は question・title・series・manual_fbi・manual_cm2009・figure_shaffer（本人はいま案A）
     updated: '2026-11-29T15:10:41Z'
+    finished: '2026-11-29T15:30:22Z'
   review:
     status: todo
 gates:
