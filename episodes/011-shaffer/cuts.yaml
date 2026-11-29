@@ -13,3 +13,6 @@
 
 # ---------- Wikimedia Commons の写真（CC BY-SA 4.0、概要欄にクレジット） ----------
 - {name: commons_gateway_2015, file: commons/the_south_campus_gateway_2015.jpg, crop: [0.0, 0.12, 0.88, 0.80]}   # 2015年12月。右端の店の看板（実在の店名）を外した。「2015年の様子」と出す
+
+# ---------- オハイオ州捜査局（BCI）の公報（2021年3月29日。2026-11-29 ユーザー決定で fair_use） ----------
+- {name: ohio_bci_bulletin_2021__left, file: ohio_ag/bci_bulletin_2021-03-29.pdf, page: 1, dpi: 200, crop: [0.01, 0.465, 0.60, 0.795]}   # 左の42歳の推定画像と人相の欄。右の家族の写真2枚（x 0.61〜）と、本文の電話番号は入れない

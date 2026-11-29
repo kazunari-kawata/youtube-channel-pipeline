@@ -18,6 +18,7 @@
 #   「カメラに映る道」と「映らない道」を分けて見せるのが、この回の芯
 # - 本人の写真は家族の提供（家族の著作物）。FBI・州のページに載っていても、写真は FBI・州の作ではない。防犯カメラの静止画（コロンバス市警の提供）を本人の姿の第1候補にする
 # - コロンバス市・オハイオ州の文書と画像は州・市の著作物の扱いがフロリダと違う可能性がある。ユーザーが判断するまで check
+#   2026-11-29 ユーザー決定：州の捜査局の公報（2021年）の推定画像は fair_use で使う。防犯カメラの静止画・映像は使わない（3Dの模式図で組む）
 # - fbi.gov はクラウドからも Windows の作業用シェルからも開けない（403）。Windows の Chrome で開き、保存はユーザーの許可のあと（manual_fbi）
 # - 2026-11-28：調査の初回。WebFetch の許可が取れず、検索結果の抜粋で書いた
 # - 2026-11-29（定期実行の fetch）：クラウドのシェルから、オハイオ州司法長官のページ・公報、報道の原文（NBC 2006、The Lantern 2009、MEL 2016、A&E 2026、Charley Project）、
@@ -51,13 +52,13 @@ items:
   - id: cpd_cctv_stills
     title: 防犯カメラの静止画（2006年4月1日。午前1時15分ごろエスカレーターで2階へ上がる姿、1時55分ごろ店の入口の外で話す姿）
     file: ""
-    status: check
-    note: "報道では「Surveillance Image Courtesy: Columbus Police」（WSYX）、「Credit: Columbus Division of Police」（MEL）。撮ったのはビルの防犯カメラ、公開したのはコロンバス市警。原本は市警の公開先か公開記録の請求で取る（ニュース局の写しは使わない）。本人の姿（F-022）の第1候補。同じ画面に映る友人・2人の女性の顔はぼかす。2026-11-29：検索では、市警の公式サイト・公式の発表に静止画や映像の公開先は見つからなかった（出てくるのは局の写しだけ）。使うなら、市警への公開記録の請求が要る見込み"
+    status: unusable
+    note: "2026-11-29 ユーザー決定：使わない（市警に公開記録を請求しても返事は見込めない。静止画の場面は3Dの模式図で組む。rights_cctv）。報道では「Surveillance Image Courtesy: Columbus Police」（WSYX）、「Credit: Columbus Division of Police」（MEL）。撮ったのはビルの防犯カメラ、公開したのはコロンバス市警。原本は市警の公開先か公開記録の請求で取る（ニュース局の写しは使わない）。本人の姿（F-022）の第1候補。同じ画面に映る友人・2人の女性の顔はぼかす。2026-11-29：検索では、市警の公式サイト・公式の発表に静止画や映像の公開先は見つからなかった（出てくるのは局の写しだけ）。使うなら、市警への公開記録の請求が要る見込み"
   - id: cpd_cctv_video
     title: 防犯カメラの映像（同じ夜。1時15分と1時55分の場面）
     file: ""
-    status: check
-    note: 静止画と同じ扱い。映像の長さ・何台のカメラかは未確認。店の外の映像に映る客の顔はぼかす。公式の公開先は見つかっていない（2026-11-29）
+    status: unusable
+    note: 2026-11-29 ユーザー決定：静止画と同じく使わない（rights_cctv）。映像の長さ・何台のカメラかは未確認。公式の公開先は見つかっていない
   - id: ohio_ag_poster
     title: オハイオ州司法長官の行方不明者のページ（Missing Adult – Brian Randal Shaffer）
     file: ohio_ag/missing_adult_shaffer.html
@@ -69,8 +70,8 @@ items:
     title: "オハイオ州捜査局（BCI）犯罪情報課の公報「Missing Person - Age Progression」（2021年3月29日、第17巻第2号）PDF"
     file: ohio_ag/bci_bulletin_2021-03-29.pdf
     url: https://www.ohioattorneygeneral.gov/Files/Briefing-Room/News-Releases/BCI/Volume-17-Number-02-Missing-Person-Brian-Shaffer-A.aspx
-    status: check
-    note: "2026-11-29 取得。1ページ。左に BCI の似顔絵係が作った42歳の推定画像（画像の下に「Ohio Bureau of Criminal Investigation Age Progression」）、右に家族の写真2枚。本文：2006年4月1日から行方不明、午前2時ごろ大学のそばのバーで最後に見られた、服装、42歳の推定画像。ページの下に「This publication may be disseminated to the general public（一般に広めてよい）」とある。州の作（推定画像と本文）を画面に出すか、出すなら status（pd_other か fair_use）をユーザーが決める（ask rights_ohio_ag）。出すときは右の家族の写真を切り出しから外す。「20年」の章の候補"
+    status: fair_use
+    note: "2026-11-29 ユーザー決定：フェアユースとして使う（rights_ohio_ag）。使うのは左の推定画像と人相の欄だけ（cuts.yaml の ohio_bci_bulletin_2021__left）。右の家族の写真2枚は使わない。2026-11-29 取得。1ページ。左に BCI の似顔絵係が作った42歳の推定画像（画像の下に「Ohio Bureau of Criminal Investigation Age Progression」）、右に家族の写真2枚。本文：2006年4月1日から行方不明、午前2時ごろ大学のそばのバーで最後に見られた、服装、42歳の推定画像。ページの下に「This publication may be disseminated to the general public（一般に広めてよい）」とある。州の作（推定画像と本文）を画面に出すか、出すなら status（pd_other か fair_use）をユーザーが決める（ask rights_ohio_ag）。出すときは右の家族の写真を切り出しから外す。「20年」の章の候補"
   - id: ohio_ag_age_progression
     title: オハイオ州司法長官の発表文「Age-Progression Image Released in Brian Shaffer Case」（2021年3月29日）
     file: ohio_ag/news_release_2021-03-29.html
