@@ -27,9 +27,13 @@ stages:
     finished: '2026-11-28T00:00:00Z'
     note: 構成案の第1稿（2026-11-28、人の会話。Claude Docs と plan.md）。fetch で原文を確かめたら、章立てと「要確認」を見直す
   script:
-    status: doing
+    status: done
     run: 20261129T1037Z
     started: '2026-11-29T10:37:35Z'
+    finished: '2026-11-29T10:55:15Z'
+    note: 台本の第1稿（make_narration.py → narration.json、67区間・見積もり9.8分。構成案の12分より短い：plan.md の章立てを直した）。問いは案A、題は第1案で仮。権利の決まっていない防犯カメラ・州の推定画像は画面に出さず、make_narration.py の CCTV・OHIO_AG（False）で切り替える。香盤表の注意は F-022 の1件だけ（質問
+      f022・rights_cctv）。時間の後戻りを直した（閉店のあとの録画の話を2時の場面へ）。visuals への申し送り：rights_cctv が blocks visuals。新しい場面10・59角度（plan.md の一覧。ビルの中は1つのセット、通りも1つのセットにまとめると速い）、本人の人物（Figure-Check でユーザーの OK）、地図2つ（columbus、hilliard）、FBI
+      の切り出し3つは manual_fbi 待ち。config/sfx.yaml にこの回の場面の環境音の決まりを足した。画面の内訳はイメージ映像77%（使える資料が少ない）。Commons の当時の写真の候補はまた 429 で確かめられなかった
   visuals:
     status: todo
   checks:
@@ -71,3 +75,9 @@ gates:
   blocks: null
   status: open
   asked: '2026-11-29T08:56:39Z'
+- id: f022
+  q: 冒頭30秒の本人の姿（F-022）：素材台帳で使用可の本人の写真・映像がまだない（防犯カメラの静止画は rights_cctv、州の推定画像は rights_ohio_ag、家族の写真は unusable）。台本の第1稿は、顔のないシルエットの3D（エスカレーターを上がる3人、店の入口の前で話す姿）で冒頭を組み、香盤表に F-022 の注意が1件残っている。案：防犯カメラの静止画が使えるなら
+    s003（1時55分）に出す（make_narration.py の CCTV を True）。どれも使えないなら、この回は F-022 の例外にする（CLAUDE.md に書く）か、家族に写真の許可を取るかを決めてほしい
+  blocks: null
+  status: open
+  asked: '2026-11-29T10:55:15Z'

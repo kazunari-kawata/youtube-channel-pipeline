@@ -2,3 +2,4 @@
 {"run": "20261129T0637Z", "at": "2026-11-29T06:56:50Z", "episode": "009-gardner", "stage": "script", "credits": 0, "connectors": [], "summary": "009 の台本の第1稿（61区間・見積もり9.4分・香盤表の注意0件）、前夜の監視映像の切り出し2本（机のカメラはぼかし）、HABS の段落4つの切り出し。報道だけの所は plan.md に一覧。次は visuals"}
 {"run": "conv-20261129T0710Z", "at": "2026-11-29T08:13:13Z", "episode": "009-gardner", "stage": "checks", "credits": 0, "connectors": [], "summary": "会話で 009 の visuals と checks を進めた（地図2枚、場面7つ・25角度、人物、ep009.tsx。静止画80枚とチラつき検査0件）。review に入った"}
 {"run": "20261129T0837Z", "at": "2026-11-29T08:57:08Z", "episode": "011-shaffer", "stage": "fetch", "credits": 0, "connectors": [], "summary": "011 fetch を終えた：州の公報・報道の原文・NAIP・Commons を取得、時系列を原文で見直し、cuts.yaml。手作業の質問 manual_cm2009、権利の質問 rights_ohio_ag を追加"}
+{"run": "20261129T1037Z", "at": "2026-11-29T10:55:15Z", "episode": "011-shaffer", "stage": "script", "credits": 0, "connectors": [], "summary": "011-shaffer の台本の第1稿（67区間・9.8分・香盤表の注意は F-022 の1件）。質問 f022 を足した"}
