@@ -82,6 +82,10 @@
 
 ## 新しく作るイメージ映像（visuals の工程。台本 2026-11-29 の第1稿で使う場面と角度）
 
+2026-11-29（会話）：下の場面をすべて作り、registry に登録した（`remotion/src/inserts/Scenes009.tsx`：外と人物、`Scenes009b.tsx`：館の中と事務所）。
+夜の場面は暗さの検査（カットの真ん中の1コマの上位10%の明るさ18以上：F-052）に合わせた。チラつきの検査（区間の長さ分の動画）は checks の工程で行う。
+地図は `make_maps_009.py`（米国勢調査局の境界）、平面図の部屋の印は `assets_009.py`。素材から画面用のファイルまでは `python pipeline/build_assets.py 009-gardner`（episode.yaml の assets_steps）
+
 人物は顔のないシルエット。警官の服装の2人は `OFFICER_90S` を土台に別の人物（記章・文字・しるしなし）、警備員は1990年の警備員の上着。作ったら Figure-Check。
 効果音は config/sfx.yaml の rules（いまある環境音を使う）。
 

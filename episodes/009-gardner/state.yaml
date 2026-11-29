@@ -35,9 +35,13 @@ stages:
       は前夜の男の静止画（質問 f022）。報道だけの所は plan.md の「公開前に確かめること」に区間の番号つきで並べた。visuals への申し送り：新しい場面8つ（museum_side・guard_desk・basement_hall・museum_hall・dutch_room・fenway_night・case_room、一覧は plan.md）、人物2種（警官の服装の2人・1990年の警備員。Figure-Check
       でユーザーの OK が要る）、地図2つ（boston、region＝コネチカット州とフィラデルフィアを面で）、資料の赤い枠3つ、ep009.tsx。連邦検事局の発表文2本（usao_2015_release・usao_fbi_2013_release）は未保存で、冒頭と第4・5章で使う（manual_pr。取れなければ case_room に替える）。sfx のファイルはクラウドにないので香盤表の『足りないもの』に出る
   visuals:
-    status: doing
+    status: done
     run: conv-20261129T0710Z
     started: '2026-11-29T07:10:41Z'
+    finished: '2026-11-29T07:37:23Z'
+    note: 会話で作った（2026-11-29）。地図2枚（make_maps_009.py：ボストン、コネチカット州とフィラデルフィアを面で）、平面図の部屋の印と ep009-assets.json（assets_009.py）、ep009-gardner.tsx と index.ts（tsc 通過）、場面7つ・25角度（Scenes009.tsx・Scenes009b.tsx、registry
+      登録済み）、人物（警官の服装の2人、警備員はユーザーが2案からブレザーとネクタイを選んだ：F-068）。build_assets.py 009-gardner が通り、香盤表の注意0件。残り：連邦検事局の発表文2本（manual_pr。いまは「素材待ち」の画面）。checks への申し送り：新しい25角度のチラつき検査がまだ（とくに museum_side b・c の人物、museum_hall
+      a の柱、guard_desk の座った人物、basement_hall の配管）。暗さは静止画で上位10%の明るさ18以上を確かめた。guard_desk の side は確認用の角度（台本では使わない）
   checks:
     status: todo
   review:

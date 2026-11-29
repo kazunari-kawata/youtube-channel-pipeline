@@ -7,6 +7,7 @@ CLAUDE.md の「イメージ映像のルール」「時代とアメリカらし�
 1. 地図：`episodes/<回>/maps.yaml` → `python pipeline/make_maps.py <回>`（実データだけ。範囲は面で：F-055、地点は赤く：F-026）
 2. 資料：fetch の工程の cuts.yaml の切り出し（足りなければ足す）
 3. イメージ映像：回の場面は `remotion/src/inserts/Scenes<番号>*.tsx` に新しく作る。人物の設定は plan.md のとおり、前の回の体つきを流用しない（F-010）
+   - 記録に服装がない人物（警備員など）は、ありふれた形の案を2つ作り、Figure-Check の静止画を並べて残す（F-068）。定期実行では案を1つ選んで進め、`ask <回> figure_<名前>` に2案の静止画のファイル名を書く。色は値ではなく静止画で確かめる（明るい色は確認の照明で白く飛ぶ）
    - 場面の登録は共有の `remotion/src/inserts/registry.ts` に1行ずつ足す（ほかの回の行は変えない）
    - 新しい角度は、静止画（`cd remotion && node scene_stills.mjs <出力> 場面:角度,… [フレーム]`。回を登録する前でも、setup.sh が置いた 003 の仮の尺で描ける）と、区間の長さ分の短い動画でチラつきを確かめる（checks の工程でまとめてもよい）
 4. 実写の映像（台本に `video` があれば）：`clips.yaml` → `python pipeline/prep_clips.py <回>`。`build/clips_check/` の静止画で、ぼかしが顔・番号を覆っているか確かめる。

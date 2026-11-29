@@ -334,12 +334,12 @@ const Waterside: React.FC = () => (
   <group>
     <mesh position={[0, -0.05, -40]} rotation={[-Math.PI / 2, 0, 0]}>
       <planeGeometry args={[200, 80]} />
-      <meshStandardMaterial color="#56636f" roughness={0.3} metalness={0.35} />
+      <meshStandardMaterial color="#56636f" roughness={0.55} metalness={0.2} />
     </mesh>
-    {/* 手前の岸（芝と土） */}
-    <mesh position={[0, 0.0, 4]} rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[200, 12]} />
-      <meshStandardMaterial color="#3a3f33" roughness={1} />
+    {/* 手前の岸（芝と土）。水面より上に。2026-11-29：左下に白い帯が出たので、岸を水際まで（z=-1）にし、つやをなくした */}
+    <mesh position={[0, 0.02, 3.5]} rotation={[-Math.PI / 2, 0, 0]}>
+      <planeGeometry args={[200, 9]} />
+      <meshLambertMaterial color="#3a3f33" />
     </mesh>
     {/* 向こう岸 */}
     <mesh position={[0, 0.1, -72]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -373,7 +373,7 @@ export const InsertFenwayNight009: React.FC<SceneProps> = ({ variant = "a" }) =>
     a: [{ pos: [-1.6, 1.5, 6.0], target: [2.5, 2.2, -20], fov: 38 }, { pos: [-1.6, 1.5, 4.6], target: [2.5, 2.2, -22], fov: 37 }],
     b: [{ pos: [4.6, 1.3, 4.0], target: [-1.0, 3.0, -24], fov: 40 }, { pos: [4.5, 1.32, 3.2], target: [-1.0, 3.0, -26], fov: 39.5 }],
     c: [{ pos: [1.2, 1.6, 6.0], target: [-1.5, 2.6, -22], fov: 38 }, { pos: [1.1, 1.6, 4.8], target: [-1.5, 2.6, -24], fov: 37.5 }],
-    d: [{ pos: [0.0, 1.8, 6.5], target: [3.0, 5.0, -70], fov: 34 }, { pos: [0.0, 1.85, 6.0], target: [3.0, 5.0, -70], fov: 33.5 }],
+    d: [{ pos: [0.0, 1.8, 6.5], target: [4.0, 3.5, -70], fov: 34 }, { pos: [0.0, 1.85, 6.0], target: [4.0, 3.5, -70], fov: 33.5 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   const look = {
@@ -391,7 +391,8 @@ export const InsertFenwayNight009: React.FC<SceneProps> = ({ variant = "a" }) =>
       {variant === "d" ? (
         <group>
           <Waterside />
-          <directionalLight position={[-30, 20, -60]} intensity={0.9} color="#f0d8c0" />
+          {/* 夜明けの光は手前（カメラの後ろ）から当てる。奥から当てると、水面の左に光の帯が映り、館は影絵になった */}
+          <directionalLight position={[12, 25, 40]} intensity={1.1} color="#f0d8c0" />
         </group>
       ) : null}
     </Stage>
