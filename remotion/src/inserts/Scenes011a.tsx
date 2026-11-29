@@ -494,7 +494,8 @@ export const InsertGatewayLobby011: React.FC<SceneProps> = ({ variant = "b" }) =
         return [<Shaffer key="s" clip="Idle_Loop" position={[-1.6, F, -8.4]} rotationY={Math.PI + 0.15} />];
       case "n":
         return [0, 1, 2, 3, 4].map((k) => (
-          <Walker key={k} t={t} from={[-2.5 + (k % 2) * 0.6, F, -11.6 + k * 0.2]} to={[0.7 + (k % 2) * 0.2, F, -1.4]} start={k * 1.3} speed={1.0} build={CROWD_06[k % CROWD_06.length]} offset={k * 0.4} />
+          // 出口へ向かう客。画面の左の端（カメラの近く）まで来ると脚の振りがチラつく（2026-11-29 の検査で6コマ）ので、ロビーの真ん中で止まる長さにする
+          <Walker key={k} t={t} from={[-2.5 + (k % 2) * 0.6, F, -11.6 + k * 0.2]} to={[-0.6 + (k % 2) * 0.3, F, -6.8 + k * 0.3]} start={k * 1.1} speed={0.8} build={CROWD_06[k % CROWD_06.length]} offset={k * 0.4} />
         ));
       default:
         return [];

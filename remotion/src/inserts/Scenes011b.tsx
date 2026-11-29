@@ -398,7 +398,10 @@ export const InsertHighStreet011: React.FC<SceneProps> = ({ variant = "a" }) => 
     l: [{ pos: [-5.5, 1.6, 5], target: [9.2, 1.2, -1], fov: 30 }, { pos: [-5.5, 1.6, 4.4], target: [9.2, 1.2, -1.6], fov: 30 }],
     m: [{ pos: [-9.8, 1.7, 9], target: [11, 5.5, -5], fov: 48 }, { pos: [-9.7, 1.7, 8.4], target: [11, 5.5, -5.3], fov: 47.5 }],
   };
-  const [from, to] = cams[variant] ?? cams.a;
+  // カメラは止める（2026-11-29 のチラつき検査：e で、窓の桟と冬枯れの枝がカメラの横の動きで画素と干渉し、35コマで検出。d・l も1コマずつ）。
+  // 動きは歩く人で見せる
+  const [from] = cams[variant] ?? cams.a;
+  const to = from;
   const look: Look = variant === "h" ? "dawn" : variant === "i" || variant === "m" ? "day" : variant === "k" ? "gray" : "night";
   const style = {
     night: { bg: "#1a2232", hemi: ["#5a6a8a", "#1a140e", 1.6] as [string, string, number], fog: 0.009, exp: 1.3, bloom: 0.5 },
