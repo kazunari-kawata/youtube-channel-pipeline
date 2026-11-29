@@ -398,6 +398,12 @@ items:
     url: https://www.gardnermuseum.org/sites/default/files/uploads/files/Theft%20Extension%20-%20FINAL.pdf
     status: reference
     note: "2026-11-29 に取得。美術館の文章（画面に出さない）。懸賞金の経過の一次の出どころ：1997年に100万ドルから500万ドル（当時、民間の懸賞金で世界最大）、2017年5月に1,000万ドル（2017年12月31日まで）、2018年1月に期限なしで延長。条件は「13点が無事に戻ることに直接つながる情報」（information that leads directly to the successful return of 13 works）。ボストン市警の警官に変装した2人、5億ドルを超える、フェルメールは36点しかない、「ガリラヤの海の嵐」はレンブラントの知られている唯一の海の絵（どれも美術館の言葉）"
+  - id: ref_museum_2018_stolen
+    title: 美術館の発表（2018年4月）「Isabella Stewart Gardner Museum releases "Stolen," the first-ever book about the 13 works of art taken in 1990 theft」（PDF）
+    file: museum/stolen_book_2018.pdf
+    url: https://www.gardnermuseum.org/sites/default/files/uploads/files/Stolen%20Press%20Release%20-%20FINAL%20.pdf
+    status: reference
+    note: "2026-11-29（定期実行の script）に取得。美術館の文章（画面に出さない）。美術館の本「Stolen」に、警備の責任者の章「81 Minutes」（盗難の出来事と時間の流れ）がある＝「81分」の美術館の出どころ。ボストン市警の警官に変装した2人、5億ドルを超える、フェルメールは36点しかない、「ガリラヤの海の嵐」はレンブラントの知られている唯一の海の絵（2018年1月の発表と同じ言葉）。本は部屋ごとに盗まれた作品と、その部屋の前後の写真を載せている（部屋と13点の対応を確かめるなら、この本）"
   - id: ref_ap_2026
     title: AP（2026年4月26日）「What to know about the world's largest art heist from a Boston museum」（PBS NewsHour に転載）
     file: ""
