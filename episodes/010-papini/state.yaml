@@ -27,9 +27,13 @@ stages:
     finished: '2026-11-28T00:00:00Z'
     note: 構成案の第1稿（2026-11-28、人の会話。Claude Docs と plan.md）。fetch で原文を確かめたら、章立てと「要確認」を見直す
   script:
-    status: doing
+    status: done
     run: 20261129T1636Z
     started: '2026-11-29T16:36:59Z'
+    finished: '2026-11-29T16:54:17Z'
+    note: 台本の第1稿（make_narration.py → narration.json、83区間・見積もり12.6分。案Aの問い）。事情聴取の中身は宣誓供述書49段（p42〜46）の原文で書き、時刻・届け出（午後5時50分ごろ夫、午前4時30分ごろ911）も原文に直した（timeline.md）。権利待ちの録画（INTERVIEW）と似顔絵（FBI_SKETCH）は False で、宣誓供述書の切り出しと3Dで組んだ。cuts.yaml
+      に切り出し7枚を足した（pdftotext の行の位置で範囲を決めた。visuals で画像を見て確かめる）。config/sfx.yaml にこの回の場面の環境音。香盤表の注意は F-022 の1件だけ（質問 f022）。visuals への申し送り：plan.md の「新しく作るイメージ映像」（13場面、本人のシルエットは2か所、Figure-Check が要る）、地図2枚（norcal・california、route
+      の線）、build_assets で切り出し15枚。visuals は rights_sso_interview・translation・blur_husband の質問で止まっている（映像なしで組むなら、その質問を閉じてから）
   visuals:
     status: todo
   checks:
@@ -79,3 +83,9 @@ gates:
   blocks: null
   status: open
   asked: '2026-11-29T12:25:05Z'
+- id: f022
+  q: 冒頭30秒の本人の姿（F-022）：使用可の本人の写真・映像がまだない（事情聴取の録画 sso_interview_2020 は権利待ち、保安官事務所の写真 sso_photo_papini は check）。台本の第1稿は、顔のないシルエットの3D（s001 の聴取の部屋に座る姿、s005 の路肩を歩く姿）で組んだ。episode.yaml の person_photos は [sso_interview_2020]
+    のままなので、香盤表に F-022 の注意が1件残る。案：録画が使えるなら make_narration.py の INTERVIEW を True にして s001 を録画の1コマにする（注意は消える）。使わないなら、011 と同じ例外（F-069）にして person_photos を空にする
+  blocks: null
+  status: open
+  asked: '2026-11-29T16:54:17Z'
