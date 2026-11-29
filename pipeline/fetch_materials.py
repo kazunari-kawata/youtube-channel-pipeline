@@ -9,6 +9,7 @@
 取得の種類
   url:   そのままダウンロード（Internet Archive、Wikimedia Commons など）
   naip:  米農務省の航空写真（NAIP、パブリックドメイン）を、緯度経度の周り half_m メートル四方で切り出す
+         year を書くとその年の写真だけを使う（書かなければ新しい年から）
 """
 import argparse
 import json
@@ -75,6 +76,10 @@ def fetch_naip(spec: dict, dest: Path) -> dict:
     token = json.loads(http_get(f"{PC_API}/sas/v1/token/naip"))["token"]
     feats = json.loads(http_get(f"{PC_API}/stac/v1/search", {"collections": ["naip"], "bbox": bbox, "limit": 50}))["features"]
     feats.sort(key=lambda f: f["properties"]["datetime"], reverse=True)
+    if spec.get("year"):  # 年を決めて取る（事件の年に近い写真。書かなければ新しい年から）
+        feats = [f for f in feats if f["properties"]["datetime"][:4] == str(spec["year"])]
+        if not feats:
+            raise RuntimeError(f"NAIP に {spec['year']} 年の写真がありません")
     srcs = [rasterio.open(f["assets"]["image"]["href"] + "?" + token) for f in feats[:6]]
     arr, _ = merge(srcs, bounds=transform_bounds("EPSG:4326", srcs[0].crs, *bbox), indexes=[1, 2, 3], nodata=0)
     dest.parent.mkdir(parents=True, exist_ok=True)
