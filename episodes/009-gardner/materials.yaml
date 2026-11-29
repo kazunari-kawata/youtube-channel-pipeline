@@ -18,6 +18,7 @@
 #   Commons のファイルページで PD-Art の表示を1枚ずつ確かめてから pd_other にする。立体（青銅の器、旗の飾り）の写真は撮った人に権利があるので別に確かめる
 # - fbi.gov はクラウドからも Windows の作業用シェルからも開けない（403）。Windows の Chrome（Claude in Chrome）で開き、保存はユーザーの許可のあと（制作の引き継ぎ「fbi.gov の素材の取り方」）
 # - 台帳の状態は調査の初回（2026-11-28）。この会話では WebFetch の許可が取れず、検索結果の抜粋で確かめた。原本はまだ1点も開いていない
+# - 大きな TIFF（HABS の実測図、1904年の写真）は台帳の tif: の URL から prepare_materials.py が取って、file の画像（縮めた PNG・JPEG）を作る
 # - 2026-11-29（定期実行の fetch）：クラウドのシェルから justice.gov の「Gardner Museum Theft」のページ、盗まれた13点の画像とまとめの PDF、
 #   前夜の映像（400.5秒）と静止画4枚、議会図書館の HABS（歴史的建造物の実測図・写真・解説。連邦の記録）と1904年の写真を取った。
 #   justice.gov の発表文（/usao-ma/pr/ の2本）はボットよけの確認ページが出て、シェルからも WebFetch からも読めない（手作業。state.yaml の manual_pr）。
@@ -221,15 +222,15 @@ items:
   # ---------- 美術館の写真（当時と今） ----------
   - id: loc_1904_museum
     title: フェンウェイの水辺から見た美術館（1904年、Detroit Publishing Company。米議会図書館 LC-D4-17068）
-    file: loc/det_4a11389u.tif
-    url: https://tile.loc.gov/storage-services/master/pnp/det/4a10000/4a11000/4a11300/4a11389u.tif
+    file: loc/det_4a11389.jpg
+    tif: https://tile.loc.gov/storage-services/master/pnp/det/4a10000/4a11000/4a11300/4a11389u.tif
     original: https://www.loc.gov/item/2016803493/
     status: pd_other
     note: "2026-11-29 に取得。議会図書館の権利の欄は「No known restrictions on publication」、1904年に著作権表示つきで出版（ネガに Copyright 1904 by Detroit Photographic Co.）。1929年より前の出版なので米国でパブリックドメイン。題は「Mrs. Jack Gardner's Venetian Palace, Boston, Mass.」"
   - id: loc_1904_museum_street
     title: 道から見た美術館（1904年、Detroit Publishing Company。米議会図書館、同じ題のもう1枚）
-    file: loc/det_4a11390u.tif
-    url: https://tile.loc.gov/storage-services/master/pnp/det/4a10000/4a11000/4a11300/4a11390u.tif
+    file: loc/det_4a11390.jpg
+    tif: https://tile.loc.gov/storage-services/master/pnp/det/4a10000/4a11000/4a11300/4a11390u.tif
     original: https://www.loc.gov/item/2016803494/
     status: pd_other
     note: 2026-11-29 に取得。loc_1904_museum と同じ理由でパブリックドメイン。高い塀と非常階段、角の窓が見える（建物の向きは HABS の図で確かめる）
@@ -252,38 +253,38 @@ items:
     note: 2026-11-29 に取得。写真30枚の番号と説明
   - id: habs_sheet_site
     title: HABS 実測図 2枚目「配置図」（パレス・ロード、エヴァンズ・ウェイ、テトロウ通り、フェンウェイに囲まれた敷地）
-    file: habs/sheet02.tif
-    url: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00002a.tif
+    file: habs/sheet02.png
+    tif: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00002a.tif
     status: pd_federal
     note: 2026-11-29 に取得（14,416×9,600、白黒2値）。隣の集合住宅の名前が図にあるので、切り出すなら美術館と道の名前の範囲まで
   - id: habs_sheet_floor1
     title: HABS 実測図 3枚目「1階と地下の平面図」（中庭、青の間、黄の間、スペインの回廊など）
-    file: habs/sheet03.tif
-    url: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00003a.tif
+    file: habs/sheet03.png
+    tif: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00003a.tif
     status: pd_federal
     note: 2026-11-29 に取得。青の間（マネ「トルトーニにて」が掛かっていた部屋。美術館の説明で確かめる）の位置。地下の平面図もある（警備員が連れて行かれた地下。部屋の名前は2008年のもの）
   - id: habs_sheet_floor2
     title: HABS 実測図 4枚目「2階と3階の平面図」（2階にオランダの間・短い画廊・タペストリーの間・ラファエロの間）
-    file: habs/sheet04.tif
-    url: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00004a.tif
+    file: habs/sheet04.png
+    tif: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00004a.tif
     status: pd_federal
     note: 2026-11-29 に取得。オランダの間と短い画廊が同じ階の端と端にあることが分かる
   - id: habs_sheet_elev_ns
     title: HABS 実測図 6枚目「北と南の立面図」
-    file: habs/sheet06.tif
-    url: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00006a.tif
+    file: habs/sheet06.png
+    tif: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00006a.tif
     status: pd_federal
     note: 2026-11-29 に取得。3D の館の形の参考
   - id: habs_sheet_elev_w
     title: HABS 実測図 8枚目「西の立面図」（パレス・ロード側）
-    file: habs/sheet08.tif
-    url: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00008a.tif
+    file: habs/sheet08.png
+    tif: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00008a.tif
     status: pd_federal
     note: "2026-11-29 に取得。解説では敷地の西がパレス・ロード。1990年の通用口がどの扉かは一次資料で確かめるまで図で指さない"
   - id: habs_sheet_section
     title: HABS 実測図 9枚目「断面図 A-A」（中庭を囲む4階建て、ガラスの屋根）
-    file: habs/sheet09.tif
-    url: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00009a.tif
+    file: habs/sheet09.png
+    tif: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00009a.tif
     status: pd_federal
     note: 2026-11-29 に取得。3D の中庭の参考にもなる
   - id: habs_photo_courtyard

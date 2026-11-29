@@ -1,0 +1,47 @@
+# 009 ガードナー美術館：画面に出す切り出し（pipeline/cut_materials.py が読む）
+#   name: remotion/public/009/<name>.jpg。台本の visual.src と同じ名前。同じ資料の別の所は <src>__<focus>
+#   file: episodes/009-gardner/build/materials/ の中のファイル（fetch_materials.py と prepare_materials.py が作る）
+#   crop: [左, 上, 右, 下]（ページに対する割合）
+# 2026-11-29（定期実行の fetch）に画像で読んで範囲を決めた。台本で使う所が決まったら足す・直す。
+# 黒塗りの要るもの（人の名前・住所・電話番号）は、いまの切り出しには入っていない（HABS の図の署名は図を描いた人の名前で、切り出しの外）。
+
+# ---------- 盗まれた作品（連邦検事局の画像。平面の作品だけ。青銅の器と鷲の飾りは check なので切り出さない） ----------
+- {name: art_vermeer_concert, file: usao/art/vermeer_theconcert.jpg}
+- {name: art_rembrandt_storm, file: usao/art/rembrandt_stormontheseaofgalilee.jpg}
+- {name: art_rembrandt_couple, file: usao/art/rembrandt_aladyandgentlemaninblack.jpg}
+- {name: art_rembrandt_etching, file: usao/art/rembrandt_selfportrait_etch.jpg}
+- {name: art_flinck, file: usao/art/flinck_landscapeobelisk.jpg}
+- {name: art_manet, file: usao/art/manet_cheztortoni.jpg}
+- {name: art_degas_paddock, file: usao/art/degas_lasortiedepesage.jpg}
+- {name: art_degas_cortege, file: usao/art/degas_cortegeauxenvironsdeflorence.jpg}
+- {name: art_degas_jockeys, file: usao/art/degas_threemountedjockeys.jpg}
+- {name: art_degas_program1, file: usao/art/degas_programforanartistic_1.jpg}
+- {name: art_degas_program2, file: usao/art/degas_programforanartistic.jpg}
+
+# ---------- 連邦検事局のまとめの PDF（盗まれた13点の一覧。資料の画面として。立体の写真のある所は入れない） ----------
+- {name: usao_summary_p1, file: usao/stolen_artwork_summary.pdf, page: 1}   # 1) フェルメール「合奏」 2) レンブラント「黒い服の婦人と紳士」
+- {name: usao_summary_p2, file: usao/stolen_artwork_summary.pdf, page: 2}   # 3) 「ガリラヤの海の嵐」 4) 自画像（エッチング）
+- {name: usao_summary_p3, file: usao/stolen_artwork_summary.pdf, page: 3, crop: [0.0, 0.0, 1.0, 0.43]}   # 5) フリンクだけ（下の 6) 青銅の器は見出しも写真も入れない。立体の写真なので）
+- {name: usao_summary_p4, file: usao/stolen_artwork_summary.pdf, page: 4}   # 7)・8) ドガ
+- {name: usao_summary_p5, file: usao/stolen_artwork_summary.pdf, page: 5}   # 9)・10) ドガ
+- {name: usao_summary_p6, file: usao/stolen_artwork_summary.pdf, page: 6}   # 11) ドガ 12) マネ「トルトーニにて」
+
+# ---------- 議会図書館 HABS の実測図（2008年。prepare_materials.py が 1/3 に縮めた PNG から） ----------
+- {name: habs_floor1, file: habs/sheet03.png, crop: [0.07, 0.05, 0.47, 0.95]}   # 1階の平面図（左の図）と題
+- {name: habs_floor1__front, file: habs/sheet03.png, crop: [0.075, 0.68, 0.465, 0.90]}   # 1階の正面側：黄の間・青の間・入口・マックナイトの間
+- {name: habs_floor2, file: habs/sheet04.png, crop: [0.51, 0.05, 0.915, 0.95]}   # 2階の平面図（右の図）と題・北の矢印
+- {name: habs_floor2__dutch, file: habs/sheet04.png, crop: [0.715, 0.08, 0.905, 0.30]}   # 2階：オランダの間
+- {name: habs_floor2__front, file: habs/sheet04.png, crop: [0.545, 0.65, 0.905, 0.87]}   # 2階の正面側：小さな客間・短い画廊・ラファエロの間・初期イタリアの間
+
+# ---------- 議会図書館 HABS の写真（2008年。フィルムの黒い縁と上の番号は落とす） ----------
+- {name: habs_courtyard, file: habs/photo04.jpg, crop: [0.035, 0.06, 0.965, 0.955]}
+- {name: habs_courtyard_s, file: habs/photo06.jpg, crop: [0.035, 0.06, 0.965, 0.955]}
+- {name: habs_cloister, file: habs/photo09.jpg, crop: [0.035, 0.06, 0.965, 0.955]}
+- {name: habs_dutch_fireplace, file: habs/photo12.jpg, crop: [0.035, 0.06, 0.965, 0.955]}
+- {name: habs_north, file: habs/photo15.jpg, crop: [0.035, 0.06, 0.965, 0.955]}
+- {name: habs_west, file: habs/photo25.jpg, crop: [0.15, 0.06, 0.965, 0.955]}   # 左の配送トラック（会社の文字）は入れない。右の車のナンバーは読めない大きさ
+- {name: habs_nw, file: habs/photo26.jpg, crop: [0.035, 0.06, 0.965, 0.955]}
+
+# ---------- 議会図書館の1904年の写真（Detroit Publishing。下の題と著作権表示の帯、黒い縁は落とす） ----------
+- {name: loc_1904_fens, file: loc/det_4a11389.jpg, crop: [0.015, 0.015, 0.985, 0.87]}
+- {name: loc_1904_street, file: loc/det_4a11390.jpg, crop: [0.015, 0.015, 0.985, 0.87]}
