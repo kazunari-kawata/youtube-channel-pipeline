@@ -107,7 +107,7 @@ items:
     title: 当時のビルの外観の写真（Flickr の DRust など）
     file: ""
     status: check
-    note: "MEL の写真説明で存在を確認。ライセンスが CC なら cc_by。なければ使わず、3D で作る。2026-11-29：Commons の検索で候補が見つかった（ライセンスは未確認。Commons が混んでいて読めなかった）：「SCampusGateway.JPG」「CampusGateway.JPG」、DPLA（米デジタル公共図書館）経由の「South Campus on North High Street and 11th Avenue」「South Campus at North High Street」「North High Street looking North」「North High Street looking West」。年とライセンスを確かめ、使えるものは別の項目にする"
+    note: "MEL の写真説明で存在を確認。ライセンスが CC なら cc_by。なければ使わず、3D で作る。2026-11-29：Commons の検索で候補が見つかった（ライセンスは未確認。Commons が混んでいて読めなかった）：「SCampusGateway.JPG」「CampusGateway.JPG」、DPLA（米デジタル公共図書館）経由の「South Campus on North High Street and 11th Avenue」「South Campus at North High Street」「North High Street looking North」「North High Street looking West」。年とライセンスを確かめ、使えるものは別の項目にする。2026-11-29 の script でも Commons の API は 429（visuals で再度確かめる）"
   # ---------- 自作 ----------
   - id: own_3d_building
     title: 自作の模式図（3D）：ビルの1階の入口とエスカレーター、2階のロビー、店の入口、店の外の階段とエレベーター、1階の業務用の出口と工事現場、カメラの位置と向き
