@@ -21,9 +21,13 @@ stages:
     note: 素材台帳（47項目：使用可18・要確認7・参照14・使用不可6）、時系列、episode.yaml（BGM は002の2曲で仮、person_photos は usms_photos_2021＝要確認）を作った。HABS の番号は OH-2128（1965〜66年の外観・吹き抜け8枚と、のちの調査の窓口の広間）。1〜8・91 と報道の原文は build/materials/ に置いた。fetch
       へ：残りの HABS（14-15・81・86）・DOCUMERICA 550122・NAIP を取る、DOCUMERICA のクリーブランドとボストンを選ぶ、HABS 14-102〜115 を確かめる。連邦保安官局の発表と写真は manual_usms 待ち（取れるまで timeline は◎引用）。A&E 2026 に、作家に届いた匿名のメールが手がかりという新しい話（plan.md）
   fetch:
-    status: doing
+    status: done
     run: 20261129T2236Z
     started: '2026-11-29T22:37:00Z'
+    finished: '2026-11-29T23:05:37Z'
+    note: 素材を build/materials/ に取り、cuts.yaml で18枚を切り出した（HABS：1965〜66年の外観3・屋上の看板の寄り・吹き抜け、のちの入口・窓口の広間2・金庫の扉2（14-112・113、fetch で見つけた）／DOCUMERICA 1973年：ターミナル・タワー、スペリオル通り、ユークリッド通り、夜明け、ホプキンス空港へ降りる旅客機、ボストン2枚（国立公文書館の原本の
+      TIFF。Commons は 429）／NAIP 2025年）。build_assets.py 012-conrad で作り直せる。連邦保安官局の発表文と写真は manual_usms 待ちで、背骨は ◎引用 のまま（plan.md に「要確認」の節を作った）。plan へ：使用可の素材で章立てを組む。F-022 は届くまで本人の写真がない（届かないまま台本に進むなら F-069 の例外かを
+      ask）。21万5000ドルの今の価値を消費者物価指数で計算。金庫の写真は「この建物の金庫（のちの記録写真）」とだけ言う
   plan:
     status: todo
   script:
