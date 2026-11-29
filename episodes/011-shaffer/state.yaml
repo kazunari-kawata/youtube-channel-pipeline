@@ -15,9 +15,13 @@ stages:
     finished: '2026-11-28T00:00:00Z'
     note: 台帳と時系列の初回（2026-11-28、人の会話）。原本はまだ保存していない。WebFetch が通らず、検索の抜粋で書いた所は note に書いてある
   fetch:
-    status: doing
+    status: done
     run: 20261129T0837Z
     started: '2026-11-29T08:37:29Z'
+    finished: '2026-11-29T08:57:08Z'
+    note: 州司法長官のページ・発表文と BCI の公報（2021、check）、報道の原文6本（NBC 2006 など、reference）、NAIP 2011・2023、Commons の2015年の写真（cc_by）を取得し、cuts.yaml で4枚切り出した。時系列は州の原文で◎（午前2時ごろ・2021年の推定画像）、カメラと建物の配置は NBC 2006 の原文（店の外に映らない階段とエレベーター、1階から工事現場へ抜ける業務用の出口）。FBI
+      の警報（manual_fbi）と Columbus Monthly 2009（manual_cm2009）は手作業待ち。台本への申し送り：使用可の資料が少ないので、名前が出る所（F-039）は FBI の警報が届くまで仮。Commons の検索で見つけた別の写真（SCampusGateway.JPG、CampusGateway.JPG、DPLA の High Street の写真）は 429
+      でライセンスを読めなかった：script か visuals で確かめる。母の死は「数週間前」、体重は言わない（timeline.md の食い違い）
   plan:
     status: done
     finished: '2026-11-28T00:00:00Z'
