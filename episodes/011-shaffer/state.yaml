@@ -42,7 +42,9 @@ stages:
     note: 会話（2026-11-29）。地図2枚（make_maps_011.py、米国勢調査局の境界）、場面10・59角度（Scenes011a.tsx：模式図・エスカレーター・ロビー・店・工事中の区画、Scenes011b.tsx：通り・昼の町・携帯電話・空港・事務所。registry 登録済み）、本人の人物（People011.tsx。2案、返事待ち：figure_shaffer）、ep011-shaffer.tsx
       と index.ts（tsc 通過）、assets_011.py。build_assets.py 011-shaffer が通り、香盤表の注意0件。79カットの真ん中の静止画をすべて見て直した。残り：FBI の警報とページ（manual_fbi。いまは素材待ちの画面）。checks への申し送り：新しい角度のチラつき検査（会話で危ない19角度から始めた）、暗さは静止画で上位10%の明るさ18以上
   checks:
-    status: todo
+    status: doing
+    run: conv-20261129T1132Z
+    started: '2026-11-29T12:18:44Z'
   review:
     status: todo
 gates:

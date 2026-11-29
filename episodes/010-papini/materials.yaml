@@ -24,7 +24,7 @@
 
 case: United States v. Sherri Papini, 2:22-cr-0070 WBS（カリフォルニア州東部地区連邦地裁。2022年3月3日逮捕、4月18日有罪の答弁、9月19日判決）
 series: bodycam
-checked_on: 2026-11-28
+checked_on: 2026-11-29
 
 items:
   # ---------- 連邦の文書（連邦検事局・FBI・連邦地裁。著作権なし） ----------
@@ -33,37 +33,37 @@ items:
     file: usao/affidavit_2022-03.pdf
     url: https://www.justice.gov/usao-edca/press-release/file/1479901/dl
     status: pd_federal
-    note: "FBI サクラメント支局レディング駐在の特別捜査官が書いたもの。検索結果の抜粋で確認した中身：本人は2人のヒスパニック系の女性に連れ去られたと話し、FBI の似顔絵の担当者に2人の特徴を伝え、FBI の捜査官に道具についての文章を送った。元交際相手とは遅くとも2015年12月には連絡を取り合い、プリペイドの携帯電話で話していた。この回の事実の一次資料。画面に出すページは、元交際相手の名前・住所・電話番号を黒塗り（cuts.yaml の redact）"
+    note: "FBI サクラメント支局レディング駐在の特別捜査官が書いたもの。検索結果の抜粋で確認した中身：本人は2人のヒスパニック系の女性に連れ去られたと話し、FBI の似顔絵の担当者に2人の特徴を伝え、FBI の捜査官に道具についての文章を送った。元交際相手とは遅くとも2015年12月には連絡を取り合い、プリペイドの携帯電話で話していた。この回の事実の一次資料。画面に出すページは、元交際相手の名前・住所・電話番号を黒塗り（cuts.yaml の redact） 2026-11-29 取得・原文で確認（55ページ。1ページ目は刑事告訴の書式、2022年3月2日署名・3月3日提出）：p3 の要約（作り話、元交際相手の家にいた、服の DNA が一致、2015年12月から連絡）。DNA は遺伝子の系図調べではなく、州の DNA データベース（CODIS）の家族照合：2019年9月26日に保安官事務所が依頼、2020年3月19日に州の司法省が親族の候補を出す、6月9日に FBI が元交際相手の家の外のごみ箱から飲み物の瓶を回収、7月10日に一致（p7、p31）。2020年8月13日は FBI の捜査官と保安官事務所の刑事が聴取、夫が同席、録画と書き起こしがある（p43）。レンタカー2台（2016年10月31日〜11月4日、11月23日〜25日、約927マイル）。11月24日、止まったトラックの運転手が911に通報し、ハイウェイパトロール（CHP）の警官がウッドランドのそば（ヨロ郡）の州間高速5号線で見つけた。行方不明の場所から約146マイル南（p6）。p6〜7 はけが・体の検査・下着の DNA の記述なので切り出さない。元交際相手・親族・友人は文書の中でも名前が伏せてある（Ex-Boyfriend、Person 2・3、Cousin）"
   - id: usao_information
     title: "起訴状（Information、2:22-cr-0070 WBS、2022年4月12日。郵便詐欺34件と虚偽の供述1件）"
     file: usao/information_2022-04-12.pdf
     url: https://www.justice.gov/usao-edca/press-release/file/1493816/dl
     status: pd_federal
-    note: "検索結果の抜粋で確認：本人は約22日間、自分の段取りで、自分の意思で、元交際相手とコスタメサに住んでいた。元交際相手がレンタカーで迎えに来て、レディングの辺りから南のコスタメサまで乗って行った。勤め先の電話と、のちにプリペイドの携帯電話で連絡を取り、自分の携帯電話を持っていたのに使わなかった。元交際相手は文書の中で「Ex-Boyfriend」と書かれている"
+    note: "検索結果の抜粋で確認：本人は約22日間、自分の段取りで、自分の意思で、元交際相手とコスタメサに住んでいた。元交際相手がレンタカーで迎えに来て、レディングの辺りから南のコスタメサまで乗って行った。勤め先の電話と、のちにプリペイドの携帯電話で連絡を取り、自分の携帯電話を持っていたのに使わなかった。元交際相手は文書の中で「Ex-Boyfriend」と書かれている 2026-11-29 取得・原文で確認（11ページ）：35件目の虚偽の供述は、2020年8月13日の FBI 特別捜査官との聴取（2人の女性の話をし、元交際相手の関与を否定）。郵便詐欺の仕組みは2015年12月から2021年3月まで、補償の委員会（CalVCB）から3万ドル超（救急車、セラピスト、家のブラインド）。プリペイドの携帯電話は2015年12月（元交際相手の名義）と2016年3月（元交際相手の住所）。2016年10月31日に友人がレンタカーを借り、11月1日ごろ元交際相手がレディングへ。11月2日午前10時57分にプリペイドの携帯電話でメッセージ、正午ごろランニングの服装で家を出た。本人の家の近くの通りの名が出る段落（p4）は切り出さない"
   - id: usao_plea
     title: 答弁の合意書（Plea Agreement、2:22-cr-0070 WBS、2022年4月）
     file: usao/plea_agreement_2022-04.pdf
     url: https://www.justice.gov/usao-edca/press-release/file/1493821/dl
     status: pd_federal
-    note: 本人が認めた事実の一覧（factual basis）があるはず。返す金の内訳（FBI に 2,558.35ドル など）。原文で確かめる
+    note: 本人が認めた事実の一覧（factual basis）があるはず。返す金の内訳（FBI に 2,558.35ドル など）。原文で確かめる 2026-11-29 取得・原文で確認（14ページ、2022年4月12日提出）：Exhibit A（認めた事実、p13〜14）。返す金は少なくとも CalVCB 30,694.15ドル・社会保障局 127,567.60ドル（MVRA）と、保安官事務所 148,866.23ドル・FBI 2,558.35ドル（合計 309,686.33ドル。判決の発表の 309,902ドルとは少し違う）。p14 の本人の署名の行は切り出さない
   - id: usao_pr_arrest
     title: "連邦検事局の発表（2022年3月）「Shasta County Woman Arrested for Lying to Federal Agents Regarding Kidnapping and Defrauding the Victim Compensation Board」"
     file: ""
     original: https://www.justice.gov/usao-edca/pr/shasta-county-woman-arrested-lying-federal-agents-regarding-kidnapping-and-defrauding
     status: pd_federal
-    note: 連邦検事・FBI サクラメント支局・シャスタ郡保安官の連名。捜査は FBI と保安官事務所、州司法省の鑑識と捜査局の協力
+    note: 連邦検事・FBI サクラメント支局・シャスタ郡保安官の連名。捜査は FBI と保安官事務所、州司法省の鑑識と捜査局の協力 2026-11-29：クラウドからはボットよけの確認ページ（約2.5KB）しか返らず読めない。手作業（manual_pr）
   - id: usao_pr_plea
     title: "連邦検事局の発表（2022年4月）「Redding Woman Agrees to Plead Guilty to Lying to Federal Agents Regarding Kidnapping and…」"
     file: ""
     original: https://www.justice.gov/usao-edca/pr/redding-woman-agrees-plead-guilty-lying-federal-agents-regarding-kidnapping-and
     status: pd_federal
-    note: 3月3日に刑事告訴が出され、同じ日に逮捕
+    note: 3月3日に刑事告訴が出され、同じ日に逮捕 2026-11-29：クラウドからはボットよけの確認ページ（約2.5KB）しか返らず読めない。手作業（manual_pr）
   - id: usao_pr_sentence
     title: "連邦検事局の発表（2022年9月19日）「Sherri Papini Sentenced to 18 Months in Prison for Lying to Federal Agents About Being Kidnapped and Defrauding the California Victim Compensation Board」"
     file: ""
     original: https://justice.gov/usao-edca/pr/sherri-papini-sentenced-18-months-prison-lying-federal-agents-about-being-kidnapped-and
     status: pd_federal
-    note: "懲役18か月と、そのあと36か月の監督つきの釈放。返す金は 309,902ドル（州の犯罪被害者補償の委員会、社会保障局、シャスタ郡保安官事務所、FBI の損失）。4月12日に35件で起訴、4月18日に2件で有罪の答弁。2016年11月2日に行方不明と届けられた"
+    note: "懲役18か月と、そのあと36か月の監督つきの釈放。返す金は 309,902ドル（州の犯罪被害者補償の委員会、社会保障局、シャスタ郡保安官事務所、FBI の損失）。4月12日に35件で起訴、4月18日に2件で有罪の答弁。2016年11月2日に行方不明と届けられた 2026-11-29：クラウドからはボットよけの確認ページ（約2.5KB）しか返らず読めない。手作業（manual_pr）"
   - id: court_gov_sentencing_memo
     title: 検察の量刑についての書面（2022年9月、懲役8か月を求めた）
     file: ""
@@ -73,12 +73,12 @@ items:
     title: 判決書（Judgment in a Criminal Case、2022年9月）
     file: ""
     status: check
-    note: 入手先を探す（RECAP）。画面に出すなら刑の行だけ
+    note: 入手先を探す（RECAP）。画面に出すなら刑の行だけ 2026-11-29：CourtListener の RECAP の写しを検索で探したが見つからなかった（www.courtlistener.com はクラウドから 403）。刑の行は判決の発表（manual_pr）で足りる
   - id: fbi_sketches_2017
     title: "FBI の似顔絵2枚と呼びかけ（2017年10月25日公開、情報に最大1万ドル）"
     file: ""
     status: check
-    note: "報道では FBI の似顔絵の担当者が描いた（NBC、CBS）。FBI の作なら pd_federal。fbi.gov の公開先を探して保存する。実在しない人の顔なので、出すのは1回、短く、実在しないと同じ区間で言う。2人の人相の説明（年齢・背丈・髪）は読み上げない（作り話の中身を広めない）"
+    note: "報道では FBI の似顔絵の担当者が描いた（NBC、CBS）。FBI の作なら pd_federal。fbi.gov の公開先を探して保存する。実在しない人の顔なので、出すのは1回、短く、実在しないと同じ区間で言う。2人の人相の説明（年齢・背丈・髪）は読み上げない（作り話の中身を広めない） 2026-11-29：宣誓供述書では、2017年6月22日に本人が FBI の似顔絵の担当者と会った（23段。公開日は fbi.gov の原文で。manual_fbi）。fbi.gov はクラウドから届かない"
   - id: fbi_911_call
     title: 夫の 911 の通報の録音（2016年11月2日。2017年10月に公開）
     file: ""

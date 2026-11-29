@@ -1,0 +1,23 @@
+# 010 偽装誘拐：画面に出す切り出し（pipeline/cut_materials.py が読む）
+#   name: remotion/public/010/<name>.jpg。台本の visual.src と同じ名前
+#   file: episodes/010-papini/build/materials/ の中のファイル（fetch_materials.py が作る）
+#   page: PDF のページ（1から）、crop: [左, 上, 右, 下]（ページに対する割合）、redact: 黒塗り（ページに対する割合）
+# 2026-11-29（会話の fetch）に画像で見て範囲を決めた。台本で使う所が決まったら足す・直す。
+# 決まり：元交際相手は文書の中でも名前が伏せてある（「Ex-Boyfriend」）。本人の家の近くの通りの名（Sunrise Drive）が出る段落、
+# けが・体の検査・下着の DNA の段落（宣誓供述書 p6〜7）、署名の行は切り出さない
+
+# ---------- 刑事告訴（2022年3月2日、宣誓供述書の1ページ目の書式） ----------
+- {name: usao_complaint_p1, file: usao/affidavit_2022-03.pdf, page: 1, dpi: 200, crop: [0.03, 0.06, 0.97, 0.47]}   # 「CRIMINAL COMPLAINT」と罪名（虚偽の供述・郵便詐欺）、2017年8月7日と2020年8月13日。署名の欄は入れない
+
+# ---------- FBI 特別捜査官の宣誓供述書（2022年3月） ----------
+- {name: usao_affidavit_summary, file: usao/affidavit_2022-03.pdf, page: 3, dpi: 200, crop: [0.06, 0.26, 0.97, 0.627]}   # 4〜5段：2人のヒスパニック系の女性の話は作り話、元交際相手の家にいた、服の DNA が元交際相手と一致、プリペイドの携帯電話
+- {name: usao_affidavit_interview, file: usao/affidavit_2022-03.pdf, page: 43, dpi: 200, crop: [0.06, 0.352, 0.97, 0.66]}   # 49段：2020年8月13日、FBI の捜査官と保安官事務所の刑事が事情聴取、夫が同席、録画と書き起こし、「うそは罪になる」
+- {name: usao_affidavit_dna, file: usao/affidavit_2022-03.pdf, page: 45, dpi: 200, crop: [0.06, 0.065, 0.97, 0.215]}   # 事情聴取で、服の DNA が元交際相手のものだったと告げる
+
+# ---------- 起訴状（Information、2022年4月12日） ----------
+- {name: usao_information_p1, file: usao/information_2022-04-12.pdf, page: 1, dpi: 200, crop: [0.03, 0.37, 0.97, 0.905]}   # 罪名（郵便詐欺34件、虚偽の供述）と1段：約22日間、自分の段取りと意思で元交際相手とコスタメサにいた
+
+# ---------- 答弁の合意書の「認めた事実」（Exhibit A、2022年4月12日に提出） ----------
+- {name: usao_plea_factual, file: usao/plea_agreement_2022-04.pdf, page: 13, dpi: 200, crop: [0.05, 0.08, 0.97, 0.298]}   # 見出しと1段：自分の偽の誘拐を計画した、2015年12月から元交際相手と連絡、プリペイドの携帯電話
+- {name: usao_plea_factual__return, file: usao/plea_agreement_2022-04.pdf, page: 13, dpi: 200, crop: [0.05, 0.562, 0.97, 0.632]}   # 3週間あまり元交際相手の家にいた、11月23〜24日に車で北へ、ウッドランドのそばの州間高速5号線の近くで降ろされた
+- {name: usao_plea_factual__interview, file: usao/plea_agreement_2022-04.pdf, page: 13, dpi: 200, crop: [0.05, 0.822, 0.97, 0.925]}   # 2020年8月13日の事情聴取での虚偽の供述（元交際相手の関与を否定）

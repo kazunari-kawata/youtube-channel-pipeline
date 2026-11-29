@@ -15,7 +15,13 @@ stages:
     finished: '2026-11-28T00:00:00Z'
     note: 台帳と時系列の初回（2026-11-28、人の会話）。原本はまだ保存していない。WebFetch が通らず、検索の抜粋で書いた所は note に書いてある
   fetch:
-    status: todo
+    status: done
+    run: conv-20261129T1132Z
+    started: '2026-11-29T12:25:38Z'
+    finished: '2026-11-29T12:25:38Z'
+    note: 会話（2026-11-29）。連邦の文書3本（宣誓供述書55ページ・起訴状11ページ・答弁の合意書14ページ。Exhibit A が認めた事実）を justice.gov から取り、時系列の背骨を原文で ◎ にした。2015年12月からの連絡、プリペイドの携帯2台、レンタカー、11月2日10時57分のメッセージと正午の外出、約22日間コスタメサ、11月23〜24日の帰りとウッドランドのそばの5号線、作り話の15の日付、州の被害者補償
+      3万ドル超、DNA（州の DNA データベースの家族照合 2019-09-26 依頼 → 2020-03-19 親族 → 6/9 瓶 → 7/10 一致）、2020-08-13 の聴取（FBI と刑事、夫同席、録画）が虚偽の供述の罪。直したこと：DNA は「遺伝子の系図調べ」ではない（plan.md も直した）、携帯は2台。cuts.yaml で8枚（告訴の書式、供述書の要約・聴取・DNA、起訴状1ページ目、認めた事実3か所。家の近くの通りの名・けがの段落・署名は外した）。残り：発表3本（manual_pr）、FBI
+      の似顔絵（manual_fbi）、映像の権利（rights_sso_interview）、答弁の日・判決・発見の時刻は報道だけ
   plan:
     status: done
     finished: '2026-11-28T00:00:00Z'
@@ -59,3 +65,15 @@ gates:
   q: 題を決めてほしい（いまは plan.md の第1案「「DNAはうそをつかない」22日間"誘拐"されていた妻」で仮）
   status: open
   asked: '2026-11-28T00:00:00Z'
+- id: manual_pr
+  q: 連邦検事局（カリフォルニア州東部地区）の発表3本を Windows の Chrome で保存してほしい（クラウドからはボットよけの確認ページしか返らない）：逮捕 https://www.justice.gov/usao-edca/pr/shasta-county-woman-arrested-lying-federal-agents-regarding-kidnapping-and-defrauding
+    、答弁 https://www.justice.gov/usao-edca/pr/redding-woman-agrees-plead-guilty-lying-federal-agents-regarding-kidnapping-and 、判決 https://www.justice.gov/usao-edca/pr/sherri-papini-sentenced-18-months-prison-lying-federal-agents-about-being-kidnapped-and
+    。「PDF で保存」して episodes/010-papini/build/materials/usao/ に置く。答弁の日・刑・返す金（309,902ドル）がいまは検索の抜粋だけ。第5章の資料の画面にも使う
+  blocks: null
+  status: open
+  asked: '2026-11-29T12:25:05Z'
+- id: manual_fbi
+  q: FBI が2017年に公開した2人の女性の似顔絵と呼びかけ（情報に最大1万ドル）の fbi.gov の公開先を、Windows の Chrome で探して保存してほしい（fbi.gov はクラウドから届かない）。公開日（2017年10月25日か9月か）を確かめるのと、第2章で「実在しない人の顔」として短く1回出すため。保存先は episodes/010-papini/build/materials/fbi/
+  blocks: null
+  status: open
+  asked: '2026-11-29T12:25:05Z'
