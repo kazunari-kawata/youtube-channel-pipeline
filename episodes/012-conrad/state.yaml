@@ -21,7 +21,9 @@ stages:
     note: 素材台帳（47項目：使用可18・要確認7・参照14・使用不可6）、時系列、episode.yaml（BGM は002の2曲で仮、person_photos は usms_photos_2021＝要確認）を作った。HABS の番号は OH-2128（1965〜66年の外観・吹き抜け8枚と、のちの調査の窓口の広間）。1〜8・91 と報道の原文は build/materials/ に置いた。fetch
       へ：残りの HABS（14-15・81・86）・DOCUMERICA 550122・NAIP を取る、DOCUMERICA のクリーブランドとボストンを選ぶ、HABS 14-102〜115 を確かめる。連邦保安官局の発表と写真は manual_usms 待ち（取れるまで timeline は◎引用）。A&E 2026 に、作家に届いた匿名のメールが手がかりという新しい話（plan.md）
   fetch:
-    status: todo
+    status: doing
+    run: 20261129T2236Z
+    started: '2026-11-29T22:37:00Z'
   plan:
     status: todo
   script:

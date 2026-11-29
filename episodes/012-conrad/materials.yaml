@@ -143,6 +143,31 @@ items:
     original: https://commons.wikimedia.org/wiki/File:Society_National_Bank_Building,_127-145_Public_Square,_Cleveland,_Cuyahoga_County,_OH_HABS_OHIO,18-CLEV,14-91.tif
     status: pd_federal
     note: "2026-11-29 幅1280で確認（1280×1575）：上に「HABS No. OH-2128-91」の書き込み、ステンドグラスの天井、柱、ガラス越しの事務所、「NEW ACCOUNTS」の文字。縦長"
+  # 2026-11-29（fetch）：14-100〜115 を縮小版（幅330）で見た。101〜102 は窓口の広間の壁画、104 はステンドグラス、105・109・110 は地下の機械室と基礎、
+  #   111〜115 が金庫（鉄格子の扉、開いた金庫の扉、閉じた金庫の扉、扉の錠の輪、金庫の前の廊下）。103・106・108 は縮小版が 429 で見ていない
+  # 金庫の写真は「この建物の金庫（のちの記録写真）」とだけ言う。本人が働いた金庫がどれかは分かっていない（報道は「現金の金庫」とだけ書く）。
+  #   金庫を開ける・破る話には使わない（本人は中で働く行員で、金庫を破ったのではない。起訴の罪名は横領）
+  - id: habs_later_vault_door
+    title: HABS（のちの調査）閉じた金庫の扉（14-113。撮影年は未確認）
+    file: habs/habs_113_vault_door.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-113.tif/lossy-page1-1280px-Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-113.tif.jpg
+    original: https://commons.wikimedia.org/wiki/File:Society_National_Bank_Building,_127-145_Public_Square,_Cleveland,_Cuyahoga_County,_OH_HABS_OHIO,18-CLEV,14-113.tif
+    status: pd_federal
+    note: "2026-11-29 縮小版で確認：丸いハンドルと閂の並ぶ大きな金庫の扉（扉の銘板は金庫の製造会社）。「金庫で現金を包み、窓口と支店へ届ける仕事」の区間の第1候補。画面には「この建物の金庫（のちの記録写真）」"
+  - id: habs_later_vault_open
+    title: HABS（のちの調査）開いた金庫の扉と中の格子の扉（14-112。撮影年は未確認）
+    file: habs/habs_112_vault_open.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-112.tif/lossy-page1-1280px-Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-112.tif.jpg
+    original: https://commons.wikimedia.org/wiki/File:Society_National_Bank_Building,_127-145_Public_Square,_Cleveland,_Cuyahoga_County,_OH_HABS_OHIO,18-CLEV,14-112.tif
+    status: pd_federal
+    note: "2026-11-29 縮小版で確認：厚い扉が開き、奥に格子の扉。行員が毎日出入りした金庫の様子（どの金庫かは分からない）。habs_later_vault_door と続けて出さない（似た見た目。F-029）"
+  - id: habs_later_vault_gate
+    title: HABS（のちの調査）金庫の前の鉄格子の扉（14-111。撮影年は未確認）
+    file: habs/habs_111_vault_gate.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-111.tif/lossy-page1-1280px-Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-111.tif.jpg
+    original: https://commons.wikimedia.org/wiki/File:Society_National_Bank_Building,_127-145_Public_Square,_Cleveland,_Cuyahoga_County,_OH_HABS_OHIO,18-CLEV,14-111.tif
+    status: pd_federal
+    note: 2026-11-29 縮小版で確認：白い壁の部屋の奥に、開いた鉄格子の扉。予備
   - id: habs_drawing_plan
     title: HABS「PHOTOCOPY OF ARCHITECTS' DRAWING OF THE NINTH FLOOR PLAN」（設計図の写し。14-10）
     file: ""
@@ -151,25 +176,70 @@ items:
     note: "1889年ごろの設計図の写し（年が古くパブリックドメイン）。9階の平面図で、金庫や窓口の階ではないので使う予定はない。1階の平面図は HABS の中に見つからなかった（14-9 は北側の立面図）。3Dで銀行の中を作るときの参考に"
   # ---------- 当時の街（EPA の DOCUMERICA、1972〜77年。連邦政府の写真） ----------
   # 事件と無関係な写真は「1973年のクリーブランド」のように年と場所が分かる表示をつける（CLAUDE.md）
+  # 2026-11-29（fetch）：Commons は API も縮小版も 429 が続いたので、国立公文書館の原本（catalog.archives.gov/medialz の TIFF、1枚12〜18MB）から取る。
+  #   撮影年月・撮影者・番号は国立公文書館の目録（catalog.archives.gov/proxy/records/search?naId=<番号> がクラウドから読める）で確かめた。
+  #   クリーブランドの並び（550095〜550239）はすべて Frank J. Aleksandrowicz の1973年4〜7月の写真。事件の4年後で、「1973年のクリーブランド」と出す
   - id: doc_cleveland_superior
-    title: DOCUMERICA「DOWNTOWN BUILDINGS ON SUPERIOR AVENUE」（クリーブランドの中心街、NARA 550122）
-    file: documerica/cleveland_superior_550122.jpg
-    url: https://commons.wikimedia.org/wiki/Special:FilePath/DOWNTOWN_BUILDINGS_ON_SUPERIOR_AVENUE_-_NARA_-_550122.jpg
+    title: DOCUMERICA「DOWNTOWN BUILDINGS ON SUPERIOR AVENUE」（クリーブランドの中心街、1973年7月、Frank J. Aleksandrowicz。NARA 550122、412-DA-7637）
+    file: documerica/cleveland_superior_550122.tif
+    url: https://catalog.archives.gov/medialz/stillpix/412-da/412-DA-07637_10-1016M.TIF
     original: https://catalog.archives.gov/id/550122
     status: pd_federal
-    note: "EPA の DOCUMERICA（NARA 412-DA）。NARA 5501xx の番号はクリーブランドの写真の並び（同じ並びに 550104 湖畔の浜、550133 36丁目とシーダー通り、550141「HOW GOOD IT IS」の標語）。撮影年月・撮影者は fetch で目録か Commons のページで確かめる（1973年の見込み）。スペリオル通りはパブリック・スクエアから北東へ延びる通り。画像は未確認（Commons が混んでいた）"
+    note: "EPA の DOCUMERICA（NARA 412-DA）。目録の利用制限は Unrestricted。2026-11-29 に目録で撮影年月（1973年7月）と撮影者を確かめた。スペリオル通りはパブリック・スクエアから北東へ延びる通り"
+  - id: doc_cleveland_terminal_tower
+    title: DOCUMERICA「TERMINAL TOWER, OVERLOOKING THE PUBLIC SQUARE, DOMINATES THE CLEVELAND SKYLINE」（1973年6月、Aleksandrowicz。NARA 550198、412-DA-7713）
+    file: documerica/cleveland_terminal_tower_550198.tif
+    url: https://catalog.archives.gov/medialz/stillpix/412-da/412-DA-07713_10-1092M.TIF
+    original: https://catalog.archives.gov/id/550198
+    status: pd_federal
+    note: "パブリック・スクエアを見下ろすターミナル・タワー。銀行の本店はスクエアの北東の角（HABS の写真）。1973年のパブリック・スクエアのあたりを見せる第1候補。「1973年のクリーブランド」と出す"
+  - id: doc_cleveland_euclid
+    title: DOCUMERICA「EUCLID AVENUE, CLEVELAND'S MAIN SHIPPING STREET, A WELTER OF SHOPPERS AND SIGNS」（1973年6月、Aleksandrowicz。NARA 550142、412-DA-7657）
+    file: documerica/cleveland_euclid_550142.tif
+    url: https://catalog.archives.gov/medialz/stillpix/412-da/412-DA-07657_10-1036M.TIF
+    original: https://catalog.archives.gov/id/550142
+    status: pd_federal
+    note: "パブリック・スクエアから東へ延びる中心街の通り。人と看板。当時の街の空気（「1973年のクリーブランド」）。看板の店名が大きく写る所は切り出しで避ける"
+  - id: doc_brookpark_airport
+    title: DOCUMERICA「BROOK PARK HOMES ARE IN LANDING PATTERN OF HOPKINS AIRPORT JET PLANES」（1973年7月、Aleksandrowicz。NARA 550160、412-DA-7675）
+    file: documerica/brookpark_airport_550160.tif
+    url: https://catalog.archives.gov/medialz/stillpix/412-da/412-DA-07675_10-1054M.TIF
+    original: https://catalog.archives.gov/id/550160
+    status: pd_federal
+    note: "ホプキンス空港へ降りる旅客機と、その下の家並み（ブルックパーク）。報道（cleveland.com 2021 が引く連邦保安官局の要約）で、7月11日の夜にタクシーで空港へ向かったとされる区間の候補。「1973年、クリーブランドの空港の近く」と出し、事件の夜の写真ではないと分かるようにする。家の番地が読める所は切り出しで避ける（同じ並びの 550156 は Commons の名前が分からず取っていない）"
+  - id: doc_cleveland_daybreak
+    title: DOCUMERICA「CLEVELAND AT DAYBREAK」（1973年7月、Aleksandrowicz。NARA 550194、412-DA-7709）
+    file: documerica/cleveland_daybreak_550194.tif
+    url: https://catalog.archives.gov/medialz/stillpix/412-da/412-DA-07709_10-1088M.TIF
+    original: https://catalog.archives.gov/id/550194
+    status: pd_federal
+    note: 夜明けの中心街。週明けの月曜の朝（7月14日、発覚）の区間の候補。「1973年のクリーブランド」と出す
   - id: doc_cleveland_candidates
-    title: DOCUMERICA のクリーブランドのほかの写真（1973年ごろ。NARA 5501xx）
+    title: DOCUMERICA のクリーブランドのほかの写真（1973年4〜7月、Aleksandrowicz。NARA 550095〜550239）
     file: ""
     original: https://catalog.archives.gov/
     status: check
-    note: "連邦政府の写真で著作権なし。1枚ずつ場所と年月を見て選び、選んだものを pd_federal の項目に分ける。事件と結びつく場所（パブリック・スクエア、空港）があれば優先。Flickr から写した重複ファイルではなく、NARA 番号つきのファイルを使う"
+    note: "連邦政府の写真で著作権なし。2026-11-29 に目録の題で 550095〜550239 を見た（工場の煙・川の汚れ・ごみ収集が多い）。使えそうな残り：550100 中心街の駐車場、550134 湖とクリーブランド、550139 東9丁目の新しいビルと古い看板、550153 エリー湖を望む、550202 連邦ビルの屋上から西（ターミナル・タワー）、550107・550111 レイクウッド（本人が育った町）の商店の並び。使うときは pd_federal の項目に分ける"
+  - id: doc_boston_common
+    title: DOCUMERICA「THE COMMON AND ADJOINING PUBLIC GARDENS PROVIDE REST AND RECREATION IN THE CENTER OF METROPOLITAN BOSTON」（1973年4月、Ernst Halberstadt。NARA 550051、412-DA-7566）
+    file: documerica/boston_common_550051.tif
+    url: https://catalog.archives.gov/medialz/stillpix/412-da/412-DA-07566_10-0945M.TIF
+    original: https://catalog.archives.gov/id/550051
+    status: pd_federal
+    note: "ボストンの中心のボストン・コモン。「1970年、ボストンの郊外へ」の区間の候補。「1973年のボストン」と出す（リンフィールドではない）"
+  - id: doc_boston_copley
+    title: DOCUMERICA「LOOKING TOWARD COPLEY SQUARE FROM PIER 4, SOUTH BOSTON, IN THE EARLY MORNING」（1973年5月、Halberstadt。NARA 550065、412-DA-7580）
+    file: documerica/boston_copley_550065.tif
+    url: https://catalog.archives.gov/medialz/stillpix/412-da/412-DA-07580_10-0959M.TIF
+    original: https://catalog.archives.gov/id/550065
+    status: pd_federal
+    note: "朝のボストンの街並み（目録：窓を板でふさいだジョン・ハンコック・ビル）。ボストンの区間の2枚目の候補。「1973年のボストン」と出す"
   - id: doc_boston_candidates
-    title: DOCUMERICA のボストンとその周りの写真（1973年ごろ。ローガン空港の近くの浜など）
+    title: DOCUMERICA のボストンとその周りのほかの写真（1973年。ローガン空港の近くの家並みなど）
     file: ""
     original: https://catalog.archives.gov/
     status: check
-    note: "「1970年、ボストンの郊外へ」の区間の候補。1枚ずつ選んでから pd_federal の項目に分ける。リンフィールドの町そのものは写さない（家族がいまも住む町）。「1970年代のボストン」と表示する"
+    note: "「1970年、ボストンの郊外へ」の区間の候補。2026-11-29 に目録の検索（boston documerica、254件）で、ボストン・コモン（550048・550051）、ボストン港（550021・550039）、ローガン空港（548428・548434）を見た。ローガン空港の写真は、どうやってボストンへ来たかが分かっていないので使わない（飛行機で来たと見える）。リンフィールドの町そのものは写さない（家族がいまも住む町）。「1970年代のボストン」と表示する"
   # ---------- 航空写真・地図 ----------
   - id: naip_public_square
     title: 米農務省の航空写真（NAIP）。パブリック・スクエアと銀行の建物の一角（北緯41.50056度、西経81.69444度。Wikipedia の建物の記事の座標）
