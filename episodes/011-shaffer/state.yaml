@@ -32,7 +32,8 @@ stages:
     status: todo
 gates:
 - id: rights_cctv
-  q: 防犯カメラの静止画と映像（cpd_cctv_stills、cpd_cctv_video。報道ではコロンバス市警の提供、撮ったのはビルのカメラ）を使うか。この回の中心で、冒頭の本人の姿（F-022）もこれ。使うなら status を決めてほしい
+  q: 防犯カメラの静止画と映像（cpd_cctv_stills、cpd_cctv_video。報道ではコロンバス市警の提供、撮ったのはビルのカメラ）を使うか。この回の中心で、冒頭の本人の姿（F-022）もこれ。使うなら status と入手先を決めてほしい。2026-11-29：検索では市警の公式サイト・公式の発表に公開先が見つからず、出てくるのはテレビ局の写し（使えない）だけだった。市警への公開記録の請求が要る見込み。使えないときの案：静止画の場面は模式図の3D（エスカレーターと店の入口、カメラの見ている範囲）で見せ、冒頭の本人の姿（F-022）は州の推定画像（rights_ohio_ag）か、家族の許可を取った写真にする（F-022
+    の決まりと合うかもあわせて決めてほしい）
   blocks: visuals
   status: open
   asked: '2026-11-28T00:00:00Z'
@@ -52,3 +53,15 @@ gates:
   q: fbi.gov の ViCAP のページと PDF（shaffera-9-7-18.pdf）を Windows の Chrome で保存してほしい
   status: open
   asked: '2026-11-28T00:00:00Z'
+- id: manual_cm2009
+  q: Columbus Monthly 2009年4月「In the Name of the Father」を、Windows の Chrome で Internet Archive の写し（https://web.archive.org/web/20160313231009/http://www.columbusmonthly.com/content/stories/2009/04/randy-shaffer-in-the-name-of-the-father.html
+    ）から「PDF で保存」し、episodes/011-shaffer/build/materials/ref/columbus_monthly_2009.pdf に置いてほしい。カメラと工事区画の配置（この回の芯）のいちばん詳しい出どころで、クラウドからは本家が有料の壁（402）、Internet Archive はつながらない。取れるまでは NBC 2006 の説明だけで模式図を組む
+  blocks: null
+  status: open
+  asked: '2026-11-29T08:56:39Z'
+- id: rights_ohio_ag
+  q: オハイオ州捜査局（BCI）の公報（2021年3月29日、ohio_bci_bulletin_2021）の42歳の推定画像と本文を、「20年」の章で資料として出してよいか。州の作で、公報の下に「This publication may be disseminated to the general public（一般に広めてよい）」とある。案：出す。status は pd_other（州が一般に広めてよいと書いている）か
+    fair_use（日付）をユーザーが決める。右の家族の写真2枚は切り出しから外す。決まるまでは使わない区間で組む
+  blocks: null
+  status: open
+  asked: '2026-11-29T08:56:39Z'

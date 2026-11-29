@@ -99,10 +99,10 @@ items:
   - id: commons_gateway_2015
     title: South Campus Gateway の写真（2015年12月5日、Wikimedia Commons「The South Campus Gateway.JPG」、撮影 Carvalho.26）
     file: commons/the_south_campus_gateway_2015.jpg
-    url: https://upload.wikimedia.org/wikipedia/commons/7/7c/The_South_Campus_Gateway.JPG
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/The_South_Campus_Gateway.JPG/1280px-The_South_Campus_Gateway.JPG
     original: https://commons.wikimedia.org/wiki/File:The_South_Campus_Gateway.JPG
     status: cc_by
-    note: "CC BY-SA 4.0（撮影者自身の作品）。概要欄に「Photo: Carvalho.26, CC BY-SA 4.0, via Wikimedia Commons」。Wikipedia の記事の説明では、店は右の建物の上の階にあった。2448×3264（縦）。事件の9年後の様子なので「2015年の様子」と出す。2026-11-29：Commons が混んでいて（429）取得に失敗した。次の実行で fetch_materials.py を回し直し、写っている人の顔・車のナンバーを確かめる"
+    note: "CC BY-SA 4.0（撮影者自身の作品）。概要欄に「Photo: Carvalho.26, CC BY-SA 4.0, via Wikimedia Commons」。Wikipedia の記事の説明では、店は右の建物の上の階にあった。原本は2448×3264（縦）。原本の URL はクラウドから 429（混雑）になるので、Commons の決まった大きさの縮小版（1280×1707）を取る。事件の9年後の様子なので「2015年の様子」と出す。2026-11-29 に画で確認：晴れた昼、ハイ・ストリートの交差点の向こうに「GATEWAY」の縦の看板とガラスの塔、右にれんがの建物。人は写っていない、車のナンバーは読めない。右の建物の店の看板（実在の店名）は切り出しで外す"
   - id: photo_building_2006
     title: 当時のビルの外観の写真（Flickr の DRust など）
     file: ""
