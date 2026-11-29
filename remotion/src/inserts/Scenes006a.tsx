@@ -576,19 +576,22 @@ const skyTex = (look: Look) => {
   return t;
 };
 
-export const BaySurround: React.FC<{ look: Look; dim?: number; ridges?: boolean }> = ({ look, dim = 1, ridges = true }) => {
+/** fade と layer：別の空を上に重ねて、時間で移り変わらせる（island_far d の夕方から夜へ。F-072）。layer が大きいほど後に描く */
+export const BaySurround: React.FC<{ look: Look; dim?: number; ridges?: boolean; fade?: number; layer?: number }> = ({ look, dim = 1, ridges = true, fade = 1, layer = 0 }) => {
   const pano = panorama(look, ridges);
   const sky = skyTex(look);
   const k = new THREE.Color(dim, dim, dim);
+  if (fade <= 0.001) return null;
+  const over = fade < 0.999 || layer > 0;
   return (
     <group>
-      <mesh renderOrder={-2}>
-        <sphereGeometry args={[7000, 32, 16]} />
-        <meshBasicMaterial map={sky} color={k} side={THREE.BackSide} fog={false} depthWrite={false} />
+      <mesh renderOrder={-2 - 0.1 + layer * 0.01}>
+        <sphereGeometry args={[7000 - layer * 10, 32, 16]} />
+        <meshBasicMaterial map={sky} color={k} side={THREE.BackSide} fog={false} depthWrite={false} transparent={over} opacity={fade} />
       </mesh>
-      <mesh position={[0, 480, 0]} renderOrder={-1}>
-        <cylinderGeometry args={[4000, 4000, 1000, 96, 1, true]} />
-        <meshBasicMaterial map={pano} color={k} transparent side={THREE.BackSide} fog={false} depthWrite={false} />
+      <mesh position={[0, 480, 0]} renderOrder={-1 + layer * 0.01}>
+        <cylinderGeometry args={[4000 - layer * 5, 4000 - layer * 5, 1000, 96, 1, true]} />
+        <meshBasicMaterial map={pano} color={k} transparent side={THREE.BackSide} fog={false} depthWrite={false} opacity={fade} />
       </mesh>
     </group>
   );
@@ -625,6 +628,38 @@ const BayScene: React.FC<{ look: Look; from: CamKey; to: CamKey; dim?: number; g
   );
 };
 
+/**
+ * island_far d：夕方から夜へ、光が落ちていく（F-072。前は空の色が「夕方」のまま少し暗くなるだけで、曇り空が映っているだけに見えた）。
+ * 曇りの午後の空 → 夕方の空 → 夜の空を、上に重ねて移す。水面の映り込み・明かりも合わせて落とし、
+ * 島の窓の灯りと灯台の灯り（止まった灯り。回る光の筋は描かない：明滅になる）が、暗くなるにつれて点いていく。
+ * どれも区間全体でなめらかに変える（速い明るさの変化はチラつきになる）
+ */
+const DuskFall: React.FC<{ from: CamKey; to: CamKey; p: number }> = ({ from, to, p }) => {
+  const rot = Math.atan2(to.target[0] - to.pos[0], -(to.target[2] - to.pos[2]));
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const e = (a: number, b: number) => {
+    const x = Math.min(1, Math.max(0, (p - a) / (b - a)));
+    return x * x * (3 - 2 * x);
+  };
+  const toDusk = e(0.0, 0.55), toNight = e(0.35, 1.0) * 0.9;
+  const light = 1 - 0.4 * toDusk - 0.45 * toNight; // 1 → 約0.2
+  const sky = 0.55 + 0.45 * light;
+  return (
+    <Stage fog={0.00026} exposure={1.0} bloom={0} bg={BG.dusk} hemi={["#a2a5aa", "#4a4a46", 1.2 * light]}>
+      <Cam006 from={from} to={to} near={2} far={9000} />
+      <directionalLight position={[-300, 500, 400]} intensity={0.8 * light * light} color="#dcd2ca" />
+      <BaySurround look="overcast" dim={sky} />
+      <BaySurround look="dusk" dim={sky} fade={toDusk} layer={1} />
+      <BaySurround look="night" dim={sky} fade={toNight} layer={2} />
+      {/* 水面は曇り空の映り込みから始め、映り込みを弱めて暗くしていく（初めから暗い水面だと、光が落ちていくのが分からなかった） */}
+      <BayWater t={t} color="#26302d" env={ENV.overcast} envK={0.2 + 0.8 * light} rot={rot} />
+      <AlcatrazIsland glow={2.2 * e(0.3, 0.85)} lit={0.05 + 1.0 * e(0.25, 0.9)} />
+    </Stage>
+  );
+};
+
 export const InsertIslandFar006: React.FC<SceneProps> = ({ variant = "a" }) => {
   const frame = useCurrentFrame();
   const dur = useInsertDur();
@@ -639,11 +674,7 @@ export const InsertIslandFar006: React.FC<SceneProps> = ({ variant = "a" }) => {
     d: [{ pos: [300, 7, 1550], target: [12, 22, 0], fov: 26 }, { pos: [250, 7, 1545], target: [10, 22, 0], fov: 26 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
-  if (variant === "d") {
-    // 夕方：光が少しずつ落ちる。灯台は止まった灯り（回る光の筋は描かない：明滅になる）
-    const dim = interpolate(p, [0, 1], [1, 0.72], clamp);
-    return <BayScene look="dusk" from={from} to={to} dim={dim} glow={interpolate(p, [0, 1], [0.6, 1.6], clamp)} lit={interpolate(p, [0, 1], [0.2, 0.6], clamp)} />;
-  }
+  if (variant === "d") return <DuskFall from={from} to={to} p={p} />;
   return <BayScene look="overcast" from={from} to={to} />;
 };
 

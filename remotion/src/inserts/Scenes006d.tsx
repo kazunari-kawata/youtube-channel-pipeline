@@ -2,15 +2,17 @@
  * 006 アルカトラズ脱獄（1962年〜1979年）のイメージ映像：FBI サンフランシスコ支局の事務所
  *   sf_office：a 机の上の黒電話とタイプライター、奥にスーツの捜査官の後ろ姿
  *              b 壁に貼った湾の地図の前に立つ捜査官の後ろ姿
- *              c 机に積み上がった捜査ファイルと、めくられていく卓上カレンダー（人物なし）
+ *              c 机に積み上がった捜査ファイルと、1972年から1979年へめくられていく卓上カレンダー（人物なし。年の数字を大きく。F-071）
  *              d 電話を受ける捜査官の後ろ姿
  *              e 机の上の書類に押される受付印（人物は手元だけ）
  *              f 棚に並んだ捜査ファイルの綴じ込み（人物なし）
- * 人物は顔のないシルエットで、後ろ姿だけ。紙・カレンダー・ファイルの背に読める文字は入れない。
+ * 人物は顔のないシルエットで、後ろ姿だけ。紙・ファイルの背に読める文字は入れない（カレンダーの年の数字だけは入れる：F-071。数字がないと時間が過ぎたことが伝わらなかった）。
  * 壁の地図は、湾の形をぼんやり塗っただけの小道具（地図として読ませない。地名・線・数字は描かない）。
  */
-import React, { useMemo } from "react";
-import { interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
+import React, { useEffect, useMemo, useState } from "react";
+import { continueRender, delayRender, interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
+import { useThree } from "@react-three/fiber";
+import { FONT, FONT_READY } from "../lib/font";
 import * as THREE from "three";
 import { Build, Figure } from "../lib/Figure";
 import { WoodMaterial } from "./Era80s";
@@ -80,41 +82,82 @@ const binderSpines = (seed: number) =>
     }
   });
 
-/** 卓上カレンダー（めくりの台と紙。数字は描かず、上の帯と升目だけ） */
-const calPage = (seed: number) =>
-  canvasTex(`cal${seed}`, 128, 160, (c) => {
-    c.fillStyle = "#efe9dc"; c.fillRect(0, 0, 128, 160);
-    c.fillStyle = ["#4d5e78", "#5e6e56", "#6e5a4a"][seed % 3]; c.fillRect(0, 0, 128, 34);
-    c.strokeStyle = "rgba(40,40,40,0.45)"; c.lineWidth = 1.5;
-    for (let r = 0; r <= 5; r++) { c.beginPath(); c.moveTo(8, 46 + r * 20); c.lineTo(120, 46 + r * 20); c.stroke(); }
-    for (let k = 0; k <= 7; k++) { c.beginPath(); c.moveTo(8 + k * 16, 46); c.lineTo(8 + k * 16, 146); c.stroke(); }
-  });
+/** フォントを待ってから canvas に文字を描く（Era80s の useCanvasText と同じ。読み込み前に描くと別の字形になり、描き直さないとそのコマだけ消える） */
+const fontLoaded = () => Array.from(document.fonts).some((f) => f.family.replace(/"/g, "") === "Noto Sans JP" && f.status === "loaded");
+const useFontTex = <T,>(make: () => T, deps: React.DependencyList): T | null => {
+  const { advance } = useThree();
+  const [ready, setReady] = useState(fontLoaded);
+  const [handle] = useState(() => (fontLoaded() ? null : delayRender("calendar: font")));
+  useEffect(() => {
+    if (!ready) FONT_READY.then(() => setReady(true));
+  }, [ready]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const value = useMemo(() => (ready ? make() : null), [ready, ...deps]);
+  useEffect(() => {
+    if (value !== null && handle !== null) {
+      advance(performance.now());
+      continueRender(handle);
+    }
+  }, [value, handle, advance]);
+  return value;
+};
 
-const DeskCalendar: React.FC<{ position: V3; rotY?: number; t: number }> = ({ position, rotY = 0, t }) => {
-  // 2.8秒に1枚、上の紙が少し持ち上がりながら薄れて消え、下の紙が出る（0.9秒かけて）。
-  // 紙を回してめくると、真横を向いた細い紙が速く画面を横切り、チラつきと判定された
-  const PER = 2.8;
-  const n = Math.floor(t / PER);
-  const k = Math.min(1, (t - n * PER) / 0.9);
+/** 年の卓上カレンダーの1枚：上の帯、大きな年の数字、下に12か月の小さな升目（升目に数字は入れない） */
+const yearPage = (year: number) => {
+  const cv = document.createElement("canvas");
+  cv.width = 256; cv.height = 320;
+  const c = cv.getContext("2d")!;
+  c.fillStyle = "#efe9dc"; c.fillRect(0, 0, 256, 320);
+  c.fillStyle = "#4d5e78"; c.fillRect(0, 0, 256, 40);
+  c.fillStyle = "#1e1c1a";
+  c.textAlign = "center"; c.textBaseline = "middle";
+  c.font = `700 92px ${FONT}`;
+  c.fillText(String(year), 128, 118);
+  c.strokeStyle = "rgba(40,40,40,0.5)"; c.lineWidth = 2;
+  for (let k = 0; k < 12; k++) {
+    const x = 22 + (k % 4) * 54, y = 186 + Math.floor(k / 4) * 42;
+    c.strokeRect(x, y, 48, 34);
+    c.fillStyle = "rgba(40,40,40,0.35)";
+    for (let d = 0; d < 6; d++) c.fillRect(x + 5 + d * 7, y + 22, 4, 4);
+  }
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+};
+
+/**
+ * 1972年から1979年へ、年ごとにめくられていく卓上カレンダー（F-071）。台本 s062「翌年の書類も…1979年の初めも、同じでした」。
+ * 最初の1秒は1972年のまま、そのあと0.65秒ごとに1枚。1979年が出たら止める（声の「1979年の初め」のあたり）。
+ * 紙は回さず、少し持ち上がりながら薄れて消える（回すと真横の細い紙が速く横切ってちらついた）
+ */
+const YEARS = [1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979];
+const YearCalendar: React.FC<{ position: V3; rotY?: number; t: number }> = ({ position, rotY = 0, t }) => {
+  const pages = useFontTex(() => YEARS.map(yearPage), []);
+  if (!pages) return null;
+  const HOLD = 1.0, PER = 0.65, FADE = 0.45;
+  const n = Math.max(0, Math.min(YEARS.length - 1, Math.floor((t - HOLD) / PER) + 1));
+  const since = t - HOLD - (n - 1) * PER; // 今の紙が出てからの秒（n = 0 のときは使わない）
+  const k = n === 0 ? 1 : Math.min(1, since / FADE);
   const fade = 1 - THREE.MathUtils.smootherstep(k, 0, 1);
   const flip = THREE.MathUtils.smootherstep(k, 0, 1) * 0.25;
   return (
     <group position={position} rotation={[0, rotY, 0]}>
       <mesh position={[0, 0.03, 0]}>
-        <boxGeometry args={[0.2, 0.06, 0.12]} />
+        <boxGeometry args={[0.26, 0.06, 0.14]} />
         <meshStandardMaterial color="#2a2a2a" roughness={0.5} />
       </mesh>
-      {/* 下の紙（次の月） */}
-      <mesh position={[0, 0.16, 0.0]} rotation={[-0.25, 0, 0]}>
-        <planeGeometry args={[0.18, 0.22]} />
-        <meshStandardMaterial map={calPage(n + 1)} roughness={0.9} />
+      {/* 今の年の紙 */}
+      <mesh position={[0, 0.2, 0.0]} rotation={[-0.25, 0, 0]}>
+        <planeGeometry args={[0.24, 0.3]} />
+        <meshStandardMaterial map={pages[n]} roughness={0.9} />
       </mesh>
-      {/* めくれる紙（上の綴じ目を軸に回る） */}
-      {fade > 0.001 ? (
-        <group position={[0, 0.27, -0.028]} rotation={[-0.25 - flip, 0, 0]}>
-          <mesh position={[0, -0.11, 0.003]}>
-            <planeGeometry args={[0.18, 0.22]} />
-            <meshStandardMaterial map={calPage(n)} roughness={0.9} side={THREE.DoubleSide} transparent opacity={fade} />
+      {/* めくれて消える前の年の紙 */}
+      {n > 0 && fade > 0.001 ? (
+        <group position={[0, 0.35, -0.036]} rotation={[-0.25 - flip, 0, 0]}>
+          <mesh position={[0, -0.15, 0.004]}>
+            <planeGeometry args={[0.24, 0.3]} />
+            <meshStandardMaterial map={pages[n - 1]} roughness={0.9} side={THREE.DoubleSide} transparent opacity={fade} />
           </mesh>
         </group>
       ) : null}
@@ -300,7 +343,7 @@ export const InsertSfOffice006: React.FC<SceneProps> = ({ variant = "a" }) => {
                 <meshStandardMaterial color={["#b89a62", "#c9a86a"][k % 2]} roughness={0.9} />
               </mesh>
             ))}
-            <DeskCalendar position={[0.4, 0.76, 0.15]} rotY={-0.5} t={t} />
+            <YearCalendar position={[0.42, 0.76, 0.18]} rotY={-0.5} t={t} />
           </group>
         ) : null}
         {variant === "e" ? (
