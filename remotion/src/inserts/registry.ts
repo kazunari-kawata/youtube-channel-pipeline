@@ -15,6 +15,7 @@ import { InsertSfOffice006 } from "./Scenes006d";
 import { InsertAngelSearch006, InsertBayNight006, InsertBeachDay006, InsertPatrolBoat006, InsertShoreNight006 } from "./Scenes006b";
 import { InsertCampaign004, InsertCampus004, InsertCarSeat004, InsertCollegeStreet004, InsertCourtroom004, InsertCourtroomFed004, InsertFigures004, InsertHotline004, InsertLakePark004, InsertMall004, InsertWinterJail004 } from "./Scenes004";
 import { InsertFenwayNight009, InsertFigures009, InsertMuseumSide009 } from "./Scenes009";
+import { InsertBasementHall009, InsertCaseRoom009, InsertDutchRoom009, InsertGuardDesk009, InsertMuseumHall009 } from "./Scenes009b";
 import { InsertExitDiagram003, InsertForestFloor003, InsertPlaneClouds003, InsertRainForest003, InsertRainWindow003, InsertRiverBank003 } from "./Scenes003b";
 
 export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
@@ -75,5 +76,10 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   // 009 ガードナー美術館の盗難（1990年）
   museum_side: InsertMuseumSide009,
   fenway_night: InsertFenwayNight009,
+  guard_desk: InsertGuardDesk009,
+  basement_hall: InsertBasementHall009,
+  museum_hall: InsertMuseumHall009,
+  dutch_room: InsertDutchRoom009,
+  case_room: InsertCaseRoom009,
   figures_009: InsertFigures009, // 確認用（警官の服装の2人、警備員）。台本では使わない
 };
