@@ -316,7 +316,8 @@ const GatewayInterior: React.FC<{ t: number; barLit?: number; barCrowd?: boolean
           ))
         : null}
       {/* ロビーの置き物：植木鉢2つ、ベンチ、くず入れ（文字なし） */}
-      {[[8.6, -2.6], [-8.6, -2.6]].map(([x, z]) => (
+      {/* 左の隅（階段とエレベーター）を映す角度の前をふさがないよう、2つとも右側に置く */}
+      {[[8.6, -2.6], [9.8, -10.6]].map(([x, z]) => (
         <group key={`p${x}`} position={[x, 4.5, z]}>
           <mesh position={[0, 0.35, 0]}><cylinderGeometry args={[0.45, 0.38, 0.7, 24]} /><meshStandardMaterial color="#6e6458" roughness={0.85} /></mesh>
           <mesh position={[0, 1.05, 0]}><sphereGeometry args={[0.62, 20, 14]} /><meshStandardMaterial color="#3d5a3a" roughness={0.95} /></mesh>
@@ -326,7 +327,7 @@ const GatewayInterior: React.FC<{ t: number; barLit?: number; barCrowd?: boolean
         <mesh position={[0, 0.45, 0]}><boxGeometry args={[2.2, 0.08, 0.5]} /><WoodMaterial w={2.2} h={0.5} horizontal tint="#8a6a4a" /></mesh>
         {[-0.9, 0.9].map((x) => <mesh key={x} position={[x, 0.22, 0]}><boxGeometry args={[0.08, 0.44, 0.44]} /><meshStandardMaterial color="#3a3c40" roughness={0.6} /></mesh>)}
       </group>
-      <mesh position={[10.7, 4.95, -10.6]}><cylinderGeometry args={[0.25, 0.25, 0.9, 20]} /><meshStandardMaterial color="#4a4c50" roughness={0.6} /></mesh>
+      <mesh position={[10.7, 4.95, -4.6]}><cylinderGeometry args={[0.25, 0.25, 0.9, 20]} /><meshStandardMaterial color="#4a4c50" roughness={0.6} /></mesh>
       {/* もう1つの出口（x=6）：金属の扉（文字なし）と押し棒、上の箱型カメラ */}
       <mesh position={[6, 5.65, -11.96]}>
         <planeGeometry args={[1.3, 2.3]} />

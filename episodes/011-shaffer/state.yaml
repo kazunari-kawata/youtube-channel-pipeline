@@ -35,9 +35,12 @@ stages:
       f022・rights_cctv）。時間の後戻りを直した（閉店のあとの録画の話を2時の場面へ）。visuals への申し送り：rights_cctv が blocks visuals。新しい場面10・59角度（plan.md の一覧。ビルの中は1つのセット、通りも1つのセットにまとめると速い）、本人の人物（Figure-Check でユーザーの OK）、地図2つ（columbus、hilliard）、FBI
       の切り出し3つは manual_fbi 待ち。config/sfx.yaml にこの回の場面の環境音の決まりを足した。画面の内訳はイメージ映像77%（使える資料が少ない）。Commons の当時の写真の候補はまた 429 で確かめられなかった
   visuals:
-    status: doing
+    status: done
     run: conv-20261129T1132Z
     started: '2026-11-29T11:32:42Z'
+    finished: '2026-11-29T12:18:39Z'
+    note: 会話（2026-11-29）。地図2枚（make_maps_011.py、米国勢調査局の境界）、場面10・59角度（Scenes011a.tsx：模式図・エスカレーター・ロビー・店・工事中の区画、Scenes011b.tsx：通り・昼の町・携帯電話・空港・事務所。registry 登録済み）、本人の人物（People011.tsx。2案、返事待ち：figure_shaffer）、ep011-shaffer.tsx
+      と index.ts（tsc 通過）、assets_011.py。build_assets.py 011-shaffer が通り、香盤表の注意0件。79カットの真ん中の静止画をすべて見て直した。残り：FBI の警報とページ（manual_fbi。いまは素材待ちの画面）。checks への申し送り：新しい角度のチラつき検査（会話で危ない19角度から始めた）、暗さは静止画で上位10%の明るさ18以上
   checks:
     status: todo
   review:
@@ -89,3 +92,9 @@ gates:
   asked: '2026-11-29T10:55:15Z'
   answer: 2026-11-29 ユーザー：この回だけ例外。冒頭30秒に本人の姿は出さない（F-069。person_photos は空）
   closed: '2026-11-29T11:22:17Z'
+- id: figure_shaffer
+  q: 本人の人物：記録の服装「ジーンズ、青か緑の縞のシャツ、テニスシューズ」から、シャツの色を2案（案A 青寄り・案B 緑寄り）にした（縞は描かず、襟の開きでシャツに見せる。背は188cm に合わせて1.04倍、肩と胴は細め）。確認の静止画は episodes/011-shaffer/build/figure_check/本人_案A青_案B緑.png（2026-11-29 に会話で送った）。返事が来るまで案A
+    で場面に入れてある（People011.tsx の SHAFFER_06。案B にするなら SHAFFER_06B に替えるだけ）
+  blocks: null
+  status: open
+  asked: '2026-11-29T12:18:39Z'
