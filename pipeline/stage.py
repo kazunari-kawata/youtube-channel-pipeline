@@ -75,6 +75,11 @@ def stage_timeline(ep: str, out: Path) -> dict:
     missing = [s["id"] for s in tl["segments"] if s["id"] not in narr]
     if missing or len(narr) != len(tl["segments"]):
         sys.exit(f"台本と声の区間が合いません（声を作り直す）: 声だけ {missing[:5]}、台本 {len(narr)} 区間 / 声 {len(tl['segments'])} 区間")
+    # hold（実写の映像の音を聞かせる間）は尺を変えるので、声の尺を作ったときの値と台本が同じでなければ止める
+    diff = [s["id"] for s in tl["segments"] if float(s.get("hold") or 0) != float(narr[s["id"]].get("hold") or 0)]
+    if diff:
+        sys.exit(f"台本の hold が声の尺と違います（{', '.join(diff[:5])}）。仮の尺なら estimate_timeline.py、本番の声なら "
+                 f"tts_elevenlabs.py をもう一度回す（キャッシュから組み直すので声は作り直さない）")
     for s in tl["segments"]:
         for k in SCREEN_KEYS:
             s.pop(k, None)

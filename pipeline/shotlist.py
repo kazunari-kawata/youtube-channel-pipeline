@@ -12,6 +12,10 @@ kind
   aerial  航空写真（src は同上、label を地図の上に出す）
   map     実データの地図（view と points）
   insert  イメージ映像（scene は remotion/src/inserts/registry.ts の名前）
+  video   実写の映像（src は episodes/<id>/clips.yaml の name。pipeline/prep_clips.py が下ごしらえする。offset：切り出しの中の何秒から、volume：映像の音の大きさ）
+
+区間に "hold": 秒 を書くと、その区間の声のあとに、その秒数だけナレーションを止める（実写の映像の音・会話を聞かせる間）。
+尺が変わるので、書いたら estimate_timeline.py（本番の声なら tts_elevenlabs.py。声は作り直さない）を回し直す
 
 効果音（F-012）：画面の種類ごとの既定は config/sfx.yaml の rules。区間に sfx を書くと変えられる
   "sfx": "none"                         そのカットの既定の効果音を付けない
@@ -37,7 +41,7 @@ import yaml  # noqa: E402
 
 from common import ROOT, build_dir, episode_dir, load_config, load_narration, write_json  # noqa: E402
 
-KIND_JA = {"card": "文字カード", "doc": "資料", "photo": "写真", "aerial": "航空写真", "map": "地図", "insert": "イメージ映像"}
+KIND_JA = {"card": "文字カード", "doc": "資料", "photo": "写真", "aerial": "航空写真", "map": "地図", "insert": "イメージ映像", "video": "映像"}
 INSERT_MAX = 10.0
 STILL_MAX = 16.0
 
@@ -72,7 +76,7 @@ def shots_of(segs: list[dict]) -> list[dict]:
                 shots[-1].setdefault("reveals", []).append(seg_at(s, ra))
     for i, sh in enumerate(shots):
         sh["id"] = f"K{i + 1:02d}"
-        nxt = shots[i + 1]["start"] if i + 1 < len(shots) else sh["segs"][-1]["end"]
+        nxt = shots[i + 1]["start"] if i + 1 < len(shots) else sh["segs"][-1]["end"] + float(sh["segs"][-1].get("hold") or 0)
         sh["end"] = nxt
         sh["dur"] = round(nxt - sh["start"], 1)
         # 動きのない時間（カットの頭と後出しの間の最長）
@@ -183,6 +187,9 @@ def status(ep: str, v: dict) -> str:
     if k in ("doc", "photo", "aerial"):
         f = ROOT / "remotion" / "public" / ep.split("-")[0] / f"{v['src']}.jpg"
         return "あり" if f.exists() else "切り出し待ち"
+    if k == "video":
+        f = ROOT / "remotion" / "public" / ep.split("-")[0] / "clips" / f"{v['src']}.mp4"
+        return "あり" if f.exists() else "下ごしらえ待ち"
     if k == "insert":
         reg = ROOT / "remotion" / "src" / "inserts" / "registry.ts"
         txt = reg.read_text(encoding="utf-8") if reg.exists() else ""
@@ -199,6 +206,8 @@ def material_key(v: dict) -> str | None:
         return f"map:{v.get('view')}:{','.join(v.get('points', []))}"
     if k == "insert":
         return f"insert:{v.get('scene')}.{v.get('var', '')}"
+    if k == "video":  # 同じ映像の同じ区間（同じ切り出しの同じ所から）。別の区間は別の素材として数える
+        return f"video:{v['src']}:{v.get('offset', 0)}"
     return None
 
 
@@ -251,6 +260,26 @@ def reuse_warnings(shots: list[dict], cfg: dict) -> list[str]:
         t = next((sh["start"] for sh in shots if sh["v"].get("src") in people), None)
         if t is None or t > first:
             out.append(f"本人の姿（{'、'.join(sorted(people))}）が最初に出るのが {('なし' if t is None else f'{t:.1f}秒')}（{first}秒以内に出す）")
+    return out
+
+
+def video_warnings(ep: str, shots: list[dict]) -> list[str]:
+    """実写の映像のカットが、切り出しより長くないか（足りない分は最後のコマで止まる。1秒を超えたら注意）"""
+    f = ROOT / "remotion" / "src" / "episodes" / f"ep{ep.split('-')[0]}-clips.json"
+    clips = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    out = []
+    for sh in shots:
+        v = sh["v"]
+        if v.get("kind") != "video":
+            continue
+        m = clips.get(v["src"])
+        if not m:
+            out.append(f"{sh['id']}：映像 {v['src']} の切り出しがない（clips.yaml に書いて prep_clips.py を回す）")
+            continue
+        left = m["dur"] - float(v.get("offset", 0))
+        if sh["dur"] > left + 1.0:
+            out.append(f"{sh['id']}：映像 {v['src']} のカットが {sh['dur']}秒、切り出しの残りは {left:.1f}秒（最後のコマで {sh['dur'] - left:.1f}秒止まる。"
+                       f"clips.yaml の out を延ばすか、次の絵を早めに出す）")
     return out
 
 
@@ -311,6 +340,7 @@ def main():
         if len(run) >= run_n:
             warn.append(f"{run[0]['id']}〜{run[-1]['id']}（{int(run[0]['start'] // 60)}:{run[0]['start'] % 60:04.1f}から）：{run_sec:g}秒未満の絵が {len(run)}回続く（せわしない。カードをまとめるか、イメージ映像を区間をまたいで長めに出す。F-034）")
         run = []
+    warn += video_warnings(a.episode, shots)
     warn += reuse_warnings(shots, cfg)
     warn += year_warnings(shots)
     lib = load_sfx()
@@ -323,8 +353,9 @@ def main():
     hit_rate = hits / (total / 60)
     lo, hi = scfg["target_interval_sec"]
     # わざと音を付けないカット（遺族の言葉など、rules が [] か sfx: none）にかかる空白は注意に出さない
+    # 実写の映像のカットも数えない（映像の音を聞かせる。足す効果音は付けない）
     quiet = [(sh["start"], sh["end"]) for sh in shots
-             if own_sfx(sh) == [] or (own_sfx(sh) is None and lib["rules"].get(rule_key(sh["v"])) == [])]
+             if own_sfx(sh) == [] or (own_sfx(sh) is None and lib["rules"].get(rule_key(sh["v"])) == []) or sh["v"]["kind"] == "video"]
     long_gaps = [(t0, g) for t0, g in gaps if g > scfg["max_gap_sec"]
                  and not any(q0 < t0 + g and t0 < q1 for q0, q1 in quiet)]
     if not lo <= avg <= hi:

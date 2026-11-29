@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import subprocess  # noqa: E402
 import tempfile  # noqa: E402
 
-from common import build_dir, decode_audio, ffmpeg_bin, load_config, load_narration, require_env, write_json  # noqa: E402
+from common import apply_holds, build_dir, decode_audio, ffmpeg_bin, load_config, load_narration, require_env, write_json  # noqa: E402
 
 API = "https://api.elevenlabs.io/v1"
 SR = 48000
@@ -411,6 +411,9 @@ def main():
     wav = limit_peaks(wav * gain)
     after = meter.integrated_loudness(wav[int(t["lead"] * SR): len(wav) - int(t["tail"] * SR)])
     print(f"ナレーションの音量 {after:.1f} LUFS（目標 {cfg['audio']['narration_lufs']}）、ピーク {20 * np.log10(np.abs(wav).max() + 1e-9):.1f} dBFS")
+    # 実写の映像の音を聞かせる間（台本の区間の "hold"）。声は作り直さず、区間の切れ目に無音を差し込む
+    wav, timeline = apply_holds(wav, SR, timeline, fps)
+    pos = len(wav) / SR
     sf.write(out / "narration.wav", wav.astype(np.float32), SR, subtype="PCM_16")
     write_json(out / "timeline.json", {"fps": fps, "totalSeconds": round(pos, 3),
                                        "totalFrames": int(np.ceil(pos * fps)), "segments": timeline})

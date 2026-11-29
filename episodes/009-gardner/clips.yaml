@@ -1,0 +1,18 @@
+# 009 ガードナー美術館：実写の映像の切り出し（pipeline/prep_clips.py が読む。書き方は prep_clips.py の CLIP_KEYS）
+#   name：remotion/public/009/clips/<name>.mp4。台本の visual {"kind": "video", "src": "<name>"}
+#   in・out：元の映像の秒。blur・mute の t：切り出しの中の秒。box：画面に対する割合 [左, 上, 右, 下]
+# 元の映像（usao/gardner-museum_surveillance_1990-03-17_excerpt.mp4、400.5秒）は、守衛室の机のカメラと、外の通用口のカメラ（右下に「2」）が
+# 約2秒ごとに切り替わる。画面の上の時刻の表示は元の録画のもの（03-17-90 00:47:00 から）。音はない。
+# 机の前の人物（警備員の可能性。当夜の当事者の1人）はぼかす（2026-11-29 ユーザー判断。state.yaml の rights_usao_video）。
+# 2026-11-29：部品（prep_clips.py・lib/video.tsx）を試すために作った最初の切り出し。台本で使う区間は script・visuals の工程で決め直す
+
+- name: desk_0047
+  file: usao/gardner-museum_surveillance_1990-03-17_excerpt.mp4
+  in: 3.0
+  out: 12.0
+  title: 盗難の前夜の監視カメラ映像
+  credit: 美術館の監視カメラ（1990年3月17日 午前0時47分）／公開：マサチューセッツ州連邦検事局（2015年）
+  blur:
+    # 机のカメラに映る人物。カメラが切り替わるたびに画面が上下にずれるので、人物が動く範囲をまとめて覆う
+    - {box: [0.2, 0.0, 0.72, 1.0], why: 机の前の人物（警備員の可能性）の顔と体}
+  why: 部品の試し。前夜、守衛室の机と外の通用口のカメラが交互に映る

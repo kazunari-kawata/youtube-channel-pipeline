@@ -34,12 +34,12 @@ export const FilmFrame: React.FC<{ children: React.ReactNode; bg?: string }> = (
   );
 };
 
-const Source: React.FC<{ text?: string }> = ({ text }) =>
+export const Source: React.FC<{ text?: string }> = ({ text }) =>
   text ? (
     <div style={{ position: "absolute", right: 34, bottom: 24, fontFamily: FONT, fontSize: 15, color: "rgba(239,228,208,0.62)", letterSpacing: 1 }}>{text}</div>
   ) : null;
 
-const Label: React.FC<{ kind: string; title?: string }> = ({ kind, title }) => (
+export const Label: React.FC<{ kind: string; title?: string }> = ({ kind, title }) => (
   <div style={{ position: "absolute", left: 40, top: 30, display: "flex", alignItems: "center", gap: 14, fontFamily: FONT }}>
     <span style={{ fontSize: 14, color: C.bg, background: C.amber, padding: "3px 10px", letterSpacing: 3, fontWeight: 700 }}>{kind}</span>
     {title ? <span style={{ fontSize: 19, color: C.cream, letterSpacing: 1, textShadow: "0 1px 6px rgba(0,0,0,0.8)" }}>{title}</span> : null}

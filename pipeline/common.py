@@ -109,3 +109,29 @@ def decode_audio(path: Path | str, sr: int = 48000, channels: int = 1) -> np.nda
 def write_json(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def apply_holds(wav: np.ndarray, sr: int, timeline: list[dict], fps: int) -> tuple[np.ndarray, list[dict]]:
+    """区間の "hold": 秒 の分、その区間の声のあとに無音を差し込み、うしろの区間の時刻をずらす（2026-11-29。実写の映像の音を聞かせる間）。
+    声は作り直さない（まとめて生成した声の、区間の切れ目の無音に差し込む）。差し込む所は声の終わりから少しあと
+    （次の区間との間の半分、0.25秒まで）。hold のない台本では何も変えない"""
+    if not any(s.get("hold") for s in timeline):
+        return wav, timeline
+    out, shift, pos = [], 0.0, 0
+    pieces = []
+    for i, s in enumerate(timeline):
+        s = {**s, "start": round(s["start"] + shift, 3), "end": round(s["end"] + shift, 3)}
+        s["startFrame"], s["endFrame"] = int(round(s["start"] * fps)), int(round(s["end"] * fps))
+        out.append(s)
+        h = float(s.get("hold") or 0)
+        if h <= 0:
+            continue
+        orig_end = s["end"] - shift
+        nxt = timeline[i + 1]["start"] if i + 1 < len(timeline) else orig_end + 0.5
+        cut = int(round((orig_end + min(0.25, max(0.0, nxt - orig_end) / 2)) * sr))
+        pieces.append(wav[pos:cut])
+        pieces.append(np.zeros((int(round(h * sr)),) + wav.shape[1:], wav.dtype))
+        pos = cut
+        shift += round(h * sr) / sr
+    pieces.append(wav[pos:])
+    return np.concatenate(pieces), out

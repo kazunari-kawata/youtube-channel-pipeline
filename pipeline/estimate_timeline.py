@@ -33,6 +33,8 @@ def main():
         out.append({**s, "start": round(pos, 3), "end": round(pos + dur, 3),
                     "startFrame": int(round(pos * fps)), "endFrame": int(round((pos + dur) * fps))})
         pos += dur
+        # 実写の映像の音を聞かせる間（hold）。本番の声では tts_elevenlabs.py が同じ長さの無音を差し込む
+        pos += float(s.get("hold") or 0)
     pos += t["tail"]
     d = build_dir(a.episode)
     write_json(d / "timeline.json", {"fps": fps, "totalSeconds": round(pos, 3), "totalFrames": int(round(pos * fps)),

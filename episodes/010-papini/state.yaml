@@ -47,8 +47,10 @@ gates:
 - id: video_component
   q: 実写の映像を出す部品（video）、ぼかし、音の差し替えの仕組みがまだない。作ってよいか、段取りを決めてほしい（CLAUDE.md「作る前にユーザーに伝える」）
   blocks: visuals
-  status: open
+  status: closed
   asked: '2026-11-28T00:00:00Z'
+  answer: 作る（2026-11-29 ユーザー「実写の映像を画面に出すのは今後もやっていきたいので、作っていってください」）。部品は作った：pipeline/prep_clips.py（clips.yaml から切り出し・ぼかし・音消し）、remotion/src/lib/video.tsx（VideoShot）、台本の hold。CLAUDE.md「実写の映像を出す」（F-067）。会話の訳の出し方（translation）はまだ未決
+  closed: '2026-11-29T06:33:28Z'
 - id: question
   q: 問いと結論は plan.md の案から決めてほしい（いまは第1案で進める）
   status: open
