@@ -47,8 +47,11 @@ def seg_at(s: dict, frac: float) -> float:
     return s["start"] + frac * (s["end"] - s["start"])
 
 
-def shots_of(segs: list[dict]) -> list[dict]:
-    """区間をカットにまとめる。"same" は前のカットの続き、"cut": {at, visual} は区間の途中で次のカットを始める"""
+def shots_of(segs: list[dict], lead_sec: float = 8 / 30) -> list[dict]:
+    """区間をカットにまとめる。"same" は前のカットの続き、"cut": {at, visual} は区間の途中で次のカットを始める
+
+    start は区間（声）の始まり。画面に絵が出る時刻は vis：Remotion の各回の定義は、声より LEAD（8フレーム）先に絵を替え、
+    最初のカットは0秒から出す（区間の途中の cut はその時刻ちょうど）。効果音は vis に合わせる（F-067）"""
     shots = []
     for s in segs:
         v = s.get("visual")
@@ -71,6 +74,9 @@ def shots_of(segs: list[dict]) -> list[dict]:
             if rev and c["at"] <= ra < nxt_at:
                 shots[-1].setdefault("reveals", []).append(seg_at(s, ra))
     for i, sh in enumerate(shots):
+        sh["vis"] = 0.0 if i == 0 else sh["start"] if sh.get("mid") else max(0.0, sh["start"] - lead_sec)
+    for i, sh in enumerate(shots):
+        sh["vis_end"] = shots[i + 1]["vis"] if i + 1 < len(shots) else sh["segs"][-1]["end"]
         sh["id"] = f"K{i + 1:02d}"
         nxt = shots[i + 1]["start"] if i + 1 < len(shots) else sh["segs"][-1]["end"]
         sh["end"] = nxt
@@ -137,8 +143,8 @@ def plan_sfx(shots: list[dict], lib: dict, scfg: dict, speech_end: float):
     for sh in shots:
         own = own_sfx(sh)
         base = own if own is not None else lib["rules"].get(rule_key(sh["v"]), [])
-        for c in base:
-            raw.append({"t": sh["start"] + c["at"], "key": c["key"], "shot": sh["id"], "shot_end": sh["end"]})
+        for c in base:  # カットの効果音は、絵が画面に出る時刻（vis）から数える（F-067）
+            raw.append({"t": sh.get("vis", sh["start"]) + c["at"], "key": c["key"], "shot": sh["id"], "shot_end": sh.get("vis_end", sh["end"])})
         for s in sh["segs"][1:]:
             for c in parse_sfx(s.get("sfx")) or []:
                 raw.append({"t": s["start"] + c["at"], "key": c["key"], "shot": sh["id"]})
@@ -200,6 +206,18 @@ def material_key(v: dict) -> str | None:
     if k == "insert":
         return f"insert:{v.get('scene')}.{v.get('var', '')}"
     return None
+
+
+def lead_warnings(episode: str, cfg: dict) -> list[str]:
+    """回の定義（ep<番号>-*.tsx）の LEAD が config の shots.lead_frames と食い違っていないか（F-067）。
+    食い違うと、効果音が絵より前か後ろにずれる（006 では最初のカットの音が絵より1.35秒遅れた）"""
+    want = cfg.get("shots", {}).get("lead_frames", 8)
+    out = []
+    for f in (ROOT / "remotion" / "src" / "episodes").glob(f"ep{episode.split('-')[0]}-*.tsx"):
+        m = re.search(r"const LEAD\s*=\s*(\d+)", f.read_text(encoding="utf-8"))
+        if m and int(m.group(1)) != want:
+            out.append(f"{f.name} の LEAD（{m.group(1)}フレーム）が config/channel.yaml の shots.lead_frames（{want}）と違う。効果音が絵とずれる（F-067）")
+    return out
 
 
 def year_warnings(shots: list[dict]) -> list[str]:
@@ -266,7 +284,8 @@ def load_shots(episode: str) -> tuple[dict, list[dict]]:
     segs = [{**{k: v for k, v in s.items() if k not in ("sfx", "reveal", "reveal_at", "cut")}, "visual": narr[s["id"]].get("visual"),
              "caption": narr[s["id"]]["caption"],
              **{k: narr[s["id"]][k] for k in ("sfx", "reveal", "reveal_at", "cut") if k in narr[s["id"]]}} for s in tl["segments"]]
-    return tl, shots_of(segs)
+    lead = load_config(episode).get("shots", {}).get("lead_frames", 8) / tl.get("fps", 30)
+    return tl, shots_of(segs, lead)
 
 
 def main():
@@ -313,6 +332,7 @@ def main():
         run = []
     warn += reuse_warnings(shots, cfg)
     warn += year_warnings(shots)
+    warn += lead_warnings(a.episode, cfg)
     lib = load_sfx()
     cues, dropped, gaps = plan_sfx(shots, lib, scfg, shots[-1]["segs"][-1]["end"])
     for sh in shots:
