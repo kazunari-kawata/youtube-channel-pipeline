@@ -248,6 +248,31 @@ def _quiet_point(env, t0, t1) -> float:
     return (lo + int(np.argmin(env[lo:hi]))) / 100 if hi > lo else t0
 
 
+def _run_at(env, t: float, th: float) -> float:
+    """t 秒を含む、th dB より静かな区間の長さ（秒）。t が静かでなければ 0"""
+    i = int(t * 100)
+    if not 0 <= i < len(env) or env[i] >= th:
+        return 0.0
+    a = b = i
+    while a > 0 and env[a - 1] < th:
+        a -= 1
+    while b + 1 < len(env) and env[b + 1] < th:
+        b += 1
+    return (b - a + 1) / 100
+
+
+def suspicious_cut(env, cut: float, t_align: float) -> bool:
+    """区間の境目が文の途中かもしれないか。v3 の文字ごとの時刻は、まとまりの後ろほど遅れることがあり（006 で約2秒）、
+    探す範囲に本当の文の切れ目が入らないと、読点の短い無音で切ってしまう（文の終わりが次の区間に入る、または切り捨てられる）。
+    選んだ無音が短く、すぐあとにもっと長い無音があれば知らせる"""
+    for th in QUIET_DB:
+        here = _run_at(env, cut, th)
+        if here:
+            break
+    later = max((_run_at(env, x / 100, th) for x in range(int(cut * 100) + 1, min(len(env), int((t_align + 2.5) * 100)))), default=0)
+    return here < 0.45 and later >= here + 0.2
+
+
 def _onset(env, t0, t1) -> float:
     lo, hi = int(t0 * 100), min(len(env), int(t1 * 100))
     on = [i for i in range(lo, hi) if env[i] >= VOICE_DB]
@@ -292,6 +317,11 @@ def gen_chunk(chunk, tail, t, key, cache, force):
         p += len(x)
     heads.append(p)
     cuts = [0.0] + [_quiet_point(env, st[idx(hp)] - 0.8, st[idx(hp)] + 0.3) for hp in heads[1:]]
+    for j, hp in enumerate(heads[1:], start=1):
+        if suspicious_cut(env, cuts[j], st[idx(hp)]):
+            who = chunk[j]["id"] if j < len(chunk) else "（足した文の手前）"
+            print(f"  注意：{chunk[j - 1]['id']} と {who} の境目が文の途中かもしれません（文字の時刻のずれ）。"
+                  f"asr_check.py で前後の区間を確かめ、ずれていれば、その区間の tts に読点を足して作り直す")
     spans = []
     for j in range(len(texts)):
         s0 = _onset(env, cuts[j], cuts[j + 1])
