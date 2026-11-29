@@ -27,9 +27,13 @@ stages:
     finished: '2026-11-28T00:00:00Z'
     note: 構成案の第1稿（2026-11-28、人の会話。Claude Docs と plan.md）。fetch で原文を確かめたら、章立てと「要確認」を見直す
   script:
-    status: doing
+    status: done
     run: 20261129T0637Z
     started: '2026-11-29T06:37:20Z'
+    finished: '2026-11-29T06:56:46Z'
+    note: 台本の第1稿（make_narration.py → narration.json、61区間・見積もり9.4分、香盤表の注意0件。shotlist_009.py で見積もり・香盤表・script.md を作る）。問いは plan.md の第1案。冒頭は前夜の監視映像（clips.yaml の car_arrive・car_parked。机のカメラのコマは全体をぼかし）、F-022
+      は前夜の男の静止画（質問 f022）。報道だけの所は plan.md の「公開前に確かめること」に区間の番号つきで並べた。visuals への申し送り：新しい場面8つ（museum_side・guard_desk・basement_hall・museum_hall・dutch_room・fenway_night・case_room、一覧は plan.md）、人物2種（警官の服装の2人・1990年の警備員。Figure-Check
+      でユーザーの OK が要る）、地図2つ（boston、region＝コネチカット州とフィラデルフィアを面で）、資料の赤い枠3つ、ep009.tsx。連邦検事局の発表文2本（usao_2015_release・usao_fbi_2013_release）は未保存で、冒頭と第4・5章で使う（manual_pr。取れなければ case_room に替える）。sfx のファイルはクラウドにないので香盤表の『足りないもの』に出る
   visuals:
     status: todo
   checks:
