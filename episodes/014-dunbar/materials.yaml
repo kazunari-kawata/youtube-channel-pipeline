@@ -34,6 +34,9 @@
 #   gilaherald.com、en.wikipedia.org を取れることを確かめた（このパイプラインの UA でも 200）。
 #   届かなかったもの：caselaw.findlaw.com（403）、law.counselstack.com（429）、www.courtlistener.com の検索（人の確認の画面）・API（ログインが要る）、
 #   law.resource.org（451）、www.osha.gov の事業所検索（人の確認の画面）、www.fbi.gov。第1審（カリフォルニア州中部地区の連邦地裁、2000〜2001年）の記録は電子の記録より前で、取れていない
+# 2026-11-30（定期実行の fetch）：控訴審の判決は Harvard の Caselaw Access Project（static.case.law。2004年より前の判例集の頁の画像と文字。クラウドから届く）で見つけた。
+#   2001〜2004年の F. App'x・F.3d の目録（CasesMetadata.json）を名前で探し、ペース・ボイド・ジョンソンの3本が出た。cdn.ca9.uscourts.gov、cases.justia.com（PDF）、geocoding.geo.census.gov も届く。
+#   届かなかったもの：law.justia.com・dockets.justia.com・www.pacermonitor.com（403）、GovInfo の USCOURTS にこの事件の記録はない（2017年の申し立ても）
 
 case: Dunbar Armored の装甲車の基地の強盗（1997年9月13日未明、ロサンゼルス、Mateo Street。カリフォルニア州中部地区の連邦地裁、Lourdes Baird 判事）
 series: profile

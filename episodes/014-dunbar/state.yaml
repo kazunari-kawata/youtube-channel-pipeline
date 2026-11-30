@@ -19,9 +19,14 @@ stages:
       1463759 が候補、403）・第1審の記録は取れていない。fetch への申し送り：(1) ref_* と bop_pace を取る（このパイプラインの UA で 200 を確かめた）、bop_pace は名前と出所の日だけを文字で組んだ画像に (2) 基地の番地を探し naip_mateo に座標を書く (3) pace_photo の連邦の公開先を探し、なければ ask f022（F-079
       の例外の案） (4) ca9_pace_2002 をもう一度（CourtListener）。台本の注意：崩れたきっかけは当時の報道（情報提供者 → U-Haul → 逮捕のときの帯の札束）と Wikipedia（不動産業者）で割れる。30分・6か月・1,390万ドルは Wikipedia だけで使わない（未回収は連邦検事の「1,000万ドル以上」）。武器を持った強盗で従業員の女性がけが、手順は言わない
   fetch:
-    status: doing
+    status: done
     run: 20261130T2036Z
     started: '2026-11-30T20:37:02Z'
+    finished: '2026-11-30T20:45:06Z'
+    note: 控訴審の判決3本を Caselaw Access Project（static.case.law）で見つけて取った：ペース No. 01-50415（2003-05-16 棄却。Hobbs Act の強盗・共謀・924(c)・資金洗浄、290か月、本人が証言、従業員のけがで刑を重くした、13の物件の証言）、ボイド No. 01-50290（2003-01-30。銃の罪は無罪だが銃で刑を重くした、全員が銃を持っていたという証言）、ジョンソン
+      No. 01-50423。materials の候補 FindLaw 1463759 は別人（Don H. Pace）だった。第1審 CR-99-01007-LGB の記録は取れていない。航空写真は番地が分からないので Mateo Street の一帯（NAIP 2012、最も古い年）、地形図は1990年代の版がなく不使用。受刑者検索は prepare_materials.py で名前と出所の日だけの画像に。cuts.yaml
+      7枚（build_assets.py --skip-fetch で作り直せる）。timeline の罪名・評決・刑・控訴・けがを ◎ に。f022 を ask（案A：F-079 の例外、冒頭は判決の表紙の名前とシルエット）。plan への申し送り：(1) 問いは plan.md の「問いの種」と「素材の取得で分かったこと」から。崩れたきっかけは当時の報道（情報提供者 → U-Haul →
+      帯の札束）で、不動産業者の話は入れないか「のちの話では」 (2) 30分・6か月・1,390万ドルは使わない（未回収は連邦検事の「1,000万ドル以上」） (3) 名前の資料は ca9_pace_caption (4) 1990年代のロサンゼルスの写真は Commons の API が混んでいて未探索、なくても3Dで組める
   plan:
     status: todo
   script:
@@ -32,4 +37,11 @@ stages:
     status: todo
   review:
     status: todo
-gates: []
+gates:
+- id: f022
+  q: 冒頭30秒の本人の姿（F-022）：使える本人の写真・映像がない。2000年3月の逮捕のときの写真（pace_photo）は、FBI・連邦保安官局・連邦刑務所局の公開先が Web 検索で見つからなかった（出回っているのは報道・まとめの写しだけ）。案A（いまの進め方）：011・013 と同じ例外（F-079）にして person_photos を空にし、冒頭は控訴審の判決の表紙の名前（ca9_pace_caption：UNITED
+    STATES of America v. Allen PACE III、F-039）と顔のないシルエットの3D（夜の工場街の塀の前に立つ姿など）で組む。案B：報道の写しの逮捕写真を、撮った機関を確かめたうえでユーザーの判断で使う（入手先は Windows の Chrome で探す必要あり）。案A を選んだ理由：権利がはっきりした連邦の判決だけで、名前と人物の入口が組める。いまは episode.yaml
+    の person_photos に pace_photo を残してあり、台本の工程で香盤表に F-022 の注意が1件残る
+  blocks: null
+  status: open
+  asked: '2026-11-30T20:44:51Z'
