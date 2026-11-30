@@ -36,9 +36,14 @@ stages:
       の案A。person_photos は mugshots_1998 のまま、香盤表に F-022 の注意が1件残る見込み）。script へ：①章立ての表の芯と主な素材の順に make_narration.py を組む（012 の形）②言い方の決まり（出どころの付け方、殺害の企みは FBI と宣誓供述書まで、手順を言わない、使わない話、金額は判決の1,704万4200ドル、人数は6人と17人だけ）③文字カードは冒頭の金額と時給、第6章の法廷の言葉だけ④地図は
       southeast・charlotte_area・yucatan の3枚⑤新しい3D は人物 GHANTT_97（2案）ほか、場面の角度は台本の visual.note に書く
   script:
-    status: doing
+    status: done
     run: 20261130T1037Z
     started: '2026-11-30T10:37:34Z'
+    finished: '2026-11-30T10:53:25Z'
+    note: 台本の第1稿：make_narration.py → narration.json・script.md・shotlist.md。79区間・87カット、見積もり11分50秒（plan の12分50秒から、各カットを10秒以内に収めるために文を削った。本番の声は12分台の見込み）。香盤表の注意は F-022 の1件だけ（person_photos が mugshots_1998 のまま。f022
+      が決まるまで残す）。冒頭は名前の資料 ca4_ghantt_caption が約0:21、顔のないシルエットの3D（vault_97 f）が約0:28。決めたことは plan.md の「台本の工程で決めたこと」（等分の約束を第1章の終わりへ、ca4_ghantt_name は使わない、「銀行のお金の窃盗」「殺害を企んでいた」の言い方など）。config/sfx.yaml に013の17場面の環境音を足した。visuals
+      へ：①人物 GHANTT_97 の2案（紺のワークシャツ／白い T シャツ）・CAMPBELL_97・CHAMBERS_97・MICHELLE_97・AGENT_97 を Figure-Check（GHANTT_97 の服は ask で残す）②場面17・角度55（plan.md の「新しく作るイメージ映像」の表。数が多いので、冒頭と第1〜2章の場面から）③地図3枚（southeast・charlotte_area・yucatan。面
+      gaston と arrest_area）④ep013 の定義と registry・index の登録⑤VAULT_STILL は False のまま
   visuals:
     status: todo
   checks:
