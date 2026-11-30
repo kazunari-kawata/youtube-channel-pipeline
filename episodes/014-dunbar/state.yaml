@@ -19,7 +19,9 @@ stages:
       1463759 が候補、403）・第1審の記録は取れていない。fetch への申し送り：(1) ref_* と bop_pace を取る（このパイプラインの UA で 200 を確かめた）、bop_pace は名前と出所の日だけを文字で組んだ画像に (2) 基地の番地を探し naip_mateo に座標を書く (3) pace_photo の連邦の公開先を探し、なければ ask f022（F-079
       の例外の案） (4) ca9_pace_2002 をもう一度（CourtListener）。台本の注意：崩れたきっかけは当時の報道（情報提供者 → U-Haul → 逮捕のときの帯の札束）と Wikipedia（不動産業者）で割れる。30分・6か月・1,390万ドルは Wikipedia だけで使わない（未回収は連邦検事の「1,000万ドル以上」）。武器を持った強盗で従業員の女性がけが、手順は言わない
   fetch:
-    status: todo
+    status: doing
+    run: 20261130T2036Z
+    started: '2026-11-30T20:37:02Z'
   plan:
     status: todo
   script:

@@ -9,7 +9,7 @@
 #
 # この回の注意（plan.md の「この回の注意」と同じ。台本と画面の説明の両方に当てはめる）
 # - 有罪は確定している：アレン・ペース3世とエリック・ボイドは陪審の評決（2001年2月27日）、ほかの4人は有罪の答弁。ペースは24年2か月の刑を終え、2020年10月1日に出所（bop_pace）。
-#   控訴審の判決（ca9_pace_2002）はまだ原文で確かめていない
+#   控訴審の判決（ca9_pace_2003、2003年5月16日）で、罪名（Hobbs Act の強盗・共謀・924(c) の銃・資金洗浄）と290か月の刑、控訴の棄却を原文で確かめた（2026-11-30 fetch）
 # - これは武器を持った強盗（拳銃とショットガン、従業員を縛った）。「強盗」と言ってよい。ただし手順（鍵・カメラ・金庫の開け方・道具）は細かく言わない。
 #   言うのは「解雇されたばかりの元社員が、内部の知識で仲間を手引きした」「銃を持って押し入り、従業員を縛った。発砲はなかった」までを1〜2文。
 #   従業員の女性がけがをした（ボイドの刑を決めるとき判事が挙げた：ref_lat_2001_04）。けがの中身は言わない。従業員の名前・人数は出さない。縛る・脅す場面は絵にしない
@@ -48,17 +48,37 @@ items:
     original: https://www.bop.gov/inmateloc/
     status: pd_federal
     note: "2026-11-30 原文で確認（クラウドから JSON が取れた）。名前 ALLEN PACE III、出所の日（actRelDate）10/01/2020、最後の所属は Phoenix の社会復帰の施設（RRM）。連邦の刑務所に入っていたこと（＝連邦の事件）と出所の日の一次資料。画面に出すなら、fetch で JSON の項目（名前・出所の日）だけを文字で組んだ画像にする（013 の fbi_charlotte_history_text と同じ。ブラウザの画面の写真ではない）。受刑者番号・年齢・人種の欄は画面に出さない"
-  - id: ca9_pace_2002
-    title: 第9巡回区連邦控訴裁判所の判決 United States v. Pace（2002年。候補。FindLaw の ID 1463759）
-    file: ""
-    original: https://caselaw.findlaw.com/court/us-9th-circuit/1463759.html
-    status: check
-    note: "連邦の裁判所の判決なので、原文が取れれば pd_federal。2026-11-30：Web 検索で「UNITED STATES v. PACE (2002)」の第9巡回区の判決が見つかったが、FindLaw はクラウドから 403、CourtListener・CounselStack も人の確認の画面で、原文を読めていない。このペースの事件の控訴か（同じ名前の別の事件か）も確かめていない。ボイドの控訴も同じ。fetch でもう一度（CourtListener の RECAP・opinion の写し、GovInfo は2004年より前がない）。取れなければ、背骨は報道の原文と州弁護士会の記事で組み、ask で人の取得を頼む"
+  - id: bop_pace_text
+    title: 連邦刑務所局の受刑者検索の記録（bop_pace）のうち、名前と出所の日だけを文字で組んだ画像
+    file: bop/pace_release.png
+    status: pd_federal
+    note: "2026-11-30（fetch）：episodes/014-dunbar/prepare_materials.py が、取った JSON の名前（nameFirst・nameLast・suffix）と出所の日（actRelDate）をそのまま組む（013 の fbi_charlotte_history_text と同じ考え方）。定期実行はブラウザを開かないので、検索の画面の見た目ではない。画面では左上を「連邦刑務所局の記録（受刑者検索）」とし、検索の画面の写真に見せない。受刑者番号・年齢・人種・最後の施設は組まない。切り出しは cuts.yaml の bop_pace_release"
+  - id: ca9_pace_2003
+    title: 第9巡回区連邦控訴裁判所の判決（覚書）United States v. Allen Pace III、No. 01-50415、2003年5月16日（65 F. App'x 615）
+    file: court/ca9_01-50415_pace_2003.pdf
+    url: https://static.case.law/f-appx/65/case-pdfs/0615-01.pdf
+    original: https://static.case.law/f-appx/65/cases/0615-01.json
+    status: pd_federal
+    note: "2026-11-30（fetch）原文で確認。連邦の裁判所の判決の文（著作権なし）。写しは Harvard の Caselaw Access Project（static.case.law、クラウドから届く）の判例集の頁の画像で、West の見出し・要約（編集者の著作物）は黒い四角で消してある。切り出しは判決の文の所だけ（黒い四角を入れない：cuts.yaml）。materials で候補にしていた FindLaw 1463759（2002年）は Don H. Pace という別の人の事件だった（CAP の目録で確かめた）。中身：陪審の評決で、州をまたぐ商業に影響する強盗（Hobbs Act）・その共謀・暴力の犯罪での銃の使用・資金洗浄の罪、刑は290か月（＝24年2か月。ref_lat_2001_06 と一致）。ペースは自分で証言した。共犯のうち有罪の答弁をして証言したのは Brown・McCrary・Johnson・Hill。強盗のときに従業員の女性の腕がけがをし、1年近くたっても痛みが続いた（医療の記録）ので刑を2段階重くした（けがの中身と女性の名前は台本・画面の説明で言わない。その段落は切り出さない）。裁判では、ペースが13の物件を持っていて、仲間の男に管理させていると話した、という証言があった（判決は、本人の言葉として証拠にしてよいとした）。控訴は棄却（AFFIRMED）。2頁目の右の段に出てくる証人（Lamar Wade）は日本語の説明で名前を繰り返さない"
+  - id: ca9_boyd_2003
+    title: 第9巡回区連邦控訴裁判所の判決（覚書）United States v. Erik Damon Boyd、No. 01-50290、2003年1月30日（55 F. App'x 474。第1審 CR-99-01007-LGB-06）
+    file: court/ca9_01-50290_boyd_2003.pdf
+    url: https://static.case.law/f-appx/55/case-pdfs/0474-01.pdf
+    original: https://static.case.law/f-appx/55/cases/0474-01.json
+    status: pd_federal
+    note: "2026-11-30（fetch）原文で確認（写しの出どころは ca9_pace_2003 と同じ）。陪審はボイドを銃の罪（924(c)）では無罪にしたが、判事は銃を使ったとして刑を重くしてよい（最高裁の Watts の判断）。McCrary と Hill は「ボイドを含めて全員が銃を持っていた」と述べ、Brown は「ペースが全員に、銃が使えるか確かめておけと言ったとき、ボイドもその場にいた」と証言した。従業員のけがは、本人の証言と医療の記録で足りる（けがは外から見えなかった）。控訴は棄却。台本：ref_lat_2001_04 の「銃を使ったこと」はこの意味（銃の罪では無罪、刑を決めるときに考えた）"
+  - id: ca9_johnson_2002
+    title: 第9巡回区連邦控訴裁判所の判決（覚書）United States v. Thomas Lee Johnson、No. 01-50423、2002年6月19日（38 F. App'x 476。第1審 CR-99-01007-LGB-02）
+    file: court/ca9_01-50423_johnson_2002.pdf
+    url: https://static.case.law/f-appx/38/case-pdfs/0476-02.pdf
+    original: https://static.case.law/f-appx/38/cases/0476-02.json
+    status: pd_federal
+    note: "2026-11-30（fetch）原文で確認。罪名の一次資料：有罪の答弁で、商業を妨げる強盗の共謀（18 U.S.C. 1951）、暴力の犯罪での銃の使用・携帯（924(c)）、資金洗浄（1956(a)(1)）など。控訴を取り下げる約束が有効として退けた。画面には出さない見込み（名前を出さない人の判決）。事実の確認に使う"
   - id: cdca_case_records
     title: 第1審（カリフォルニア州中部地区の連邦地裁、2000〜2001年）の起訴状・答弁・評決・判決（ペース、ボイド、ヒルほか3人。弁護士と事務所の元責任者の71件の起訴）
     file: ""
     status: check
-    note: "連邦の裁判所の記録なので、取れれば pd_federal。2000〜2001年の記録はこの地区の電子の記録（CM/ECF）より前とみられ、PACER にも写しがない見込み。取れれば確かめたいこと：罪名（Hobbs Act の強盗か、銀行の金に当たるか、銃の罪）、6人それぞれの刑、逮捕の日、ヒルが捕まった日といきさつ、「30分」の出どころ、見つかった額"
+    note: "連邦の裁判所の記録なので、取れれば pd_federal。2000〜2001年の記録はこの地区の電子の記録（CM/ECF）より前とみられ、PACER にも写しがない見込み。2026-11-30（fetch）：控訴審の判決3本（ca9_*）から、第1審の事件番号は CR-99-01007-LGB（判事 Lourdes G. Baird。「99」なので、起訴の手続きは1999年に始まっていたとみられる：要確認）、罪名は Hobbs Act の強盗とその共謀・924(c) の銃・資金洗浄と分かった。2017年にペースが連邦地裁に起こした申し立て（2:17-cv-00664）と、その控訴（第9巡回区 17-56156）があるが、記録はクラウドから取れていない（PacerMonitor・Justia の目録は 403）。まだ確かめたいこと：6人それぞれの刑、逮捕の日、ヒルが捕まった日といきさつ、「30分」の出どころ、見つかった額"
   - id: fbi_lab_taillight
     title: 現場に落ちていたテールランプのレンズと、FBI の研究所の鑑定（14フィートの U-Haul のトラックのものと一致）の写真・報告
     file: ""
@@ -68,18 +88,20 @@ items:
     title: アレン・ペース3世の写真（2000年3月の逮捕のときの写真など）
     file: ""
     status: check
-    note: "冒頭30秒の本人の姿（F-022）の第1候補。逮捕は FBI の捜査官（ref_lat_2000_09）なので、FBI か連邦保安官局が撮った写真なら pd_federal。2026-11-30：Web 検索で公式の公開先は見つからなかった（出回っているのは報道・まとめの写しだけ）。fetch で FBI・連邦保安官局・連邦検事局の公開先をもう一度探す。見つからなければ、013 と同じく ask（f022）で F-079 の例外を残す（自動の回では例外を自分で決めない）"
+    note: "冒頭30秒の本人の姿（F-022）の第1候補。逮捕は FBI の捜査官（ref_lat_2000_09）なので、FBI か連邦保安官局が撮った写真なら pd_federal。2026-11-30：Web 検索で公式の公開先は見つからなかった（出回っているのは報道・まとめの写しだけ）。fetch で FBI・連邦保安官局・連邦検事局の公開先をもう一度探す。見つからなければ、013 と同じく ask（f022）で F-079 の例外を残す（自動の回では例外を自分で決めない）。2026-11-30（fetch）：もう一度 Web 検索したが、FBI・連邦保安官局・連邦刑務所局の公開先は見つからなかった。ask f022 に残した（案A：F-079 の例外にして、冒頭は控訴審の判決の表紙の名前 ca9_pace_caption（F-039）と顔のないシルエットの3Dで組む）"
   - id: naip_mateo
     title: 米農務省の航空写真（NAIP）。Mateo Street の装甲車の基地の一角（ロサンゼルスの中心の東、工場の多い地区）
     file: ""
     status: pd_federal
-    note: "連邦の機関の写真で著作権なし。基地の番地がまだ資料で分からない（報道は「Mateo Street の基地」「中心の工場の地区」まで）。2026-11-30：Web 検索・OSHA の事業所検索（人の確認の画面）では見つからなかった。fetch で番地を探し（当時の報道・裁判の記録・市の記録）、見つかったら米国勢調査局の住所検索で座標を取り、naip: {lat, lon, half_m: 500, year: <最も古い年>} を書く。番地が決まらなければ、Mateo Street の通り沿いの一帯を見せるだけにし、建物を指さない"
+    file: naip/mateo_st_2012.png
+    naip: {lat: 34.0320, lon: -118.2322, half_m: 1100, year: 2012}
+    note: "連邦の機関の写真で著作権なし。基地の番地は資料で分からない（報道は「Mateo Street の基地」「中心の工場の地区」まで。2026-11-30 の materials・fetch の Web 検索でも見つからなかった）。だから建物を指さず、Mateo Street の通り沿いの一帯（米国勢調査局の住所検索で、400番地 北緯34.0419度 から 2000番地 北緯34.0219度 まで、西経118.232度あたりを南北にのびる）を見せる。Planetary Computer の NAIP はこの場所で2012年が最も古い（2012・2014は1m、2016年からは0.6m）。画面に「2012年の航空写真（事件の15年後）」と出す。通りの名前を地図で重ねるときも、基地の点は打たない"
   - id: usgs_topo_la
     title: USGS の地形図（1:24,000「Los Angeles」、1990年代の版。topoView / The National Map）
     file: ""
     original: https://ngmdb.usgs.gov/topoview/
     status: pd_federal
-    note: "連邦の機関（米地質調査所）の地図で著作権なし。1997年に近い版があるかを fetch で調べる（013 では The National Map の API・prd-tnm.s3.amazonaws.com がクラウドから届いた）。当時の中心の東の道と線路を見せる候補。なくても TIGER と Natural Earth で地図は組める"
+    note: "連邦の機関（米地質調査所）の地図で著作権なし。2026-11-30（fetch）：The National Map の API で Mateo Street（北緯34.032度、西経118.232度）を含む 1:24,000 の Los Angeles の図幅を調べた。歴史的な版は1928年・1953年・1966年（1966年の版が5種）だけで、1990年代の版はない。この回では使わない（file は空のまま）。地図は TIGER と Natural Earth で組む"
   - id: photo_la_courthouse
     title: ロサンゼルスの連邦の裁判所の建物の写真（2001年の裁判・判決の場面の候補）
     file: ""
@@ -89,7 +111,7 @@ items:
     title: 1990年代のロサンゼルスの街（中心の東の工場の地区など）の写真
     file: ""
     status: check
-    note: "時代とアメリカらしさ（CLAUDE.md）の候補。連邦の機関の写真（USGS・NASA の航空写真、議会図書館の HABS/HAER の工場の記録など）を Commons で探す（fetch）。撮影年を確かめ、事件と関係のない写真は「1990年代のロサンゼルス」と分かる表示をつける"
+    note: "時代とアメリカらしさ（CLAUDE.md）の候補。連邦の機関の写真（USGS・NASA の航空写真、議会図書館の HABS/HAER の工場の記録など）を Commons で探す。撮影年を確かめ、事件と関係のない写真は「1990年代のロサンゼルス」と分かる表示をつける。2026-11-30（fetch）：Commons の API が応答しなかった（混雑）。次の工程（plan・visuals）で要れば、もう一度探す。なくても3Dの工場街で組める"
   # ---------- 州・郡・ほかの公的な発行物 ----------
   - id: calbar_journal_2001
     title: California Bar Journal（カリフォルニア州弁護士会の公式の発行物）2001年12月号「Money laundering conviction leads to lawyer's resignation」
