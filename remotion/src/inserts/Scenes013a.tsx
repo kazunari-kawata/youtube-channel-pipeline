@@ -615,7 +615,8 @@ export const InsertVault013: React.FC<SceneProps> = ({ variant = "a" }) => {
       {/* b・d：右の棚の前の台車（束を4段積んだ所）。b は棚に向かう後ろ姿 */}
       {variant === "d" ? <Cart position={[2.55, 0, -4.4]} rotY={Math.PI / 2} load={4} /> : null}
       {variant === "b" ? <Cart position={[2.4, 0, -6.1]} rotY={Math.PI / 2} load={4} /> : null}
-      {variant === "b" ? <Figure clip="Interact" position={[3.15, 0, -4.3]} rotationY={Math.PI / 2 + 0.3} build={GHANTT_97} glasses={false} /> : null}
+      {/* 棚へ伸ばす手が明るい札束の前で折り返す所が、チラつきの検査で2コマ（24画素）出たので、動きを0.65倍に（2026-11-30 checks） */}
+      {variant === "b" ? <Figure clip="Interact" position={[3.15, 0, -4.3]} rotationY={Math.PI / 2 + 0.3} build={GHANTT_97} glasses={false} rate={0.65} /> : null}
       {/* e：置き去りの空の台車 */}
       {variant === "e" ? <Cart position={[0.5, 0, -4.2]} rotY={0.5} load={0} /> : null}
       {/* f：台車を押して奥へ */}
