@@ -27,6 +27,7 @@ import { InsertFigures013 } from "./People013";
 import { InsertLoomisLot013, InsertVault013 } from "./Scenes013a";
 import { InsertBank013, InsertCaseBoxes013, InsertFbiOffice013, InsertLoomisOffice013, InsertVaultDiagram013 } from "./Scenes013b";
 import { InsertAirportClosed013, InsertBusNight013, InsertHome013, InsertTrailer013, InsertVanWoods013, InsertWarehouse013 } from "./Scenes013c";
+import { InsertCancun013, InsertCourtroom013, InsertMorningStreet013, InsertStoneHouse013 } from "./Scenes013d";
 import { InsertExitDiagram003, InsertForestFloor003, InsertPlaneClouds003, InsertRainForest003, InsertRainWindow003, InsertRiverBank003 } from "./Scenes003b";
 
 export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
@@ -140,4 +141,8 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   airport_closed_97: InsertAirportClosed013,
   bus_night_97: InsertBusNight013,
   van_woods: InsertVanWoods013,
+  stone_house: InsertStoneHouse013,
+  cancun_97: InsertCancun013,
+  morning_street_98: InsertMorningStreet013,
+  courtroom_99: InsertCourtroom013,
 };

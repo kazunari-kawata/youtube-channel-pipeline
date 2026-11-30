@@ -125,7 +125,7 @@ const LeafTree: React.FC<{ position: V3; h: number; color: string; seed: number 
     ))}
   </group>
 );
-const LeafWood: React.FC<{ seed: number; n: number; x: [number, number]; z: [number, number]; h: [number, number]; colors: string[]; avoid?: (x: number, z: number) => boolean }> = ({ seed, n, x, z, h, colors, avoid }) => {
+export const LeafWood: React.FC<{ seed: number; n: number; x: [number, number]; z: [number, number]; h: [number, number]; colors: string[]; avoid?: (x: number, z: number) => boolean }> = ({ seed, n, x, z, h, colors, avoid }) => {
   const trees = useMemo(() => {
     const out: { p: V3; h: number; c: string; s: number }[] = [];
     for (let i = 0; i < n * 3 && out.length < n; i++) {
