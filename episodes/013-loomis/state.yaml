@@ -36,7 +36,9 @@ stages:
       の案A。person_photos は mugshots_1998 のまま、香盤表に F-022 の注意が1件残る見込み）。script へ：①章立ての表の芯と主な素材の順に make_narration.py を組む（012 の形）②言い方の決まり（出どころの付け方、殺害の企みは FBI と宣誓供述書まで、手順を言わない、使わない話、金額は判決の1,704万4200ドル、人数は6人と17人だけ）③文字カードは冒頭の金額と時給、第6章の法廷の言葉だけ④地図は
       southeast・charlotte_area・yucatan の3枚⑤新しい3D は人物 GHANTT_97（2案）ほか、場面の角度は台本の visual.note に書く
   script:
-    status: todo
+    status: doing
+    run: 20261130T1037Z
+    started: '2026-11-30T10:37:34Z'
   visuals:
     status: todo
   checks:
