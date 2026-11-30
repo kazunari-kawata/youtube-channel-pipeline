@@ -1,0 +1,33 @@
+# 013 ルーミス・ファーゴ：画面に出す切り出し（pipeline/cut_materials.py が読む）
+#   name: remotion/public/013/<name>.jpg。台本の visual.src と同じ名前
+#   file: episodes/013-loomis/build/materials/ の中のファイル（fetch_materials.py と prepare_materials.py が作る）
+#   page: PDF のページ（1始まり）、dpi: PDF を画像にする細かさ、crop: [左, 上, 右, 下]（ページに対する割合）
+# 範囲は 2026-11-30（定期実行の fetch）に、ページを画像にして読み、行の位置は pdftotext -bbox-layout の値（ページの高さに対する割合）で決めた。行の間は約0.003しかないので、上下を変えるときは前後の行が入らないか画像で確かめる。
+# 黒塗り（redact）はなし：判決の表紙の弁護人・検事の名前は切り出しの外（COUNSEL の段は入れない）。家の住所・口座の番号の写る資料はない
+
+# ---------- 第4巡回区控訴裁判所の判決（ガント、No. 99-4383、2000年3月31日。PDF 3ページ） ----------
+- {name: ca4_ghantt_caption, file: court/ca4_99-4383_ghantt_2000.pdf, page: 1, dpi: 200, crop: [0.09, 0.086, 0.72, 0.340]}   # 表紙の上半分：控訴裁判所の名前、UNITED STATES OF AMERICA v. DAVID SCOTT GHANTT、地裁・判事・事件番号、日付。名前が初めて出る所（F-039）
+- {name: ca4_ghantt_name, file: court/ca4_99-4383_ghantt_2000.pdf, page: 1, dpi: 200, crop: [0.09, 0.166, 0.72, 0.270]}   # 表紙の当事者の段だけ（UNITED STATES OF AMERICA v. DAVID SCOTT GHANTT）。caption と続けて出さない
+- {name: ca4_ghantt_plea, file: court/ca4_99-4383_ghantt_2000.pdf, page: 2, dpi: 200, crop: [0.09, 0.139, 0.72, 0.272]}   # 本文の1段落目：有罪の答弁（銀行の金の窃盗・資金洗浄2件）と90か月の刑
+- {name: ca4_ghantt_theft, file: court/ca4_99-4383_ghantt_2000.pdf, page: 2, dpi: 200, crop: [0.09, 0.272, 0.72, 0.3855]}   # 金庫の責任者、バンに 17,044,200ドル、倉庫で仲間が待つ、等分の約束、3万ドル未満でメキシコへ
+- {name: ca4_ghantt_hiding, file: court/ca4_99-4383_ghantt_2000.pdf, page: 2, dpi: 200, crop: [0.09, 0.372, 0.72, 0.485]}   # マッキニーが何度もメキシコへ金を届けた、口座・貸金庫・貸し倉庫、1998年3月にメキシコの当局が逮捕。theft と1行（than $30,000* …）重なる
+- {name: ca4_ghantt_4m, file: court/ca4_99-4383_ghantt_2000.pdf, page: 2, dpi: 200, crop: [0.09, 0.487, 0.72, 0.5455]}   # 判決のとき：受け取ったのは3万ドル以下と認めつつ、約束で400万ドルを得たとした
+
+# ---------- 第4巡回区控訴裁判所の判決（ミシェル・チェンバース、No. 99-4735、2001年3月20日。PDF 6ページ） ----------
+- {name: ca4_chambers_caption, file: court/ca4_99-4735_chambers_2001.pdf, page: 1, dpi: 200, crop: [0.20, 0.165, 0.80, 0.566]}   # 表紙：UNITED STATES COURT OF APPEALS、v. MICHELLE DENISE CHAMBERS、日付。ガントの表紙と続けて出さない（似た見た目）
+- {name: ca4_chambers_theft, file: court/ca4_99-4735_chambers_2001.pdf, page: 2, dpi: 200, crop: [0.20, 0.505, 0.80, 0.613]}   # 1997年10月4日、トラック1台分の現金。300万ドル余りを置いていき、手にしたのは1,400万ドル近く
+- {name: ca4_chambers_hiding, file: court/ca4_99-4735_chambers_2001.pdf, page: 2, dpi: 200, crop: [0.20, 0.617, 0.80, 0.724]}   # 貸金庫を共犯者に借りさせる、口座に少しずつ、小切手で高い品を買い、落ちる前に引き出す
+- {name: ca4_chambers_plea, file: court/ca4_99-4735_chambers_2001.pdf, page: 2, dpi: 200, crop: [0.20, 0.727, 0.80, 0.7805]}   # 起訴され、銀行の金の窃盗1件・銀行詐欺1件・資金洗浄7件で有罪の答弁（3行目の後半は判決の説明の書き出し）。刑の92か月は3ページ目
+
+# ---------- FBI シャーロット支局のページ（2012年の写し）の段落。prepare_materials.py が HTML の文字をそのまま組んだ画像（1800x1227、16行） ----------
+# 行の位置は prepare_materials.py が出す「上端」の割合。字体や幅を変えたら、ここも見直す
+- {name: fbi_charloot, file: fbi/charlotte_history_loomis.png, crop: [0.03, 0.04, 0.97, 0.443]}   # 小見出しと1〜6行目：金庫を閉めず警報も入れず、1,740万ドル、監視カメラの映像、300万ドルが残る、CHARLOOT
+- {name: fbi_plot, file: fbi/charlotte_history_loomis.png, crop: [0.03, 0.487, 0.97, 0.690]}   # 8〜11行目：チェンバースは「ほとぼりが冷めるまで」少しずつ送ると約束、そのつもりはなく殺そうと企んでいた、多額の現金を使い預け始めた
+- {name: fbi_result, file: fbi/charlotte_history_loomis.png, crop: [0.03, 0.727, 0.97, 0.932]}   # 13〜16行目：メキシコでの逮捕、17人が有罪の答弁、1,300万ドル超の現金と100万ドルの資産を回収
+
+# ---------- 航空写真（米農務省 NAIP。画面に撮影年を出す。施設の建物は資料で決まっていないので、建物を指さない） ----------
+- {name: naip_suttle_2012, file: naip/suttle_ave_2012.png, crop: [0.0, 0.22, 1.0, 0.78]}   # 2012年（1m）。事件の15年後。サトル・アベニューの一角の倉庫と線路
+- {name: naip_suttle_2025, file: naip/suttle_ave_2025.png, crop: [0.0, 0.22, 1.0, 0.78]}   # 2025年（0.3m）。周りにのちの集合住宅。2012年と続けて出すなら「いま」の対比として
+
+# ---------- 連邦の裁判所（1934年の写真、連邦司法センター。画面に「1934年の写真」と出す。横682px なので画面いっぱいに広げない） ----------
+- {name: courthouse_1934, file: commons/charlotte_courthouse_1934.jpg}   # ウェスト・トレード・ストリートの連邦の建物（1999年の判決もこの建物）。電線と路面の線路の写る当時の街角

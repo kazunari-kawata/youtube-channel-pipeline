@@ -116,6 +116,12 @@ rules:
   insert/prepaid_phone:     [{key: amb_room, at: 0.0}]      # 呼び出し音・着信音は入れない
   insert/redding_roadside:  [{key: amb_road, at: 0.0}]      # 道ばたの携帯電話
   insert/i5_truck:          [{key: amb_idle, at: 0.0}]      # 路肩に止まったトラック（無線の声は入れない）
+  # 010 第2稿（2026-11-30）で足した場面
+  insert/home_2016:         [{key: amb_room, at: 0.0}]      # 2016年11月の家の中（人の声・テレビ・電話の音は入れない）
+  insert/ambulance_2016:    [{key: amb_road, at: 0.0}]      # 夜明け前の救急車と病院の入口（サイレンは入れない）
+  insert/story_closet:      [{key: amb_room, at: 0.0}]      # 本人の話の中の暗い部屋（雨の音・鎖の音は入れない）
+  insert/video_wall:        [{key: amb_room, at: 0.0}]      # 白い壁の前の机と三脚のカメラ
+  insert/airport_2016:      [{key: amb_airport, at: 0.0}]   # 2016年の空港（アナウンスの声は入れない）
   # 012 紙袋の21万5000ドル（1969年のクリーブランド〜2021年のボストン）。いまある環境音を使い回す（人の声・電話の呼び出し音・テレビの音は入れない）
   insert/conrad_bank_1969:  [{key: amb_street, at: 0.0}]    # 夕方のパブリック・スクエア
   insert/vault_desk_1969:   [{key: amb_room, at: 0.0}]      # 金庫の前の机（静かな室内）

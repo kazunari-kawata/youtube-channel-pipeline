@@ -13,3 +13,4 @@
 {"run": "20261130T0037Z", "at": "2026-11-30T00:43:58Z", "episode": "012-conrad", "stage": "plan", "credits": 0, "connectors": [], "summary": "012-conrad の構成案（7区切り・見積もり約11分50秒、案A・題は第1案、CPI で約196万ドル）。質問 f022・tip_source を足した"}
 {"run": "20261130T0237Z", "at": "2026-11-30T02:56:22Z", "episode": "012-conrad", "stage": "script", "credits": 0, "connectors": [], "summary": "012-conrad script：台本の第1稿（75区間・約11分10秒、香盤表の注意は F-022 の1件）。plan.md に公開前に確かめること・場面12・43角度・地図2枚"}
 {"run": "20261130T0436Z", "at": "2026-11-30T04:48:54Z", "episode": "013-loomis", "stage": "materials", "credits": 0, "connectors": [], "summary": "013-loomis materials 完了：控訴審の判決2本と FBI のページを一次資料に、台帳30項目と時系列。題材の要約の『会社が知らなかったカメラ』『借金』を資料に合わせて直した"}
+{"run": "20261130T0637Z", "at": "2026-11-30T06:47:36Z", "episode": "013-loomis", "stage": "fetch", "credits": 0, "connectors": [], "summary": "013-loomis の fetch を終えた：判決2本・FBI の段落・航空写真・1934年の裁判所の写真を切り出し、AP 1997・1998 の原文で時系列を補強。本人の写真なし（ask f022）"}
