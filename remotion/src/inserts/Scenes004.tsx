@@ -907,6 +907,8 @@ export const InsertLakePark004: React.FC<SceneProps> = ({ variant = "a" }) => {
     d: [{ pos: [-0.2, 1.45, 7.4], target: [-1.2, 1.0, 1.7], fov: 34 }, { pos: [-0.45, 1.43, 6.9], target: [-1.2, 1.0, 1.7], fov: 33 }], // 声をかける
     e: [{ pos: [-3.4, 1.75, 8.6], target: [5.0, 1.0, 1.9], fov: 32 }, { pos: [-3.6, 1.75, 8.2], target: [1.8, 1.0, 1.9], fov: 32 }], // 並んで車へ（前の左から。2人が重ならないように。近すぎるとチラつく）
     f: [{ pos: [16, 3.4, 18], target: [2, 0.8, 1], fov: 34 }, { pos: [15.6, 3.4, 18.4], target: [4, 0.8, 6.5], fov: 36 }], // 車が出ていく
+    // g：つり布の車がいなくなった駐車場の空いた区画（隣にワゴン。人物なし。004 ショートA「行方不明になっています」）
+    g: [{ pos: [3.4, 3.4, 8.4], target: [-2.2, 0.3, 0.2], fov: 38 }, { pos: [3.0, 3.3, 7.8], target: [-2.2, 0.3, 0.2], fov: 37 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   const frame = useCurrentFrame();
@@ -938,7 +940,7 @@ export const InsertLakePark004: React.FC<SceneProps> = ({ variant = "a" }) => {
     c.left = -40; c.right = 40; c.top = 40; c.bottom = -40; c.far = 200;
     return l;
   }, [late]);
-  const cars = (late ? LAKE_CARS.filter((c) => c.color === "#9a7a52" || c.color === "#3e4a5a") : LAKE_CARS).filter((c) => !(variant === "f" && c.color === "#9a7a52"));
+  const cars = (late ? LAKE_CARS.filter((c) => c.color === "#9a7a52" || c.color === "#3e4a5a") : LAKE_CARS).filter((c) => !((variant === "f" || variant === "g") && c.color === "#9a7a52"));
   return (
     <Stage fog={0.006} exposure={1.0} bloom={0.08} bg={late ? "#c4a98c" : "#b9c6cf"} hemi={late ? ["#e8c8a8", "#4a4030", 0.9] : ["#e6edf2", "#4f5a3c", 1.3]}>
       <Camera from={from} to={to} />

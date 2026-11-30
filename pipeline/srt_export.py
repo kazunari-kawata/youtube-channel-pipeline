@@ -39,7 +39,8 @@ def sentences(caption: str) -> list[tuple[int, int]]:
     """台本の文の範囲（文字の位置、終わりは「。」の次）"""
     out, s = [], 0
     for k, ch in enumerate(caption):
-        if ch == "。":
+        # かぎかっこの中の文の終わり（「…ほしい。」と。）では切らない。閉じのかぎかっこのあとの「と。」まで1文（004 の s022）
+        if ch == "。" and caption[k + 1 : k + 2] not in ("」", "』"):
             out.append((s, k + 1))
             s = k + 1
     if caption[s:].strip():

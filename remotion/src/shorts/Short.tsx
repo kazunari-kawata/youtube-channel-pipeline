@@ -12,6 +12,8 @@ import { AbsoluteFill, Audio, CalculateMetadataFunction, Easing, Img, interpolat
 import { ASSETS as ASSETS_002, JA as JA_002 } from "../episodes/ep002-dahmer";
 import { META as META_003 } from "../episodes/ep003-db-cooper";
 import SIZES_003 from "../episodes/ep003-assets.json";
+import { META as META_004 } from "../episodes/ep004-bundy";
+import SIZES_004 from "../episodes/ep004-assets.json";
 import { META as META_006 } from "../episodes/ep006-alcatraz";
 import SIZES_006 from "../episodes/ep006-assets.json";
 import { FILM_GRADE, InsertDuration, PortraitAim, PortraitZoom } from "../inserts/Inserts";
@@ -39,6 +41,13 @@ const ASSETS_003: Record<string, AssetMeta> = Object.fromEntries(
     return [k, { title: m?.title ?? k, source: m?.source ?? "", aspect: w / h }];
   }),
 );
+/** 004：003 と同じ作り（題と出典は ep004 の META、縦横比は切り出した画像の大きさ） */
+const ASSETS_004: Record<string, AssetMeta> = Object.fromEntries(
+  Object.entries(SIZES_004 as unknown as Record<string, [number, number]>).map(([k, [w, h]]) => {
+    const m = META_004[k.split("__")[0]];
+    return [k, { title: m?.title ?? k, source: m?.source ?? "", aspect: w / h }];
+  }),
+);
 /** 006：003 と同じ作り（題と出典は ep006 の META、縦横比は切り出した画像の大きさ） */
 const ASSETS_006: Record<string, AssetMeta> = Object.fromEntries(
   Object.entries(SIZES_006 as unknown as Record<string, [number, number]>).map(([k, [w, h]]) => {
@@ -49,6 +58,7 @@ const ASSETS_006: Record<string, AssetMeta> = Object.fromEntries(
 const DOCS: Record<string, { assets: Record<string, AssetMeta>; ja: Record<string, string[]> }> = {
   "002": { assets: ASSETS_002, ja: JA_002 },
   "003": { assets: ASSETS_003, ja: {} },
+  "004": { assets: ASSETS_004, ja: {} },
   "006": { assets: ASSETS_006, ja: {} },
 };
 /** 台本の src と focus から、出す画像の名前（同じ資料の別の所は <src>__<focus>） */

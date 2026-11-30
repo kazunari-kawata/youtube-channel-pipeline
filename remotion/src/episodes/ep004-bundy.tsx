@@ -35,7 +35,7 @@ const FED = "出典：連邦裁判所の判決（文字を組み直した引用�
 const UTAH = "出典：ユタ州最高裁の判決（文字を組み直した引用）";
 
 /** 画面に出す素材の見出しと出典（台帳 materials.yaml の id ごと）。縦横比は ep004-assets.json（prepare_materials_004.py が書く） */
-const META: Record<string, DocMeta> = {
+export const META: Record<string, DocMeta> = {
   // FBI の文書（The Black Vault の写しの中の、FBI の職員が書いたページ）
   fbi_bv_p28: { title: "FBIデンバー支局の電報（1977年6月11日）", source: FBI },
   fbi_bv_p29: { title: "FBIデンバー支局の電報（1977年6月11日）", source: FBI },

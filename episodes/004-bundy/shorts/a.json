@@ -1,0 +1,309 @@
+{
+ "note": "ショートA：けがを装って近づいた男。本編の声だけを使い、区間の中の間を詰めて1.2倍に（作り直しなし）。0秒は山場（腕を吊ったバンディが女性に声をかける湖畔の場面）に一言を重ね、1文目は近づき方。答え（なぜ疑われなかったか）は出さず、本編の問いで終える（F-059、F-062、F-064）",
+ "title": "けがを装って近づいた男",
+ "speed": 1.2,
+ "max_pause": 0.12,
+ "gap_sec": 0.14,
+ "lead_sec": 0.12,
+ "max_shot_sec": 3,
+ "hook": {
+  "tag": "1974年 シアトル",
+  "lines": [
+   "けがを装って",
+   "近づいた男"
+  ],
+  "hl": [
+   "けが"
+  ]
+ },
+ "end": {
+  "sec": 1.6,
+  "text": "本編はこの下のリンクから"
+ },
+ "bgm": "assets/bgm/house_on_the_hill.mp3",
+ "segments": [
+  {
+   "id": "s019",
+   "visual": {
+    "kind": "insert",
+    "scene": "lakepark",
+    "var": "d",
+    "zoom": 0.6,
+    "aim": [
+     1.5,
+     -9
+    ]
+   },
+   "sfx": [
+    {
+     "file": "low_hit_1.wav",
+     "level": "mid",
+     "at": 0.0
+    },
+    {
+     "file": "amb_road_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions_off": true,
+   "captions": [
+    "けがを見せて",
+    "助けを頼む",
+    "人の親切につけ込む",
+    "近づき方でした"
+   ],
+   "hl": [
+    "親切"
+   ],
+   "cut": {
+    "at": 0.55,
+    "visual": {
+     "kind": "insert",
+     "scene": "lakepark",
+     "var": "b"
+    }
+   }
+  },
+  {
+   "id": "s017",
+   "visual": {
+    "kind": "insert",
+    "scene": "lakepark",
+    "var": "e"
+   },
+   "sfx": [
+    {
+     "file": "amb_road_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "腕を包帯で吊った",
+    "テッド・バンディが",
+    "ヨットを車に載せるのを",
+    "手伝ってほしいと",
+    "女性たちに",
+    "声をかけていた",
+    "のちに",
+    "公園にいた人たちは",
+    "警察にそう話しています"
+   ],
+   "hl": [
+    "テッド・バンディ"
+   ],
+   "cut": [
+    {
+     "at": 0.27,
+     "visual": {
+      "kind": "insert",
+      "scene": "lakepark",
+      "var": "c"
+     }
+    },
+    {
+     "at": 0.52,
+     "visual": {
+      "kind": "insert",
+      "scene": "lakepark",
+      "var": "a"
+     }
+    },
+    {
+     "at": 0.77,
+     "visual": {
+      "kind": "insert",
+      "scene": "carseat",
+      "var": "c"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s018",
+   "visual": {
+    "kind": "insert",
+    "scene": "carseat",
+    "var": "d"
+   },
+   "sfx": [
+    {
+     "file": "amb_road_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "男は「テッド」と",
+    "名乗っていた",
+    "という証言もありました",
+    "その日",
+    "この公園から",
+    "2人の女性が",
+    "行方不明になっています"
+   ],
+   "hl": [
+    "2人の女性"
+   ],
+   "cut": [
+    {
+     "at": 0.36,
+     "visual": {
+      "kind": "insert",
+      "scene": "lakepark",
+      "var": "f"
+     }
+    },
+    {
+     "at": 0.7,
+     "visual": {
+      "kind": "insert",
+      "scene": "lakepark",
+      "var": "g",
+      "zoom": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s003",
+   "visual": {
+    "kind": "photo",
+    "src": "fbi_top_ten_360",
+    "push": 0.1
+   },
+   "sfx": [
+    {
+     "file": "photo_1.wav",
+     "level": "light",
+     "at": 0.0
+    }
+   ],
+   "captions": [
+    "整った顔立ちに",
+    "落ち着いた話し方",
+    "当時の新聞やテレビは",
+    "今で言う「イケメン」の",
+    "感じのいい",
+    "好青年のように",
+    "彼を伝えていました"
+   ],
+   "hl": [
+    "好青年"
+   ],
+   "cut": [
+    {
+     "at": 0.27,
+     "visual": {
+      "kind": "photo",
+      "src": "fm_144978",
+      "push": 0.1
+     }
+    },
+    {
+     "at": 0.52,
+     "visual": {
+      "kind": "insert",
+      "scene": "campus",
+      "var": "r"
+     }
+    },
+    {
+     "at": 0.77,
+     "visual": {
+      "kind": "insert",
+      "scene": "campaign",
+      "var": "d"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s056",
+   "visual": {
+    "kind": "insert",
+    "scene": "interview",
+    "var": "c"
+   },
+   "sfx": [
+    {
+     "file": "amb_room_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "執行の直前",
+    "バンディは",
+    "各州から来た",
+    "捜査官たちに",
+    "7つの州で",
+    "30人を殺害したと",
+    "話しました"
+   ],
+   "hl": [
+    "30人"
+   ],
+   "cut": [
+    {
+     "at": 0.36,
+     "visual": {
+      "kind": "insert",
+      "scene": "interview",
+      "var": "d"
+     }
+    },
+    {
+     "at": 0.68,
+     "visual": {
+      "kind": "insert",
+      "scene": "interview",
+      "var": "a"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s006",
+   "visual": {
+    "kind": "insert",
+    "scene": "campus",
+    "var": "a"
+   },
+   "sfx": [
+    {
+     "file": "amb_road_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "感じのいい青年に",
+    "見えた男は",
+    "何をしたのか",
+    "そしてなぜ",
+    "疑われずに",
+    "人に近づくことが",
+    "できたのか"
+   ],
+   "hl": [
+    "なぜ"
+   ],
+   "cut": [
+    {
+     "at": 0.36,
+     "visual": {
+      "kind": "insert",
+      "scene": "campus",
+      "var": "q"
+     }
+    },
+    {
+     "at": 0.68,
+     "visual": {
+      "kind": "insert",
+      "scene": "lakepark",
+      "var": "d"
+     },
+     "reuse": "冒頭の近づき方の場面に戻して、問いで終える"
+    }
+   ]
+  }
+ ]
+}
