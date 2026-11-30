@@ -45,15 +45,15 @@ stages:
       へ：①人物 GHANTT_97 の2案（紺のワークシャツ／白い T シャツ）・CAMPBELL_97・CHAMBERS_97・MICHELLE_97・AGENT_97 を Figure-Check（GHANTT_97 の服は ask で残す）②場面17・角度55（plan.md の「新しく作るイメージ映像」の表。数が多いので、冒頭と第1〜2章の場面から）③地図3枚（southeast・charlotte_area・yucatan。面
       gaston と arrest_area）④ep013 の定義と registry・index の登録⑤VAULT_STILL は False のまま
   visuals:
-    status: doing
+    status: done
     run: 20261130T1436Z
     started: '2026-11-30T12:37:09Z'
-    note: 1回目（20261130T1237Z）：①地図4枚（maps.yaml → make_maps_013.py。southeast・carolinas（s032 の点線のため足した）・charlotte_area（s046 から施設の点を外した）・yucatan）を Main の静止画で確かめた ②人物 People013.tsx（GHANTT_97 案A・B、GHANTT_MX、CAMPBELL_97、CHAMBERS_97、MICHELLE_97、AGENT_97・B、WORKERS_97。ask
-      figure_ghantt）③ep013-loomis.tsx と ep013-assets.json、index.ts に登録（tsc 通過）、episode.yaml の assets_steps（build_assets.py 013-loomis が通る）④場面 Scenes013a.tsx：loomis_lot（a〜h の8角度）・vault_97（a b d e f）を静止画で直した（registry
-      登録済み）。残り：場面15（loomis_office a〜e、home_97 a〜c、trailer_97 a b、vault_diagram a、warehouse_97 a、airport_closed_97 a、bus_night_97 a、fbi_office_97 a〜i、van_woods a、bank_97 a〜f、stone_house a〜d、cancun_97 a〜d、morning_street_98
-      a、courtroom_99 a b、case_boxes a〜c）は「素材待ち」の画面。次は冒頭と第1〜3章の残り（fbi_office_97、case_boxes、bank_97、loomis_office、vault_diagram）から Scenes013b.tsx に。チラつきの動画の検査は checks で（loomis_lot a は横に約2m 動く、vault_97 f は人が歩く）。香盤表の注意は
-      F-022 の1件（f022 待ち）
+    note: 2回目（20261130T1436Z）：残りの場面15（44角度）を Scenes013b.tsx（fbi_office_97 a〜i・case_boxes a〜c・bank_97 a〜f・loomis_office a〜e・vault_diagram）、Scenes013c.tsx（home_97 a〜c・trailer_97 a b・warehouse_97・airport_closed_97・bus_night_97・van_woods）、Scenes013d.tsx（stone_house
+      a〜d・cancun_97 a〜d・morning_street_98・courtroom_99 a b）に作り registry に登録。全角度を Scene-Check の静止画で、5カットを Main の静止画で確かめた。tsc 通過、build_assets.py 013-loomis 通過、香盤表の「作る」0件・足りないもの0件（効果音のファイル19本はクラウドに無いだけ）、注意は
+      F-022 の1件（f022 待ち）。決めたことは plan.md の「画面づくりの工程で決めたこと」の2回目。checks へ：①動きのある角度をチラつきの動画の検査に（fbi_office_97 c・h、bank_97 c・f、home_97 b、vault_diagram、bus_night_97、cancun_97 a、loomis_office d、木が影を落とす trailer・stone_house・van_woods、1回目の
+      loomis_lot a・vault_97 f）②夜の場面の明るさ（真ん中の1コマの上位10%：bus_night_97 は 42、ほかは 100 以上）③仮編集（声なし）の書き出しと見積もりの尺の確認
     updated: '2026-11-30T13:00:23Z'
+    finished: '2026-11-30T15:17:13Z'
   checks:
     status: todo
   review:
