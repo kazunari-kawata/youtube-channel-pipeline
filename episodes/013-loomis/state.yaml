@@ -46,7 +46,7 @@ stages:
       gaston と arrest_area）④ep013 の定義と registry・index の登録⑤VAULT_STILL は False のまま
   visuals:
     status: doing
-    run: 20261130T1237Z
+    run: 20261130T1436Z
     started: '2026-11-30T12:37:09Z'
     note: 1回目（20261130T1237Z）：①地図4枚（maps.yaml → make_maps_013.py。southeast・carolinas（s032 の点線のため足した）・charlotte_area（s046 から施設の点を外した）・yucatan）を Main の静止画で確かめた ②人物 People013.tsx（GHANTT_97 案A・B、GHANTT_MX、CAMPBELL_97、CHAMBERS_97、MICHELLE_97、AGENT_97・B、WORKERS_97。ask
       figure_ghantt）③ep013-loomis.tsx と ep013-assets.json、index.ts に登録（tsc 通過）、episode.yaml の assets_steps（build_assets.py 013-loomis が通る）④場面 Scenes013a.tsx：loomis_lot（a〜h の8角度）・vault_97（a b d e f）を静止画で直した（registry

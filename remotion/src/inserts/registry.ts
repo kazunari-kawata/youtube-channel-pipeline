@@ -25,6 +25,7 @@ import { InsertReddingHills010, InsertReddingRoadside010, InsertReddingTown010, 
 import { InsertCostaStreet010, InsertCostaWindow010, InsertI5Dawn010, InsertI5Truck010, InsertRentalCar010 } from "./Scenes010c";
 import { InsertFigures013 } from "./People013";
 import { InsertLoomisLot013, InsertVault013 } from "./Scenes013a";
+import { InsertBank013, InsertCaseBoxes013, InsertFbiOffice013, InsertLoomisOffice013, InsertVaultDiagram013 } from "./Scenes013b";
 import { InsertExitDiagram003, InsertForestFloor003, InsertPlaneClouds003, InsertRainForest003, InsertRainWindow003, InsertRiverBank003 } from "./Scenes003b";
 
 export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
@@ -127,4 +128,9 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   figures_013: InsertFigures013, // 確認用（ガントの2案、ほかの人物）。台本では使わない
   loomis_lot: InsertLoomisLot013,
   vault_97: InsertVault013,
+  loomis_office: InsertLoomisOffice013,
+  vault_diagram: InsertVaultDiagram013,
+  fbi_office_97: InsertFbiOffice013,
+  bank_97: InsertBank013,
+  case_boxes: InsertCaseBoxes013,
 };
