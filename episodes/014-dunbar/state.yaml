@@ -11,7 +11,9 @@ stages:
     finished: '2026-11-30T02:13:39Z'
     note: 人の会話で調べた（2026-11-29、vidIQ。claude.ai の Project「伸びる候補リスト_2026-11-29」）。2026-11-30 にユーザーの指示で、上位5本（013〜017）をおすすめ順に自動で進める。数字と一次資料の候補は plan.md の「題材に選んだ理由」。materials へ：一次資料の原文を探して台帳を作る
   materials:
-    status: todo
+    status: doing
+    run: 20261130T1837Z
+    started: '2026-11-30T18:37:24Z'
   fetch:
     status: todo
   plan:
