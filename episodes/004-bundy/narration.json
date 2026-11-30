@@ -8,9 +8,11 @@
   "visual": {
    "kind": "footage",
    "src": "trial_wide_bundy",
-   "note": "法廷で立って判事に話す本人（引き。音は出さない）",
+   "note": "法廷で立って判事に話す本人（引き。元の音を BGM より小さく、かすかに流す）",
    "label": "1979年の裁判の中継（マイアミ）",
    "date": "1979年7月",
+   "audio": true,
+   "volume": 0.1,
    "crop": [
     0.125,
     0,

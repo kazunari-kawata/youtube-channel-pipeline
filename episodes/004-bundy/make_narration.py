@@ -62,7 +62,7 @@ def seg(i, scene, caption, visual, **kw):
     return d
 
 
-def ft(src, note, label="1979年の裁判の中継（マイアミ）", date=None, audio=False, subs=None, crop=None, aspect=None):
+def ft(src, note, label="1979年の裁判の中継（マイアミ）", date=None, audio=False, subs=None, crop=None, aspect=None, volume=None):
     """実際の映像（F-076）。切り出しは footage_004.yaml と prepare_footage_004.py。audio=True は映像の音を流す（区間の hold の間）。
     subs は英語の会話の日本語の訳（切り出した映像の秒）"""
     v = {"kind": "footage", "src": src, "note": note, "label": label}
@@ -70,6 +70,8 @@ def ft(src, note, label="1979年の裁判の中継（マイアミ）", date=None
         v["date"] = date
     if audio:
         v["audio"] = True
+    if volume is not None:
+        v["volume"] = volume  # 映像の音の大きさ（1 = そのまま）。声の下でかすかに流すときに下げる
     if subs:
         v["subs"] = [{"t": a, "end": b, "ja": ja} for a, b, ja in subs]
     if crop:
@@ -124,7 +126,8 @@ TITLE = "（仮）イケメンで法学部、選挙運動もした「好青年�
 # ---------------- 冒頭 ----------------
 # 2026-11-29 ユーザー指示（F-076）：最初に顔を見せる所は、実際の裁判の映像で「この男がテッド・バンディです」と見せる
 a(seg("s001", "open", "1979年、マイアミの法廷。テレビカメラの前で、被告人が、自分で自分を弁護していました。",
-      ft("trial_wide_bundy", "法廷で立って判事に話す本人（引き。音は出さない）", date="1979年7月", crop=[0.125, 0, 0.875, 1]),
+      # 2026-11-30 ユーザー指示（F-083）：元の音をかすかに。BGM が前、本人の声は少し後ろから聞こえる大きさ（元の音 -20.6 LUFS、BGM -23.6 LUFS。0.1倍で、仮編集の BGM より約7dB 小さい）
+      ft("trial_wide_bundy", "法廷で立って判事に話す本人（引き。元の音を BGM より小さく、かすかに流す）", date="1979年7月", crop=[0.125, 0, 0.875, 1], audio=True, volume=0.1),
       title=TITLE))
 a(seg("s002", "open", "この男が、テッド・バンディです。法科大学院で学んだこともある、当時32歳でした。",
       ft("trial_face_a", "本人の横顔の寄り（音は出さない。元の音は電気椅子の説明）", date="1979年7月30日", crop=[0.08, 0, 0.92, 1], aspect=1620 / 1080)))
