@@ -752,14 +752,16 @@
    "kind": "map",
    "view": "issaquah",
    "points": [
+    "seattle",
     "sammamish",
     "issaquah"
    ],
-   "note": "湖畔の州立公園と、遺骨が見つかった山（イサクアの近く）の2点",
+   "note": "シアトルと、湖畔の州立公園と、遺骨が見つかった山（イサクアの近く）",
    "hl": [
     "issaquah"
    ],
    "labels": {
+    "seattle": "シアトル",
     "sammamish": "湖畔の州立公園",
     "issaquah": "遺骨が見つかった山（1974年9月）"
    }
