@@ -2,7 +2,7 @@
 # mode: auto＝定期実行が進める / manual＝人の会話で進める（定期実行は触らない）
 mode: auto
 priority: 1
-title: 時給8ドルの金庫番が、1,700万ドルを運び出した（仮）
+title: 時給8ドルの金庫番が運び出した1,700万ドル、計画を崩したのは仲間の「使い方」だった（仮）
 series: profile
 created: '2026-11-30T02:12:35Z'
 stages:
@@ -28,7 +28,9 @@ stages:
       の捜索の映像の公式の公開先、1990年代の地形図（Charlotte East は1967年が最新）、裁判所の新しい写真（Commons の API 429）。plan へ：①本人の写真なしで冒頭を組む前提（ask f022、案A）②逮捕の場所は「コスメル島の近く」まで（資料で分かれる）③人数は「20人を超える人が罪に問われた」程度（timeline の「まだ分かっていないこと」）④使える資料の一覧は
       plan.md の「素材の取得の工程で分かったこと」
   plan:
-    status: todo
+    status: doing
+    run: 20261130T0837Z
+    started: '2026-11-30T08:37:15Z'
   script:
     status: todo
   visuals:
