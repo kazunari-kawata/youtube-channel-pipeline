@@ -66,14 +66,18 @@ gates:
   asked: '2026-11-28T00:00:00Z'
 - id: manual_fbi
   q: fbi.gov の素材（容疑者の似顔絵 fbi_suspect_sketches、ガードナーのページ、ボストン支局の発表文）を Windows の Chrome で保存してほしい。冒頭30秒の本人の姿（F-022）に使う
-  status: open
+  status: closed
   asked: '2026-11-28T00:00:00Z'
+  answer: 2026-11-30 会話で確かめた：fbi.gov の似顔絵は 219×144 しかなく小さすぎるので使わない（unusable）。fbi.gov/gardner は2013年の記事で、中身は連邦検事局の発表と同じ（参照だけ）。冒頭の人物は前夜の男の静止画のまま
+  closed: '2026-11-30T01:34:28Z'
 - id: manual_pr
   q: 連邦検事局の発表文2本を Windows の Chrome で保存してほしい（クラウドからはボットよけの確認ページが出て読めない）：2013年3月18日 https://www.justice.gov/usao-ma/pr/fbi-provides-new-information-regarding-1990-isabella-stewart-gardner-museum-art と、2015年8月6日
     https://www.justice.gov/usao-ma/pr/historic-footage-connected-gardner-museum-burglary-released-public-assistance-sought 。台本の背骨（「犯人は特定」「コネチカットとフィラデルフィア」「前夜の男と車」）が、いまは検索の抜粋だけで◎になっている（timeline.md の†）。資料の画面にも使う
   blocks: null
-  status: open
+  status: closed
   asked: '2026-11-29T04:56:10Z'
+  answer: 2026-11-30 会話で Windows の Chrome から原文を読み、5か所を切り出した（usao/press/。cuts.yaml・台本 s003・s007・s042・s049・s053）。時効の文は発表文になかったので連邦検事の言葉に替えた
+  closed: '2026-11-30T01:34:28Z'
 - id: rights_usao_video
   q: 前夜の監視カメラ映像（usao_2015_video、6分40秒）と静止画4枚を使うか。撮ったのは美術館のカメラで、公開したのは連邦検事局と FBI（2015年）。連邦の著作物ではないので、使うなら fair_use と日付を台帳に書く。机の前の人物（警備員の可能性、静止画4）はぼかす案。案：使う（冒頭と第4章。使わないなら 3D の裏口で組む）。いまは使わない前提で台本を組む
   blocks: null

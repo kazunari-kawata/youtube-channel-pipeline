@@ -65,3 +65,10 @@
 - {name: usao_still_car2, file: usao/still2.jpg}   # 止まった車
 - {name: usao_still_man, file: usao/still3.jpg}   # 連邦検事局が身元を探している男の横顔
 # 静止画4（机の前の人物。警備員の可能性）は、ぼかして出す決まり。cut_materials.py は黒塗りしかできないので、ぼかしを作るまで切り出さない
+
+# ---------- 連邦検事局の発表文（2026-11-30、Windows の Chrome で原文の写し。usao/press/） ----------
+- {name: usao_2015_release, file: usao/press/usao_2015_release_top.png}   # 2015年8月6日：見出し・日付・第1段落（前夜の訪問者、同じ扉、24時間前）
+- {name: usao_2015_release__video, file: usao/press/usao_2015_release_video.png}   # 同じ発表の第3・4段落（車、名前の分からない男、0時49分）
+- {name: usao_fbi_2013_release, file: usao/press/usao_2013_release_top.png}   # 2013年3月18日：見出し・日付・第1段落
+- {name: usao_fbi_2013_release__id, file: usao/press/usao_2013_release_id.png}   # 同じ発表の第2段落（コネチカットとフィラデルフィア、特定、約10年前の売り込み）
+- {name: usao_fbi_2013_release__immunity, file: usao/press/usao_2013_release_immunity.png}   # 同じ発表の連邦検事の言葉（作品が戻る情報なら罪に問わないことも考える）

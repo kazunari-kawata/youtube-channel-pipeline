@@ -35,13 +35,13 @@ items:
     file: ""
     original: https://www.fbi.gov/gardner
     status: pd_federal
-    note: "FBI の文章は著作権なし。2013年の会見の要旨（ボストン支局の特別捜査官の言葉：絵は盗難のあとの数年でコネチカットとフィラデルフィアの地域へ運ばれた、いまの場所は分からない）がある（検索結果の抜粋で確認）。ページに載っている写真（盗まれた作品の写真、空の額）は美術館の提供の可能性があるので、画像は1枚ずつ別の項目で確かめる。開くのは Windows の Chrome"
+    note: "FBI の文章は著作権なし。2013年の会見の要旨（ボストン支局の特別捜査官の言葉：絵は盗難のあとの数年でコネチカットとフィラデルフィアの地域へ運ばれた、いまの場所は分からない）がある（検索結果の抜粋で確認）。ページに載っている写真（盗まれた作品の写真、空の額）は美術館の提供の可能性があるので、画像は1枚ずつ別の項目で確かめる。開くのは Windows の Chrome。2026-11-30：fbi.gov/gardner は FBI の記事「$5 Million Reward Offered for Return of Stolen Gardner Museum Artwork」（2013年3月18日）に転送される。中身は連邦検事局の2013年の発表と同じ（作品の価値は約5億ドル、フェルメールは現存36点のうちの1点）。画面には出さない（reference と同じ扱い）"
   - id: fbi_suspect_sketches
     title: "FBI の画像「Sketches of Suspects」（1990年3月18日の盗難の2人の似顔絵）"
     file: ""
     original: https://www.fbi.gov/image-repository/gardner-suspects.jpeg/view
-    status: check
-    note: "FBI のページの説明では、米国で最大の財産犯罪の容疑者の似顔絵。描いたのが FBI かボストン市警かが未確認（市警なら州・市の著作物で check のまま）。名前の分からない2人の似顔絵なので、出しても特定の人をほのめかすことにはならない。F-022（最初の30秒の人物）の候補"
+    status: unusable
+    note: "FBI のページの説明では、米国で最大の財産犯罪の容疑者の似顔絵。描いたのが FBI かボストン市警かが未確認（市警なら州・市の著作物で check のまま）。名前の分からない2人の似顔絵なので、出しても特定の人をほのめかすことにはならない。F-022（最初の30秒の人物）の候補。2026-11-30 に Windows の Chrome で確かめた：原寸が 219×144 画素（7KB）しかなく、`/@@images/image` も同じ。画面に出すには小さすぎる（F-040）ので使わない（unusable）。冒頭の人物は前夜の男の静止画のまま"
   - id: fbi_artwork_composite
     title: "FBI の画像「Composite of Stolen Artwork」（盗まれた13点を並べた画像）"
     file: ""
@@ -68,10 +68,16 @@ items:
     note: 2026-11-28 に vidIQ の検索結果で確認。FBI が作った映像だが、話しているのは美術館の警備責任者（美術館の職員）で、館内の映像は美術館の許可で撮ったもの。使うかどうかと権利の状態はユーザーと決める。事実確認には使える
   - id: usao_2015_release
     title: "マサチューセッツ州連邦検事局の発表「Historic Footage Connected to Gardner Museum Burglary Released - Public Assistance Sought」（2015年8月6日）"
-    file: ""
+    file: usao/press/usao_2015_release_top.png
     original: https://justice.gov/usao-ma/pr/historic-footage-connected-gardner-museum-burglary-released-public-assistance-sought
     status: pd_federal
-    note: "連邦検事局の文章は著作権なし。要旨（検索結果の抜粋で確認）：盗難の前夜、同じ扉から無許可の人物が入った。車が裏口の横に止まり、降りた男が美術館の決まりに反して警備員に中へ入れられる。車は盗難の直前に外に止まっていたと報告された車の特徴と合う。犯人は当夜の監視の録画を持ち去ったが、前夜の分は持ち去らなかった。発表文を Windows の Chrome で保存して、資料の画面に出す。2026-11-29：クラウドのシェルではボットよけの確認ページ（interstitial）が返り、WebFetch も許可が取れなかった（手作業。manual_pr）。同じ発表は FBI ボストン支局のページ（fbi.gov/contact-us/field-offices/boston/news/press-releases/historic-footage-connected-to-gardner-museum-burglary-released-public-assistance-sought）にもある"
+    note: "連邦検事局の文章は著作権なし。要旨（検索結果の抜粋で確認）：盗難の前夜、同じ扉から無許可の人物が入った。車が裏口の横に止まり、降りた男が美術館の決まりに反して警備員に中へ入れられる。車は盗難の直前に外に止まっていたと報告された車の特徴と合う。犯人は当夜の監視の録画を持ち去ったが、前夜の分は持ち去らなかった。発表文を Windows の Chrome で保存して、資料の画面に出す。2026-11-29：クラウドのシェルではボットよけの確認ページ（interstitial）が返り、WebFetch も許可が取れなかった（手作業。manual_pr）。同じ発表は FBI ボストン支局のページ（fbi.gov/contact-us/field-offices/boston/news/press-releases/historic-footage-connected-to-gardner-museum-burglary-released-public-assistance-sought）にもある。2026-11-30 に Windows の Chrome で原文を開いて読み、画面の写し（ページは等倍、Chrome の拡大の写し。PNG）を build/materials/usao/press/ に置いた。写しは URL から取り直せないので、ほかの PC では Windows の同じ場所から写す（見出しと第1段落）。原文で確かめたこと：前夜の訪問者は犯人と同じ扉から入った。映像は美術館の監視カメラ。車が裏口の横に止まり、盗難の直前に外に止まっていたと報告された車の大まかな特徴と合う。名前の分からない男が車を降り、美術館の決まりに反して警備員に中へ入れられた。1990年3月17日午前0時49分、犯人が入るほぼ24時間前。犯人は当夜の録画を持ち去ったが、前夜の分は持ち去らなかった。当夜の2人はボストン市警の制服で、騒ぎの通報に来たと言って入った。武器は見せていない"
+  - id: usao_2015_release_video
+    title: "同じ発表（2015年8月6日）の第3・4段落（映像に映っていること：車、名前の分からない男、午前0時49分）"
+    file: usao/press/usao_2015_release_video.png
+    original: https://www.justice.gov/usao-ma/pr/historic-footage-connected-gardner-museum-burglary-released-public-assistance-sought
+    status: pd_federal
+    note: "2026-11-30 に Windows の Chrome で原文を開いて読み、画面の写し（ページは等倍、Chrome の拡大の写し。PNG）を build/materials/usao/press/ に置いた。写しは URL から取り直せないので、ほかの PC では Windows の同じ場所から写す"
   - id: usao_theft_page
     title: "連邦検事局のページ「Gardner Museum Theft」（2013年・2015年の発表、前夜の映像、静止画4枚、盗まれた作品へのリンク。2023年5月5日更新）"
     file: usao/theft_page.html
@@ -114,10 +120,22 @@ items:
     note: "撮ったのは美術館の監視カメラ、公開したのは連邦検事局と FBI（報道では FBI の YouTube にも載った）。連邦機関が撮った映像ではないので pd_federal にしない。ユーザーが使うと判断したら fair_use（日付を note に）。入手は連邦検事局のページか FBI の公式 YouTube から（ニュース局の写しは使わない）。長さは 6分39秒（WBUR）と 6分40秒（ロイター）の報道。前夜の映像に映る警備員の顔は、当夜の当事者の1人なので、出し方をユーザーと決める（ぼかす案）。2026-11-29 に連邦検事局のページのリンクから取得：ファイル名は excerpt だが長さは 400.5秒（6分40秒）、720×480、毎秒30コマ。使うかどうかは state.yaml の rights_usao_video。2026-11-29 ユーザーが使うと判断（fair_use。state.yaml の rights_usao_video）"
   - id: usao_fbi_2013_release
     title: "FBI ボストン支局・連邦検事局の発表文（2013年3月18日）「FBI Provides New Information Regarding the 1990 Isabella Stewart Gardner Museum Art Heist」"
-    file: ""
+    file: usao/press/usao_2013_release_top.png
     original: https://www.justice.gov/usao-ma/pr/fbi-provides-new-information-regarding-1990-isabella-stewart-gardner-museum-art
     status: pd_federal
-    note: "WGBH の記事に全文の引用がある（検索結果の抜粋）。要旨：犯人の身元は高い確度で分かっている、犯人は中部大西洋岸とニューイングランドを拠点にする犯罪組織の者、絵はコネチカットとフィラデルフィアの地域へ運ばれた、時効は過ぎている。2026-11-29：原文は連邦検事局（上の original）と FBI の旧サイト（archives.fbi.gov/archives/boston/press-releases/2013/fbi-provides-new-information-regarding-the-1990-isabella-stewart-gardner-museum-art-heist）にある。どちらもクラウドから読めない（justice.gov はボットよけの確認ページ、archives.fbi.gov は 403）。手作業（manual_pr）"
+    note: "WGBH の記事に全文の引用がある（検索結果の抜粋）。要旨：犯人の身元は高い確度で分かっている、犯人は中部大西洋岸とニューイングランドを拠点にする犯罪組織の者、絵はコネチカットとフィラデルフィアの地域へ運ばれた、時効は過ぎている。2026-11-29：原文は連邦検事局（上の original）と FBI の旧サイト（archives.fbi.gov/archives/boston/press-releases/2013/fbi-provides-new-information-regarding-the-1990-isabella-stewart-gardner-museum-art-heist）にある。どちらもクラウドから読めない（justice.gov はボットよけの確認ページ、archives.fbi.gov は 403）。2026-11-30 に Windows の Chrome で原文を開いて読み、画面の写し（ページは等倍、Chrome の拡大の写し。PNG）を build/materials/usao/press/ に置いた。写しは URL から取り直せないので、ほかの PC では Windows の同じ場所から写す（見出しと第1段落）。原文で確かめたこと：FBI は、作品が盗難のあとの数年でコネチカットとフィラデルフィアの地域へ運ばれ、一部はフィラデルフィアで盗んだ者たちによって売りに出された、と高い確度で考えている。同じ確度で、盗んだ者たちを特定した（中部大西洋岸とニューイングランドを拠点にする犯罪組織の者）。売ろうとしたのは発表の約10年前で、そのあとの行方はほとんど分からない。名前は出していない。連邦検事は、作品が戻ることにつながる情報なら、罪に問わないことも考えると述べた。**時効のことは書かれていない**（timeline.md の1995ごろの行は報道だけ）"
+  - id: usao_2013_release_id
+    title: "同じ発表（2013年3月18日）の第2段落（作品の行き先と、盗んだ者たちの特定。ボストン支局の特別捜査官の言葉）"
+    file: usao/press/usao_2013_release_id.png
+    original: https://www.justice.gov/usao-ma/pr/fbi-provides-new-information-regarding-1990-isabella-stewart-gardner-museum-art
+    status: pd_federal
+    note: "2026-11-30 に Windows の Chrome で原文を開いて読み、画面の写し（ページは等倍、Chrome の拡大の写し。PNG）を build/materials/usao/press/ に置いた。写しは URL から取り直せないので、ほかの PC では Windows の同じ場所から写す。段落に特別捜査官の名前（当時の支局長。職務で発表した公人）がある"
+  - id: usao_2013_release_immunity
+    title: "同じ発表（2013年3月18日）の連邦検事の言葉（作品が戻る情報なら、罪に問わないことも考える）"
+    file: usao/press/usao_2013_release_immunity.png
+    original: https://www.justice.gov/usao-ma/pr/fbi-provides-new-information-regarding-1990-isabella-stewart-gardner-museum-art
+    status: pd_federal
+    note: "2026-11-30 に Windows の Chrome で原文を開いて読み、画面の写し（ページは等倍、Chrome の拡大の写し。PNG）を build/materials/usao/press/ に置いた。写しは URL から取り直せないので、ほかの PC では Windows の同じ場所から写す。連邦検事（当時）の名前がある（職務で発表した公人）"
   - id: usao_artwork_summary
     title: "連邦検事局の「Gardner Museum Theft - Stolen Artwork Summary」（PDF 7ページ、2021年1月15日作成。盗まれた13点の写真と、作者・題・年・材料）"
     file: usao/stolen_artwork_summary.pdf
