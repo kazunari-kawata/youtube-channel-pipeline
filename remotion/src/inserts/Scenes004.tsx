@@ -50,7 +50,8 @@ export const WOMAN_74_SUMMER: Build = { shoulder: 0.76, width: 0.84, jacket: "#e
 /** 1974年夏の女性、もう1人（公園の人出） */
 export const WOMAN_74_SUMMER_B: Build = { shoulder: 0.76, width: 0.84, jacket: "#d6b14c", trousers: "#16110e", shoes: "#e0d8c8", skin: "#16110e", hair: "#2e2018", skirt: "#e3ddcf", bun: false, longHair: true, female: "blouse" };
 /** 1967〜1973年に本人と付き合っていた女性（大学の中庭。2026-11-30 ユーザー指示）。長い黒髪、薄いばら色のカーディガンと紺のスカート（記録の服装ではない） */
-export const WOMAN_67: Build = { shoulder: 0.76, width: 0.84, jacket: "#a06a68", trousers: "#16110e", shoes: "#2a2420", skin: "#16110e", hair: "#2a1c14", skirt: "#33415a", bun: false, longHair: true, female: "blouse" };
+// ブラウスは淡い青（2026-11-30：桃色だと、後ろから見たとき素肌に見えた）
+export const WOMAN_67: Build = { shoulder: 0.76, width: 0.84, jacket: "#a6b4c8", trousers: "#16110e", shoes: "#2a2420", skin: "#16110e", hair: "#2a1c14", skirt: "#33415a", bun: false, longHair: true, female: "blouse" };
 /** 1980〜1989年、フロリダの刑務所の本人（面会室）。水色の囚人服のシャツと濃いズボン（記章・番号は付けない） */
 export const BUNDY_PRISON89: Build = { shoulder: 0.9, width: 1.0, jacket: "#7f95aa", trousers: "#2f3440", shoes: "#1a1816", skin: "#16110e", hair: "#2c2018", suit: { shirt: "#7f95aa" } };
 /** 1989年、面会室の捜査官（背広とネクタイ。特定の人物に似せない） */
@@ -205,6 +206,9 @@ const Bench: React.FC<{ x: number; z: number; rotY?: number }> = ({ x, z, rotY =
 
 /* ---------- 1. 大学の中庭 ---------- */
 
+/** 1973〜74年ごろのバンディの背広（紺の背広、白いシャツ、えんじのネクタイ）。r の「礼儀正しい若者」 */
+const BUNDY_SUIT_73: Build = { shoulder: 0.92, width: 1.0, jacket: "#2c3442", trousers: "#2c3442", shoes: "#141210", skin: "#16110e", hair: "#2c2018", suit: { shirt: "#e6e2d8", tie: "#6b2a2a" } };
+
 export const InsertCampus004: React.FC<SceneProps> = ({ variant = "a" }) => {
   const look: Look =
     variant === "b" || variant === "c" || variant === "l" ? "day" : variant === "d" || variant === "h" || variant === "m" || variant === "n" || variant === "o" ? "night" : variant === "e" ? "morning" : "dusk"; // k・p は夕方
@@ -227,6 +231,12 @@ export const InsertCampus004: React.FC<SceneProps> = ({ variant = "a" }) => {
     n: [{ pos: [-13, 0.6, 2.4], target: [10, 1.9, 2.9], fov: 40 }, { pos: [-12.4, 0.6, 2.4], target: [10, 1.9, 2.9], fov: 39 }], // 夜、外灯の並ぶ道を低い所から
     p: [{ pos: [3.4, 1.5, 7.5], target: [1.6, 1.25, -2], fov: 34 }, { pos: [3.25, 1.5, 7.0], target: [1.6, 1.25, -2], fov: 33 }], // k の本人に少し寄る
     o: [{ pos: [-8, 1.8, 17], target: [0.5, 1.2, 1.2], fov: 32 }, { pos: [-7.6, 1.8, 16.6], target: [3.5, 1.2, 1.2], fov: 32 }], // 夜の外灯の下を歩く2人
+    // q：j と同じベンチに、本人だけが座っている（女性のいた所は空いている）。左の前から（2026-11-30、s013d2 の「本人が自分を振るために仕組んだ」）
+    q: [{ pos: [-11.2, 1.35, 9.4], target: [-7.3, 0.85, 4.4], fov: 30 }, { pos: [-11.0, 1.35, 9.1], target: [-7.3, 0.85, 4.4], fov: 29.5 }],
+    // r：図書館の前に、背広とネクタイで立つバンディ（2026-11-30 ユーザー指示：s014「礼儀正しい若者でした」は、スーツで立派に見える姿に）。低い所から少し見上げる
+    r: [{ pos: [2.2, 0.95, -6.0], target: [0.5, 1.3, -10.5], fov: 30 }, { pos: [2.1, 0.95, -6.3], target: [0.5, 1.32, -10.5], fov: 29.5 }],
+    // s：最初の彼女が1人で立つ姿を、斜め後ろから（長い髪が見える近さ）。s015f「最初の彼女と同じ髪型でした」。並んで歩く2人（i）を3回目に使わないため
+    s: [{ pos: [3.3, 1.6, 3.9], target: [1.6, 1.42, 1.2], fov: 28 }, { pos: [3.2, 1.6, 3.7], target: [1.6, 1.42, 1.2], fov: 27.5 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   // 歩く学生（b だけ）。毎秒1.15m、カメラの前を横切る（近づかない）
@@ -339,6 +349,9 @@ export const InsertCampus004: React.FC<SceneProps> = ({ variant = "a" }) => {
           <Figure clip="Sitting_Idle_Loop" position={benchSeat(-0.42)} rotationY={0.1} glasses={false} build={WOMAN_67} timeOffset={0.8} />
         </>
       ) : null}
+      {variant === "r" ? <Figure clip="Idle_Loop" position={[0.5, 0.02, -10.5]} rotationY={0.25} glasses={false} build={BUNDY_SUIT_73} /> : null}
+      {variant === "s" ? <Figure clip="Idle_Loop" position={[1.6, 0.02, 1.2]} rotationY={Math.PI + 0.35} glasses={false} build={WOMAN_67} timeOffset={0.4} /> : null}
+      {variant === "q" ? <Figure clip="Sitting_Idle_Loop" position={benchSeat(0.42)} rotationY={0.1} glasses={false} build={BUNDY_STUDENT} timeOffset={0.3} /> : null}
       {variant === "k" || variant === "p" ? <Figure clip="Idle_Loop" position={[1.6, 0.02, 1.2]} rotationY={Math.PI} glasses={false} build={BUNDY_STUDENT} /> : null}
     </Stage>
   );
@@ -747,12 +760,20 @@ const Typewriter: React.FC<{ position: [number, number, number]; rotY?: number }
   </group>
 );
 
+/** 1973年の選挙事務所の人（d で本人が彼女を紹介する相手）。顔のないシルエット。役は服の形で分ける：男は灰色の背広、女はブラウスとスカート */
+const OFFICE_MAN_73: Build = { shoulder: 0.92, width: 1.05, jacket: "#6b6a66", trousers: "#3b3a38", shoes: "#1a1714", skin: "#16110e", hair: "#3a2c22", suit: { shirt: "#d8d2c4" } };
+/** 1973年の彼女（再会のあと）。ベンチの場面の桃色のブラウスは、後ろからだと素肌に見えたので、くすんだ緑のブラウスに */
+const WOMAN_73: Build = { ...WOMAN_67, jacket: "#6f7f5a", skirt: "#2f3340" };
+const OFFICE_WOMAN_73: Build = { shoulder: 0.76, width: 0.84, jacket: "#5d7487", trousers: "#16110e", shoes: "#1c1714", skin: "#16110e", hair: "#6b4a30", skirt: "#3e3a36", bun: true, longHair: false, female: "blouse" };
+
 export const InsertCampaign004: React.FC<SceneProps> = ({ variant = "a" }) => {
   const cams: Record<string, [CamKey, CamKey]> = {
     a: [{ pos: [2.8, 1.6, 3.0], target: [-0.4, 0.9, -1.0], fov: 42 }, { pos: [2.6, 1.55, 2.75], target: [-0.4, 0.9, -1.0], fov: 41 }],
     b: [{ pos: [-2.6, 1.45, 1.8], target: [0.4, 0.85, -0.8], fov: 40 }, { pos: [-2.45, 1.42, 1.62], target: [0.4, 0.85, -0.8], fov: 39 }],
     // 2026-11-30 追加：長机の端から、右の壁の窓の光の方へ
     c: [{ pos: [-3.3, 1.7, -0.1], target: [2.4, 1.1, -1.5], fov: 40 }, { pos: [-3.1, 1.68, -0.25], target: [2.4, 1.1, -1.5], fov: 39 }],
+    // d：事務所の中で、本人が彼女を周りの2人に紹介している（本人が話す。2026-11-30 ユーザー指示：s013c「本人は周りに、彼女を婚約者として紹介」）
+    d: [{ pos: [3.3, 1.65, 4.6], target: [0.05, 1.0, 1.45], fov: 42 }, { pos: [3.15, 1.63, 4.4], target: [0.05, 1.0, 1.45], fov: 41.5 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   const stacks = useMemo(() => Array.from({ length: 7 }, (_, i) => ({ x: -1.6 + (i % 4) * 0.42, z: -1.0 + Math.floor(i / 4) * 0.4, h: 0.06 + ((i * 37) % 5) * 0.03 })), []);
@@ -818,6 +839,17 @@ export const InsertCampaign004: React.FC<SceneProps> = ({ variant = "a" }) => {
           </mesh>
         </group>
       ))}
+      {variant === "d" ? (
+        <>
+          {/* 本人（話す）と、その横の彼女。向かいに事務所の2人（聞く）。顔のないシルエット */}
+          {/* 本人と彼女を前から（カメラの側）、事務所の2人を後ろ寄りに見る置き方 */}
+          {/* 手前（カメラの側）に人を置かない（事務所の女性が手前で彼女を隠した） */}
+          <Figure clip="Idle_Talking_Loop" position={[-0.6, 0, 1.85]} rotationY={1.97} glasses={false} build={BUNDY_PLAIN} />
+          <Figure clip="Idle_Loop" position={[-0.45, 0, 1.1]} rotationY={1.45} glasses={false} build={WOMAN_73} timeOffset={0.6} />
+          <Figure clip="Idle_Loop" position={[0.8, 0, 1.75]} rotationY={-1.8} glasses={false} build={OFFICE_MAN_73} timeOffset={1.1} />
+          <Figure clip="Idle_Loop" position={[0.85, 0, 0.75]} rotationY={-1.09} glasses={false} build={OFFICE_WOMAN_73} timeOffset={1.7} />
+        </>
+      ) : null}
       {/* 床に置いた段ボール箱 */}
       {[[1.6, -2.2], [2.1, -2.4], [1.85, -1.8]].map(([x, z], i) => (
         <mesh key={i} position={[x, 0.22 + (i === 2 ? 0.44 : 0), z]} castShadow>
