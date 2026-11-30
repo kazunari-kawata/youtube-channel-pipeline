@@ -391,6 +391,7 @@ YouTubeチャンネル（Syncage）の動画を、毎回同じ品質で作るた
 | 回ごとの台本・設定・概要欄 | `episodes/<id>/`（`narration.json`, `episode.yaml`, `metadata.yaml`, `plan.md`。自動の回は `state.yaml`） |
 | 自動化（定期実行）の手順・設定・題材の候補 | `automation/` |
 | ショートの公開後の数字（視聴された・平均再生率・維持率の落ち込み） | `docs/shorts-results.md` |
+| 本編の外国語の字幕（YouTube に上げる SRT。画面には焼き込まない） | `episodes/<id>/captions/<言語>.json`（訳と区切り）→ `python pipeline/srt_build.py <回> <言語>` → `<言語>.srt` |
 | 回ごとの素材台帳・時系列 | `episodes/<id>/materials.yaml`, `timeline.md`（取得した素材は `build/materials/`） |
 | 実写の映像の切り出し・ぼかし・音消し | `episodes/<id>/clips.yaml` → `pipeline/prep_clips.py`（画面の部品は `remotion/src/lib/video.tsx`） |
 | クラウドから届かないサイト（fbi.gov など）の素材の取り方 | `docs/browser-downloads.md`（Windows の Chrome で取り、ダウンロードから移す） |
