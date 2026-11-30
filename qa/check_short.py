@@ -64,9 +64,15 @@ def main():
     add("長さ", dur <= 60.0 and abs(dur - data["durationInFrames"] / data["fps"]) < 0.2, f"{dur:.2f}秒", "60秒以内・台本どおり",
         "1分を超えると Content ID の申し立て1件で全世界で見られなくなる")
     n, flicker, black = scan_frames(video, q, size=(180, 320))
+    # 実写の映像のカットの中（前後の切り替え8コマを含む）は数えない。映像そのものの明滅（フィルムの粒・圧縮）は直せない（本編の決まりと同じ。F-077・F-099）
+    real = [(sh["from"], sh["to"] + 8) for sh in data["shots"] if sh["visual"].get("kind") in ("footage", "video")]
+    in_real = [(i, c) for i, c in flicker if any(a <= i < b for a, b in real)]
+    flicker = [(i, c) for i, c in flicker if not any(a <= i < b for a, b in real)]
     worst = max((c for _, c in flicker), default=0)
     add("チラつき", len(flicker) <= q["flicker_max_frames"], f"{len(flicker)}フレーム（最大{worst}画素）", f"{q['flicker_max_frames']}フレーム",
         ("該当: " + ", ".join(str(i) for i, _ in flicker[:10])) if flicker else "")
+    if real:
+        print(f"[参考] 実写の映像のカットの中の明滅: {len(in_real)}フレーム（数えない。映像そのもの）")
     add("真っ黒なフレーム", len(black) == 0, f"{len(black)}フレーム", "0")
     tf = data["thumb"]["frames"]
     hook = data.get("hook")

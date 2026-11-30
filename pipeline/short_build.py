@@ -14,7 +14,7 @@
   hook       最初の区間のあいだ、画面に大きく出す一言（{"tag", "lines", "hl"}）。0秒から出し、動く絵の上に重ねる
   thumb      止まったサムネイルを最初に出すときだけ書く（hook と同時には使わない）
   max_shot_sec  1つの絵の長さの上限（既定3秒。F-062。QA が検査）
-区間ごと：skip（文頭の数文字を落とす。例 "中の"）、cut（1つ、またはリスト）、captions_off、visual "same"（前の区間の絵を続ける）、
+区間ごと：skip（文頭の数文字を落とす。例 "中の"。落とした語の終わりが聞こえるときは skip_at に使い始める秒）、cut（1つ、またはリスト）、captions_off、visual "same"（前の区間の絵を続ける）、
           notes（字幕の上に小さく足す説明。{"20万ドル": "今の価値で約2.6億円"} のように、字幕の区切りに含まれる語で引く）
           sentences（頭から n 文だけ使う）。同じ区間を2回に分けて使ってよい（1回目 sentences: 1、2回目 skip に1文目）
 ショートだけの区間（F-099。004 のショートA）：
@@ -353,6 +353,9 @@ def main():
             after = [g for g in voiced_runs(a) if g[1] > ct[k0] - 0.05]
             if after:
                 b0 = max(b0, int((after[0][0] - 0.03) * SR))
+            if s.get("skip_at"):
+                # 文字の時刻が早すぎて、落とした語の終わりが残るとき（004 の s006「そして」の「て」）、音声認識の語の時刻で決めた秒から使う
+                b0 = max(b0, int(s["skip_at"] * SR))
         a0, a1 = max(0, b0 - int(0.04 * SR)), min(len(a), b1 + int(0.12 * SR))
         clip = a[a0:a1].copy()
         fade = int(0.015 * SR)

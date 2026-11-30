@@ -353,10 +353,8 @@ const FootageV: React.FC<{ v: Visual; dir: string }> = ({ v, dir }) => {
       <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 330, background: "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0))" }} />
       <div style={{ position: "absolute", left: 40, top: 200, width: 560, fontFamily: FONT }}>
         <span style={{ fontSize: 18, color: "#0d0e12", background: C.amber, padding: "3px 10px", letterSpacing: 3, fontWeight: 700 }}>実際の映像</span>
-        <div style={{ fontSize: 22, color: C.cream, marginTop: 8, fontWeight: 700, lineHeight: 1.35, textShadow: "0 2px 8px rgba(0,0,0,0.95)" }}>
-          {v.label}
-          {v.date ? `　${v.date}` : ""}
-        </div>
+        <div style={{ fontSize: 22, color: C.cream, marginTop: 8, fontWeight: 700, lineHeight: 1.35, textShadow: "0 2px 8px rgba(0,0,0,0.95)" }}>{v.label}</div>
+        {v.date ? <div style={{ fontSize: 18, color: C.cream, marginTop: 2, textShadow: "0 2px 8px rgba(0,0,0,0.95)" }}>{v.date}</div> : null}
       </div>
     </AbsoluteFill>
   );

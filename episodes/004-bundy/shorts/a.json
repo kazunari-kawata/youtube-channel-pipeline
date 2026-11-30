@@ -7,7 +7,6 @@
  "lead_sec": 0.12,
  "max_shot_sec": 3,
  "hook": {
-  "tag": "テッド・バンディ　1979年の裁判",
   "lines": [
    "「イケメン」と",
    "呼ばれた殺人鬼"
@@ -15,7 +14,7 @@
   "hl": [
    "殺人鬼"
   ],
-  "top": 660
+  "top": 305
  },
  "end": {
   "sec": 1.8,
@@ -27,95 +26,464 @@
   {
    "id": "s003",
    "sentences": 1,
-   "visual": {"kind": "footage", "src": "trial_face_a", "from": 0.0, "label": "1979年の裁判の中継：バンディの横顔", "date": "1979年7月30日", "crop": [0.08, 0, 0.92, 1], "aspect": 1.5, "focus": [0.5, 0.42], "zoom": 1.15},
+   "visual": {
+    "kind": "footage",
+    "src": "trial_face_a",
+    "from": 0.0,
+    "label": "1979年の裁判の中継：バンディの横顔",
+    "date": "1979年7月30日",
+    "crop": [
+     0.13,
+     0,
+     0.87,
+     1
+    ],
+    "aspect": 1.5,
+    "focus": [
+     0.6,
+     0.5
+    ],
+    "zoom": 1.0
+   },
    "captions_off": true,
-   "captions": ["整った顔立ちに", "落ち着いた話し方"]
+   "captions": [
+    "整った顔立ちに",
+    "落ち着いた話し方"
+   ]
   },
   {
    "id": "s003",
    "skip": "整った顔立ちに、落ち着いた話し方。",
-   "visual": {"kind": "footage", "src": "trial_face_b", "from": 0.0, "label": "1979年の裁判の中継：バンディの横顔", "date": "1979年7月30日", "crop": [0.08, 0, 0.92, 1], "aspect": 1.5, "focus": [0.55, 0.42], "zoom": 1.0},
-   "captions": ["当時の新聞やテレビは", "今で言う「イケメン」の", "感じのいい", "好青年のように", "彼を伝えていました"],
-   "hl": ["イケメン"],
-   "cut": {"at": 0.5, "visual": {"kind": "footage", "src": "trial_wide_bundy", "from": 0.0, "label": "1979年の裁判の中継：判事に話すバンディ", "date": "1979年7月", "crop": [0.125, 0, 0.875, 1], "focus": [0.62, 0.5], "zoom": 1.0}}
+   "visual": {
+    "kind": "footage",
+    "src": "trial_face_b",
+    "from": 0.0,
+    "label": "1979年の裁判の中継：バンディの横顔",
+    "date": "1979年7月30日",
+    "crop": [
+     0.13,
+     0,
+     0.87,
+     1
+    ],
+    "aspect": 1.5,
+    "focus": [
+     0.62,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "captions": [
+    "当時の新聞やテレビは",
+    "今で言う「イケメン」の",
+    "感じのいい",
+    "好青年のように",
+    "彼を伝えていました"
+   ],
+   "hl": [
+    "イケメン"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "footage",
+     "src": "trial_wide_bundy",
+     "from": 0.0,
+     "label": "1979年の裁判の中継：判事に話すバンディ（後ろ姿）",
+     "date": "1979年7月",
+     "crop": [
+      0.125,
+      0,
+      0.875,
+      1
+     ],
+     "focus": [
+      0.47,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   }
   },
   {
    "id": "s056",
-   "visual": {"kind": "photo", "src": "fbi_top_ten_360", "push": 0.1},
-   "sfx": [{"file": "photo_1.wav", "level": "light", "at": 0.0}],
-   "captions": ["執行の直前", "バンディは", "各州から来た", "捜査官たちに", "7つの州で", "30人を殺害したと", "話しました"],
-   "hl": ["30人"],
+   "visual": {
+    "kind": "photo",
+    "src": "fbi_top_ten_360",
+    "push": 0.1
+   },
+   "sfx": [
+    {
+     "file": "photo_1.wav",
+     "level": "light",
+     "at": 0.0
+    }
+   ],
+   "captions": [
+    "執行の直前",
+    "バンディは",
+    "各州から来た",
+    "捜査官たちに",
+    "7つの州で",
+    "30人を殺害したと",
+    "話しました"
+   ],
+   "hl": [
+    "30人"
+   ],
    "cut": [
-    {"at": 0.36, "visual": {"kind": "insert", "scene": "interview", "var": "c"}, "sfx": [{"file": "amb_room_1.wav", "level": "bed"}]},
-    {"at": 0.68, "visual": {"kind": "insert", "scene": "interview", "var": "a"}}
+    {
+     "at": 0.36,
+     "visual": {
+      "kind": "insert",
+      "scene": "interview",
+      "var": "c"
+     },
+     "sfx": [
+      {
+       "file": "amb_room_1.wav",
+       "level": "bed"
+      }
+     ]
+    },
+    {
+     "at": 0.68,
+     "visual": {
+      "kind": "insert",
+      "scene": "interview",
+      "var": "a"
+     }
+    }
    ]
-  },
-  {
-   "id": "s019",
-   "visual": {"kind": "insert", "scene": "lakepark", "var": "d", "zoom": 0.6, "aim": [1.5, -9]},
-   "sfx": [{"file": "amb_road_1.wav", "level": "bed"}],
-   "captions": ["けがを見せて", "助けを頼む", "人の親切につけ込む", "近づき方でした"],
-   "hl": ["親切"],
-   "cut": {"at": 0.55, "visual": {"kind": "insert", "scene": "lakepark", "var": "e"}}
   },
   {
    "id": "s017",
    "sentences": 1,
-   "visual": {"kind": "insert", "scene": "lakepark", "var": "b"},
-   "sfx": [{"file": "amb_road_1.wav", "level": "bed"}],
-   "captions": ["腕を包帯で吊った", "テッド・バンディが", "ヨットを車に載せるのを", "手伝ってほしいと", "女性たちに", "声をかけていた"],
-   "hl": ["テッド・バンディ"],
-   "cut": {"at": 0.5, "visual": {"kind": "insert", "scene": "lakepark", "var": "a"}}
+   "visual": {
+    "kind": "insert",
+    "scene": "lakepark",
+    "var": "d",
+    "zoom": 0.6,
+    "aim": [
+     1.5,
+     -9
+    ]
+   },
+   "sfx": [
+    {
+     "file": "amb_road_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "腕を包帯で吊った",
+    "テッド・バンディが",
+    "ヨットを車に載せるのを",
+    "手伝ってほしいと",
+    "女性たちに",
+    "声をかけていた"
+   ],
+   "hl": [
+    "テッド・バンディ"
+   ],
+   "cut": {
+    "at": 0.495,
+    "visual": {
+     "kind": "insert",
+     "scene": "lakepark",
+     "var": "e"
+    }
+   }
+  },
+  {
+   "id": "s019",
+   "visual": {
+    "kind": "insert",
+    "scene": "carseat",
+    "var": "c"
+   },
+   "sfx": [
+    {
+     "file": "amb_road_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "けがを見せて",
+    "助けを頼む",
+    "人の親切につけ込む",
+    "近づき方でした"
+   ],
+   "hl": [
+    "親切"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "insert",
+     "scene": "lakepark",
+     "var": "f"
+    }
+   }
   },
   {
    "id": "s018",
    "skip": "男は「テッド」と名乗っていた、という証言もありました。",
-   "visual": {"kind": "insert", "scene": "lakepark", "var": "f"},
-   "captions": ["その日", "この公園から", "2人の女性が", "行方不明になっています"],
-   "hl": ["2人の女性"],
-   "cut": {"at": 0.5, "visual": {"kind": "insert", "scene": "lakepark", "var": "g", "zoom": 1.0}}
+   "visual": {
+    "kind": "insert",
+    "scene": "carseat",
+    "var": "d"
+   },
+   "captions": [
+    "その日",
+    "この公園から",
+    "2人の女性が",
+    "行方不明になっています"
+   ],
+   "hl": [
+    "2人の女性"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "insert",
+     "scene": "lakepark",
+     "var": "g",
+     "zoom": 1.0
+    }
+   }
   },
   {
    "id": "s047",
-   "visual": {"kind": "footage", "src": "trial_wide_court", "from": 0.0, "label": "1979年の裁判の中継：マイアミの法廷", "date": "1979年7月", "crop": [0.125, 0, 0.875, 1], "focus": [0.4, 0.4], "zoom": 1.0},
-   "captions": ["判決を言い渡した", "エドワード・カワート判事は", "バンディに", "こう語りかけています"],
-   "cut": {"at": 0.5, "visual": {"kind": "footage", "src": "trial_face_c", "from": 0.0, "label": "1979年の裁判の中継：バンディの横顔", "date": "1979年7月30日", "crop": [0.08, 0, 0.92, 1], "aspect": 1.5, "focus": [0.45, 0.45], "zoom": 1.0}}
+   "visual": {
+    "kind": "footage",
+    "src": "trial_wide_court",
+    "from": 0.0,
+    "label": "1979年の裁判の中継：マイアミの法廷",
+    "date": "1979年7月",
+    "crop": [
+     0.125,
+     0,
+     0.875,
+     1
+    ],
+    "focus": [
+     0.28,
+     0.45
+    ],
+    "zoom": 1.0
+   },
+   "captions": [
+    "判決を言い渡した",
+    "エドワード・カワート判事は",
+    "バンディに",
+    "こう語りかけています"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "footage",
+     "src": "trial_face_c",
+     "from": 0.0,
+     "label": "1979年の裁判の中継：バンディの横顔",
+     "date": "1979年7月30日",
+     "crop": [
+      0.13,
+      0,
+      0.87,
+      1
+     ],
+     "aspect": 1.5,
+     "focus": [
+      0.58,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   }
   },
   {
    "id": "judge",
-   "clip": {"src": "trial_judge_words", "ranges": [[0.0, 1.3], [2.8, 7.5]]},
-   "visual": {"kind": "footage", "src": "trial_judge_words", "label": "死刑の言い渡しのあとの判事の言葉", "date": "1979年7月31日", "aspect": 1.3, "focus": [0.45, 0.45], "zoom": 1.0},
+   "clip": {
+    "src": "trial_judge_words",
+    "ranges": [
+     [
+      0.0,
+      1.3
+     ],
+     [
+      2.8,
+      7.5
+     ]
+    ]
+   },
+   "visual": {
+    "kind": "footage",
+    "src": "trial_judge_words",
+    "label": "死刑の言い渡しのあとの判事の言葉",
+    "date": "1979年7月31日",
+    "aspect": 1.3,
+    "focus": [
+     0.45,
+     0.45
+    ],
+    "zoom": 1.0
+   },
    "subs": [
-    {"t": 0.0, "end": 1.3, "text": "君は、頭のいい若者だ"},
-    {"t": 2.8, "end": 3.8, "text": "良い弁護士になれただろう"},
-    {"t": 3.8, "end": 4.8, "text": "私の法廷で"},
-    {"t": 4.8, "end": 5.8, "text": "弁護してほしかったよ"},
-    {"t": 5.8, "end": 7.5, "text": "だが、君は別の道を選んだ"}
+    {
+     "t": 0.0,
+     "end": 1.3,
+     "text": "君は、頭のいい若者だ"
+    },
+    {
+     "t": 2.8,
+     "end": 4.1,
+     "text": "良い弁護士になれただろう"
+    },
+    {
+     "t": 4.1,
+     "end": 4.9,
+     "text": "私の法廷で"
+    },
+    {
+     "t": 4.9,
+     "end": 5.8,
+     "text": "弁護してほしかったよ"
+    },
+    {
+     "t": 5.8,
+     "end": 7.5,
+     "text": "だが、君は別の道を選んだ"
+    }
    ],
-   "hl": ["別の道"],
+   "hl": [
+    "別の道"
+   ],
    "cut": [
-    {"t": 2.8, "visual": {"kind": "footage", "src": "trial_judge_words", "label": "死刑の言い渡しのあとの判事の言葉", "date": "1979年7月31日", "aspect": 1.3, "focus": [0.45, 0.33], "zoom": 1.45}},
-    {"t": 5.3, "visual": {"kind": "footage", "src": "trial_judge_words", "label": "死刑の言い渡しのあとの判事の言葉", "date": "1979年7月31日", "aspect": 1.3, "focus": [0.48, 0.5], "zoom": 1.0}}
+    {
+     "t": 2.8,
+     "visual": {
+      "kind": "footage",
+      "src": "trial_judge_words",
+      "label": "死刑の言い渡しのあとの判事の言葉",
+      "date": "1979年7月31日",
+      "aspect": 1.3,
+      "focus": [
+       0.45,
+       0.33
+      ],
+      "zoom": 1.45
+     }
+    },
+    {
+     "t": 5.2,
+     "visual": {
+      "kind": "footage",
+      "src": "trial_judge_words",
+      "label": "死刑の言い渡しのあとの判事の言葉",
+      "date": "1979年7月31日",
+      "aspect": 1.3,
+      "focus": [
+       0.48,
+       0.5
+      ],
+      "zoom": 1.0
+     }
+    }
    ]
   },
   {
    "id": "s006",
    "skip": "感じのいい青年に見えた男は、何をしたのか。そして",
-   "visual": {"kind": "insert", "scene": "campus", "var": "r"},
-   "sfx": [{"file": "amb_road_1.wav", "level": "bed"}],
-   "captions": ["なぜ", "疑われずに", "人に近づくことが", "できたのか"],
-   "hl": ["なぜ"],
-   "cut": {"at": 0.5, "visual": {"kind": "insert", "scene": "campus", "var": "q"}}
+   "visual": {
+    "kind": "insert",
+    "scene": "campus",
+    "var": "r"
+   },
+   "sfx": [
+    {
+     "file": "amb_road_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "なぜ",
+    "疑われずに",
+    "人に近づくことが",
+    "できたのか"
+   ],
+   "hl": [
+    "なぜ"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "insert",
+     "scene": "campus",
+     "var": "q"
+    }
+   },
+   "skip_at": 4.92
   },
   {
    "id": "x_cta_a",
    "text": "答えは本編で。アメリカの事件を、裁判とFBIの記録からたどっています。チャンネル登録をして、次の事件もご覧ください。",
    "visual": "same",
-   "captions": ["答えは本編で", "アメリカの事件を", "裁判とFBIの記録から", "たどっています", "チャンネル登録をして", "次の事件も", "ご覧ください"],
-   "hl": ["チャンネル登録"],
+   "captions": [
+    "答えは本編で",
+    "アメリカの事件を",
+    "裁判とFBIの記録から",
+    "たどっています",
+    "チャンネル登録をして",
+    "次の事件も",
+    "ご覧ください"
+   ],
+   "hl": [
+    "チャンネル登録"
+   ],
    "cut": [
-    {"at": 0.15, "visual": {"kind": "cta", "style": "value", "lines": ["FBIの文書", "裁判の記録", "当時の映像"], "docs": ["fbi_foia_web__count", "ct_fla455_counts__counts", "ct_fsupp_law__law"]}},
-    {"at": 0.58, "visual": {"kind": "cta", "style": "subscribe", "lines": ["次の事件も"]}}
+    {
+     "at": 0.151,
+     "visual": {
+      "kind": "cta",
+      "style": "value",
+      "lines": [
+       "FBIの文書",
+       "裁判の記録",
+       "当時の映像"
+      ],
+      "docs": [
+       "fbi_foia_web__count"
+      ]
+     }
+    },
+    {
+     "at": 0.387,
+     "visual": {
+      "kind": "cta",
+      "style": "value",
+      "lines": [
+       "FBIの文書",
+       "裁判の記録",
+       "当時の映像"
+      ],
+      "docs": [
+       "fbi_foia_web__count",
+       "ct_fla455_counts__counts",
+       "ct_fsupp_law__law"
+      ]
+     }
+    },
+    {
+     "at": 0.66,
+     "visual": {
+      "kind": "cta",
+      "style": "subscribe",
+      "lines": [
+       "見逃さないように"
+      ]
+     }
+    }
    ]
   }
  ]
