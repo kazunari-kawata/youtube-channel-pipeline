@@ -341,8 +341,10 @@ const FootageV: React.FC<{ v: Visual; dir: string }> = ({ v, dir }) => {
   const vidW = aspect * s;
   const vidH = s;
   const [fx, fy] = (v.focus ?? [(x0 + x1) / 2, (y0 + y1) / 2]) as number[];
-  const left = Math.min(-x0 * vidW, Math.max(W - x1 * vidW, W / 2 - fx * vidW));
-  const top = Math.min(-y0 * vidH, Math.max(H - y1 * vidH, H / 2 - fy * vidH));
+  // 画面を覆う大きさなら focus を真ん中に（はみ出さない範囲で）。zoom を1より小さくして画面に収まらないときは真ん中に置く（上下は暗い地）
+  const place = (lo: number, hi: number, want: number) => (lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, want)));
+  const left = place(W - x1 * vidW, -x0 * vidW, W / 2 - fx * vidW);
+  const top = place(H - y1 * vidH, -y0 * vidH, H / 2 - fy * vidH);
   const from = v.from ?? 0;
   const len = FOOTAGE_LEN[dir]?.[v.src];
   const last = len ? Math.floor((len - from) * fps) - 2 : Infinity;
