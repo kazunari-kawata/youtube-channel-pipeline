@@ -264,7 +264,7 @@
    "labels": {
     "redding": "レディング",
     "sacramento": "サクラメント",
-    "woodland": "ウッドランドのそば（ヨロ郡）"
+    "woodland": "←ウッドランドのそば（ヨロ郡）"
    }
   }
  },
@@ -299,16 +299,21 @@
    "view": "norcal",
    "points": [
     "redding",
-    "woodland"
+    "woodland",
+    "dist_rw"
    ],
-   "note": "レディングからウッドランドのそばまで、州間高速5号線に沿って線を引く（線は順に伸ばす。地図は動かさない）",
+   "note": "レディングとウッドランドのそばを点線で結び、距離を線のそばに（F-068。通った道は描かない。地図は動かさない）",
    "hl": [
     "woodland"
    ],
    "labels": {
     "redding": "行方不明になった町（レディング）",
     "woodland": "見つかった所（ウッドランドのそば）"
-   }
+   },
+   "line": [
+    "redding",
+    "woodland"
+   ]
   }
  },
  {

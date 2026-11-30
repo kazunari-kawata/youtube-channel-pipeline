@@ -39,7 +39,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 /* ---------- 共通の部品 ---------- */
 
 /** 手元だけの腕（袖と手。顔は出さない）。原点は手首、腕は -z 方向へ伸びる */
-const Forearm: React.FC<{ position: V3; rotation?: V3; sleeve?: string; point?: boolean }> = ({ position, rotation = [0, 0, 0], sleeve = "#2e3442", point = false }) => {
+export const Forearm: React.FC<{ position: V3; rotation?: V3; sleeve?: string; point?: boolean }> = ({ position, rotation = [0, 0, 0], sleeve = "#2e3442", point = false }) => {
   const skin = useMemo(() => new THREE.MeshStandardMaterial({ color: "#4a3a30", roughness: 0.9 }), []);
   return (
     <group position={position} rotation={rotation}>
@@ -94,7 +94,7 @@ const sedanCabin = () => {
   s.closePath();
   return s;
 };
-const Sedan06: React.FC<{ position: V3; rotationY?: number; color: string; wet?: boolean }> = ({ position, rotationY = 0, color, wet = false }) => {
+export const Sedan06: React.FC<{ position: V3; rotationY?: number; color: string; wet?: boolean }> = ({ position, rotationY = 0, color, wet = false }) => {
   const geo = useMemo(() => {
     const ex = (sh: THREE.Shape, depth: number, bevel: number) => {
       const g = new THREE.ExtrudeGeometry(sh, { depth: depth - 2 * bevel, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 16 });
@@ -128,7 +128,7 @@ const Sedan06: React.FC<{ position: V3; rotationY?: number; color: string; wet?:
 };
 
 /** 2000年代のスリムな街灯（柱は太め）。光は StreetLamp と同じナトリウム灯 */
-const Lamp: React.FC<{ x: number; z: number; armDir?: number; intensity?: number; day?: boolean }> = ({ x, z, armDir = -1, intensity = 900, day = false }) =>
+export const Lamp: React.FC<{ x: number; z: number; armDir?: number; intensity?: number; day?: boolean }> = ({ x, z, armDir = -1, intensity = 900, day = false }) =>
   day ? (
     <group>
       <mesh position={[x, 3.1, z]}><cylinderGeometry args={[0.09, 0.11, 6.2, 10]} /><meshStandardMaterial color="#2a2b2d" roughness={0.6} /></mesh>
@@ -674,7 +674,7 @@ const roundSlab = (w: number, l: number, t: number, r: number) => {
 };
 
 /** 折りたたみの携帯電話（2006年の形。銀と黒、文字なし）。open は開き具合 0〜1、glow は画面の光 */
-const FlipPhone: React.FC<{ position: V3; rotation?: V3; open: number; glow: number; s?: number; light?: number }> = ({ position, rotation = [0, 0, 0], open, glow, s = 1, light = 0.06 }) => {
+export const FlipPhone: React.FC<{ position: V3; rotation?: V3; open: number; glow: number; s?: number; light?: number }> = ({ position, rotation = [0, 0, 0], open, glow, s = 1, light = 0.06 }) => {
   const shell = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b4b8be", roughness: 0.35, metalness: 0.6 }), []);
   const dark = useMemo(() => new THREE.MeshStandardMaterial({ color: "#16181c", roughness: 0.4 }), []);
   const geo = useMemo(() => roundSlab(0.05, 0.1, 0.014, 0.012), []);

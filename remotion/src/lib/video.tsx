@@ -10,6 +10,7 @@
  * - 撮った機関と日付を画面の隅に小さく出す（credit）
  * - 台本の visual：{"kind": "video", "src": "<name>", "offset": 秒（切り出しの中の何秒から。既定0）, "volume": 映像の音の大きさ（既定1、0で消す）, "title": 見出し（既定は clips.yaml の title）}
  * - 映像が画面のカットより短いときは、最後のコマで止める（<name>_last.jpg）
+ * - 英語の会話の訳は画面の下に出す（F-076）。visual の subs：[{"t": 秒, "end": 秒, "ja": "…"}]。t・end は切り出しの中の秒（offset を含む。footage と同じ書き方）
  */
 import React from "react";
 import { AbsoluteFill, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
@@ -20,7 +21,8 @@ import { C, Label } from "./shots";
 
 /** prep_clips.py が書く、1つの切り出しの情報 */
 export type ClipMeta = { name: string; w: number; h: number; dur: number; frames: number; audio: boolean; title: string; credit: string };
-export type VideoV = { kind: "video"; src: string; offset?: number; volume?: number; title?: string };
+export type VideoSub = { t: number; end: number; ja: string };
+export type VideoV = { kind: "video"; src: string; offset?: number; volume?: number; title?: string; subs?: VideoSub[] };
 
 const FPS = 30;
 const FADE = 12; // 音の出入り（カットの切り替えと同じ長さ）
@@ -44,6 +46,9 @@ export const VideoShot: React.FC<{ dir: string; v: VideoV; meta: ClipMeta }> = (
   const w = meta.w * s, h = meta.h * s;
   const box: React.CSSProperties = { position: "absolute", left: (W - w) / 2, top: (H - h) / 2, width: w, height: h };
   const labelIn = interpolate(frame, [6, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  // 訳は、映像が流れている間だけ（最後のコマで止まったあとは出さない）
+  const t = (start + Math.min(frame, play - 1)) / FPS;
+  const sub = frame < play ? (v.subs ?? []).find((x) => t >= x.t && t < x.end) : undefined;
   return (
     <AbsoluteFill style={{ background: "#050506" }}>
       <Sequence durationInFrames={play} layout="none">
@@ -64,6 +69,13 @@ export const VideoShot: React.FC<{ dir: string; v: VideoV; meta: ClipMeta }> = (
         <Label kind="映像" title={v.title ?? meta.title} />
         <Credit text={meta.credit} />
       </div>
+      {/* 英語の会話の訳（下。出どころの上に置く。文字は動かさない） */}
+      {sub ? (
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 64, display: "flex", justifyContent: "center" }}>
+          <div style={{ maxWidth: 1040, fontFamily: FONT, fontSize: 34, fontWeight: 700, lineHeight: 1.45, color: "#fff", textAlign: "center",
+            background: "rgba(0,0,0,0.62)", padding: "8px 22px", letterSpacing: 1 }}>{sub.ja}</div>
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };

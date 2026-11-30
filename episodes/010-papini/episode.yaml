@@ -3,6 +3,9 @@ id: 010-papini
 # シリーズ（CLAUDE.md「シリーズ」）。保安官事務所の事情聴取の録画を主役にする回
 series: bodycam
 
+# 素材から画面用のファイルまで（pipeline/build_assets.py 010-papini）。地図は米国勢調査局の境界から（make_maps_010.py）
+assets_steps: ["fetch", "cut", "episodes/010-papini/make_maps_010.py", "episodes/010-papini/assets_010.py"]
+
 bgm:
   # 2026-11-28：構成案の段階。曲はユーザーに選んでもらうまで、002 用に記録済みの曲を仮で入れた
   tracks: [assets/bgm/aether.mp3, assets/bgm/red_shift.mp3]
