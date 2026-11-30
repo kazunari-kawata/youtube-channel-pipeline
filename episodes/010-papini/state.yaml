@@ -2,7 +2,7 @@
 # mode: auto＝定期実行が進める / manual＝人の会話で進める（定期実行は触らない）
 mode: auto
 priority: 8
-title: 「DNAはうそをつかない」22日間"誘拐"されていた妻（仮）
+title: 映画『ゴーン・ガール』を現実でやった妻｜22日間の"誘拐"は作り話だった（仮）
 series: bodycam
 created: '2026-11-28T00:00:00Z'
 stages:
@@ -28,21 +28,17 @@ stages:
     note: 構成案の第1稿（2026-11-28、人の会話。Claude Docs と plan.md）。fetch で原文を確かめたら、章立てと「要確認」を見直す
   script:
     status: done
-    run: 20261129T1636Z
+    run: conv-20261130T0650Z
     started: '2026-11-29T16:36:59Z'
-    finished: '2026-11-29T16:54:17Z'
-    note: 台本の第1稿（make_narration.py → narration.json、83区間・見積もり12.6分。案Aの問い）。事情聴取の中身は宣誓供述書49段（p42〜46）の原文で書き、時刻・届け出（午後5時50分ごろ夫、午前4時30分ごろ911）も原文に直した（timeline.md）。権利待ちの録画（INTERVIEW）と似顔絵（FBI_SKETCH）は False で、宣誓供述書の切り出しと3Dで組んだ。cuts.yaml
-      に切り出し7枚を足した（pdftotext の行の位置で範囲を決めた。visuals で画像を見て確かめる）。config/sfx.yaml にこの回の場面の環境音。香盤表の注意は F-022 の1件だけ（質問 f022）。visuals への申し送り：plan.md の「新しく作るイメージ映像」（13場面、本人のシルエットは2か所、Figure-Check が要る）、地図2枚（norcal・california、route
-      の線）、build_assets で切り出し15枚。visuals は rights_sso_interview・translation・blur_husband の質問で止まっている（映像なしで組むなら、その質問を閉じてから）
+    finished: '2026-11-30T07:14:52Z'
+    note: 会話（2026-11-30）。ユーザーの決定で、英語の解説動画（dreading、約195万回）の型に組み直した第2稿（Docs の2つ目のタブ）で書き直した：make_narration.py → narration.json、109区間・見積もり19.0分、香盤表の注意は F-022 の1件だけ。宣誓供述書 8〜17段・脚注2・8・15・18・19・p31・p34・50〜53段を原文で読み、timeline.md
+      と materials.yaml に足した。cuts.yaml に16枚（範囲は画像で確かめた）。911 の録音（fbi_911_call）は fair_use にして CALL911（False。原本は records_request.md の 4）。config/sfx.yaml に新しい場面の環境音。visuals への申し送り：plan.md の「第2稿で足す場面と角度」（home_2016・ambulance_2016・story_closet・video_wall・airport_2016
+      と既存の場面の角度）、地図 usa、cuts の16枚。第1稿の場面（Scenes010a〜c）はそのまま使う
   visuals:
-    status: done
-    finished: '2026-11-30T03:48:38Z'
-    note: '会話（2026-11-30）。ユーザーの答えで rights_sso_interview（フェアユース。原本は公開記録の請求待ち、records_request.md）・translation（画面の下、F-076）・blur_husband（ぼかさない）を閉じた。録画なし（INTERVIEW = False）で組んだ。場面13・49角度（Scenes010a 室内、010b 北カリフォルニア、010c
-      高速道路と南カリフォルニア）、本人の人物2つ（People010、female: blouse、座る位置 SEAT_OFFSET）、ep010-papini.tsx、地図2枚（s018 に点線と約235km：F-068）。video に訳の subs を足した。香盤表の注意は F-022 の1件だけ（f022）'
+    status: todo
+    note: 2026-11-30 の第2稿で台本を書き直したので、やり直し。第1稿の49角度はそのまま使い、新しい場面と角度だけ作る（plan.md）
   checks:
-    status: done
-    finished: '2026-11-30T03:48:38Z'
-    note: 会話（2026-11-30）。102カットの真ん中の静止画をすべて見て直した。この回で使う57角度をカットの長さで書き出してチラつき0（episodes/010-papini/check_scenes.py）。plan.md の「確認してほしいこと」12項目。Windows の仮編集は draft_review.ps1
+    status: todo
   review:
     status: todo
 gates:
@@ -76,10 +72,12 @@ gates:
   closed: '2026-11-29T06:33:28Z'
 - id: question
   q: 問いと結論は plan.md の案から決めてほしい（いまは第1案で進める）
-  status: open
+  status: closed
   asked: '2026-11-28T00:00:00Z'
+  closed: '2026-11-30T07:14:52Z'
+  answer: 第2稿の問い「夫も、町も、FBIも信じた22日間の『誘拐』。そのうそは、どこまで続き、どうやって崩れたのか」（2026-11-30 ユーザーが第2稿の型で書き直すと決めた）
 - id: title
-  q: 題を決めてほしい（いまは plan.md の第1案「「DNAはうそをつかない」22日間"誘拐"されていた妻」で仮）
+  q: 題を決めてほしい（いまは構成案の第2稿の案1「映画『ゴーン・ガール』を現実でやった妻｜22日間の"誘拐"は作り話だった」で仮。ほかの案は Docs の第2稿の「決めてほしいこと」）
   status: open
   asked: '2026-11-28T00:00:00Z'
 - id: manual_pr
@@ -100,3 +98,7 @@ gates:
   blocks: null
   status: open
   asked: '2026-11-29T16:54:17Z'
+- id: records_request
+  status: open
+  asked: '2026-11-30T07:14:52Z'
+  q: 公開記録の請求（records_request.md）を送ってほしい：事情聴取の録画（1）と、911 の通報の録音（4、2026-11-30 に足した）。名義・手数料の上限を決めてから。届くまで INTERVIEW・CALL911 は False

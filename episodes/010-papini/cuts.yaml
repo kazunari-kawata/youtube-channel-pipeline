@@ -31,3 +31,23 @@
 - {name: usao_affidavit_rental, file: usao/affidavit_2022-03.pdf, page: 40, dpi: 200, crop: [0.06, 0.082, 0.97, 0.325]}   # 40〜41段：2台のレンタカーの日時、2台目の927マイル
 - {name: usao_plea_p1, file: usao/plea_agreement_2022-04.pdf, page: 1, dpi: 200, crop: [0.03, 0.330, 0.97, 0.560]}   # 連邦地裁の名、合衆国 対 シェリー・パピーニ、PLEA AGREEMENT
 - {name: usao_affidavit_end, file: usao/affidavit_2022-03.pdf, page: 46, dpi: 200, crop: [0.06, 0.112, 0.97, 0.292]}   # 49段の終わり：聴取の最後まで2人の女性の話を取り消さず、元交際相手の家にいたことも認めなかった。次の見出し（寄付の段）は入れない
+
+# ---------- 2026-11-30（会話、構成案の第2稿）：宣誓供述書の新しい切り出し ----------
+# 範囲は pdftotext -bbox-layout の行の位置から決めた（上下に 0.006 の余白）。visuals の工程で画像を見て、はみ出し・切れを確かめる。
+# 通りの名（Sunrise Drive、Old Oregon Trail）が出る行、けが・体の検査の行（15段の後半）、夫への暴力の中身の行（36段の18行目）は入れない
+- {name: aff_p4_search, file: usao/affidavit_2022-03.pdf, page: 4, dpi: 200, crop: [0.06, 0.750, 0.97, 0.870]}   # 8段：シャスタ郡全体と数州の捜索、数百件の情報、どれも居場所につながらなかった
+- {name: aff_p5_marriage, file: usao/affidavit_2022-03.pdf, page: 5, dpi: 200, crop: [0.06, 0.205, 0.97, 0.325]}   # 9段の後半：夫は夫婦の仲に問題はなく、ふつうの夫婦のようにときどきけんかをするくらいと話した。1〜4行目（通りの名）は入れない
+- {name: aff_p5_men, file: usao/affidavit_2022-03.pdf, page: 5, dpi: 200, crop: [0.06, 0.326, 0.97, 0.597]}   # 10段：女性の名前で登録された2つの番号は男性（Man 1・Man 2）、ミシガン州の男性の旅程、州の外での聞き取り
+- {name: aff_p5_person1, file: usao/affidavit_2022-03.pdf, page: 5, dpi: 200, crop: [0.06, 0.599, 0.97, 0.900]}   # 11〜12段：昔の交際相手（Man 2）と若者の活動の責任者（Person 1）の話
+- {name: aff_p6_man3, file: usao/affidavit_2022-03.pdf, page: 6, dpi: 200, crop: [0.06, 0.084, 0.97, 0.567]}   # 13〜14段：最初の夫（Man 3、2006年、日本の任地を訪ねた1度だけ）と友人たち（16歳の家出、被害のうそ）
+- {name: aff_p6_found, file: usao/affidavit_2022-03.pdf, page: 6, dpi: 200, crop: [0.06, 0.599, 0.97, 0.779]}   # 15段の前半：午前4時30分ごろ、911、トラックの運転手、146マイル南、腰の鎖。次の行（けが）からは入れない
+- {name: aff_p7_recorder, file: usao/affidavit_2022-03.pdf, page: 7, dpi: 200, crop: [0.06, 0.569, 0.97, 0.749]}   # 17段：刑事と話すのを断り、録音機を夫に渡し、夫が聞き取った（録音と書き起こし）
+- {name: aff_p8_buyer, file: usao/affidavit_2022-03.pdf, page: 8, dpi: 200, crop: [0.06, 0.084, 0.97, 0.173]}   # 本人の話：「だれもあなたを信じない。みんなあなたが逃げたと思ってる。買い手は警官」
+- {name: aff_p8_women, file: usao/affidavit_2022-03.pdf, page: 8, dpi: 200, crop: [0.06, 0.235, 0.97, 0.355]}   # 本人の話：2人のヒスパニック系の女性、マスクと手袋、年上は乱暴、若い方はいやいや。次の行（人相）からは入れない
+- {name: aff_p8_suv, file: usao/affidavit_2022-03.pdf, page: 8, dpi: 200, crop: [0.06, 0.569, 0.97, 0.780]}   # 本人の話：黒っぽいSUV、「助けて」、小さな拳銃、携帯電話を置け、「殺したくはない」
+- {name: aff_p8_fn2, file: usao/affidavit_2022-03.pdf, page: 8, dpi: 200, crop: [0.06, 0.849, 0.97, 0.907]}   # 脚注2：何か月も何年も2人の女性が探され、「怪しいヒスパニック系の女性」の情報が寄せられた
+- {name: aff_p12_song, file: usao/affidavit_2022-03.pdf, page: 12, dpi: 200, crop: [0.06, 0.880, 0.97, 0.927]}   # 脚注8：夫が見つけた携帯電話は結婚式の曲をくり返し流していた
+- {name: aff_p31_exbf, file: usao/affidavit_2022-03.pdf, page: 31, dpi: 200, crop: [0.06, 0.478, 0.97, 0.598]}   # 36段の頭：元交際相手は逃げる手助けをしたと認めた、本人に助けを頼まれた。18行目（暴力の中身）は入れない
+- {name: aff_p31_fn15, file: usao/affidavit_2022-03.pdf, page: 31, dpi: 200, crop: [0.06, 0.897, 0.97, 0.926]}   # 脚注15：保安官事務所に、本人から夫への DV の届けはなかった
+- {name: aff_p34_closet, file: usao/affidavit_2022-03.pdf, page: 34, dpi: 200, crop: [0.06, 0.417, 0.97, 0.810]}   # 元交際相手の家の部屋のクローゼットと棒、板でふさいだ窓（本人に頼まれた）
+- {name: aff_p46_gofundme, file: usao/affidavit_2022-03.pdf, page: 46, dpi: 200, crop: [0.06, 0.326, 0.97, 0.809]}   # 50〜53段：11月4日の寄付の呼びかけ「シェリーを無事に連れ帰るために」、約49,070ドル。54段（使い道）は入れない
