@@ -19,7 +19,9 @@ stages:
       で取る（判決・FBI・報道・NAIP 2012/2025）②FBI のページの段落と判決の表紙・本文の段落を画像にして cuts.yaml で切り出す ③要確認の4つの出どころを探す：逮捕の写真 mugshots_1998（撮った機関）、金庫の防犯カメラ loomis_vault_video（会社のカメラ。権利の判断が要る）、FBI の捜索の映像 fbi_footage_1998（公式の公開先）、連邦の裁判所の写真（Commons。今回は
       API が 429）④施設の番地（サトル・アベニュー2050）を博物館以外の資料で確かめる ⑤USGS の1990年代の地形図。第1審の記録（PACER）は取れない。本人の写真が使えないと決まったら F-079 の例外を ask で残す
   fetch:
-    status: todo
+    status: doing
+    run: 20261130T0637Z
+    started: '2026-11-30T06:37:24Z'
   plan:
     status: todo
   script:

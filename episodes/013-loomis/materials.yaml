@@ -63,29 +63,34 @@ items:
     original: http://www.fbi.gov/charlotte/about-us/history/history
     status: pd_federal
     note: "FBI の文章で著作権なし。2026-11-30 原文で確認（Web アーカイブの写しはクラウドから取れた。いまの fbi.gov のページ（fbi.gov/history/field-office-histories/charlotte とみられる）は 403）。段落の要約：1997年、ルーミス・ファーゴの社員デヴィッド・ガントは、帰るときに金庫を閉めず警報も入れなかった。計1,740万ドルがなくなっていた。監視カメラの映像には、ガントが装甲車に金を積む姿があった。乗り捨てた車が見つかり、多すぎて運べなかった300万ドルが残っていた。シャーロット支局は「CHARLOOT」という事件名で捜査を始め、支局のほとんどの人が加わった。ガントはメキシコまで追われ、2人の主な共謀者（ガントの恋人と、スティーヴン・チェンバースという男）が分かった。チェンバースは金を預かり「ほとぼりが冷めるまで」少しずつ送ると約束したが、そのつもりはなく、ガントを殺そうと企んでいた。チェンバースが多額の現金を使い、預け始めたことで疑いが強まった。メキシコの当局とメキシコ市の FBI 駐在の助けで、シャーロットの捜査官が逮捕に加わった。17人の共謀者（弁護士と銀行員を含む）が、州をまたぐ窃盗・資金洗浄・殺人の共謀などで有罪の答弁。1,300万ドル超の現金と100万ドルの資産を回収。注意：金額（1,740万ドル）と人数（17人）は判決・報道と食い違う（timeline.md）。「ガントの恋人」はキャンベルのこと（報道では2人は交際していない：ref_nclw_2025。台本では「元同僚」）。画面に出すなら、FBI の文章の段落を切り出す（fetch で、写しの HTML を手元で画像にする）"
+  - id: fbi_charlotte_history_text
+    title: FBI シャーロット支局のページ（fbi_charlotte_history）のルーミス・ファーゴの段落を、HTML の文字のまま組んだ画像（小見出し「A Brief History」と段落、16行）
+    file: fbi/charlotte_history_loomis.png
+    status: pd_federal
+    note: "2026-11-30（fetch）：episodes/013-loomis/prepare_materials.py が、取った写しの HTML から段落の文字をそのまま取り出して組む（言い換え・省略なし。字体は Arimo）。定期実行はブラウザを開かないので、ページの見た目のスクリーンショットではない。画面では左上を「FBI シャーロット支局のページ（2012年の写し）」とし、ページの写真に見せない。切り出しは cuts.yaml の fbi_charloot・fbi_plot・fbi_result。2行目以降の「Ghantt's girlfriend」はキャンベルのこと（報道では交際していない）。日本語の説明では「恋人」と訳さず「仲間の女性」とする。人の手で fbi.gov の今のページ（Field Office Histories の Charlotte）のスクリーンショットが取れたら、そちらに替えてよい"
   - id: fbi_footage_1998
     title: FBI が撮ったとされる映像（チェンバース夫妻の家の捜索で引き出しの現金を見つける場面、貸金庫から現金を取り出す場面。WSOC 2022 の記事が「FBI video shows…」と紹介）
     file: ""
     status: check
-    note: "FBI の捜査官が職務で撮ったものなら連邦の著作物（pd_federal）。いまある写しはテレビ局（WSOC）の記事の中だけで、公式の公開先は見つかっていない（局の写しは使わない：CLAUDE.md）。家の中の映像は、いまも人が住む家の内部なので、使うとしても部屋の様子が分からない寄りの絵だけ。fetch で FBI の公開先（FBI の YouTube、記録の請求）を探す。見つからなければ、3D の場面で組む"
+    note: "FBI の捜査官が職務で撮ったものなら連邦の著作物（pd_federal）。いまある写しはテレビ局（WSOC）の記事の中だけで、公式の公開先は見つかっていない（局の写しは使わない：CLAUDE.md）。家の中の映像は、いまも人が住む家の内部なので、使うとしても部屋の様子が分からない寄りの絵だけ。fetch で FBI の公開先（FBI の YouTube、記録の請求）を探す。見つからなければ、3D の場面で組む。2026-11-30（fetch）：Web 検索で公式の公開先は見つからなかった（FBI の YouTube にも見当たらない）。3D の場面で組む前提にする"
   - id: mugshots_1998
     title: 1998年3月の逮捕のときの写真（ガント、チェンバース夫妻、キャンベル。報道の写しの説明は「Courtesy of Yahoo News」など）
     file: ""
     status: check
-    note: "冒頭30秒の本人の姿（F-022）の第1候補。連邦の事件の逮捕なので、撮ったのは FBI か連邦保安官局の可能性があるが、ガントの写真はメキシコで逮捕されたあとのもので、撮った機関が分からない（Gaston Gazette は「police custody」）。機関の公開先が見つかり、連邦の機関が撮ったと分かれば pd_federal。報道・博物館の写しは使わない。fetch で出どころを探す。見つからなければ F-079 の例外にするかを ask で残す"
+    note: "冒頭30秒の本人の姿（F-022）の第1候補。連邦の事件の逮捕なので、撮ったのは FBI か連邦保安官局の可能性があるが、ガントの写真はメキシコで逮捕されたあとのもので、撮った機関が分からない（Gaston Gazette は「police custody」）。機関の公開先が見つかり、連邦の機関が撮ったと分かれば pd_federal。報道・博物館の写しは使わない。2026-11-30（fetch）：Web 検索（fbi.gov・justice.gov・usmarshals.gov に絞っても）で公式の公開先は見つからなかった。出回っている写しは報道・まとめの記事だけ。AP 1998（ref_ap_1998）ではガントの逮捕はメキシコの当局で、撮った機関は書いていない。ask（f022）で F-079 の例外を残した"
   # ---------- 会社の防犯カメラ ----------
   - id: loomis_vault_video
     title: 金庫の防犯カメラの映像と静止画（1997年10月4日夜。ガントが現金の束をバンに積む姿）
     file: ""
     status: check
-    note: "撮ったのはルーミス・ファーゴの施設のカメラ（会社の物）。FBI が証拠として押さえ、10月5日に捜査官が見た（ref_levine_museum_2023）。テレビ（America's Most Wanted 1997年10月11日、The FBI Files 2001年）と報道の写しで広まったが、公式の公開先は見つかっていない（Levine Museum の静止画は「Courtesy of Retro Charlotte」）。持ち去られなかった「3台目のカメラ」が記録していた（ref_levine_museum_2023、ref_nclw_2025）。会社の権利の判断が要るので、ユーザーが決めるまで使わない。次の工程は、使わない前提で、金庫とバンの3Dの模式図で組む"
+    note: "撮ったのはルーミス・ファーゴの施設のカメラ（会社の物）。FBI が証拠として押さえ、10月5日に捜査官が見た（ref_levine_museum_2023）。テレビ（America's Most Wanted 1997年10月11日、The FBI Files 2001年）と報道の写しで広まったが、公式の公開先は見つかっていない（Levine Museum の静止画は「Courtesy of Retro Charlotte」）。持ち去られなかった「3台目のカメラ」が記録していた（ref_levine_museum_2023、ref_nclw_2025）。会社の権利の判断が要るので、ユーザーが決めるまで使わない。次の工程は、使わない前提で、金庫とバンの3Dの模式図で組む。2026-11-30（fetch）：公式の公開先は見つからなかった。AP 1998（ref_ap_1998）で FBI の広報官が「監視カメラのテープと写真に、金庫の中で金の袋を台車に載せる男、別のテープにバンへ積む男が映っていた」と話している（テープは少なくとも2本の場面がある）"
   # ---------- 場所・当時の実物資料 ----------
   - id: naip_suttle_2012
     title: 米農務省の航空写真（NAIP、2012年6月、1m）。シャーロットのサトル・アベニュー2050番地の一角（報道で、事件のときのルーミス・ファーゴの施設）
     file: naip/suttle_ave_2012.png
-    naip: {lat: 35.22662, lon: -80.87141, half_m: 300, year: 2012}
+    naip: {lat: 35.22662, lon: -80.87141, half_m: 500, year: 2012}
     status: pd_federal
-    note: "座標は米国勢調査局の住所検索（2050 SUTTLE AVE, CHARLOTTE, NC, 28208 → 北緯35.22662度、西経80.87141度）。Planetary Computer の NAIP はこの場所で2012年が最も古い（2012・2014・2016は1m、2018〜2022は0.6m、2025年は0.3m）。事件の15年後なので「2012年の航空写真」と出す。番地の出どころは ref_levine_museum_2023 だけ（この回の注意）。商業の倉庫なので建物まで寄ってよい。いまの会社の名前は出さない"
+    note: "座標は米国勢調査局の住所検索（2050 SUTTLE AVE, CHARLOTTE, NC, 28208 → 北緯35.22662度、西経80.87141度）。Planetary Computer の NAIP はこの場所で2012年が最も古い（2012・2014・2016は1m、2018〜2022は0.6m、2025年は0.3m）。事件の15年後なので「2012年の航空写真」と出す。2026-11-30（fetch）：1m なので half_m を 500 にして 1000px 四方に広げた（300 では 600px で、画面で粗い）。番地の出どころは ref_levine_museum_2023 だけ（この回の注意）。商業の倉庫なので建物まで寄ってよい。いまの会社の名前は出さない"
   - id: naip_suttle_2025
     title: 米農務省の航空写真（NAIP、2025年6月、0.3m）。同じ一角
     file: naip/suttle_ave_2025.png
@@ -97,12 +102,19 @@ items:
     file: ""
     original: https://ngmdb.usgs.gov/topoview/
     status: pd_federal
-    note: "連邦の機関（米地質調査所）の地図で著作権なし。1997年に近い版を fetch で探す（topoView の GeoPDF/GeoTIFF。クラウドから届くかは未確認）。当時のシャーロットの西側の道と線路を見せる候補。なくても Natural Earth と TIGER で地図は組める"
+    note: "連邦の機関（米地質調査所）の地図で著作権なし。1997年に近い版を fetch で探す（topoView の GeoPDF/GeoTIFF。クラウドから届くかは未確認）。当時のシャーロットの西側の道と線路を見せる候補。なくても Natural Earth と TIGER で地図は組める。2026-11-30（fetch）：The National Map の API（tnmaccess.nationalmap.gov、prd-tnm.s3.amazonaws.com はクラウドから届く）で調べた。施設の点（西経80.871度）は Charlotte East の図幅（西経80.875〜80.75度）に入るが、Charlotte East の歴史的な版は1967年が最新で、1990年代の版はない（西隣の Charlotte West には1993年の版があるが、施設は図の外）。この回では使わない（file は空のまま）"
   - id: photo_federal_courthouse
     title: シャーロットの連邦の裁判所（Charles R. Jonas Federal Building、ウェスト・トレード・ストリート401番地）の写真
     file: ""
     status: check
-    note: "1998〜1999年の答弁・判決の場面の候補。Wikimedia Commons で探す（2026-11-30 は API が 429）。GSA（連邦の機関）の写真なら pd_federal、撮影者の CC なら cc_by。見つからなければ3Dの裁判所（実在の建物に似せない）で組む。住所検索の座標：北緯35.22991度、西経80.84632度"
+    note: "1998〜1999年の答弁・判決の場面の候補。Wikimedia Commons で探す（2026-11-30 は materials・fetch とも API が 429。en.wikipedia.org の API から見えたのは1934年の写真 photo_courthouse_1934 だけ）。GSA（連邦の機関）の写真なら pd_federal、撮影者の CC なら cc_by。見つからなければ3Dの裁判所（実在の建物に似せない）で組む。住所検索の座標：北緯35.22991度、西経80.84632度"
+  - id: photo_courthouse_1934
+    title: シャーロットの連邦の裁判所（いまの Charles R. Jonas Federal Building）の1934年の写真（連邦司法センター FJC の所蔵。Wikimedia Commons の写し、682x447）
+    file: commons/charlotte_courthouse_1934.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/1/19/Charles_R._Jonas_Federal_Building%2C_Charlotte_%28Mecklenburg_County%2C_North_Carolina%29.jpg
+    original: https://commons.wikimedia.org/wiki/File:Charles_R._Jonas_Federal_Building,_Charlotte_(Mecklenburg_County,_North_Carolina).jpg
+    status: pd_federal
+    note: "2026-11-30（fetch）：Commons の説明は「連邦政府の職員が職務で作った作品でパブリックドメイン」、出典は fjc.gov の NC-Charlotte_1915_Ref.jpg、撮影は1934年（Wikipedia の API で確かめた。Commons の API は 429）。1999年の判決のころも、この建物が西部地区の連邦地裁（ウェスト・トレード・ストリート401番地）。ただし写真は事件の65年前なので、出すなら「1934年の写真」と年を出し、建物の名前を言う区間だけにする。小さい（横682px）ので、画面いっぱいに広げない。新しい写真（photo_federal_courthouse）が見つかれば、そちらを先に使う"
   - id: photo_charlotte_1990s
     title: 1990年代のシャーロットの街の写真（議会図書館のキャロル・ハイスミスの写真など）
     file: ""
@@ -163,6 +175,18 @@ items:
     original: https://en.wikipedia.org/wiki/October_1997_Loomis_Fargo_robbery
     status: reference
     note: "2026-11-30 に読んだ。出典の少ない節が多い（「Heist」「FBI investigation」の節に出典不足の印）。孫引きの扱い。使える筋：1,730万ドル（うち約1,100万ドルが20ドル札）、1997年に Wells Fargo Armored と Loomis Armored が統合した会社、キャンベルが1997年8月に高校の友人のチェンバースを紹介、印刷会社 Reynolds & Reynolds の敷地で車を移した、翌朝社員が金庫を開けられず警察 → 銀行の金なので FBI、2日後にバンから約330万ドル、指輪を残したトラック、1998年3月1日プラヤ・デル・カルメンで逮捕、翌日に7人、3月12日に8人を起訴、全員が有罪の答弁（弁護士だけ裁判で有罪、8年）、チェンバース11年3か月、ガント7年（2006年に出所）、ミシェル7年8か月、約88%を回収、America's Most Wanted 1997年10月11日、映画 2016年9月29日"
+  - id: ref_ap_1997
+    title: AP「Armored car driver charged in heist」（Deseret News の転載、1997年10月7日）
+    file: ref/ap_1997-10-07_deseret.html
+    url: https://www.deseret.com/1997/10/7/19338299/armored-car-driver-charged-in-heist/
+    status: reference
+    note: "2026-11-30（fetch）原文で確認：ガント（27歳、運転手・警備員）は月曜（10月6日）、銀行の金の窃盗の連邦の罪で起訴（indicted）された。米国の検事と FBI は声明で「武器を持ち危険とみられる」、容疑者はガントだけ。最初に報じた額は1,500万ドル。土曜に会社の「シャーロットの西の倉庫」で働く予定だった。妻が日曜の早朝に行方不明を届け、そのすぐあとに会社が金とバンがないと届けた。会社から盗まれた白いバンが月曜の午後、約10マイル離れた所で見つかった。ガントの赤い小型トラックが鍵をかけないまま建物の横にあった。押し入った跡はない。同じ会社は3月に約1,900万ドルを失っている。施設の場所は「シャーロットの西」までが確かめられた（番地はまだ Levine Museum だけ）。家族・捜査官の名前は台本で出さない"
+  - id: ref_ap_1998
+    title: AP「Seven Charged In $17M Heist」（CBS News の転載、1998年3月2日）
+    file: ref/ap_1998-03-02_cbs.html
+    url: https://www.cbsnews.com/news/seven-charged-in-17m-heist/
+    status: reference
+    note: "2026-11-30（fetch）原文で確認：ガント（28歳）は日曜（1998年3月1日）、メキシコの沖の島、コスメルの近くで逮捕された（FBI の広報官）。月曜（3月2日）、ノースカロライナで6人が逮捕：スティーヴとミシェル・チェンバース、元社員のケリー・ジェーン・キャンベル、マイケル・L・マッキニーとほか2人（2人の名前は台本で出さない）。車と貸金庫9つを押さえた。宣誓供述書によると、夫妻はトレーラーハウス（mobile home）から63万5000ドルの家へ移った。チェンバースとマッキニーの電話の会話から、数日前までメキシコでのガントの殺害を企んでいた可能性（殺人未遂の罪はまだ出ていない）。6人の罪は銀行の金の窃盗の幇助・事後従犯・逮捕の妨げ。会社は50万ドルの懸賞金。監視カメラのテープと写真に、金庫の中で金の袋を台車に載せる男、別のテープにバンへ積む男。メクレンバーグ郡で見つかったバンから数百万ドルを取り戻したが、なお約1,400万ドルが見つかっていない（逮捕の日の時点）。ジャクソンビルの事件は1997年3月29日、1,880万ドル（186,000ドルを除き回収）"
   - id: ref_ap_1999
     title: AP「Key players in vault heist sentenced to federal prison」（Deseret News の転載、1999年4月30日）
     file: ref/ap_1999-04-30_deseret.html
