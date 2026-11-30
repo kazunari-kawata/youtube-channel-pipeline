@@ -39,7 +39,7 @@ views:
     lat: [47.30, 47.85]
     states: true
     lake_rank: 12
-    points: [seattle, sammamish]
+    points: [seattle, sammamish, taylor_mt]
     labels:
       - {lat: 47.66, lon: -122.50, text: "ピュージェット湾", kind: water}
   west:       # シアトルからソルトレイクシティへ（線なし）
