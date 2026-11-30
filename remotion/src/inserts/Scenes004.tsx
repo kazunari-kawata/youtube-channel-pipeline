@@ -982,6 +982,55 @@ export const InsertLakePark004: React.FC<SceneProps> = ({ variant = "a" }) => {
   );
 };
 
+/**
+ * 手錠（片方の輪が女性の手首に、もう片方は短い鎖でぶら下がる）。2026-11-30 ユーザー決定（F-087：A 腕をつかむ＋手首の手錠まで）。
+ * 輪は手首の前腕の向きに直角。暗い車の中で形が分かるよう、銀色に少し光らせる。拳銃・バールは描かない
+ */
+const Handcuffs: React.FC<{ at: [number, number, number]; dir: [number, number, number] }> = ({ at, dir }) => {
+  const q = useMemo(() => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...dir).normalize()), [dir]);
+  const metal = <meshStandardMaterial color="#c9ccd0" metalness={0.85} roughness={0.28} emissive="#2c3036" />;
+  const R = 0.042;
+  return (
+    <group position={at}>
+      {/* 手首の輪と、錠の箱 */}
+      <group quaternion={q}>
+        <mesh>
+          <torusGeometry args={[R, 0.0075, 10, 32]} />
+          {metal}
+        </mesh>
+        <mesh position={[0, -R - 0.006, 0]}>
+          <boxGeometry args={[0.032, 0.018, 0.016]} />
+          {metal}
+        </mesh>
+      </group>
+      {/* 鎖（小さな輪3つ）と、ぶら下がるもう片方の輪 */}
+      {[0, 1, 2].map((i) => (
+        <mesh key={i} position={[0.004 * i, -R - 0.026 - i * 0.017, 0]} rotation={[0, i % 2 ? Math.PI / 2 : 0, Math.PI / 2]}>
+          <torusGeometry args={[0.0085, 0.0025, 6, 12]} />
+          {metal}
+        </mesh>
+      ))}
+      <mesh position={[0.012, -R - 0.075 - R, 0]} rotation={[0, 0.5, 0]}>
+        <torusGeometry args={[R, 0.0075, 10, 32]} />
+        {metal}
+      </mesh>
+      <mesh position={[0.012, -R - 0.075 - 2 * R - 0.004, 0]} rotation={[0, 0.5, 0]}>
+        <boxGeometry args={[0.032, 0.018, 0.016]} />
+        {metal}
+      </mesh>
+    </group>
+  );
+};
+
+/** f：女性の左腕を前へ上げ、手首を運転席と助手席のあいだに（arm_pose.mjs。Sitting_Idle_Loop 0.7秒、体を少しドアの側へ向けた置き方の値） */
+const CUFF_ARM_WOMAN: Record<string, [number, number, number]> = { "DEF-upper_armL": [1.308, -0.274, -2.231], "DEF-forearmL": [3.717, -0.017, 0.993] };
+/** f：本人の右腕を、女性の手首へ伸ばしてつかむ（体を少し助手席の側へ向けた置き方の値） */
+const GRAB_ARM_BUNDY: Record<string, [number, number, number]> = { "DEF-upper_armR": [0.183, -0.067, 1.964], "DEF-forearmR": [0.892, -0.086, 0] };
+/** f の女性の手首（車の中の座標）と、前腕の向き（ひじ → 手首）。手首は前の座席の背もたれの上の線より上に
+ *  （1.0m では背もたれに隠れて、手錠だけが座席のすきまに浮いて見えた） */
+const CUFF_WRIST: [number, number, number] = [0.02, 1.13, -0.28];
+const CUFF_DIR: [number, number, number] = [-0.124, 0.211, -0.12];
+
 /** 座る人物の置き場所（座る動きの腰の高さを、座席のクッションに合わせる。横から確かめる：F-053）
  *  座る動き（Sitting_*・Driving_Loop）では、腰が足もとの原点より 0.33m 後ろに来る。後ろ向き（rotationY = π）に置くので +z へずれる。
  *  0.12 にしていたときは腰が z 0.45 で背もたれ（0.32）の後ろに出ていた（2026-11-30、前から見る d で分かった）。腰をクッションの真ん中（z 0.12）に */
@@ -997,11 +1046,16 @@ export const InsertCarSeat004: React.FC<SceneProps> = ({ variant = "a" }) => {
     // d：走る車の中の2人を、助手席の前の角から（F-080。2026-11-30 ユーザー指示：つり布と畳んだ上着だけの a は何か分からないので、乗っている2人に）
     //    カメラは車の前からフロントガラス越しに。2人を同じ大きさで、頭まで入れる（車の中からだと近すぎて、女性の胸の大写しになった）
     d: [{ pos: [0.03, 1.3, -1.34], target: [0.0, 1.06, 0.2], fov: 50 }, { pos: [0.02, 1.29, -1.28], target: [0.0, 1.06, 0.2], fov: 49 }],
+    // f：夜、止めた車の中を後ろの座席の上から。運転席の本人が助手席の女性の腕をつかみ、女性の手首に手錠（F-087：s023c、ユーザーの決定で F-074 の例外）
+    //    前の座席の背もたれが画面の下半分をふさがないよう、背もたれのすぐ後ろの天井近くから見下ろす。
+    //    真後ろからだと女性の頭と髪が四角い塊に見えたので、助手席の側から斜めに
+    f: [{ pos: [0.3, 1.52, 0.78], target: [-0.06, 1.04, -0.35], fov: 58 }, { pos: [0.28, 1.51, 0.69], target: [-0.06, 1.04, -0.35], fov: 57 }],
   };
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const moving = variant === "d";
-  const riders = variant === "c" || variant === "d";
+  const night = variant === "f";
+  const riders = variant === "c" || variant === "d" || night;
   const [from, to] = cams[variant] ?? cams.a;
   const seat = (x: number) => (
     <group position={[x, 0, 0]}>
@@ -1023,30 +1077,60 @@ export const InsertCarSeat004: React.FC<SceneProps> = ({ variant = "a" }) => {
     </group>
   );
   return (
-    <Stage fog={0.004} exposure={1.0} bloom={0.08} bg="#c8d2c8" hemi={["#eef2ec", "#4a4436", 1.1]}>
+    <Stage
+      fog={0.004}
+      exposure={night ? 1.15 : 1.0}
+      bloom={night ? 0.12 : 0.08}
+      bg={night ? "#05070a" : "#c8d2c8"}
+      hemi={night ? ["#3a4658", "#0e0b08", 1.2] : ["#eef2ec", "#4a4436", 1.1]}
+    >
       <Camera from={from} to={to} />
-      {/* 窓の外：明るい夏の公園（遠い板の緑と空）。窓ガラスは描かない */}
-      <mesh position={[0, 1.6, -12]}>
-        <planeGeometry args={[60, 10]} />
-        <meshBasicMaterial color="#a9bfd0" fog={false} />
-      </mesh>
-      <mesh position={[0, 0.8, -11]}>
-        <planeGeometry args={[60, 3]} />
-        <meshBasicMaterial color="#6d7f4e" fog={false} />
-      </mesh>
-      <mesh position={[8, 1.0, 0]} rotation={[0, -Math.PI / 2, 0]}>
-        <planeGeometry args={[40, 6]} />
-        <meshBasicMaterial color="#7a8c58" fog={false} />
-      </mesh>
-      <directionalLight position={[3, 4, -2]} intensity={1.4} color="#fff2dc" castShadow />
+      {night ? (
+        <>
+          {/* 窓の外：夜のユタの住宅街の通り（暗い家並みの板と、前の右の外灯）。窓ガラスは描かない */}
+          <mesh position={[0, 1.6, -14]}>
+            <planeGeometry args={[60, 10]} />
+            <meshBasicMaterial color="#0b0e13" fog={false} />
+          </mesh>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.0, -6]}>
+            <planeGeometry args={[30, 20]} />
+            <meshStandardMaterial color="#1a1a1c" roughness={1} />
+          </mesh>
+          <StreetLamp x={3.2} z={-8} armDir={-1} intensity={500} cone={false} />
+          {/* 外灯の明かりが前の右の窓から入る。手錠の銀が見える程度に */}
+          <pointLight position={[1.6, 2.4, -2.4]} intensity={20} distance={8} decay={2} color="#ffb066" castShadow />
+          {/* 後ろの左の外灯の明かり（青白い）で、2人の頭と肩の輪郭を出す */}
+          <pointLight position={[-1.0, 1.9, 2.2]} intensity={7} distance={6} decay={2} color="#93a7c4" />
+          <pointLight position={[0.35, 1.3, -0.6]} intensity={0.5} distance={0.9} decay={2} color="#dfe6ee" />
+        </>
+      ) : (
+        <>
+          {/* 窓の外：明るい夏の公園（遠い板の緑と空）。窓ガラスは描かない */}
+          <mesh position={[0, 1.6, -12]}>
+            <planeGeometry args={[60, 10]} />
+            <meshBasicMaterial color="#a9bfd0" fog={false} />
+          </mesh>
+          <mesh position={[0, 0.8, -11]}>
+            <planeGeometry args={[60, 3]} />
+            <meshBasicMaterial color="#6d7f4e" fog={false} />
+          </mesh>
+          <mesh position={[8, 1.0, 0]} rotation={[0, -Math.PI / 2, 0]}>
+            <planeGeometry args={[40, 6]} />
+            <meshBasicMaterial color="#7a8c58" fog={false} />
+          </mesh>
+          <directionalLight position={[3, 4, -2]} intensity={1.4} color="#fff2dc" castShadow />
+        </>
+      )}
       {/* 床・天井・ダッシュボード・扉の内側 */}
       <mesh position={[0, 0.3, 0]} receiveShadow>
         <boxGeometry args={[1.5, 0.05, 2.6]} />
         <meshStandardMaterial color="#3a332a" roughness={1} />
       </mesh>
-      <mesh position={[0, 1.42, 0.2]}>
+      {/* 天井。座った人形の頭の上は 1.5m ほどなので、人が乗る夜の f では高くする（1.42m のままだと頭が天井に刺さり、頭の上が平らに切れて四角い塊に見えた） */}
+      <mesh position={[0, night ? 1.64 : 1.42, 0.2]}>
         <boxGeometry args={[1.5, 0.04, 2.4]} />
-        <meshStandardMaterial color="#cfc6b2" roughness={1} />
+        {/* 夜は暗い天井（明るい色のままだと、前の端が外灯で白い線に光った） */}
+        <meshStandardMaterial color={night ? "#3a342c" : "#cfc6b2"} roughness={1} />
       </mesh>
       <mesh position={[0, 0.8, -0.75]} castShadow>
         <boxGeometry args={[1.5, 0.28, 0.4]} />
@@ -1083,7 +1167,7 @@ export const InsertCarSeat004: React.FC<SceneProps> = ({ variant = "a" }) => {
       </mesh>
       <mesh position={[0, 1.2, 1.42]} rotation={[0.5, 0, 0]}>
         <planeGeometry args={[1.3, 0.4]} />
-        <meshBasicMaterial color="#b9cbd6" side={THREE.DoubleSide} fog={false} />
+        <meshBasicMaterial color={night ? "#0b0e13" : "#b9cbd6"} side={THREE.DoubleSide} fog={false} />
       </mesh>
       {moving
         ? /* 走っている：横の窓の外の木が、ゆっくり後ろへ流れる（緑の板 x=±8 より手前。速さを抑える。近い木を速く流すとチラつく） */
@@ -1111,7 +1195,15 @@ export const InsertCarSeat004: React.FC<SceneProps> = ({ variant = "a" }) => {
           <meshBasicMaterial color="#7a8c58" fog={false} />
         </mesh>
       ) : null}
-      {riders ? (
+      {night ? (
+        <>
+          {/* f：運転席の本人（暗い上着）は体を少し助手席へ向け、右手で女性の左の手首をつかむ。女性は体を少しドアの側へ引き、
+              左腕は前へ上がって、手首に手錠。2人とも動きを止める（細かい動きは手錠と手がずれる） */}
+          <Figure clip="Sitting_Idle_Loop" freeze={0.7} position={[-0.36, SIT_Y, SIT_Z]} rotationY={Math.PI - 0.4} glasses={false} build={BUNDY_PLAIN} fixed={GRAB_ARM_BUNDY} />
+          <Figure clip="Sitting_Idle_Loop" freeze={0.7} position={[0.36, SIT_Y, SIT_Z]} rotationY={Math.PI - 0.25} glasses={false} build={WOMAN_74_NIGHT} fixed={CUFF_ARM_WOMAN} />
+          <Handcuffs at={CUFF_WRIST} dir={CUFF_DIR} />
+        </>
+      ) : riders ? (
         <>
           {/* 運転席に本人（左腕はつり布のまま）、助手席に女性。c は後ろから頭と肩だけ、d は前の角から2人の上半身 */}
           <Figure clip="Driving_Loop" position={[-0.36, SIT_Y, SIT_Z]} rotationY={Math.PI} glasses={false} build={BUNDY_SUMMER} fixed={SLING_ARM} />
@@ -1546,6 +1638,259 @@ const ArchWindow: React.FC<{ x: number; y: number; z: number; w?: number; h?: nu
     </mesh>
   </group>
 );
+
+/** 目地の格子の入ったコンクリートの板（パネル・広場の敷石）。線は薄く、ミップマップでならす（細い線のチラつき対策） */
+const panelTexCache = new Map<string, THREE.CanvasTexture>();
+const panelTexture = (base: string, line: string, cols: number, rows: number) => {
+  const key = `${base}|${line}|${cols}|${rows}`;
+  const hit = panelTexCache.get(key);
+  if (hit) return hit;
+  const S = 256;
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = S;
+  const c = cv.getContext("2d")!;
+  c.fillStyle = base; c.fillRect(0, 0, S, S);
+  c.strokeStyle = line; c.lineWidth = 3;
+  for (let i = 0; i <= cols; i++) { const x = (S * i) / cols; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, S); c.stroke(); }
+  for (let j = 0; j <= rows; j++) { const y = (S * j) / rows; c.beginPath(); c.moveTo(0, y); c.lineTo(S, y); c.stroke(); }
+  const t = new THREE.CanvasTexture(cv);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 8;
+  t.colorSpace = THREE.SRGBColorSpace;
+  panelTexCache.set(key, t);
+  return t;
+};
+const PanelMaterial: React.FC<{ w: number; h: number; cell: number; base: string; line: string }> = ({ w, h, cell, base, line }) => {
+  const mat = useMemo(() => {
+    const t = panelTexture(base, line, 4, 4).clone();
+    t.repeat.set(w / (cell * 4), h / (cell * 4));
+    t.needsUpdate = true;
+    return new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 });
+  }, [w, h, cell, base, line]);
+  return <primitive object={mat} attach="material" />;
+};
+
+/**
+ * 遠くの山並み（ソルトレイクの奥のワサッチ山脈）。空の球（半径 220m）の内側、半径 190m の輪の壁に、角度で高さの変わる稜線を作る。
+ * 高い峰の上の約4.5mは雪の白、下は霞んだ青灰。円すいを並べると、ピラミッドのように見えた（2026-11-30）
+ */
+const MountainRing: React.FC = () => {
+  const geo = useMemo(() => {
+    const R = 190, N = 300, A0 = -2.3, A1 = 2.3;
+    const ridge = (a: number) => {
+      const h = 26 + 11 * Math.sin(3.1 * a + 0.5) + 8 * Math.sin(7.3 * a + 1.2) + 5 * Math.sin(13.7 * a + 2.0) + 2.5 * Math.sin(29 * a);
+      return Math.max(10, h);
+    };
+    const pos: number[] = [], col: number[] = [], idx: number[] = [];
+    const rock = new THREE.Color("#5a626c"), snow = new THREE.Color("#d9dde2");
+    for (let i = 0; i <= N; i++) {
+      const a = A0 + ((A1 - A0) * i) / N;
+      const x = R * Math.sin(a), z = -R * Math.cos(a);
+      const h = ridge(a);
+      // 雪の帯の厚さは峰の高さでなめらかに変える（高い峰ほど厚く、低い所は 0）。
+      // 下・雪の境のすぐ下（岩の色）・雪の境・稜線の4点にして、雪の白が下の岩まで薄く広がらないようにする
+      const t = Math.min(6, Math.max(0, (h - 34) * 0.6));
+      for (const [y, c] of [[0, rock], [h - t - 0.15, rock], [h - t, snow], [h, snow]] as [number, THREE.Color][]) {
+        pos.push(x, y, z); col.push(c.r, c.g, c.b);
+      }
+    }
+    for (let i = 0; i < N; i++) {
+      for (let k = 0; k < 3; k++) {
+        const a = i * 4 + k, b = a + 1, c = (i + 1) * 4 + k, d = c + 1;
+        idx.push(a, c, b, b, c, d);
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    return g;
+  }, []);
+  return (
+    <mesh geometry={geo}>
+      <meshBasicMaterial vertexColors side={THREE.DoubleSide} fog />
+    </mesh>
+  );
+};
+
+/**
+ * ソルトレイクシティの Metropolitan Hall of Justice（2026-11-30 ユーザー指示：ユタの裁判所も本物に似せる。F-085 では汎用のままだった）。
+ * 1976年2月の誘拐の裁判は、ソルトレイクシティの第3地区裁判所。当時の地区裁判所はこの建物（1960年代、Harold K. Beecher の設計、9階建て、2001年に取り壊し。
+ * 跡地は今の市立中央図書館）。1975年10月の面通しもこの建物（裁判の記録の証言）。
+ * 参照：ユタ大学マリオット図書館の写真（P0270n03_19_1873、_1875。1960〜70年代）。
+ * 形：ベージュがかった薄茶のコンクリートの板の塔が、細い円柱の列と中央の壁の上に浮く。窓のある面は、両端の柱型の間がくぼみ、
+ * 窓の帯が2列×8段、上と下に暗い格子の帯。窓のない面はコンクリートの板の目地だけ。下に2階建ての低い棟、前に広い敷石の広場と高い旗ざお（旗は付けない）、
+ * 丸い玉の外灯。奥に雪をかぶったワサッチ山脈。曇りの冬の日。文字・看板・紋章は入れない。窓の桟は描かない（チラつき対策）
+ */
+export const InsertSlcHall004: React.FC<SceneProps> = ({ variant = "a" }) => {
+  const cams: Record<string, [CamKey, CamKey]> = {
+    // a：広場の低い所から、窓の面（左）と窓のない面（右）を斜めに見上げる（参照の写真 _1875 に近い角度）
+    //    塔の上の格子の帯まで入るように引く（近いと塔の上が切れた）
+    a: [{ pos: [34, 1.6, 34], target: [0, 19, 0], fov: 50 }, { pos: [33, 1.6, 33], target: [0, 19.2, 0], fov: 49.5 }],
+    // b：窓の面を正面寄りに、塔の下の柱の列まで
+    b: [{ pos: [8, 1.7, 62], target: [0, 18, 0], fov: 46 }, { pos: [7.5, 1.7, 60.5], target: [0, 18.2, 0], fov: 45.5 }],
+  };
+  const [from, to] = cams[variant] ?? cams.a;
+  const TW = 22, TD = 15; // 塔の幅（窓の面）と奥行き
+  const Y0 = 6.5; // 柱の上、塔の下端
+  const FL = 8, FH = 3.4; // 階数と階の高さ
+  const BOT = 2.2, TOP = 3.2; // 下と上の暗い格子の帯
+  const TH = BOT + FL * FH + TOP;
+  const tan = "#b39a84";
+  const tanDark = "#6e4c3a";
+  const grille = "#3d3330";
+  const glass = "#2a3038";
+  const sun = useMemo(() => {
+    const l = new THREE.DirectionalLight("#e4e6e8", 1.0);
+    l.position.set(35, 70, 40);
+    l.castShadow = true;
+    l.shadow.mapSize.set(2048, 2048);
+    const c = l.shadow.camera as THREE.OrthographicCamera;
+    c.left = -60; c.right = 60; c.top = 60; c.bottom = -60; c.far = 250;
+    return l;
+  }, []);
+  const recessW = TW - 2 * 2.4; // 両端の柱型（2.4m）の間のくぼみ
+  const colW = (recessW - 1.0) / 2; // 窓の列の幅（中央の柱型 1.0m）
+  const colXs = [-(colW / 2 + 0.5), colW / 2 + 0.5];
+  const frontZ = TD / 2;
+  // 山（ワサッチ山脈）：奥に低くつながる峰と、上の雪
+  return (
+    <Stage fog={0.0011} exposure={1.12} bloom={0.02} bg="#8e959c" hemi={["#c6cacd", "#4c4a44", 1.9]} grade="saturate(0.82)">
+      <Camera from={from} to={to} />
+      <SkyDome stops={SKY_OVERCAST} />
+      <primitive object={sun} />
+      {/* 敷石の広場 */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[240, 240]} />
+        <PanelMaterial w={240} h={240} cell={3} base="#8a7a6e" line="#76685e" />
+      </mesh>
+      {/* 奥の山並み（ワサッチ山脈）と雪 */}
+      <MountainRing />
+      {/* 低い棟（2階建て、平らな屋根、横長の暗い窓の帯）。塔の後ろと右へ */}
+      {[
+        { x: -4, z: -15, w: 84, d: 16 },
+        { x: 34, z: -30, w: 20, d: 30 },
+      ].map((b, i) => (
+        <group key={i} position={[b.x, 0, b.z]}>
+          <mesh position={[0, 3.6, 0]} castShadow receiveShadow>
+            <boxGeometry args={[b.w, 7.2, b.d]} />
+            <meshStandardMaterial color="#8f6f5c" roughness={0.9} />
+          </mesh>
+          {[1.9, 5.3].map((y) => (
+            <mesh key={y} position={[0, y, 0]}>
+              <boxGeometry args={[b.w + 0.04, 1.3, b.d + 0.04]} />
+              <meshStandardMaterial color={glass} roughness={0.4} metalness={0.2} />
+            </mesh>
+          ))}
+          <mesh position={[0, 7.35, 0]}>
+            <boxGeometry args={[b.w + 0.6, 0.3, b.d + 0.6]} />
+            <meshStandardMaterial color="#b9a690" roughness={0.9} />
+          </mesh>
+        </group>
+      ))}
+      {/* 塔の下：ガラスの低い玄関（くぼんだ暗い面）と、中央の壁、細い円柱の列 */}
+      <mesh position={[0, 2.0, 0]} receiveShadow>
+        <boxGeometry args={[TW - 6, 4.0, TD - 5]} />
+        <meshStandardMaterial color={glass} roughness={0.35} metalness={0.25} />
+      </mesh>
+      <mesh position={[1.5, Y0 / 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[3.2, Y0, TD - 3]} />
+        <PanelMaterial w={TD - 3} h={Y0} cell={1.5} base={tan} line="#9f8873" />
+      </mesh>
+      {[-1, 1].flatMap((side) =>
+        Array.from({ length: 7 }, (_, k) => {
+          const x = -TW / 2 + 1.6 + k * ((TW - 3.2) / 6);
+          return (
+            <mesh key={`${side}${k}`} position={[x, Y0 / 2, side * (TD / 2 - 1.2)]} castShadow>
+              <cylinderGeometry args={[0.32, 0.32, Y0, 16]} />
+              <meshStandardMaterial color="#c4ad97" roughness={0.85} />
+            </mesh>
+          );
+        }),
+      )}
+      {/* 塔の本体（窓のない面はコンクリートの板の目地） */}
+      <mesh position={[0, Y0 + TH / 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[TW, TH, TD]} />
+        <PanelMaterial w={TD} h={TH} cell={2.4} base={tan} line="#9c8572" />
+      </mesh>
+      {/* 窓の面（前 +z と後ろ -z）：両端の柱型の間のくぼみ（暗い茶）、窓の帯、上と下の暗い格子の帯 */}
+      {[1, -1].map((f) => (
+        <group key={f} position={[0, 0, f * frontZ]} rotation={[0, f === 1 ? 0 : Math.PI, 0]}>
+          <mesh position={[0, Y0 + TH / 2, 0.01]}>
+            <planeGeometry args={[recessW, TH - 0.6]} />
+            <meshStandardMaterial color={tanDark} roughness={0.9} />
+          </mesh>
+          {/* 下と上の格子の帯 */}
+          <mesh position={[0, Y0 + 0.3 + BOT / 2, 0.03]}>
+            <planeGeometry args={[recessW - 0.8, BOT - 0.6]} />
+            <meshStandardMaterial color={grille} roughness={0.9} />
+          </mesh>
+          <mesh position={[0, Y0 + TH - 0.3 - TOP / 2, 0.03]}>
+            <planeGeometry args={[recessW - 0.8, TOP - 0.6]} />
+            <meshStandardMaterial color={grille} roughness={0.9} />
+          </mesh>
+          {/* 中央の柱型と、両端の柱型の内側の縦のふち（少し前へ） */}
+          <mesh position={[0, Y0 + TH / 2, 0.2]} castShadow>
+            <boxGeometry args={[1.0, TH - 0.6, 0.4]} />
+            <meshStandardMaterial color={tan} roughness={0.9} />
+          </mesh>
+          {/* 各階：窓の帯（暗いガラス）と、その下の腰壁（薄茶の板、少し前へ） */}
+          {Array.from({ length: FL }, (_, i) => {
+            const yb = Y0 + BOT + i * FH;
+            return colXs.map((x) => (
+              <group key={`${i}${x}`}>
+                <mesh position={[x, yb + FH - 0.75, 0.05]}>
+                  <planeGeometry args={[colW - 0.6, 1.1]} />
+                  <meshStandardMaterial color={glass} roughness={0.25} metalness={0.3} />
+                </mesh>
+                <mesh position={[x, yb + (FH - 1.4) / 2 + 0.05, 0.16]} castShadow>
+                  <boxGeometry args={[colW - 0.6, FH - 1.5, 0.3]} />
+                  <meshStandardMaterial color="#a88f79" roughness={0.9} />
+                </mesh>
+              </group>
+            ));
+          })}
+        </group>
+      ))}
+      {/* 屋上の塔屋とアンテナの柱（格子は描かない） */}
+      <mesh position={[-4, Y0 + TH + 1.5, -2]} castShadow>
+        <boxGeometry args={[6, 3, 5]} />
+        <meshStandardMaterial color="#a89280" roughness={0.9} />
+      </mesh>
+      <mesh position={[-4, Y0 + TH + 3 + 4, -2]}>
+        <boxGeometry args={[0.5, 8, 0.5]} />
+        <meshStandardMaterial color="#6d6a68" roughness={0.6} metalness={0.4} />
+      </mesh>
+      {/* 高い旗ざお（旗なし）と、段のある丸い台 */}
+      <group position={[-16, 0, 22]}>
+        {[[3.2, 0.5], [2.4, 1.0], [1.4, 1.5]].map(([r, y], i) => (
+          <mesh key={i} position={[0, y - 0.25, 0]} castShadow receiveShadow>
+            <cylinderGeometry args={[r, r, 0.5, 32]} />
+            <meshStandardMaterial color="#9e9286" roughness={0.9} />
+          </mesh>
+        ))}
+        <mesh position={[0, 1.5 + 11, 0]} castShadow>
+          <cylinderGeometry args={[0.08, 0.16, 22, 12]} />
+          <meshStandardMaterial color="#c9c9c6" roughness={0.4} metalness={0.6} />
+        </mesh>
+      </group>
+      {/* 丸い玉の外灯 */}
+      {[[10, 18], [-4, 26], [22, 12]].map(([x, z], i) => (
+        <group key={i} position={[x, 0, z]}>
+          <mesh position={[0, 2.0, 0]}>
+            <cylinderGeometry args={[0.06, 0.08, 4.0, 10]} />
+            <meshStandardMaterial color="#d8d6d0" roughness={0.6} />
+          </mesh>
+          <mesh position={[0, 4.3, 0]}>
+            <sphereGeometry args={[0.38, 24, 16]} />
+            <meshStandardMaterial color="#efeee8" roughness={0.5} />
+          </mesh>
+        </group>
+      ))}
+    </Stage>
+  );
+};
 
 /** 曇りの空（2026-11-30 ユーザー指示：晴れの青空は、ほかの場面と違って明るすぎる。灰色の感じに） */
 const SKY_OVERCAST: [number, string][] = [[0, "#c4c8cb"], [0.3, "#a3a8ad"], [1, "#7a8086"]];

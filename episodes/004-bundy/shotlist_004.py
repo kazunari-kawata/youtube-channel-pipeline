@@ -22,6 +22,7 @@ EP = "004-bundy"
 RULES = {
     "insert/campus":     [{"key": "amb_road", "at": 0.0}],     # 大学の中庭（風と虫。人の声は入れない）
     "insert/aspen_court": [{"key": "amb_road", "at": 0.0}],    # アスペンの裁判所の前の芝生（風。人の声・叫び・着地の強い音は入れない）
+    "insert/slc_hall":   [{"key": "amb_road", "at": 0.0}],     # ソルトレイクの裁判所の前の広場（風。人の声は入れない）
     "insert/hotline":    [{"key": "amb_office", "at": 0.0}],   # 電話相談の部屋（呼び出し音・話し声は入れない）
     "insert/campaign":   [{"key": "amb_office", "at": 0.0}],   # 選挙事務所（話し声は入れない）
     "insert/carseat":    [{"key": "amb_road", "at": 0.0}],     # 止めた車の中（外の風と虫）
