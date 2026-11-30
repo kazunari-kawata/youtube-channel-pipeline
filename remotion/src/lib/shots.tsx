@@ -96,11 +96,16 @@ export const CardShot: React.FC<{ v: CardV; reveal?: Reveal }> = ({ v, reveal })
       </div>
     );
   } else if (v.style === "fact" || v.style === "span") {
+    // 大きな文字は、長い語（「反社会性パーソナリティ障害」の13字など）でも画面の幅に収まるように、字数で大きさを下げる
+    //（2026-11-30 ユーザー指摘：文字が画面にきれいに収まっていない。作業解像度は横 1280px で、130px のままだと13字で約1750px）。
+    // 1字を全角と見て、横 1120px（左右に 80px ずつの余白）まで
+    const big = v.style === "span" ? 110 : 130;
+    const bigSize = Math.min(big, Math.floor(1120 / Math.max(1, Array.from(v.text ?? "").length)) - 4);
     body = (
       <div style={{ ...base, opacity: a, transform: `translateY(${rise}px)` }}>
         {/* lead：大きな数字の前に置く短い断り（「本人の話では」など。数字が本人の供述であることを示す） */}
         {v.lead ? <div style={{ fontSize: 36, letterSpacing: 4, marginBottom: 6, color: C.cream }}>{v.lead}</div> : null}
-        <div style={{ fontSize: v.style === "span" ? 110 : 130, fontWeight: 800, color: C.amber, letterSpacing: 4, ...glow }}>{v.text}</div>
+        <div style={{ fontSize: bigSize, fontWeight: 800, color: C.amber, letterSpacing: 4, whiteSpace: "nowrap", ...glow }}>{v.text}</div>
         <div style={{ fontSize: 32, marginTop: 14, letterSpacing: 2 }}>{v.sub}</div>
       </div>
     );

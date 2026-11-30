@@ -55,6 +55,8 @@ export const WOMAN_67: Build = { shoulder: 0.76, width: 0.84, jacket: "#a06a68",
 export const BUNDY_PRISON89: Build = { shoulder: 0.9, width: 1.0, jacket: "#7f95aa", trousers: "#2f3440", shoes: "#1a1816", skin: "#16110e", hair: "#2c2018", suit: { shirt: "#7f95aa" } };
 /** 1989年、面会室の捜査官（背広とネクタイ。特定の人物に似せない） */
 const INVESTIGATOR_89: Build = { shoulder: 0.94, width: 1.06, jacket: "#3d4148", trousers: "#34373d", shoes: "#141414", skin: "#16110e", hair: "#4a4036", suit: { shirt: "#dcd8ce", tie: "#5a2f2f" } };
+/** 1974年、病院のベッドの女性（治療室。2026-11-30）。薄い水色の病衣、肩までの髪。顔のないシルエット */
+const PATIENT_74: Build = { shoulder: 0.76, width: 0.84, jacket: "#a9c0cc", trousers: "#16110e", shoes: "#16110e", skin: "#16110e", hair: "#4a3424", skirt: "#a9c0cc", bun: false, longHair: true, female: "blouse" };
 /** 1987年の審理で証言した精神科医（女性。上着とスカート、まとめ髪。顔のないシルエット） */
 const PSYCHIATRIST_87: Build = { shoulder: 0.78, width: 0.86, jacket: "#4e4a5c", trousers: "#2a2526", shoes: "#1c1714", skin: "#16110e", hair: "#6b5a48", skirt: "#2e2e36", bun: true, female: "coat" };
 /** 1974年11月の夜の女性（ユタのモール。F-074）。キャメルのコートと濃い色のスカート、タイツ */
@@ -1513,9 +1515,9 @@ export const InsertCourtroomFed004: React.FC<SceneProps> = ({ variant = "a" }) =
 
 /* ---------- コロラド州アスペンの郡の裁判所（1977年。2026-11-30 ユーザー指示：本物の見た目に寄せる） ----------
  * ピトキン郡裁判所（1891年）の特徴：赤れんがの2階建て、左右対称、中央の張り出しに破風と半円の窓、その上に高い時計塔（とがった屋根と小さな塔屋）、
- * 灰色の寄棟の屋根と煙突、縦長のアーチ窓に明るい石の縁取り、入口の上のくぼみに白い正義の女神像、前庭の広葉樹と両脇の針葉樹、夏の青空。
- * 文字・看板は入れない。窓の桟は描かない（チラつき対策）。a 正面の芝生から見上げる、b 左の前から斜めに */
-const SKY_SUMMER: [number, string][] = [[0, "#b8d4f0"], [0.25, "#5f9ce0"], [1, "#1f5fc0"]];
+ * 灰色の寄棟の屋根と煙突、縦長のアーチ窓に明るい石の縁取り、入口の上のくぼみに白い正義の女神像、前庭の広葉樹と両脇の針葉樹。
+ * 空は曇りの灰色（2026-11-30 ユーザー指示：晴れの青空はほかの場面と違って明るい印象）。
+ * 文字・看板は入れない。窓の桟は描かない（チラつき対策）。a 正面の芝生から見上げる、b 左の前から、左の面の2階の窓から本人が飛び降りる（F-063 の決まり） */
 
 const ArchWindow: React.FC<{ x: number; y: number; z: number; w?: number; h?: number; rotY?: number }> = ({ x, y, z, w = 1.0, h = 2.1, rotY = 0 }) => (
   <group position={[x, y, z]} rotation={[0, rotY, 0]}>
@@ -1526,6 +1528,11 @@ const ArchWindow: React.FC<{ x: number; y: number; z: number; w?: number; h?: nu
     </mesh>
     <mesh position={[0, h / 2 + 0.1, 0.04]}>
       <circleGeometry args={[(w + 0.3) / 2, 20, 0, Math.PI]} />
+      <meshStandardMaterial color="#d6c4a0" roughness={0.9} />
+    </mesh>
+    {/* 石の窓台（下の端から前へ 22cm。004 のアスペンで、人物が乗って跳ぶ所） */}
+    <mesh position={[0, -h / 2 - 0.08, 0.11]} castShadow>
+      <boxGeometry args={[w + 0.4, 0.12, 0.22]} />
       <meshStandardMaterial color="#d6c4a0" roughness={0.9} />
     </mesh>
     {/* ガラス（暗く、少し空を映す） */}
@@ -1540,11 +1547,62 @@ const ArchWindow: React.FC<{ x: number; y: number; z: number; w?: number; h?: nu
   </group>
 );
 
+/** 曇りの空（2026-11-30 ユーザー指示：晴れの青空は、ほかの場面と違って明るすぎる。灰色の感じに） */
+const SKY_OVERCAST: [number, string][] = [[0, "#c4c8cb"], [0.3, "#a3a8ad"], [1, "#7a8086"]];
+
+/** 1977年6月7日の本人（タートルネックのセーターとスラックス。逃げたあと、茂みでセーターを脱いだという記事による。色の記録はないので、
+ *  暗い窓とれんがの前で形が見える明るいベージュにする（F-080：小物と服は背景と色の差をつける）。顔のないシルエット */
+const BUNDY_77: Build = { shoulder: 0.9, width: 1.0, jacket: "#bba98c", trousers: "#3a3835", shoes: "#1a1512", skin: "#16110e", hair: "#2c2018" };
+
+/** アスペンの裁判所の左の面、いちばん前の2階の窓（x -12、z 3.6）の窓台の上。人物はここから外（-x）へ跳ぶ */
+const ASPEN_SILL: [number, number, number] = [-12.24, 5.93, 3.6];
+
+/**
+ * 窓から飛び降りる本人（2026-11-30 ユーザー指示：s029 に、窓から飛び降りる場面を足す。F-063 の飛び降りる場面の決まりに合わせる）。
+ * 0〜0.9秒：窓台の上でかがむ → 0.9〜1.5秒：外へ跳ぶ → 1.5〜3.6秒：芝生まで落ちる（スローモーション。速く落とすと縁が明滅してチラつく）
+ * → 3.6〜4.2秒：着地してかがむ → そのあと：左の奥へ走り去る（足首をくじいたので、遅めの小走り）。けが・痛がる様子は描かない
+ */
+const AspenJumper: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const face = -Math.PI / 2; // 外（-x）を向く
+  const [sx, sy, sz] = ASPEN_SILL;
+  const OUT = 1.1; // 落ちるあいだに壁から離れる距離
+  if (t < 0.9) return <Figure clip="Jump_Start" freeze={0.1 + 0.22 * (t / 0.9)} position={[sx, sy, sz]} rotationY={face} glasses={false} build={BUNDY_77} />;
+  if (t < 1.5) {
+    const u = (t - 0.9) / 0.6;
+    return <Figure clip="Jump_Start" freeze={0.32 + 0.7 * u} position={[sx - 0.35 * u, sy + 0.25 * Math.sin(Math.PI * u), sz]} rotationY={face} glasses={false} build={BUNDY_77} />;
+  }
+  if (t < 3.6) {
+    const u = (t - 1.5) / 2.1;
+    const fall = Math.pow(u, 1.35); // 終わりの速さを抑える（画面の縦の約1/150コマまで）
+    return <Figure clip="Jump_Start" freeze={1.02 + 0.28 * Math.min(1, u * 2)} position={[sx - 0.35 - OUT * Math.sqrt(u), sy * (1 - fall), sz]} rotationY={face} glasses={false} build={BUNDY_77} />;
+  }
+  const land: [number, number, number] = [sx - 0.35 - OUT, 0, sz];
+  if (t < 4.2) return <Figure clip="Jump_Land" freeze={0.15 + (t - 3.6) * 1.2} position={land} rotationY={face} glasses={false} build={BUNDY_77} />;
+  // 走り去る向き：壁から離れて、画面の左へ
+  const dir: [number, number] = [-0.6, -0.8];
+  const v = 1.9;
+  return (
+    <Figure
+      clip="Jog_Fwd_Loop"
+      rate={0.75}
+      rotationY={Math.atan2(dir[0], dir[1])}
+      path={(tt) => { const d = Math.max(0, tt - 4.2) * v; return [land[0] + dir[0] * d, 0, land[2] + dir[1] * d]; }}
+      glasses={false}
+      build={BUNDY_77}
+    />
+  );
+};
+
 export const InsertAspenCourt004: React.FC<SceneProps> = ({ variant = "a" }) => {
   const cams: Record<string, [CamKey, CamKey]> = {
     // 塔の先まで入るように引く（近いと塔が切れた）
     a: [{ pos: [0.8, 1.7, 46], target: [0, 10.5, 0], fov: 40 }, { pos: [0.6, 1.7, 44.5], target: [0, 10.6, 0], fov: 39 }],
-    b: [{ pos: [-31, 2.2, 33], target: [0, 9.5, 0], fov: 38 }, { pos: [-30, 2.2, 32], target: [0, 9.6, 0], fov: 37 }],
+    // b：左の前から、左の面の2階の窓と、その下の芝生まで（窓から飛び降りる本人。2026-11-30）
+    //   人物が小さく暗いと見えないので、左の面に近づいて、窓から芝生までが縦に入る所から（前の針葉樹は画面の外）
+    b: [{ pos: [-23.5, 1.7, 9.5], target: [-12, 4.0, 3.2], fov: 50 }, { pos: [-23.0, 1.7, 9.2], target: [-12, 4.0, 3.2], fov: 49.5 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   const W = 24, D = 13, H = 10.5; // 本体の幅・奥行き・軒の高さ
@@ -1552,8 +1610,9 @@ export const InsertAspenCourt004: React.FC<SceneProps> = ({ variant = "a" }) => 
   const stone = "#d6c4a0";
   const roofCol = "#6c625c";
   const sun = useMemo(() => {
-    const l = new THREE.DirectionalLight("#fff4e2", 2.4);
-    l.position.set(30, 45, 40);
+    // 曇りの日の光（2026-11-30）：弱く、色を抜き、高い所から。影は薄く出る
+    const l = new THREE.DirectionalLight("#e6e8ea", 1.1);
+    l.position.set(20, 60, 30);
     l.castShadow = true;
     l.shadow.mapSize.set(2048, 2048);
     const c = l.shadow.camera as THREE.OrthographicCamera;
@@ -1574,14 +1633,15 @@ export const InsertAspenCourt004: React.FC<SceneProps> = ({ variant = "a" }) => 
   }, []);
   const winXs = [-10.2, -7.8, -5.4, 5.4, 7.8, 10.2];
   return (
-    <Stage fog={0.0012} exposure={1.05} bloom={0.04} bg="#5f9ce0" hemi={["#dbe8f4", "#5a5040", 1.4]} grade="saturate(1.1)">
+    <Stage fog={0.004} exposure={1.15} bloom={0.02} bg="#8e959c" hemi={["#c6cacd", "#4c4a44", 1.9]} grade="saturate(0.8)">
       <Camera from={from} to={to} />
-      <SkyDome stops={SKY_SUMMER} />
+      <SkyDome stops={SKY_OVERCAST} />
       <primitive object={sun} />
+      {variant === "b" ? <AspenJumper /> : null}
       {/* 芝生と、入口へのれんがの歩道 */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[200, 200]} />
-        <meshStandardMaterial color="#5f8a3c" roughness={1} />
+        <meshStandardMaterial color="#56703e" roughness={1} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 14]} receiveShadow>
         <planeGeometry args={[3.2, 28]} />
@@ -1753,12 +1813,92 @@ export const InsertAspenCourt004: React.FC<SceneProps> = ({ variant = "a" }) => 
 };
 
 /* ---------- 病院の治療室（1974年。2026-11-30 ユーザー指示：命を取りとめた所は、図書館より病院の治療室で） ----------
- * 夜の集中治療室。ベッドに横たわる女性は毛布の形と枕の上の頭（髪）だけ。顔・けが・血は見せない。点滴の台、心電図のモニター（線は太く、動かさない）、
+ * 夜の集中治療室。ベッドに横たわる女性は全身の人形に四角い薄い布団をかける（顔のないシルエット）。けが・血は見せない。点滴の台、心電図のモニター（線は太く、動かさない）、
  * 仕切りのカーテン、低い明かり。a 部屋の入口から引き、b モニターと点滴の台に寄る */
+/** 病院のベッドの人物の置き場所（ベッドの中の座標）。足もとの原点の高さと前後 */
+const PATIENT_Y = 0.79;
+const PATIENT_FOOT_Z = 0.86;
+const MATTRESS_TOP = 0.63;
+
+/** 仰向けの人物にかける布団（2026-11-30）。四角い薄い布1枚を、体の形に沿ってふくらませ、両わきと足もとはベッドの端から垂らす。
+ *  ふくらみは人物の体の前面（体の軸に沿った高さの表）に少しの余裕を足したもの。体の幅の外はなめらかにマットレスの上へ下りる。
+ *  上の端（胸の上、z -0.5）の12cmは白いシーツの折り返しの色 */
+const HospitalBlanket: React.FC = () => {
+  const geo = useMemo(() => {
+    const Z0 = -0.5, Z1 = 1.0, HANG = 0.22, HALF = 0.5, SIDE = 0.2, LOW = 0.42;
+    // 体の軸に沿った高さ（足もとからの距離 ly → 体の前面が背中の基準からどれだけ上か。m）
+    const front: [number, number][] = [[-0.22, 0.02], [-0.1, 0.17], [-0.02, 0.26], [0.12, 0.26], [0.22, 0.1], [0.45, 0.075], [0.6, 0.085], [0.9, 0.11], [1.1, 0.115], [1.2, 0.14], [1.3, 0.165], [1.45, 0.14]];
+    const lerpTab = (tab: [number, number][], x: number) => {
+      if (x <= tab[0][0]) return tab[0][1];
+      for (let i = 1; i < tab.length; i++) if (x <= tab[i][0]) { const [a, va] = tab[i - 1], [b, vb] = tab[i]; return va + ((vb - va) * (x - a)) / (b - a); }
+      return tab[tab.length - 1][1];
+    };
+    const ss = (e0: number, e1: number, x: number) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+    // 体の幅（中心から片側）：脚 0.2、手の先（足もとから 0.7m）から上は腕と手まで入れて 0.29。
+    // 幅を短い区間で変えると、わきの斜面にくぼみができて黒いしみのような陰になったので、長い区間でゆっくり広げる
+    const halfW = (ly: number) => 0.2 + 0.09 * ss(0.05, 0.7, ly);
+    const top = (z: number) => {
+      // 前後に少しならして、段がつかないように
+      let v = 0;
+      for (let k = -2; k <= 2; k++) v += lerpTab(front, PATIENT_FOOT_Z - (z + k * 0.04)) * [1, 2, 3, 2, 1][k + 2];
+      return PATIENT_Y + v / 9 + 0.035;
+    };
+    const surf = (x: number, z: number) => {
+      const ly = PATIENT_FOOT_Z - z;
+      const w = halfW(ly);
+      const prof = 1 - ss(w, w + 0.22, Math.abs(x));
+      return MATTRESS_TOP + 0.015 + (top(z) - MATTRESS_TOP - 0.015) * prof;
+    };
+    const NU = 60, NV = 90;
+    const pos: number[] = [], col: number[] = [], idx: number[] = [];
+    const white = new THREE.Color("#f4f3ee"), blue = new THREE.Color("#c6d2da");
+    const U0 = -(HALF + SIDE), U1 = HALF + SIDE, V1 = Z1 + HANG;
+    for (let j = 0; j <= NV; j++) {
+      const v = Z0 + ((V1 - Z0) * j) / NV;
+      for (let i = 0; i <= NU; i++) {
+        const u = U0 + ((U1 - U0) * i) / NU;
+        const x = Math.max(-HALF, Math.min(HALF, u));
+        const z = Math.min(Z1, v);
+        let y = surf(x, z);
+        // 両わき：ベッドの端から下へ垂らす
+        const over = Math.abs(u) - HALF;
+        let px = x, pz = z;
+        if (over > 0) { px = Math.sign(u) * (HALF + 0.015 + over * 0.08); y = y - (over / SIDE) * (y - LOW); }
+        // 足もと：ベッドの端から下へ
+        if (v > Z1) { pz = Z1 + 0.015 + (v - Z1) * 0.08; y = y - ((v - Z1) / HANG) * (y - LOW); }
+        pos.push(px, y, pz);
+        const c = v < Z0 + 0.12 ? white : blue;
+        col.push(c.r, c.g, c.b);
+      }
+    }
+    for (let j = 0; j < NV; j++)
+      for (let i = 0; i < NU; i++) {
+        const a = j * (NU + 1) + i, b = a + 1, c = a + NU + 1, d = c + 1;
+        idx.push(a, c, b, b, c, d);
+      }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    // 面積のない三角形の頂点は法線が 0 になり、シェーダーで NaN になって画面全体が黒くなる（ブルームで広がる）。上向きで埋める
+    const n = g.getAttribute("normal") as THREE.BufferAttribute;
+    for (let k = 0; k < n.count; k++) if (Math.hypot(n.getX(k), n.getY(k), n.getZ(k)) < 1e-6) n.setXYZ(k, 0, 1, 0);
+    return g;
+  }, []);
+  return (
+    // 影は受けるだけ（自分の影を受けると、細かい縞（シャドウアクネ）が出た）
+    <mesh geometry={geo}>
+      <meshStandardMaterial vertexColors roughness={0.95} side={THREE.DoubleSide} />
+    </mesh>
+  );
+};
+
 export const InsertHospital004: React.FC<SceneProps> = ({ variant = "a" }) => {
   const cams: Record<string, [CamKey, CamKey]> = {
-    a: [{ pos: [2.2, 1.55, 2.6], target: [-0.3, 0.75, -0.4], fov: 42 }, { pos: [2.05, 1.53, 2.4], target: [-0.3, 0.75, -0.4], fov: 41 }],
+    a: [{ pos: [1.15, 1.85, -0.2], target: [-0.35, 0.8, -0.85], fov: 50 }, { pos: [1.1, 1.82, -0.3], target: [-0.35, 0.8, -0.85], fov: 49 }],
     b: [{ pos: [0.2, 1.25, 0.9], target: [-1.15, 1.2, -0.95], fov: 38 }, { pos: [0.1, 1.24, 0.75], target: [-1.15, 1.2, -0.95], fov: 37 }],
+    x: [{ pos: [1.45, 1.55, 0.75], target: [-0.35, 0.78, -0.75], fov: 46 }, { pos: [1.45, 1.55, 0.75], target: [-0.35, 0.78, -0.75], fov: 46 }], // 確認用：a の角度で布団なし
   };
   const [from, to] = cams[variant] ?? cams.a;
   const frame = useCurrentFrame();
@@ -1793,8 +1933,9 @@ export const InsertHospital004: React.FC<SceneProps> = ({ variant = "a" }) => {
         <boxGeometry args={[0.9, 0.12, 0.06]} />
         <meshStandardMaterial color="#eee" emissive="#fff4dc" emissiveIntensity={0.6} />
       </mesh>
-      <pointLight position={[-0.3, 1.8, -1.7]} intensity={7} distance={5} decay={2} color="#fff0d8" castShadow />
-      {/* ベッド：金属の枠、白いシーツ、毛布の形（横たわる人）、枕の上の頭と髪 */}
+      {/* 光はベッドの頭の上から（低いと、肩の影が布団に四角いしみのように落ちた） */}
+      <pointLight position={[-0.3, 2.45, -1.45]} intensity={9} distance={5} decay={2} color="#fff0d8" castShadow />
+      {/* ベッド：金属の枠、白いシーツのマットレス、枕、仰向けの人物と布団 */}
       <group position={[-0.3, 0, -0.5]}>
         <mesh position={[0, 0.55, 0]} castShadow receiveShadow>
           <boxGeometry args={[1.0, 0.16, 2.0]} />
@@ -1806,31 +1947,32 @@ export const InsertHospital004: React.FC<SceneProps> = ({ variant = "a" }) => {
             <meshStandardMaterial color="#a8acb0" roughness={0.4} metalness={0.6} />
           </mesh>
         ))}
-        {/* 頭側と足側の金属の柵（太い棒だけ） */}
-        {[-1.0, 1.0].map((z) => (
+        {/* 頭側と足側の金属の柵（太い棒だけ。布団の垂れと重ならないように、ベッドの端より少し外） */}
+        {[-1.03, 1.05].map((z) => (
           <mesh key={z} position={[0, 0.82, z]}>
             <boxGeometry args={[1.0, 0.06, 0.04]} />
             <meshStandardMaterial color="#a8acb0" roughness={0.4} metalness={0.6} />
           </mesh>
         ))}
-        <mesh position={[0, 0.69, -0.78]} castShadow>
-          <boxGeometry args={[0.6, 0.12, 0.32]} />
+        <mesh position={[0, 0.665, -0.8]} castShadow>
+          <boxGeometry args={[0.6, 0.1, 0.32]} />
           <meshStandardMaterial color="#fbfaf6" roughness={0.95} />
         </mesh>
-        {/* 頭（枕の上。顔は上を向き、見せない高さから撮る）と髪 */}
-        <mesh position={[0, 0.82, -0.76]} scale={[0.85, 0.75, 1]} castShadow>
-          <sphereGeometry args={[0.1, 20, 14]} />
-          <meshStandardMaterial color="#16110e" roughness={0.8} />
-        </mesh>
-        <mesh position={[0, 0.81, -0.84]} scale={[1.25, 0.7, 0.9]}>
-          <sphereGeometry args={[0.1, 20, 14]} />
-          <meshStandardMaterial color="#4a3424" roughness={0.9} />
-        </mesh>
-        {/* 毛布：体の形にゆるくふくらませる */}
-        <mesh position={[0, 0.68, 0.18]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 1, 0.45]} castShadow>
-          <capsuleGeometry args={[0.22, 1.1, 8, 16]} />
-          <meshStandardMaterial color="#cfd8de" roughness={0.95} />
-        </mesh>
+        {/* 横たわる女性（全身の人形。2026-11-30 ユーザー指示：頭と毛布だけだとおかしい。全身の人形に、四角い薄い布団をかける）。
+            寝る動きがないので、まっすぐ立った A_TPose を後ろへ90度倒して仰向けにし、腕は体の横へ下ろす（fixed。arm_pose.mjs で求めた値。前腕を90度ひねって手のひらを体に向ける。そのままだと手のひらが上を向き、指が布団から突き出た）。
+            Idle_Loop は脚を前後に開いているので、倒すと片脚がマットレスに沈んだ。足もとを原点にし、頭は枕の上（-z の側）。
+            背中（前後 -0.15m）がマットレスの上面（0.63m）に、後頭部が枕（上面 0.715m）に乗る高さ（0.79m）に置く */}
+        <Figure
+          clip="A_TPose"
+          freeze={0}
+          position={[0, PATIENT_Y, PATIENT_FOOT_Z]}
+          rotationY={0}
+          tilt={[-Math.PI / 2, 0]}
+          glasses={false}
+          build={PATIENT_74}
+          fixed={{ "DEF-upper_armL": [1.681, 0.691, -3.078], "DEF-forearmL": [0.267, 1.57, -0.018], "DEF-upper_armR": [1.398, -1.386, 2.804], "DEF-forearmR": [0.172, -1.57, 0.208] }}
+        />
+        {variant !== "x" && <HospitalBlanket />}
       </group>
       {/* 点滴の台と袋、細い管は太めに */}
       <group position={[-1.15, 0, -0.6]}>
