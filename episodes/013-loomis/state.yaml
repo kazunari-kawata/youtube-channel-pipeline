@@ -48,6 +48,12 @@ stages:
     status: doing
     run: 20261130T1237Z
     started: '2026-11-30T12:37:09Z'
+    note: 1回目（20261130T1237Z）：①地図4枚（maps.yaml → make_maps_013.py。southeast・carolinas（s032 の点線のため足した）・charlotte_area（s046 から施設の点を外した）・yucatan）を Main の静止画で確かめた ②人物 People013.tsx（GHANTT_97 案A・B、GHANTT_MX、CAMPBELL_97、CHAMBERS_97、MICHELLE_97、AGENT_97・B、WORKERS_97。ask
+      figure_ghantt）③ep013-loomis.tsx と ep013-assets.json、index.ts に登録（tsc 通過）、episode.yaml の assets_steps（build_assets.py 013-loomis が通る）④場面 Scenes013a.tsx：loomis_lot（a〜h の8角度）・vault_97（a b d e f）を静止画で直した（registry
+      登録済み）。残り：場面15（loomis_office a〜e、home_97 a〜c、trailer_97 a b、vault_diagram a、warehouse_97 a、airport_closed_97 a、bus_night_97 a、fbi_office_97 a〜i、van_woods a、bank_97 a〜f、stone_house a〜d、cancun_97 a〜d、morning_street_98
+      a、courtroom_99 a b、case_boxes a〜c）は「素材待ち」の画面。次は冒頭と第1〜3章の残り（fbi_office_97、case_boxes、bank_97、loomis_office、vault_diagram）から Scenes013b.tsx に。チラつきの動画の検査は checks で（loomis_lot a は横に約2m 動く、vault_97 f は人が歩く）。香盤表の注意は
+      F-022 の1件（f022 待ち）
+    updated: '2026-11-30T13:00:23Z'
   checks:
     status: todo
   review:
@@ -77,3 +83,9 @@ gates:
   blocks: null
   status: open
   asked: '2026-11-30T08:43:42Z'
+- id: figure_ghantt
+  q: ガントの服装（F-078。記録に仕事の服がない）：2案を作った。案A 無地の紺のワークシャツとグレーの作業ズボン（GHANTT_97）／案B 無地の白い T シャツとジーンズ（GHANTT_97B）。確認の静止画は episodes/013-loomis/build/figure_check/figures_013_a.png（左の4体が案A、右の4体が案B。build は Git に入らないので、Studio
+    の Scene-Check で scene=figures_013, variant=a でも見られる）。ほかの人物（キャンベル・ミシェル・チェンバース・捜査官2人・メキシコのガント）は figures_013_b.png（variant=b）。返事が来るまで案A で場面に入れた（案B にするなら Scenes013a.tsx などの GHANTT_97 を GHANTT_97B に替えるだけ）。人形の袖は長袖だけなので半袖にはしていない。メキシコの場面の野球帽は部品がないのでかぶせていない
+  blocks: null
+  status: open
+  asked: '2026-11-30T13:00:23Z'

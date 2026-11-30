@@ -16,3 +16,4 @@
 {"run": "20261130T0637Z", "at": "2026-11-30T06:47:36Z", "episode": "013-loomis", "stage": "fetch", "credits": 0, "connectors": [], "summary": "013-loomis の fetch を終えた：判決2本・FBI の段落・航空写真・1934年の裁判所の写真を切り出し、AP 1997・1998 の原文で時系列を補強。本人の写真なし（ask f022）"}
 {"run": "20261130T0837Z", "at": "2026-11-30T08:43:49Z", "episode": "013-loomis", "stage": "plan", "credits": 0, "connectors": [], "summary": "013 の構成案（問いは案A：名前は2日で分かったのに5か月かかった、崩したのは仲間のお金の使い方。冒頭＋6章＋結びで約12分50秒）。question・title を ask に残した"}
 {"run": "20261130T1037Z", "at": "2026-11-30T10:53:25Z", "episode": "013-loomis", "stage": "script", "credits": 0, "connectors": [], "summary": "013-loomis の台本の第1稿（79区間、見積もり11分50秒、香盤表の注意は F-022 の1件）。次は visuals"}
+{"run": "20261130T1237Z", "at": "2026-11-30T13:00:28Z", "episode": "013-loomis", "stage": "visuals", "credits": 0, "connectors": [], "summary": "013 visuals 1回目：地図4枚・人物・ep013 の定義と登録・場面 loomis_lot（8角度）と vault_97（5角度）。残り場面15は次回"}
