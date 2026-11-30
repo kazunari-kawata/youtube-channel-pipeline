@@ -28,7 +28,9 @@ stages:
       7枚（build_assets.py --skip-fetch で作り直せる）。timeline の罪名・評決・刑・控訴・けがを ◎ に。f022 を ask（案A：F-079 の例外、冒頭は判決の表紙の名前とシルエット）。plan への申し送り：(1) 問いは plan.md の「問いの種」と「素材の取得で分かったこと」から。崩れたきっかけは当時の報道（情報提供者 → U-Haul →
       帯の札束）で、不動産業者の話は入れないか「のちの話では」 (2) 30分・6か月・1,390万ドルは使わない（未回収は連邦検事の「1,000万ドル以上」） (3) 名前の資料は ca9_pace_caption (4) 1990年代のロサンゼルスの写真は Commons の API が混んでいて未探索、なくても3Dで組める
   plan:
-    status: todo
+    status: doing
+    run: 20261130T2236Z
+    started: '2026-11-30T22:36:57Z'
   script:
     status: todo
   visuals:
