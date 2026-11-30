@@ -402,14 +402,14 @@ def main():
         # 遺族の言葉のように、途中で絵を替えないと決めたカードは visual.keep に理由を書く
         if sh["v"]["kind"] == "card" and sh["dur"] > card_max and not str(sh["v"].get("keep", "")).strip():
             warn.append(f"{sh['id']}：文字カードが {sh['dur']}秒（約4秒まで。{card_max:g}秒を超えたら区間の途中で cut して資料・地図・イメージ映像に替える。F-023）")
-    # 著作物の静止画の引用（F-086）は、ナレーションがその中身を語る長さまで（必要な範囲。主従）。出典の文字（credit）と作品名（title）も要る
+    # 著作物の静止画の引用（F-088）は、ナレーションがその中身を語る長さまで（必要な範囲。主従）。出典の文字（credit）と作品名（title）も要る
     quote_max = cfg.get("shots", {}).get("quote_max_sec", 9.0)
     for sh in shots:
         if sh["v"]["kind"] == "quote":
             if sh["dur"] > quote_max:
-                warn.append(f"{sh['id']}：引用の静止画が {sh['dur']}秒（{quote_max:g}秒まで。必要な範囲だけ出す。F-086）")
+                warn.append(f"{sh['id']}：引用の静止画が {sh['dur']}秒（{quote_max:g}秒まで。必要な範囲だけ出す。F-088）")
             if not str(sh["v"].get("credit", "")).strip() or not str(sh["v"].get("title", "")).strip():
-                warn.append(f"{sh['id']}：引用の静止画に作品名（title）か出典（credit）がない（F-086）")
+                warn.append(f"{sh['id']}：引用の静止画に作品名（title）か出典（credit）がない（F-088）")
     # 資料（日本語の説明つき）は、読み切れる長さだけ出す（F-044：003 で服装の段落が約5秒、直前のネクタイの写真が約11秒と偏っていた）
     doc_min = cfg.get("shots", {}).get("doc_min_sec", 5.0)
     for sh in shots:

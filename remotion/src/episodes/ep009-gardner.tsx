@@ -142,7 +142,7 @@ const ShotView: React.FC<{ v: Visual; reveal?: Reveal }> = ({ v, reveal }) => {
       return <PaperShot src={`${DIR}/${name}.jpg`} meta={meta} photo={v.kind === "photo"} aspect={size[0] / size[1]} ja={v.ja} />;
     }
     case "quote": {
-      // 著作物の静止画の引用（F-086。lib/quote.tsx）。加工せず、枠と出典を付けて止めて出す
+      // 著作物の静止画の引用（F-088。lib/quote.tsx）。加工せず、枠と出典を付けて止めて出す
       const size = ASSET_SIZES[v.src];
       if (!size) return <Pending what="引用の静止画" id={v.src} note={v.note} />;
       return <QuoteStill file={`${DIR}/${v.src}.jpg`} aspect={size[0] / size[1]} title={v.title} credit={v.credit} />;
