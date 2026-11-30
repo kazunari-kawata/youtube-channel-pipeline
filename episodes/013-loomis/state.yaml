@@ -19,9 +19,14 @@ stages:
       で取る（判決・FBI・報道・NAIP 2012/2025）②FBI のページの段落と判決の表紙・本文の段落を画像にして cuts.yaml で切り出す ③要確認の4つの出どころを探す：逮捕の写真 mugshots_1998（撮った機関）、金庫の防犯カメラ loomis_vault_video（会社のカメラ。権利の判断が要る）、FBI の捜索の映像 fbi_footage_1998（公式の公開先）、連邦の裁判所の写真（Commons。今回は
       API が 429）④施設の番地（サトル・アベニュー2050）を博物館以外の資料で確かめる ⑤USGS の1990年代の地形図。第1審の記録（PACER）は取れない。本人の写真が使えないと決まったら F-079 の例外を ask で残す
   fetch:
-    status: doing
+    status: done
     run: 20261130T0637Z
     started: '2026-11-30T06:37:24Z'
+    finished: '2026-11-30T06:47:30Z'
+    note: 取得と切り出しが済んだ。判決2本（ca4_ghantt_*6枚・ca4_chambers_*4枚）、FBI の段落（prepare_materials.py が2012年の写しの HTML の文字を組む → fbi_charloot・fbi_plot・fbi_result）、NAIP 2012（1000px に広げた）・2025、連邦の裁判所の1934年の写真（courthouse_1934、FJC、pd_federal）を
+      cuts.yaml で remotion/public/013/ に。build_assets.py 013-loomis で作り直せることを確かめた。原文で足した：AP 1997（10月6日に起訴、シャーロットの西の倉庫、白いバン）、AP 1998（3月1日の逮捕、翌日6人、宣誓供述書の63万5000ドルの家と殺害の企み、テープの場面）。見つからなかった：逮捕の写真・金庫の映像・FBI
+      の捜索の映像の公式の公開先、1990年代の地形図（Charlotte East は1967年が最新）、裁判所の新しい写真（Commons の API 429）。plan へ：①本人の写真なしで冒頭を組む前提（ask f022、案A）②逮捕の場所は「コスメル島の近く」まで（資料で分かれる）③人数は「20人を超える人が罪に問われた」程度（timeline の「まだ分かっていないこと」）④使える資料の一覧は
+      plan.md の「素材の取得の工程で分かったこと」
   plan:
     status: todo
   script:
@@ -32,4 +37,17 @@ stages:
     status: todo
   review:
     status: todo
-gates: []
+gates:
+- id: f022
+  q: 冒頭30秒の本人の姿（F-022）：使える本人の写真・映像がない。逮捕のときの写真（mugshots_1998）・金庫の防犯カメラの映像（loomis_vault_video、会社のカメラ）・FBI の捜索の映像（fbi_footage_1998）は、Web 検索で公式の公開先が見つからなかった（出回っているのは報道・まとめの写しだけ）。案A（いまの進め方）：011 と同じ例外（F-079）にして
+    person_photos を空にし、冒頭は判決の表紙の名前（ca4_ghantt_caption、F-039）と顔のないシルエットの3D（金庫で現金を台車に載せる姿）で組む。案B：金庫の防犯カメラの静止画を、ユーザーの判断で fair_use にする（会社の物。入手先は Windows の Chrome で探す必要あり）。案A を選んだ理由：権利がはっきりしている素材だけで冒頭が組める。いまは
+    episode.yaml の person_photos に mugshots_1998 を残してあり、台本の工程で香盤表に F-022 の注意が1件残る
+  blocks: null
+  status: open
+  asked: '2026-11-30T06:47:23Z'
+- id: manual_fbi
+  q: （急がない）FBI シャーロット支局の歴史のページの今の版（fbi.gov の Field Office Histories の Charlotte。https://www.fbi.gov/history/field-office-histories/charlotte とみられる）を、Windows の Chrome で「PDF で保存」して episodes/013-loomis/build/materials/fbi/
+    に置いてほしい。いまは2012年の写し（北テキサス大学の Web アーカイブ）の HTML の文字を組んだ画像（fbi_charloot など）で代わりにしている。今の版のページがあれば、ページそのものを資料の画面に出せる。fbi.gov はクラウドから 403
+  blocks: null
+  status: open
+  asked: '2026-11-30T06:47:23Z'
