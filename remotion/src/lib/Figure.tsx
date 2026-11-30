@@ -111,8 +111,10 @@ const FEMALE_SKIRT_COAT = [
   [0.74, 0.19, 0.138, -0.014],
   [0.6, 0.19, 0.13, 0.0],
 ];
-// 胸のふくらみ（F-080）：[中心の高さ, 中心の左右（幅をかける前）, 半径 横・縦・前後, 外へ向ける角度]
-const BUST = { y: 1.285, x: 0.07, r: [0.074, 0.07, 0.07], out: 0.22, sink: 0.022 };
+// 胸のふくらみ（F-080）：別の玉を貼ると境目に段ができて不自然だったので、上着の胴の前の面そのものを押し出す。
+//   y 中心の高さ、x 左右の中心（幅をかける前）、sx 横の広がり、up 上のなだらかさ、down 下の丸み（小さいほど下の縁がはっきり）、h 押し出す量（m）
+//   横に広く、前へは出しすぎない（前へ長く伸ばすと不自然）。左右の間は少し低くして谷を作る
+const BUST = { y: 1.285, x: 0.074, sx: 0.056, up: 0.09, down: 0.046, h: 0.068 };
 
 // ズボンの腰まわり（ジャケットの下に隠れる）
 const TROUSER_SEAT = [
@@ -377,42 +379,24 @@ const suitFront = (torso: Ring[], build: Build, body: THREE.SkinnedMesh, e = 2.4
   ];
 };
 
-/** 胸のふくらみ（F-080）：上着の胴の前の面に半分埋めた2つの楕円体。頂点の骨の重みは同じ高さの胴の輪から取る（上着と一緒に動く） */
-const bust = (torso: Ring[], build: Build, body: THREE.SkinnedMesh, e = 2.4) => {
-  const W = build.width;
-  const at = (y: number) => {
-    let i = 0;
-    while (i < torso.length - 2 && torso[i + 1].c.y < y) i++;
-    const a = torso[i], b = torso[i + 1];
-    const t = THREE.MathUtils.clamp((y - a.c.y) / (b.c.y - a.c.y), 0, 1);
-    const skin: Influence = [...a.skin.map(([k, w]): [number, number] => [k, w * (1 - t)]), ...b.skin.map(([k, w]): [number, number] => [k, w * t])];
-    return { cz: THREE.MathUtils.lerp(a.c.z, b.c.z, t), ru: THREE.MathUtils.lerp(a.ru, b.ru, t), rv: THREE.MathUtils.lerp(a.rv, b.rv, t), skin };
-  };
-  const out: THREE.SkinnedMesh[] = [];
-  for (const sx of [1, -1]) {
-    const x = sx * BUST.x * W;
-    const r = at(BUST.y);
-    const k = Math.min(0.97, Math.abs(x) / r.rv);
-    const frontZ = r.cz + r.ru * Math.pow(1 - Math.pow(k, e), 1 / e);
-    const g = new THREE.SphereGeometry(1, 20, 14);
-    g.scale(BUST.r[0], BUST.r[1], BUST.r[2]);
-    g.rotateX(0.12); // 少し下を向ける
-    g.rotateY(sx * BUST.out); // 外へ向ける
-    g.translate(x, BUST.y, frontZ - BUST.sink);
-    const p = g.getAttribute("position");
-    const si: number[] = [], sw: number[] = [];
-    for (let v = 0; v < p.count; v++) {
-      const merged = new Map<number, number>();
-      at(p.getY(v)).skin.forEach(([b, w]) => merged.set(b, (merged.get(b) ?? 0) + w));
-      const top = [...merged.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
-      const sum = top.reduce((a, b) => a + b[1], 0) || 1;
-      for (let j = 0; j < 4; j++) { si.push(top[j]?.[0] ?? 0); sw.push(top[j] ? top[j][1] / sum : 0); }
+/** 胸のふくらみ（F-080）：胴の筒の前側の頂点を、2つのなだらかな山の形に前へ押し出す（骨の重みは胴のまま） */
+const bulgeBust = (g: THREE.BufferGeometry, torso: Ring[], R: number, W: number) => {
+  const p = g.getAttribute("position");
+  for (let v = 0; v < torso.length * R; v++) {
+    const r = torso[Math.floor(v / R)];
+    const front = THREE.MathUtils.smoothstep((p.getZ(v) - r.c.z) / r.ru, 0.1, 0.8); // 背中側は動かさない
+    if (front <= 0) continue;
+    const dy = p.getY(v) - BUST.y;
+    const sy = dy > 0 ? BUST.up : BUST.down;
+    let k = 0;
+    for (const sx of [1, -1]) {
+      const dx = p.getX(v) - sx * BUST.x * W;
+      k = Math.max(k, Math.exp(-(dx * dx) / (2 * BUST.sx * BUST.sx) - (dy * dy) / (2 * sy * sy)));
     }
-    g.setAttribute("skinIndex", new THREE.Uint16BufferAttribute(si, 4));
-    g.setAttribute("skinWeight", new THREE.Float32BufferAttribute(sw, 4));
-    out.push(cloth(g, build.jacket, body));
+    p.setZ(v, p.getZ(v) + BUST.h * k * front);
   }
-  return out;
+  g.computeVertexNormals();
+  return g;
 };
 
 const cloth = (geo: THREE.BufferGeometry, color: string, body: THREE.SkinnedMesh, roughness = 0.88) => {
@@ -448,9 +432,11 @@ const makeClothes = (body: THREE.SkinnedMesh, build: Build) => {
     [head("DEF-spine.003").y, 0.05, bi("DEF-spine.002"), bi("DEF-spine.003")],
     [head("DEF-neck").y + 0.03, 0.03, bi("DEF-spine.003"), bi("DEF-neck")],
   ], W);
-  out.push(cloth(tubeGeometry(torso, { exp: 2.4 }), build.jacket, body));
+  // 女性は胸の形を出すので、筒の周りの分割を細かく
+  const R = build.female ? 64 : 28;
+  const torsoGeo = tubeGeometry(torso, { exp: 2.4, radial: R });
+  out.push(cloth(build.female ? bulgeBust(torsoGeo, torso, R, W) : torsoGeo, build.jacket, body));
   if (build.suit) out.push(...suitFront(torso, build, body));
-  if (build.female) out.push(...bust(torso, build, body));
 
   // ズボンの腰（スカートのときはスカートの中に隠れるので描かない）
   if (!build.skirt) {

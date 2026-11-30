@@ -30,6 +30,7 @@ RULES = {
     "insert/mall":       [{"key": "amb_street", "at": 0.0}],   # 夜のモールの駐車場
     "insert/courtroom":  [{"key": "amb_room", "at": 0.0}],     # 法廷（静かな室内。人の声は入れない）
     "insert/winterjail": [{"key": "amb_street", "at": 0.0}],   # 雪の町の夜
+    "insert/interview":  [{"key": "amb_room", "at": 0.0}, {"key": "paper", "at": 0.3}],  # 刑務所の面会室（法律用箋をめくる音。話し声は入れない）
 }
 
 _load_sfx, _status = shotlist.load_sfx, shotlist.status
