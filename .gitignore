@@ -17,6 +17,7 @@ episodes/*/build/
 # Remotion
 remotion/node_modules/
 remotion/out/
+remotion/side/
 remotion/public/*
 !remotion/public/.gitkeep
 remotion/src/data/*.json
