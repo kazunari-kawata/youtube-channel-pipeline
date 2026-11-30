@@ -16,6 +16,13 @@
   max_shot_sec  1つの絵の長さの上限（既定3秒。F-062。QA が検査）
 区間ごと：skip（文頭の数文字を落とす。例 "中の"）、cut（1つ、またはリスト）、captions_off、visual "same"（前の区間の絵を続ける）、
           notes（字幕の上に小さく足す説明。{"20万ドル": "今の価値で約2.6億円"} のように、字幕の区切りに含まれる語で引く）
+          sentences（頭から n 文だけ使う）。同じ区間を2回に分けて使ってよい（1回目 sentences: 1、2回目 skip に1文目）
+ショートだけの区間（F-099。004 のショートA）：
+  text  本編にない文（チャンネル登録の呼びかけなど）。id は本編と重ならない名前にし、先に pipeline/short_lines.py で声を作る
+        （build/segments/<id>.wav と、文字ごとの時刻の build/tts_cache/chunk_<id>_*.json）
+  clip  実写の映像の音（{"src": 映像の名前, "from": 秒, "to": 秒}。remotion/public/<回の番号>/footage/<src>.mp4）。
+        速さは変えず、声と同じ大きさにそろえる。字幕は "subs": [{"t": 秒, "end": 秒, "text": 訳}]（t・end は映像の中の秒）。
+        絵は visual に kind "footage"（同じ src）を書くと、音と同じ所から流れる
 """
 from __future__ import annotations
 
@@ -286,12 +293,46 @@ def main():
 
     # 1) 声：区間ごとに声のある所だけを取り、間を詰めてつなぐ
     pieces, segs, t = [], [], 0.0
+    meter0 = pyln.Meter(SR)
     for i, s in enumerate(spec["segments"]):
-        cap = narr[s["id"]]["caption"]
+        if s.get("clip"):
+            # 実写の映像の音（判事の言葉など）。速さを変えずに、声と同じ大きさにそろえて差し込む
+            c = s["clip"]
+            src = PUBLIC / args.episode.split("-")[0] / "footage" / f"{c['src']}.mp4"
+            full = decode_audio(src, SR, 1)
+            full = full.mean(axis=1) if full.ndim > 1 else full
+            # ranges：話の途中の長い間を抜く（[[0.0, 1.3], [2.75, 7.5]] のように、使う所だけ）。抜いた所は絵も切り替える（cut の "t" に次の所の始まり）
+            ranges = c.get("ranges") or [[c["from"], c["to"]]]
+            fade = int(0.02 * SR)
+            parts, rmap, pos = [], [], 0.0
+            for r0, r1 in ranges:
+                x = full[int(r0 * SR): int(r1 * SR)].copy()
+                x[:fade] *= np.linspace(0, 1, fade, dtype=np.float32)
+                x[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)
+                parts.append(x)
+                rmap.append((r0, r1, pos))
+                pos += len(x) / SR
+            clip = np.concatenate(parts)
+            clip *= 10 ** ((cfg["audio"]["narration_lufs"] - meter0.integrated_loudness(clip)) / 20)
+            pieces.append((t, clip))
+            dur = len(clip) / SR
+
+            def to_new(ts, rmap=rmap):
+                for r0, r1, n0 in rmap:
+                    if ts <= r1 + 1e-6:
+                        return n0 + max(0.0, ts - r0)
+                return rmap[-1][2] + rmap[-1][1] - rmap[-1][0]
+            caps = [{"from": int(round((t + to_new(x["t"])) * FPS)), "to": int(round((t + to_new(x["end"])) * FPS)),
+                     "text": x["text"], "hl": [h for h in s.get("hl", []) if h in x["text"]]} for x in s.get("subs", [])]
+            segs.append({"id": s.get("id", c["src"]), "t0": t, "t1": t + dur, "spec": s, "caps": caps, "rmap": rmap, "to_new": to_new})
+            t = t + dur + gap
+            continue
+        own = s.get("text")  # ショートだけの文（short_lines.py で作った声）
+        cap = own or narr[s["id"]]["caption"]
         a = sf.read(build / "segments" / f"{s['id']}.wav", dtype="float32")[0]
         if a.ndim > 1:
             a = a.mean(axis=1)
-        st, en = char_times(cap, a, chunks, narr[s["id"]].get("tts"))
+        st, en = char_times(cap, a, chunks, None if own else narr[s["id"]].get("tts"))
         b0, b1 = speech_bounds(a)
         ct = asr_times(cap, a, fix_times(cap, a, st, en))
         if s.get("sentences"):
@@ -348,15 +389,24 @@ def main():
     # 2) 画面：区間の頭（少し前）で替え、cut.at（声の長さに対する割合）で途中で替える。1フレーム目からはサムネイル
     thumb_f = int(round((spec.get("thumb") or {}).get("sec", 0) * FPS))
     shots = []
+    # 実写の映像の音の区間は、絵を先に出さない（lead なし。口の動きと声をそろえる）
+    lead_of = lambda g: 0.0 if "rmap" in g else lead  # noqa: E731
     for k, g in enumerate(segs):
         s = g["spec"]
-        f0 = thumb_f if k == 0 else int(round((g["t0"] - lead) * FPS))
-        f_end = int(round((segs[k + 1]["t0"] - lead) * FPS)) if k + 1 < len(segs) else int(round(end_from * FPS))
+        f0 = thumb_f if k == 0 else int(round((g["t0"] - lead_of(g)) * FPS))
+        f_end = int(round((segs[k + 1]["t0"] - lead_of(segs[k + 1])) * FPS)) if k + 1 < len(segs) else int(round(end_from * FPS))
         raw = s.get("cut")
-        cuts = sorted(raw if isinstance(raw, list) else ([raw] if raw else []), key=lambda c: c["at"])
-        bounds = [f0] + [int(round((g["t0"] + c["at"] * (g["t1"] - g["t0"])) * FPS)) for c in cuts] + [f_end]
+        # cut の位置：at（声の長さに対する割合）か、映像の音の区間では t（元の映像の秒）
+        pos_of = lambda c: (g["to_new"](c["t"]) / max(1e-6, g["t1"] - g["t0"])) if "t" in c else c["at"]  # noqa: E731
+        cuts = sorted(raw if isinstance(raw, list) else ([raw] if raw else []), key=pos_of)
+        bounds = [f0] + [int(round((g["t0"] + pos_of(c) * (g["t1"] - g["t0"])) * FPS)) for c in cuts] + [f_end]
         vis = [(s["visual"], s.get("sfx", []))] + [(c["visual"], c.get("sfx", [])) for c in cuts]
         for i_, ((v, sx), b0_, b1_) in enumerate(zip(vis, bounds, bounds[1:])):
+            if isinstance(v, dict) and v.get("kind") == "footage" and "rmap" in g and v.get("src") == s["clip"]["src"]:
+                # 映像の絵を、音と同じ所から流す（このカットの始まりの時刻を、元の映像の秒に戻す）
+                tn = b0_ / FPS - g["t0"]
+                src_t = next((r0 + tn - n0 for r0, r1, n0 in g["rmap"] if tn < n0 + (r1 - r0) - 1e-6), g["rmap"][-1][1])
+                v = {**v, "from": round(max(0.0, src_t), 3)}
             if i_ == 0 and v == "same" and shots:
                 # 前の区間の最後の絵を、この区間の最初の切り替えまで続ける（区間の境目で同じ絵を出し直さない）
                 shots[-1]["to"] = b1_
@@ -454,7 +504,7 @@ def main():
         "id": sid, "episode": args.episode, "dir": args.episode.split("-")[0], "fps": FPS, "durationInFrames": n_total,
         "audio": f"shorts/{sid}/audio.wav", "thumb": {**(spec.get("thumb") or {}), "frames": thumb_f}, "hook": hook,
         "max_shot_sec": spec.get("max_shot_sec", 3.0), "voice": voice_info,
-        "end": {"from": int(round(end_from * FPS)), "text": spec["end"]["text"]},
+        "end": {"from": int(round(end_from * FPS)), "text": spec["end"]["text"], "subscribe": bool(spec["end"].get("subscribe"))},
         "shots": [{k: v for k, v in sh.items() if k != "sfx"} for sh in shots], "captions": caps,
     }
     (out_dir / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

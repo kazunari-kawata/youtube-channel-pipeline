@@ -8,12 +8,13 @@
  * 文字は YouTube の表示に隠れない所（x 40〜620、y 193〜833）に置く。右はボタン、下は題名に隠れる。
  */
 import React from "react";
-import { AbsoluteFill, Audio, CalculateMetadataFunction, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, CalculateMetadataFunction, Easing, Freeze, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ASSETS as ASSETS_002, JA as JA_002 } from "../episodes/ep002-dahmer";
 import { META as META_003 } from "../episodes/ep003-db-cooper";
 import SIZES_003 from "../episodes/ep003-assets.json";
 import { META as META_004 } from "../episodes/ep004-bundy";
 import SIZES_004 from "../episodes/ep004-assets.json";
+import FOOTAGE_004 from "../episodes/ep004-footage.json";
 import { META as META_006 } from "../episodes/ep006-alcatraz";
 import SIZES_006 from "../episodes/ep006-assets.json";
 import { FILM_GRADE, InsertDuration, PortraitAim, PortraitZoom } from "../inserts/Inserts";
@@ -27,9 +28,9 @@ type Caption = { from: number; to: number; text: string; hl: string[]; note?: st
 export type ShortData = {
   id: string; dir: string; fps: number; durationInFrames: number; audio: string;
   thumb: { frames: number; photo: string; doc: string; tag: string; name: string; name_en?: string; big: string; line: string };
-  end: { from: number; text: string }; shots: Shot[]; captions: Caption[];
+  end: { from: number; text: string; subscribe?: boolean }; shots: Shot[]; captions: Caption[];
   /** 動く絵の上に0秒から重ねる一言（F-059。止まったサムネイルの代わり） */
-  hook?: { from: number; to: number; tag?: string; lines: string[]; hl?: string[]; sub?: string; source?: string } | null;
+  hook?: { from: number; to: number; tag?: string; lines: string[]; hl?: string[]; sub?: string; source?: string; top?: number } | null;
 };
 type Props = { id: string; data?: ShortData };
 
@@ -174,13 +175,20 @@ const Thumb: React.FC<{ d: ShortData }> = ({ d }) => {
 const Hook: React.FC<{ h: NonNullable<ShortData["hook"]> }> = ({ h }) => (
   <AbsoluteFill>
     {/* 文字の下だけ少し暗く（絵の上でも読めるように） */}
-    <div style={{ position: "absolute", left: 0, right: 0, top: 560, height: 330, background: "linear-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 30%, rgba(0,0,0,0.5) 70%, rgba(0,0,0,0) 100%)" }} />
-    {h.tag ? (
+    <div style={{ position: "absolute", left: 0, right: 0, top: (h.top ?? 610) - 50, height: 330, background: "linear-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 30%, rgba(0,0,0,0.5) 70%, rgba(0,0,0,0) 100%)" }} />
+    {h.tag && h.top == null ? (
       <div style={{ position: "absolute", left: 40, top: 200, background: "#FFD400", padding: "4px 14px", fontFamily: FONT, fontWeight: 900, fontSize: 26, color: "#000", letterSpacing: 2 }}>{h.tag}</div>
+    ) : null}
+    {/* 一言を下げたとき（左上に実写の映像の出どころがある）は、札を一言のすぐ上の真ん中に */}
+    {h.tag && h.top != null ? (
+      <div style={{ position: "absolute", left: 0, right: 0, top: h.top - 50, textAlign: "center" }}>
+        <span style={{ background: "#FFD400", padding: "4px 14px", fontFamily: FONT, fontWeight: 900, fontSize: 26, color: "#000", letterSpacing: 2 }}>{h.tag}</span>
+      </div>
     ) : null}
     {/* 画面の真ん中（x=360）にそろえる（2026-11-28 ユーザーの指摘：字幕と同じ左寄せ x=330 で、左にずれて見えた）。
         右のボタンにかからないよう、文字は76の大きさで幅を約540に収める */}
-    <div style={{ position: "absolute", left: 60, width: 600, top: 610, textAlign: "center" }}>
+    {/* top：顔の寄りの実写の上では、顔にかからないよう少し下げる（004 のショートA。字幕の帯 y 833 までに収める） */}
+    <div style={{ position: "absolute", left: 60, width: 600, top: h.top ?? 610, textAlign: "center" }}>
       {h.lines.map((l, i) => (
         <div key={i}>
           <Outlined text={l} size={76} color="#fff" stroke={12} hl={h.hl ?? []} />
@@ -316,8 +324,89 @@ const CardV: React.FC<{ v: Visual }> = ({ v }) => {
   );
 };
 
+/** 切り出した実写の映像の長さ（秒）。画面の方が長いときは最後のコマで止める */
+const FOOTAGE_LEN: Record<string, Record<string, number>> = { "004": FOOTAGE_004 as Record<string, number> };
+
+/**
+ * 実写の映像（F-076・F-099：004 の1979年の裁判の中継）を縦の画面いっぱいに。
+ * crop は元の映像の使える範囲（黒い帯を除く。左・上・右・下を 0〜1）、focus は画面の真ん中に置く点（元の映像の 0〜1）、zoom は覆う大きさに掛ける倍率。
+ * 本物の映像なのでフィルムの色・粒子は掛けない。音は short_build.py が混ぜた audio.wav にあるので、ここでは鳴らさない。左上に「実際の映像」と出どころ・日付
+ */
+const FootageV: React.FC<{ v: Visual; dir: string }> = ({ v, dir }) => {
+  const f = useCurrentFrame();
+  const { fps, width: W, height: H } = useVideoConfig();
+  const aspect = v.aspect ?? 16 / 9;
+  const [x0, y0, x1, y1] = (v.crop ?? [0, 0, 1, 1]) as number[];
+  const s = Math.max(W / ((x1 - x0) * aspect), H / (y1 - y0)) * (v.zoom ?? 1);
+  const vidW = aspect * s;
+  const vidH = s;
+  const [fx, fy] = (v.focus ?? [(x0 + x1) / 2, (y0 + y1) / 2]) as number[];
+  const left = Math.min(-x0 * vidW, Math.max(W - x1 * vidW, W / 2 - fx * vidW));
+  const top = Math.min(-y0 * vidH, Math.max(H - y1 * vidH, H / 2 - fy * vidH));
+  const from = v.from ?? 0;
+  const len = FOOTAGE_LEN[dir]?.[v.src];
+  const last = len ? Math.floor((len - from) * fps) - 2 : Infinity;
+  const video = <OffthreadVideo src={staticFile(`${dir}/footage/${v.src}.mp4`)} trimBefore={Math.round(from * fps)} muted style={{ width: "100%", height: "100%", objectFit: "fill" }} />;
+  return (
+    <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+      <div style={{ position: "absolute", left, top, width: vidW, height: vidH }}>{f >= last ? <Freeze frame={last}>{video}</Freeze> : video}</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 330, background: "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0))" }} />
+      <div style={{ position: "absolute", left: 40, top: 200, width: 560, fontFamily: FONT }}>
+        <span style={{ fontSize: 18, color: "#0d0e12", background: C.amber, padding: "3px 10px", letterSpacing: 3, fontWeight: 700 }}>実際の映像</span>
+        <div style={{ fontSize: 22, color: C.cream, marginTop: 8, fontWeight: 700, lineHeight: 1.35, textShadow: "0 2px 8px rgba(0,0,0,0.95)" }}>
+          {v.label}
+          {v.date ? `　${v.date}` : ""}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** チャンネル登録の赤いボタン（YouTube のロゴは使わない） */
+const SubButton: React.FC<{ size?: number }> = ({ size = 40 }) => (
+  <div style={{ display: "inline-block", background: "#D7261E", borderRadius: size * 0.5, padding: `${size * 0.32}px ${size * 0.9}px`, boxShadow: "0 10px 30px rgba(0,0,0,0.6)" }}>
+    <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: size, color: "#fff", letterSpacing: 2 }}>チャンネル登録</span>
+  </div>
+);
+
+/**
+ * 登録の呼びかけ（F-099）。value：何のチャンネルか（登録する理由）を、本物の記録（FBIの文書）を背にして大きく。
+ * subscribe：赤いボタンと、ショートの画面の登録ボタン（左下、チャンネル名の横）を指す矢印。字幕の帯（y 750〜）より上に置く
+ */
+const CtaV: React.FC<{ v: Visual; dir: string }> = ({ v, dir }) => (
+  <Film bg="radial-gradient(ellipse at 50% 40%, #2a2420 0%, #0d0b0a 78%)">
+    {/* 背に、この回で使った本物の記録（判決文・FBIの文書など）を2〜3枚、重ねて薄く */}
+    {((v.docs ?? []) as string[]).map((d, i) => (
+      <div key={d} style={{ position: "absolute", left: [-30, 110, 20][i % 3], top: [250, 420, 560][i % 3], width: 640, background: "#ece6d8", padding: 10, transform: `rotate(${[-4, 3, -1.5][i % 3]}deg)`, opacity: 0.4, boxShadow: "0 12px 30px rgba(0,0,0,0.6)" }}>
+        <Img src={staticFile(`${dir}/${d}.jpg`)} style={{ width: "100%", display: "block", filter: "grayscale(1) sepia(0.25) contrast(1.1)" }} />
+      </div>
+    ))}
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0.15) 30%, rgba(0,0,0,0.7) 100%)" }} />
+    <div style={{ position: "absolute", left: 60, width: 600, top: v.style === "subscribe" ? 250 : 330, textAlign: "center" }}>
+      {(v.lines ?? []).map((l: string, i: number) => (
+        <div key={i}>
+          <Outlined text={l} size={60} color="#fff" stroke={11} hl={v.hl ?? []} />
+        </div>
+      ))}
+      {v.style === "subscribe" ? (
+        <div style={{ marginTop: 36 }}>
+          <SubButton size={46} />
+        </div>
+      ) : null}
+    </div>
+    {v.style === "subscribe" ? (
+      // 画面の左下（チャンネル名の横）の登録ボタンを指す
+      <svg width={200} height={170} style={{ position: "absolute", left: 120, top: 600 }} viewBox="0 0 200 170">
+        <path d="M150 10 Q120 90 52 136 M40 86 L46 146 L104 138" stroke={C.amber} strokeWidth={13} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ) : null}
+  </Film>
+);
+
 const ShotView: React.FC<{ s: Shot; dir: string }> = ({ s, dir }) => {
   const v = s.visual;
+  if (v.kind === "footage") return <FootageV v={v} dir={dir} />;
+  if (v.kind === "cta") return <CtaV v={v} dir={dir} />;
   if (v.kind === "insert") return <InsertV v={v} dur={s.to - s.from + XF} />;
   if (v.kind === "doc") return <DocV v={v} dir={dir} />;
   if (v.kind === "photo") return <PhotoV v={v} dir={dir} dur={s.to - s.from + XF} />;
@@ -357,8 +446,14 @@ const Captions: React.FC<{ caps: Caption[] }> = ({ caps }) => {
   );
 };
 
-const EndCard: React.FC<{ text: string }> = ({ text }) => (
+const EndCard: React.FC<{ text: string; sub?: boolean }> = ({ text, sub }) => (
   <Film bg="radial-gradient(ellipse at 50% 40%, #241d18 0%, #0d0b0a 78%)">
+    {sub ? (
+      // 最後の画面にも登録のボタンを残す（F-099。ショートの目的は本編への案内とチャンネル登録の2つ）
+      <div style={{ position: "absolute", left: 40, right: 100, top: 470, textAlign: "center" }}>
+        <SubButton size={40} />
+      </div>
+    ) : null}
     <div style={{ position: "absolute", left: 40, right: 100, top: 640, textAlign: "center" }}>
       <Outlined text={text} size={40} color="#fff" stroke={8} />
     </div>
@@ -384,7 +479,7 @@ export const Short: React.FC<Props> = ({ data }) => {
       ))}
       <Sequence from={d.end.from} layout="none">
         <FadeIn>
-          <EndCard text={d.end.text} />
+          <EndCard text={d.end.text} sub={d.end.subscribe} />
         </FadeIn>
       </Sequence>
       {tf > 0 ? (

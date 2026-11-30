@@ -1,308 +1,121 @@
 {
- "note": "ショートA：けがを装って近づいた男。本編の声だけを使い、区間の中の間を詰めて1.2倍に（作り直しなし）。0秒は山場（腕を吊ったバンディが女性に声をかける湖畔の場面）に一言を重ね、1文目は近づき方。答え（なぜ疑われなかったか）は出さず、本編の問いで終える（F-059、F-062、F-064）",
- "title": "けがを装って近づいた男",
+ "note": "ショートA（2026-11-30 組み直し、F-099）：0秒は実写の裁判の横顔の寄りに「「イケメン」と呼ばれた殺人鬼」。見た目の評判 → 30人の告白 → 近づき方 → 判事の言葉（実写の音） → 問い → チャンネル登録の呼びかけ（声）と本編への案内。目的は本編への案内とチャンネル登録の2つ。「イケメン」は当時の報道の見方として出す（ナレーションの s003）",
+ "title": "「イケメン」と呼ばれた殺人鬼",
  "speed": 1.2,
  "max_pause": 0.12,
  "gap_sec": 0.14,
  "lead_sec": 0.12,
  "max_shot_sec": 3,
  "hook": {
-  "tag": "1974年 シアトル",
+  "tag": "テッド・バンディ　1979年の裁判",
   "lines": [
-   "けがを装って",
-   "近づいた男"
+   "「イケメン」と",
+   "呼ばれた殺人鬼"
   ],
   "hl": [
-   "けが"
-  ]
+   "殺人鬼"
+  ],
+  "top": 660
  },
  "end": {
-  "sec": 1.6,
-  "text": "本編はこの下のリンクから"
+  "sec": 1.8,
+  "text": "本編はこの下のリンクから",
+  "subscribe": true
  },
  "bgm": "assets/bgm/house_on_the_hill.mp3",
  "segments": [
   {
-   "id": "s019",
-   "visual": {
-    "kind": "insert",
-    "scene": "lakepark",
-    "var": "d",
-    "zoom": 0.6,
-    "aim": [
-     1.5,
-     -9
-    ]
-   },
-   "sfx": [
-    {
-     "file": "low_hit_1.wav",
-     "level": "mid",
-     "at": 0.0
-    },
-    {
-     "file": "amb_road_1.wav",
-     "level": "bed"
-    }
-   ],
+   "id": "s003",
+   "sentences": 1,
+   "visual": {"kind": "footage", "src": "trial_face_a", "from": 0.0, "label": "1979年の裁判の中継：バンディの横顔", "date": "1979年7月30日", "crop": [0.08, 0, 0.92, 1], "aspect": 1.5, "focus": [0.5, 0.42], "zoom": 1.15},
    "captions_off": true,
-   "captions": [
-    "けがを見せて",
-    "助けを頼む",
-    "人の親切につけ込む",
-    "近づき方でした"
-   ],
-   "hl": [
-    "親切"
-   ],
-   "cut": {
-    "at": 0.55,
-    "visual": {
-     "kind": "insert",
-     "scene": "lakepark",
-     "var": "b"
-    }
-   }
-  },
-  {
-   "id": "s017",
-   "visual": {
-    "kind": "insert",
-    "scene": "lakepark",
-    "var": "e"
-   },
-   "sfx": [
-    {
-     "file": "amb_road_1.wav",
-     "level": "bed"
-    }
-   ],
-   "captions": [
-    "腕を包帯で吊った",
-    "テッド・バンディが",
-    "ヨットを車に載せるのを",
-    "手伝ってほしいと",
-    "女性たちに",
-    "声をかけていた",
-    "のちに",
-    "公園にいた人たちは",
-    "警察にそう話しています"
-   ],
-   "hl": [
-    "テッド・バンディ"
-   ],
-   "cut": [
-    {
-     "at": 0.27,
-     "visual": {
-      "kind": "insert",
-      "scene": "lakepark",
-      "var": "c"
-     }
-    },
-    {
-     "at": 0.52,
-     "visual": {
-      "kind": "insert",
-      "scene": "lakepark",
-      "var": "a"
-     }
-    },
-    {
-     "at": 0.77,
-     "visual": {
-      "kind": "insert",
-      "scene": "carseat",
-      "var": "c"
-     }
-    }
-   ]
-  },
-  {
-   "id": "s018",
-   "visual": {
-    "kind": "insert",
-    "scene": "carseat",
-    "var": "d"
-   },
-   "sfx": [
-    {
-     "file": "amb_road_1.wav",
-     "level": "bed"
-    }
-   ],
-   "captions": [
-    "男は「テッド」と",
-    "名乗っていた",
-    "という証言もありました",
-    "その日",
-    "この公園から",
-    "2人の女性が",
-    "行方不明になっています"
-   ],
-   "hl": [
-    "2人の女性"
-   ],
-   "cut": [
-    {
-     "at": 0.36,
-     "visual": {
-      "kind": "insert",
-      "scene": "lakepark",
-      "var": "f"
-     }
-    },
-    {
-     "at": 0.7,
-     "visual": {
-      "kind": "insert",
-      "scene": "lakepark",
-      "var": "g",
-      "zoom": 1.0
-     }
-    }
-   ]
+   "captions": ["整った顔立ちに", "落ち着いた話し方"]
   },
   {
    "id": "s003",
-   "visual": {
-    "kind": "photo",
-    "src": "fbi_top_ten_360",
-    "push": 0.1
-   },
-   "sfx": [
-    {
-     "file": "photo_1.wav",
-     "level": "light",
-     "at": 0.0
-    }
-   ],
-   "captions": [
-    "整った顔立ちに",
-    "落ち着いた話し方",
-    "当時の新聞やテレビは",
-    "今で言う「イケメン」の",
-    "感じのいい",
-    "好青年のように",
-    "彼を伝えていました"
-   ],
-   "hl": [
-    "好青年"
-   ],
-   "cut": [
-    {
-     "at": 0.27,
-     "visual": {
-      "kind": "photo",
-      "src": "fm_144978",
-      "push": 0.1
-     }
-    },
-    {
-     "at": 0.52,
-     "visual": {
-      "kind": "insert",
-      "scene": "campus",
-      "var": "r"
-     }
-    },
-    {
-     "at": 0.77,
-     "visual": {
-      "kind": "insert",
-      "scene": "campaign",
-      "var": "d"
-     }
-    }
-   ]
+   "skip": "整った顔立ちに、落ち着いた話し方。",
+   "visual": {"kind": "footage", "src": "trial_face_b", "from": 0.0, "label": "1979年の裁判の中継：バンディの横顔", "date": "1979年7月30日", "crop": [0.08, 0, 0.92, 1], "aspect": 1.5, "focus": [0.55, 0.42], "zoom": 1.0},
+   "captions": ["当時の新聞やテレビは", "今で言う「イケメン」の", "感じのいい", "好青年のように", "彼を伝えていました"],
+   "hl": ["イケメン"],
+   "cut": {"at": 0.5, "visual": {"kind": "footage", "src": "trial_wide_bundy", "from": 0.0, "label": "1979年の裁判の中継：判事に話すバンディ", "date": "1979年7月", "crop": [0.125, 0, 0.875, 1], "focus": [0.62, 0.5], "zoom": 1.0}}
   },
   {
    "id": "s056",
-   "visual": {
-    "kind": "insert",
-    "scene": "interview",
-    "var": "c"
-   },
-   "sfx": [
-    {
-     "file": "amb_room_1.wav",
-     "level": "bed"
-    }
-   ],
-   "captions": [
-    "執行の直前",
-    "バンディは",
-    "各州から来た",
-    "捜査官たちに",
-    "7つの州で",
-    "30人を殺害したと",
-    "話しました"
-   ],
-   "hl": [
-    "30人"
-   ],
+   "visual": {"kind": "photo", "src": "fbi_top_ten_360", "push": 0.1},
+   "sfx": [{"file": "photo_1.wav", "level": "light", "at": 0.0}],
+   "captions": ["執行の直前", "バンディは", "各州から来た", "捜査官たちに", "7つの州で", "30人を殺害したと", "話しました"],
+   "hl": ["30人"],
    "cut": [
-    {
-     "at": 0.36,
-     "visual": {
-      "kind": "insert",
-      "scene": "interview",
-      "var": "d"
-     }
-    },
-    {
-     "at": 0.68,
-     "visual": {
-      "kind": "insert",
-      "scene": "interview",
-      "var": "a"
-     }
-    }
+    {"at": 0.36, "visual": {"kind": "insert", "scene": "interview", "var": "c"}, "sfx": [{"file": "amb_room_1.wav", "level": "bed"}]},
+    {"at": 0.68, "visual": {"kind": "insert", "scene": "interview", "var": "a"}}
+   ]
+  },
+  {
+   "id": "s019",
+   "visual": {"kind": "insert", "scene": "lakepark", "var": "d", "zoom": 0.6, "aim": [1.5, -9]},
+   "sfx": [{"file": "amb_road_1.wav", "level": "bed"}],
+   "captions": ["けがを見せて", "助けを頼む", "人の親切につけ込む", "近づき方でした"],
+   "hl": ["親切"],
+   "cut": {"at": 0.55, "visual": {"kind": "insert", "scene": "lakepark", "var": "e"}}
+  },
+  {
+   "id": "s017",
+   "sentences": 1,
+   "visual": {"kind": "insert", "scene": "lakepark", "var": "b"},
+   "sfx": [{"file": "amb_road_1.wav", "level": "bed"}],
+   "captions": ["腕を包帯で吊った", "テッド・バンディが", "ヨットを車に載せるのを", "手伝ってほしいと", "女性たちに", "声をかけていた"],
+   "hl": ["テッド・バンディ"],
+   "cut": {"at": 0.5, "visual": {"kind": "insert", "scene": "lakepark", "var": "a"}}
+  },
+  {
+   "id": "s018",
+   "skip": "男は「テッド」と名乗っていた、という証言もありました。",
+   "visual": {"kind": "insert", "scene": "lakepark", "var": "f"},
+   "captions": ["その日", "この公園から", "2人の女性が", "行方不明になっています"],
+   "hl": ["2人の女性"],
+   "cut": {"at": 0.5, "visual": {"kind": "insert", "scene": "lakepark", "var": "g", "zoom": 1.0}}
+  },
+  {
+   "id": "s047",
+   "visual": {"kind": "footage", "src": "trial_wide_court", "from": 0.0, "label": "1979年の裁判の中継：マイアミの法廷", "date": "1979年7月", "crop": [0.125, 0, 0.875, 1], "focus": [0.4, 0.4], "zoom": 1.0},
+   "captions": ["判決を言い渡した", "エドワード・カワート判事は", "バンディに", "こう語りかけています"],
+   "cut": {"at": 0.5, "visual": {"kind": "footage", "src": "trial_face_c", "from": 0.0, "label": "1979年の裁判の中継：バンディの横顔", "date": "1979年7月30日", "crop": [0.08, 0, 0.92, 1], "aspect": 1.5, "focus": [0.45, 0.45], "zoom": 1.0}}
+  },
+  {
+   "id": "judge",
+   "clip": {"src": "trial_judge_words", "ranges": [[0.0, 1.3], [2.8, 7.5]]},
+   "visual": {"kind": "footage", "src": "trial_judge_words", "label": "死刑の言い渡しのあとの判事の言葉", "date": "1979年7月31日", "aspect": 1.3, "focus": [0.45, 0.45], "zoom": 1.0},
+   "subs": [
+    {"t": 0.0, "end": 1.3, "text": "君は、頭のいい若者だ"},
+    {"t": 2.8, "end": 3.8, "text": "良い弁護士になれただろう"},
+    {"t": 3.8, "end": 4.8, "text": "私の法廷で"},
+    {"t": 4.8, "end": 5.8, "text": "弁護してほしかったよ"},
+    {"t": 5.8, "end": 7.5, "text": "だが、君は別の道を選んだ"}
+   ],
+   "hl": ["別の道"],
+   "cut": [
+    {"t": 2.8, "visual": {"kind": "footage", "src": "trial_judge_words", "label": "死刑の言い渡しのあとの判事の言葉", "date": "1979年7月31日", "aspect": 1.3, "focus": [0.45, 0.33], "zoom": 1.45}},
+    {"t": 5.3, "visual": {"kind": "footage", "src": "trial_judge_words", "label": "死刑の言い渡しのあとの判事の言葉", "date": "1979年7月31日", "aspect": 1.3, "focus": [0.48, 0.5], "zoom": 1.0}}
    ]
   },
   {
    "id": "s006",
-   "visual": {
-    "kind": "insert",
-    "scene": "campus",
-    "var": "a"
-   },
-   "sfx": [
-    {
-     "file": "amb_road_1.wav",
-     "level": "bed"
-    }
-   ],
-   "captions": [
-    "感じのいい青年に",
-    "見えた男は",
-    "何をしたのか",
-    "そしてなぜ",
-    "疑われずに",
-    "人に近づくことが",
-    "できたのか"
-   ],
-   "hl": [
-    "なぜ"
-   ],
+   "skip": "感じのいい青年に見えた男は、何をしたのか。そして",
+   "visual": {"kind": "insert", "scene": "campus", "var": "r"},
+   "sfx": [{"file": "amb_road_1.wav", "level": "bed"}],
+   "captions": ["なぜ", "疑われずに", "人に近づくことが", "できたのか"],
+   "hl": ["なぜ"],
+   "cut": {"at": 0.5, "visual": {"kind": "insert", "scene": "campus", "var": "q"}}
+  },
+  {
+   "id": "x_cta_a",
+   "text": "答えは本編で。アメリカの事件を、裁判とFBIの記録からたどっています。チャンネル登録をして、次の事件もご覧ください。",
+   "visual": "same",
+   "captions": ["答えは本編で", "アメリカの事件を", "裁判とFBIの記録から", "たどっています", "チャンネル登録をして", "次の事件も", "ご覧ください"],
+   "hl": ["チャンネル登録"],
    "cut": [
-    {
-     "at": 0.36,
-     "visual": {
-      "kind": "insert",
-      "scene": "campus",
-      "var": "q"
-     }
-    },
-    {
-     "at": 0.68,
-     "visual": {
-      "kind": "insert",
-      "scene": "lakepark",
-      "var": "d"
-     },
-     "reuse": "冒頭の近づき方の場面に戻して、問いで終える"
-    }
+    {"at": 0.15, "visual": {"kind": "cta", "style": "value", "lines": ["FBIの文書", "裁判の記録", "当時の映像"], "docs": ["fbi_foia_web__count", "ct_fla455_counts__counts", "ct_fsupp_law__law"]}},
+    {"at": 0.58, "visual": {"kind": "cta", "style": "subscribe", "lines": ["次の事件も"]}}
    ]
   }
  ]
