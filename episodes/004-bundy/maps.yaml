@@ -19,6 +19,8 @@ places:
   issaquah: {lat: 47.5301, lon: -122.0326, label: "イサクア"}
   # 1974年2月に姿を消した学生の遺骨の一部が見つかった山（1975年）
   taylor_mt: {lat: 47.43, lon: -121.95, label: "テイラー山"}
+  # 1978年4月、レイクシティの少女の遺体が見つかった州立公園の近く
+  suwannee: {lat: 30.385, lon: -83.168, label: "スワニー川州立公園"}
   midvale: {lat: 40.6111, lon: -111.8999, label: "ミッドベール"}
   lehi: {lat: 40.3916, lon: -111.8508, label: "リーハイ"}
 
@@ -69,7 +71,7 @@ views:
     lat: [27.8, 31.4]
     states: true
     highlight: [Florida]
-    points: [pensacola, tallahassee, lake_city]
+    points: [pensacola, tallahassee, lake_city, suwannee]
     labels:
       - {lat: 29.0, lon: -86.0, text: "メキシコ湾", kind: water}
   pacific:    # シアトルとスタンフォード大学（1968年の夏。線なし）

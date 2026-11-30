@@ -12,6 +12,7 @@
  *   courtroom       1979年の法廷（判事席、陪審席、弁護人の机、テレビカメラ）。
  *                   a 引き（演台に立つ被告の後ろ姿）、b 傍聴席の後ろから（無人）、c テレビカメラに寄る、d 陪審席、e 判事席を見上げる、g 弁護人の机の法律用箋
  *   courtroom_fed   1987年の連邦裁判所の法廷（昼の窓の光、明るい木）。a 引き、b 証言台、c 窓の光の判事席
+ *   aspen_court     コロラド州アスペンの郡の裁判所（1977年。本物の見た目に寄せる）。a 正面の芝生から見上げる、b 左の前から斜めに
  *   hospital        1974年の病院の治療室（夜）。a 入口から引き、b モニターと点滴の台に寄る。女性は毛布の形と頭だけ
  *   interview       刑務所の面会室（1980〜1989年）。a 本人と捜査官、b 録音機に寄る、c 捜査官の肩越し、d 録音機に向かって話す本人、e 本人と精神科医
  *   figures_004     確認用：本人の2つの服装（学生、スーツ）。台本では使わない（Figure-Check の代わりに Scene-Check で見る）
@@ -425,6 +426,9 @@ export const InsertCollegeStreet004: React.FC<SceneProps> = ({ variant = "a" }) 
     // 2026-11-30 追加（ユタの夜、男の車が止まった通り。F-082）：h 止まった明るい色の車を遠目に、i その車に後ろから寄る、j 通りかかった車が止まる。人物は見せない
     h: [{ pos: [3.4, 1.9, 7], target: [-2.4, 0.8, -7], fov: 36 }, { pos: [3.2, 1.9, 6.4], target: [-2.4, 0.8, -7], fov: 35 }],
     i: [{ pos: [-1.0, 1.15, 0.2], target: [-2.5, 0.85, -7.5], fov: 38 }, { pos: [-1.1, 1.14, -0.3], target: [-2.5, 0.85, -7.5], fov: 37 }],
+    // k：1978年のタラハシー（F-085）。灯りの消えた右の家を通りの向かいから
+    k: [{ pos: [-2.0, 1.6, 3.5], target: [11, 2.8, -8.2], fov: 38 }, { pos: [-2.0, 1.6, 2.8], target: [11, 2.8, -8.2], fov: 37 }],
+    l: [{ pos: [3.0, 1.7, -4.0], target: [6.5, 2.4, -10.2], fov: 38 }, { pos: [3.2, 1.7, -4.4], target: [6.5, 2.4, -10.2], fov: 37 }], // k の家の暗い窓に寄る
     j: [{ pos: [4.0, 1.6, -0.4], target: [-0.6, 0.85, -8.5], fov: 38 }, { pos: [3.85, 1.6, -0.8], target: [-0.6, 0.85, -8.5], fov: 37 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
@@ -1505,6 +1509,247 @@ export const InsertCourtroomFed004: React.FC<SceneProps> = ({ variant = "a" }) =
     <Court variant={variant} fed />
   </Stage>
 );
+
+/* ---------- コロラド州アスペンの郡の裁判所（1977年。2026-11-30 ユーザー指示：本物の見た目に寄せる） ----------
+ * ピトキン郡裁判所（1891年）の特徴：赤れんがの2階建て、左右対称、中央の張り出しに破風と半円の窓、その上に高い時計塔（とがった屋根と小さな塔屋）、
+ * 灰色の寄棟の屋根と煙突、縦長のアーチ窓に明るい石の縁取り、入口の上のくぼみに白い正義の女神像、前庭の広葉樹と両脇の針葉樹、夏の青空。
+ * 文字・看板は入れない。窓の桟は描かない（チラつき対策）。a 正面の芝生から見上げる、b 左の前から斜めに */
+const SKY_SUMMER: [number, string][] = [[0, "#b8d4f0"], [0.25, "#5f9ce0"], [1, "#1f5fc0"]];
+
+const ArchWindow: React.FC<{ x: number; y: number; z: number; w?: number; h?: number; rotY?: number }> = ({ x, y, z, w = 1.0, h = 2.1, rotY = 0 }) => (
+  <group position={[x, y, z]} rotation={[0, rotY, 0]}>
+    {/* 明るい石の縁取り（窓より一回り大きく、壁から 4cm 前。F-001） */}
+    <mesh position={[0, 0, 0.04]}>
+      <planeGeometry args={[w + 0.3, h + 0.2]} />
+      <meshStandardMaterial color="#d6c4a0" roughness={0.9} />
+    </mesh>
+    <mesh position={[0, h / 2 + 0.1, 0.04]}>
+      <circleGeometry args={[(w + 0.3) / 2, 20, 0, Math.PI]} />
+      <meshStandardMaterial color="#d6c4a0" roughness={0.9} />
+    </mesh>
+    {/* ガラス（暗く、少し空を映す） */}
+    <mesh position={[0, 0, 0.07]}>
+      <planeGeometry args={[w, h]} />
+      <meshStandardMaterial color="#1c232c" roughness={0.25} metalness={0.3} />
+    </mesh>
+    <mesh position={[0, h / 2, 0.07]}>
+      <circleGeometry args={[w / 2, 20, 0, Math.PI]} />
+      <meshStandardMaterial color="#1c232c" roughness={0.25} metalness={0.3} />
+    </mesh>
+  </group>
+);
+
+export const InsertAspenCourt004: React.FC<SceneProps> = ({ variant = "a" }) => {
+  const cams: Record<string, [CamKey, CamKey]> = {
+    // 塔の先まで入るように引く（近いと塔が切れた）
+    a: [{ pos: [0.8, 1.7, 46], target: [0, 10.5, 0], fov: 40 }, { pos: [0.6, 1.7, 44.5], target: [0, 10.6, 0], fov: 39 }],
+    b: [{ pos: [-31, 2.2, 33], target: [0, 9.5, 0], fov: 38 }, { pos: [-30, 2.2, 32], target: [0, 9.6, 0], fov: 37 }],
+  };
+  const [from, to] = cams[variant] ?? cams.a;
+  const W = 24, D = 13, H = 10.5; // 本体の幅・奥行き・軒の高さ
+  const brick = "#a4553e";
+  const stone = "#d6c4a0";
+  const roofCol = "#6c625c";
+  const sun = useMemo(() => {
+    const l = new THREE.DirectionalLight("#fff4e2", 2.4);
+    l.position.set(30, 45, 40);
+    l.castShadow = true;
+    l.shadow.mapSize.set(2048, 2048);
+    const c = l.shadow.camera as THREE.OrthographicCamera;
+    c.left = -40; c.right = 40; c.top = 40; c.bottom = -40; c.far = 200;
+    return l;
+  }, []);
+  // 寄棟の屋根：4面の角すい台（円柱の4分割を45度回して、横と奥行きに引き伸ばす）
+  const hipRoof = useMemo(() => {
+    const g = new THREE.CylinderGeometry(0.42, 1, 1, 4, 1);
+    g.rotateY(Math.PI / 4);
+    return g;
+  }, []);
+  // 中央の張り出しの破風（三角）
+  const gable = useMemo(() => {
+    const sh = new THREE.Shape();
+    sh.moveTo(-4.2, 0); sh.lineTo(0, 2.6); sh.lineTo(4.2, 0); sh.closePath();
+    return new THREE.ExtrudeGeometry(sh, { depth: 0.8, bevelEnabled: false });
+  }, []);
+  const winXs = [-10.2, -7.8, -5.4, 5.4, 7.8, 10.2];
+  return (
+    <Stage fog={0.0012} exposure={1.05} bloom={0.04} bg="#5f9ce0" hemi={["#dbe8f4", "#5a5040", 1.4]} grade="saturate(1.1)">
+      <Camera from={from} to={to} />
+      <SkyDome stops={SKY_SUMMER} />
+      <primitive object={sun} />
+      {/* 芝生と、入口へのれんがの歩道 */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[200, 200]} />
+        <meshStandardMaterial color="#5f8a3c" roughness={1} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 14]} receiveShadow>
+        <planeGeometry args={[3.2, 28]} />
+        <meshStandardMaterial color="#9a6a58" roughness={0.95} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.021, 20]} receiveShadow>
+        <planeGeometry args={[60, 2.4]} />
+        <meshStandardMaterial color="#b9ad98" roughness={0.95} />
+      </mesh>
+      {/* 本体（赤れんが）と、階の境の石の帯 */}
+      <mesh position={[0, H / 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[W, H, D]} />
+        <BrickMaterial w={W} h={H} tint={brick} />
+      </mesh>
+      {[0.9, 5.2, H - 0.25].map((y) => (
+        <mesh key={y} position={[0, y, 0]}>
+          <boxGeometry args={[W + 0.2, 0.3, D + 0.2]} />
+          <meshStandardMaterial color={stone} roughness={0.9} />
+        </mesh>
+      ))}
+      {/* 中央の張り出し（幅 8.4m、前へ 1.2m） */}
+      <mesh position={[0, H / 2, D / 2 + 0.6]} castShadow receiveShadow>
+        <boxGeometry args={[8.4, H, 1.2]} />
+        <BrickMaterial w={8.4} h={H} tint={brick} />
+      </mesh>
+      {[0.9, 5.2, H - 0.25].map((y) => (
+        <mesh key={`p${y}`} position={[0, y, D / 2 + 0.6]}>
+          <boxGeometry args={[8.6, 0.3, 1.4]} />
+          <meshStandardMaterial color={stone} roughness={0.9} />
+        </mesh>
+      ))}
+      <mesh geometry={gable} position={[0, H, D / 2 + 0.4]} castShadow>
+        {/* れんがの模様の色に合わせて暗めに（そのままだと破風だけ明るい朱色に見えた） */}
+        <meshStandardMaterial color="#7a3e30" roughness={0.9} />
+      </mesh>
+      {/* 破風の半円の窓 */}
+      <mesh position={[0, H + 0.5, D / 2 + 1.24]}>
+        <circleGeometry args={[0.9, 20, 0, Math.PI]} />
+        <meshStandardMaterial color="#1c232c" roughness={0.3} />
+      </mesh>
+      {/* 窓：1階と2階。左右に3列ずつ、正面の壁から 4cm 前（ArchWindow の中で前へ出す） */}
+      {winXs.flatMap((x) =>
+        [2.6, 7.0].map((y) => <ArchWindow key={`${x}_${y}`} x={x} y={y} z={D / 2} w={1.0} h={2.1} />),
+      )}
+      {/* 横の壁の窓（左右の面。何もないと箱に見えた） */}
+      {[-1, 1].flatMap((sx) =>
+        [-3.6, 0, 3.6].flatMap((z) => [2.6, 7.0].map((y) => <ArchWindow key={`s${sx}_${z}_${y}`} x={sx * (W / 2)} y={y} z={z} w={1.0} h={2.1} rotY={sx * Math.PI / 2} />)),
+      )}
+      {/* 中央の張り出しの窓（2階は像のくぼみの左右） */}
+      {[-2.6, 2.6].flatMap((x) => [2.6, 7.0].map((y) => <ArchWindow key={`c${x}_${y}`} x={x} y={y} z={D / 2 + 1.2} w={0.9} h={2.1} />))}
+      {/* 入口：アーチの扉と石の階段 */}
+      <ArchWindow x={0} y={1.75} z={D / 2 + 1.2} w={1.8} h={2.6} />
+      {[0, 1, 2].map((i) => (
+        <mesh key={i} position={[0, 0.12 + i * 0.24, D / 2 + 2.9 - i * 0.35]} receiveShadow>
+          <boxGeometry args={[4.2 - i * 0.4, 0.24, 1.2]} />
+          <meshStandardMaterial color="#c9b996" roughness={0.95} />
+        </mesh>
+      ))}
+      {/* 2階の中央のくぼみと、白い正義の女神像（細部は作らない） */}
+      <mesh position={[0, 7.1, D / 2 + 1.23]}>
+        <planeGeometry args={[1.2, 2.6]} />
+        <meshStandardMaterial color="#3a2a24" roughness={0.9} />
+      </mesh>
+      <mesh position={[0, 8.4, D / 2 + 1.23]}>
+        <circleGeometry args={[0.6, 20, 0, Math.PI]} />
+        <meshStandardMaterial color="#3a2a24" roughness={0.9} />
+      </mesh>
+      <group position={[0, 6.0, D / 2 + 1.0]}>
+        <mesh position={[0, 0.85, 0.2]} castShadow>
+          <cylinderGeometry args={[0.2, 0.32, 1.7, 14]} />
+          <meshStandardMaterial color="#eeeae0" roughness={0.6} />
+        </mesh>
+        <mesh position={[0, 1.88, 0.2]} castShadow>
+          <sphereGeometry args={[0.17, 14, 10]} />
+          <meshStandardMaterial color="#eeeae0" roughness={0.6} />
+        </mesh>
+      </group>
+      {/* 寄棟の屋根と、左右の小さな屋根窓、煙突 */}
+      <mesh geometry={hipRoof} position={[0, H + 1.6, 0]} scale={[(W + 1.2) / Math.SQRT2, 3.2, (D + 1.2) / Math.SQRT2]} castShadow>
+        <meshStandardMaterial color={roofCol} roughness={0.85} />
+      </mesh>
+      {[-8, 8].map((x) => (
+        <mesh key={`d${x}`} position={[x, H + 1.2, D / 2 - 0.4]} castShadow>
+          <boxGeometry args={[2.4, 1.2, 1.4]} />
+          <meshStandardMaterial color="#5e7a6a" roughness={0.8} />
+        </mesh>
+      ))}
+      {[-6, 6].map((x) => (
+        <mesh key={`ch${x}`} position={[x, H + 3.3, -1]} castShadow>
+          <boxGeometry args={[0.8, 2.2, 0.8]} />
+          <BrickMaterial w={0.8} h={2.2} tint={brick} />
+        </mesh>
+      ))}
+      {/* 中央の時計塔：れんがの角柱、上の段に開口、とがった屋根と小さな塔屋、先の飾り */}
+      <group position={[0, H, D / 2 - 1.2]}>
+        <mesh position={[0, 4.2, 0]} castShadow>
+          <boxGeometry args={[3.6, 8.4, 3.6]} />
+          <BrickMaterial w={3.6} h={8.4} tint={brick} />
+        </mesh>
+        {[2.6, 5.4, 8.4].map((y) => (
+          <mesh key={y} position={[0, y, 0]}>
+            <boxGeometry args={[3.85, 0.28, 3.85]} />
+            <meshStandardMaterial color={stone} roughness={0.9} />
+          </mesh>
+        ))}
+        {/* 上の段の前と横のアーチの開口（暗い） */}
+        {[0, Math.PI / 2, -Math.PI / 2].map((r) => (
+          <group key={r} rotation={[0, r, 0]}>
+            <mesh position={[0, 6.8, 1.82]}>
+              <planeGeometry args={[1.2, 1.8]} />
+              <meshStandardMaterial color="#1a1716" roughness={0.9} />
+            </mesh>
+            <mesh position={[0, 7.7, 1.82]}>
+              <circleGeometry args={[0.6, 16, 0, Math.PI]} />
+              <meshStandardMaterial color="#1a1716" roughness={0.9} />
+            </mesh>
+            {/* 時計の文字盤（数字・針は描かない） */}
+            <mesh position={[0, 4.0, 1.82]}>
+              <circleGeometry args={[0.75, 28]} />
+              <meshStandardMaterial color="#ece6d6" roughness={0.8} />
+            </mesh>
+          </group>
+        ))}
+        {/* 屋根：とがった4面の屋根、その上の小さな塔屋と先の飾り */}
+        <mesh position={[0, 10.0, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
+          <coneGeometry args={[2.9, 3.2, 4]} />
+          <meshStandardMaterial color={roofCol} roughness={0.85} />
+        </mesh>
+        <mesh position={[0, 11.9, 0]} castShadow>
+          <boxGeometry args={[1.0, 1.0, 1.0]} />
+          <meshStandardMaterial color="#5e7a6a" roughness={0.8} />
+        </mesh>
+        <mesh position={[0, 12.8, 0]} rotation={[0, Math.PI / 4, 0]}>
+          <coneGeometry args={[0.75, 1.0, 4]} />
+          <meshStandardMaterial color={roofCol} roughness={0.85} />
+        </mesh>
+        <mesh position={[0, 13.6, 0]}>
+          <cylinderGeometry args={[0.05, 0.05, 0.8, 6]} />
+          <meshStandardMaterial color="#3a3a3a" roughness={0.5} metalness={0.5} />
+        </mesh>
+      </group>
+      {/* 前庭の広葉樹と、両脇の針葉樹 */}
+      <Tree x={-7.5} z={17} s={1.0} seed={21} color="#4f7a34" />
+      <Tree x={8.5} z={16} s={1.05} seed={22} color="#4a7430" />
+      <Tree x={3.4} z={21} s={0.8} seed={23} color="#557d38" />
+      {[-15, 15].map((x) => (
+        <group key={x} position={[x, 0, 14]}>
+          <mesh position={[0, 1.2, 0]}>
+            <cylinderGeometry args={[0.25, 0.35, 2.4, 8]} />
+            <meshStandardMaterial color="#3e2f22" roughness={1} />
+          </mesh>
+          {[0, 1, 2].map((i) => (
+            <mesh key={i} position={[0, 3.6 + i * 2.6, 0]} castShadow>
+              <coneGeometry args={[3.0 - i * 0.8, 4.0, 10]} />
+              <meshStandardMaterial color="#2c4a2e" roughness={1} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+      {/* 植え込み */}
+      {[-9, -4.5, 4.5, 9].map((x) => (
+        <mesh key={`h${x}`} position={[x, 0.5, D / 2 + 2.5]} scale={[1, 0.55, 0.5]} castShadow>
+          <sphereGeometry args={[1.6, 14, 10]} />
+          <meshStandardMaterial color="#3f6a2c" roughness={1} />
+        </mesh>
+      ))}
+    </Stage>
+  );
+};
 
 /* ---------- 病院の治療室（1974年。2026-11-30 ユーザー指示：命を取りとめた所は、図書館より病院の治療室で） ----------
  * 夜の集中治療室。ベッドに横たわる女性は毛布の形と枕の上の頭（髪）だけ。顔・けが・血は見せない。点滴の台、心電図のモニター（線は太く、動かさない）、
