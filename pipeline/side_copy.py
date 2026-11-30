@@ -1,4 +1,4 @@
-"""Studio で開いている回（current.json・bgm.wav）を変えずに、別の回を並べて見るための写しを作る（F-093）
+"""Studio で開いている回（current.json・bgm.wav）を変えずに、別の回を並べて見るための写しを作る（F-095）
   python pipeline/side_copy.py 009-gardner
 
 remotion/side/<回>/ に、remotion/src の写しと、その回に要る public（フォント・人物・回の資料）を置き、

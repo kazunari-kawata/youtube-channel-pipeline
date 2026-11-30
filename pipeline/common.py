@@ -17,7 +17,7 @@ DATA_RAW = ROOT / "data" / "raw"
 DATA_PROCESSED = ROOT / "data" / "processed"
 REMOTION = ROOT / "remotion"
 # 回を配る先。ふだんは remotion/ そのもの。pipeline/side_copy.py は、Studio で開いている回を変えずに別の回を並べて見るため、
-# STAGE_REMOTION_DIR で remotion/side/<回>/ を指す（F-093）
+# STAGE_REMOTION_DIR で remotion/side/<回>/ を指す（F-095）
 _STAGE = Path(os.environ["STAGE_REMOTION_DIR"]).resolve() if os.environ.get("STAGE_REMOTION_DIR") else REMOTION
 PUBLIC = _STAGE / "public"
 SRC_DATA = _STAGE / "src" / "data"

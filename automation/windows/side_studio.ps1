@@ -1,4 +1,4 @@
-﻿# Studio で開いている回（Main）を変えずに、別の回を並べて見る（F-093。2つの会話で別々の回を確かめるとき）
+﻿# Studio で開いている回（Main）を変えずに、別の回を並べて見る（F-095。2つの会話で別々の回を確かめるとき）
 #   2つ目の Studio（ポート 3001）：powershell -ExecutionPolicy Bypass -File automation\windows\side_studio.ps1 -Episode 009-gardner
 #   動画に書き出す：               powershell -ExecutionPolicy Bypass -File automation\windows\side_studio.ps1 -Episode 009-gardner -Render
 # 写しは remotion\side\<回>\（Git に入らない）。pipeline/side_copy.py が src の写しと、その回の資料・BGM・効果音を置く。
