@@ -13,7 +13,7 @@ import { InsertIslandBoat006, InsertIslandFar006 } from "./Scenes006a";
 import { InsertCellEvening006, InsertCellFront006, InsertCellhouse006, InsertCellVent006, InsertFigures006, InsertPipeCorridor006, InsertTierCount006 } from "./Scenes006c";
 import { InsertSfOffice006 } from "./Scenes006d";
 import { InsertAngelSearch006, InsertBayNight006, InsertBeachDay006, InsertPatrolBoat006, InsertShoreNight006, InsertSwimRescue006 } from "./Scenes006b";
-import { InsertCampaign004, InsertCampus004, InsertCarSeat004, InsertCollegeStreet004, InsertCourtroom004, InsertCourtroomFed004, InsertFigures004, InsertHotline004, InsertInterview004, InsertLakePark004, InsertMall004, InsertWinterJail004 } from "./Scenes004";
+import { InsertCampaign004, InsertCampus004, InsertCarSeat004, InsertCollegeStreet004, InsertCourtroom004, InsertCourtroomFed004, InsertFigures004, InsertHospital004, InsertHotline004, InsertInterview004, InsertLakePark004, InsertMall004, InsertWinterJail004 } from "./Scenes004";
 import { InsertFenwayNight009, InsertFigures009, InsertMuseumSide009 } from "./Scenes009";
 import { InsertBasementHall009, InsertCaseRoom009, InsertDutchRoom009, InsertGuardDesk009, InsertMuseumHall009 } from "./Scenes009b";
 import { InsertFigures011 } from "./People011";
@@ -72,6 +72,7 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   campaign: InsertCampaign004,
   lakepark: InsertLakePark004,
   interview: InsertInterview004,
+  hospital: InsertHospital004,
   carseat: InsertCarSeat004,
   mall: InsertMall004,
   winterjail: InsertWinterJail004,

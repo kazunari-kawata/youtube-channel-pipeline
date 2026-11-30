@@ -12,6 +12,7 @@
  *   courtroom       1979年の法廷（判事席、陪審席、弁護人の机、テレビカメラ）。
  *                   a 引き（演台に立つ被告の後ろ姿）、b 傍聴席の後ろから（無人）、c テレビカメラに寄る、d 陪審席、e 判事席を見上げる、g 弁護人の机の法律用箋
  *   courtroom_fed   1987年の連邦裁判所の法廷（昼の窓の光、明るい木）。a 引き、b 証言台、c 窓の光の判事席
+ *   hospital        1974年の病院の治療室（夜）。a 入口から引き、b モニターと点滴の台に寄る。女性は毛布の形と頭だけ
  *   interview       刑務所の面会室（1980〜1989年）。a 本人と捜査官、b 録音機に寄る、c 捜査官の肩越し、d 録音機に向かって話す本人、e 本人と精神科医
  *   figures_004     確認用：本人の2つの服装（学生、スーツ）。台本では使わない（Figure-Check の代わりに Scene-Check で見る）
  *
@@ -485,24 +486,122 @@ export const InsertCollegeStreet004: React.FC<SceneProps> = ({ variant = "a" }) 
 
 /* ---------- 3. 電話相談の部屋・選挙事務所（1970年代の室内） ---------- */
 
-const Phone: React.FC<{ position: [number, number, number]; rotY?: number; color?: string }> = ({ position, rotY = 0, color = "#222326" }) => (
-  <group position={position} rotation={[0, rotY, 0]} scale={1.3}>
-    <mesh position={[0, 0.05, 0]} castShadow>
-      <boxGeometry args={[0.22, 0.1, 0.24]} />
-      <meshStandardMaterial color={color} roughness={0.45} />
-    </mesh>
-    {/* ダイヤル：上の面に寝かせ、手前へ少し傾ける（縦に立てると半月に見えた） */}
-    <mesh position={[0, 0.104, 0.03]} rotation={[0.18, 0, 0]}>
-      <cylinderGeometry args={[0.065, 0.065, 0.01, 20]} />
-      <meshStandardMaterial color="#9c968c" roughness={0.7} />
-    </mesh>
-    {/* 受話器（掛けたまま） */}
-    <mesh position={[0, 0.14, -0.06]} rotation={[0, 0, Math.PI / 2]} castShadow>
-      <capsuleGeometry args={[0.03, 0.16, 6, 10]} />
-      <meshStandardMaterial color={color} roughness={0.45} />
-    </mesh>
-  </group>
-);
+/** 1970年代の卓上のダイヤル式電話（2026-11-30 ユーザー指摘：箱と円盤だけで電話に見えない → 形を作り直す）
+ *  本体：前が斜めに下がる台形（角を丸める）。前の斜面にダイヤル（指を入れる穴10個、中央の白いラベル、金属の指止め）。
+ *  上に受話器を載せる2本の台。受話器：細い持ち手と、両端の丸い耳当て・送話口。本体の後ろへカールしない太めのコード（細い巻き線はチラつくので使わない）。
+ *  原点は本体の底の中心、+z が手前（ダイヤルの側）。実物の大きさ（幅 約20cm）に scale をかける */
+const PHONE_BODY = (() => {
+  // 横から見た形（z：前後、y：高さ）を幅の方向に押し出す
+  const sh = new THREE.Shape();
+  sh.moveTo(-0.098, 0.0);
+  sh.lineTo(0.098, 0.0);
+  sh.lineTo(0.1, 0.022);
+  sh.lineTo(0.082, 0.058);
+  sh.lineTo(0.012, 0.104); // 前の斜面（ダイヤルが乗る）
+  sh.lineTo(-0.07, 0.108);
+  sh.quadraticCurveTo(-0.1, 0.1, -0.1, 0.06);
+  sh.closePath();
+  const g = new THREE.ExtrudeGeometry(sh, { depth: 0.17, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 3, curveSegments: 8 });
+  g.rotateY(-Math.PI / 2);
+  g.translate(0.085, 0, 0);
+  g.computeVertexNormals();
+  return g;
+})();
+// 前の斜面の傾き（ダイヤルを面に沿わせる。斜面は前後 0.07、高さ 0.046）
+const PHONE_SLOPE = Math.atan2(0.046, 0.07);
+
+const Phone: React.FC<{ position: [number, number, number]; rotY?: number; color?: string; scale?: number }> = ({ position, rotY = 0, color = "#222326", scale = 1.2 }) => {
+  const mat = <meshStandardMaterial color={color} roughness={0.35} />;
+  const holes = Array.from({ length: 10 }, (_, i) => {
+    // 穴は時計の1時から9時ごろまでの弧に並ぶ（指止めの側を空ける）
+    const a = (-60 + i * 30) * (Math.PI / 180);
+    return [Math.cos(a) * 0.031, Math.sin(a) * 0.031] as [number, number];
+  });
+  const cord = useMemo(
+    () =>
+      new THREE.TubeGeometry(
+        new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0.1, 0.12, -0.02),
+          new THREE.Vector3(0.125, 0.07, -0.04),
+          new THREE.Vector3(0.12, 0.012, -0.09),
+          new THREE.Vector3(0.06, 0.008, -0.13),
+          new THREE.Vector3(0.0, 0.03, -0.11),
+        ]),
+        30,
+        0.0045,
+        8,
+        false,
+      ),
+    [],
+  );
+  return (
+    <group position={position} rotation={[0, rotY, 0]} scale={scale}>
+      {/* 本体 */}
+      <mesh geometry={PHONE_BODY} castShadow receiveShadow>
+        {mat}
+      </mesh>
+      {/* ダイヤル：前の斜面の中ほどに、面に沿わせる */}
+      <group position={[0, 0.091, 0.054]} rotation={[PHONE_SLOPE, 0, 0]}>
+        {/* 下の文字盤（明るい色の円） */}
+        <mesh position={[0, 0.004, 0]}>
+          <cylinderGeometry args={[0.044, 0.044, 0.004, 32]} />
+          <meshStandardMaterial color="#a8a294" roughness={0.85} />
+        </mesh>
+        {/* 指を回す円盤（透明な樹脂の代わりに、本体より少し明るい色）と、指を入れる穴 */}
+        <mesh position={[0, 0.008, 0]}>
+          <cylinderGeometry args={[0.043, 0.043, 0.004, 32]} />
+          <meshStandardMaterial color="#5a5a5e" roughness={0.3} transparent opacity={0.55} />
+        </mesh>
+        {holes.map(([x, z], i) => (
+          <mesh key={i} position={[x, 0.0102, z]}>
+            <cylinderGeometry args={[0.0068, 0.0068, 0.0012, 16]} />
+            <meshStandardMaterial color="#cfc9bb" roughness={0.85} />
+          </mesh>
+        ))}
+        {/* 中央の白いラベル（文字なし） */}
+        <mesh position={[0, 0.0105, 0]}>
+          <cylinderGeometry args={[0.015, 0.015, 0.002, 24]} />
+          <meshStandardMaterial color="#d8d4ca" roughness={0.85} />
+        </mesh>
+        {/* 金属の指止め（4時ごろ） */}
+        <mesh position={[0.036, 0.012, 0.026]} rotation={[0, -0.6, 0]}>
+          <boxGeometry args={[0.012, 0.006, 0.004]} />
+          <meshStandardMaterial color="#c8c8c8" roughness={0.3} metalness={0.8} />
+        </mesh>
+      </group>
+      {/* 受話器を載せる2本の台 */}
+      {[-0.068, 0.068].map((x) => (
+        <mesh key={x} position={[x, 0.122, -0.035]} castShadow>
+          <boxGeometry args={[0.022, 0.03, 0.034]} />
+          {mat}
+        </mesh>
+      ))}
+      {/* 受話器：細い持ち手と、両端の丸い耳当て（左）・送話口（右）。台の上に横向きに置く */}
+      <group position={[0, 0.142, -0.035]}>
+        <mesh rotation={[0, 0, Math.PI / 2]} castShadow>
+          <capsuleGeometry args={[0.012, 0.15, 6, 12]} />
+          {mat}
+        </mesh>
+        {[-0.098, 0.098].map((x) => (
+          <group key={x} position={[x, -0.012, 0]}>
+            <mesh castShadow>
+              <cylinderGeometry args={[0.025, 0.021, 0.03, 24]} />
+              {mat}
+            </mesh>
+            <mesh position={[0, 0.015, 0]} scale={[1, 0.45, 1]}>
+              <sphereGeometry args={[0.025, 20, 10]} />
+              {mat}
+            </mesh>
+          </group>
+        ))}
+      </group>
+      {/* コード（送話口から本体の後ろへ） */}
+      <mesh geometry={cord} castShadow>
+        {mat}
+      </mesh>
+    </group>
+  );
+};
 
 const Desk: React.FC<{ x: number; z: number; w?: number; rotY?: number }> = ({ x, z, w = 1.5, rotY = 0 }) => (
   <group position={[x, 0, z]} rotation={[0, rotY, 0]}>
@@ -572,11 +671,12 @@ export const InsertHotline004: React.FC<SceneProps> = ({ variant = "a" }) => {
   const lamps = useMemo(
     () =>
       desks.map((x) => {
-        const l = new THREE.PointLight("#ffd29a", 6, 5, 2);
+        // 電話に寄る c・d は、すぐ横の灯りでダイヤルが白く飛ぶので弱める
+        const l = new THREE.PointLight("#ffd29a", variant === "c" || variant === "d" ? 2.6 : 6, 5, 2);
         l.position.set(x + 0.4, 1.25, -1.2);
         return l;
       }),
-    [],
+    [variant],
   );
   return (
     <Stage fog={0.01} exposure={1.15} bloom={0.1} bg="#0d0c0b" hemi={["#8a8e9a", "#2a2018", 0.8]}>
@@ -1405,6 +1505,138 @@ export const InsertCourtroomFed004: React.FC<SceneProps> = ({ variant = "a" }) =
     <Court variant={variant} fed />
   </Stage>
 );
+
+/* ---------- 病院の治療室（1974年。2026-11-30 ユーザー指示：命を取りとめた所は、図書館より病院の治療室で） ----------
+ * 夜の集中治療室。ベッドに横たわる女性は毛布の形と枕の上の頭（髪）だけ。顔・けが・血は見せない。点滴の台、心電図のモニター（線は太く、動かさない）、
+ * 仕切りのカーテン、低い明かり。a 部屋の入口から引き、b モニターと点滴の台に寄る */
+export const InsertHospital004: React.FC<SceneProps> = ({ variant = "a" }) => {
+  const cams: Record<string, [CamKey, CamKey]> = {
+    a: [{ pos: [2.2, 1.55, 2.6], target: [-0.3, 0.75, -0.4], fov: 42 }, { pos: [2.05, 1.53, 2.4], target: [-0.3, 0.75, -0.4], fov: 41 }],
+    b: [{ pos: [0.2, 1.25, 0.9], target: [-1.15, 1.2, -0.95], fov: 38 }, { pos: [0.1, 1.24, 0.75], target: [-1.15, 1.2, -0.95], fov: 37 }],
+  };
+  const [from, to] = cams[variant] ?? cams.a;
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  // 心電図の点がゆっくり進む（線そのものは動かさない。速く動く細い線はチラつく）
+  const blip = ((frame / fps) * 0.12) % 0.36;
+  const wave: [number, number][] = [[-0.18, 0], [-0.08, 0], [-0.05, 0.03], [-0.03, -0.05], [-0.01, 0.07], [0.01, -0.02], [0.03, 0], [0.18, 0]];
+  return (
+    <Stage fog={0.004} exposure={1.1} bloom={0.08} bg="#101414" hemi={["#b8cad0", "#2a2c2a", 1.0]} grade="saturate(0.85)">
+      <Camera from={from} to={to} />
+      {/* 床・壁・天井 */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[6, 6]} />
+        <meshStandardMaterial color="#8a8e88" roughness={0.6} />
+      </mesh>
+      {[
+        { p: [0, 1.4, -2.2], r: 0 },
+        { p: [-2.2, 1.4, 0], r: Math.PI / 2 },
+        { p: [2.6, 1.4, 0], r: -Math.PI / 2 },
+      ].map((w, i) => (
+        <mesh key={i} position={w.p as [number, number, number]} rotation={[0, w.r, 0]} receiveShadow>
+          <planeGeometry args={[6, 2.8]} />
+          <meshStandardMaterial color="#c4d0c8" roughness={0.9} />
+        </mesh>
+      ))}
+      <mesh position={[0, 2.8, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[6, 6]} />
+        <meshStandardMaterial color="#d6dad4" roughness={1} />
+      </mesh>
+      {/* 枕もとの低い明かり */}
+      <mesh position={[-0.3, 2.0, -2.18]}>
+        <boxGeometry args={[0.9, 0.12, 0.06]} />
+        <meshStandardMaterial color="#eee" emissive="#fff4dc" emissiveIntensity={0.6} />
+      </mesh>
+      <pointLight position={[-0.3, 1.8, -1.7]} intensity={7} distance={5} decay={2} color="#fff0d8" castShadow />
+      {/* ベッド：金属の枠、白いシーツ、毛布の形（横たわる人）、枕の上の頭と髪 */}
+      <group position={[-0.3, 0, -0.5]}>
+        <mesh position={[0, 0.55, 0]} castShadow receiveShadow>
+          <boxGeometry args={[1.0, 0.16, 2.0]} />
+          <meshStandardMaterial color="#f0efe8" roughness={0.9} />
+        </mesh>
+        {[[-0.48, -0.95], [0.48, -0.95], [-0.48, 0.95], [0.48, 0.95]].map(([x, z], i) => (
+          <mesh key={i} position={[x, 0.24, z]}>
+            <cylinderGeometry args={[0.025, 0.025, 0.48, 10]} />
+            <meshStandardMaterial color="#a8acb0" roughness={0.4} metalness={0.6} />
+          </mesh>
+        ))}
+        {/* 頭側と足側の金属の柵（太い棒だけ） */}
+        {[-1.0, 1.0].map((z) => (
+          <mesh key={z} position={[0, 0.82, z]}>
+            <boxGeometry args={[1.0, 0.06, 0.04]} />
+            <meshStandardMaterial color="#a8acb0" roughness={0.4} metalness={0.6} />
+          </mesh>
+        ))}
+        <mesh position={[0, 0.69, -0.78]} castShadow>
+          <boxGeometry args={[0.6, 0.12, 0.32]} />
+          <meshStandardMaterial color="#fbfaf6" roughness={0.95} />
+        </mesh>
+        {/* 頭（枕の上。顔は上を向き、見せない高さから撮る）と髪 */}
+        <mesh position={[0, 0.82, -0.76]} scale={[0.85, 0.75, 1]} castShadow>
+          <sphereGeometry args={[0.1, 20, 14]} />
+          <meshStandardMaterial color="#16110e" roughness={0.8} />
+        </mesh>
+        <mesh position={[0, 0.81, -0.84]} scale={[1.25, 0.7, 0.9]}>
+          <sphereGeometry args={[0.1, 20, 14]} />
+          <meshStandardMaterial color="#4a3424" roughness={0.9} />
+        </mesh>
+        {/* 毛布：体の形にゆるくふくらませる */}
+        <mesh position={[0, 0.68, 0.18]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 1, 0.45]} castShadow>
+          <capsuleGeometry args={[0.22, 1.1, 8, 16]} />
+          <meshStandardMaterial color="#cfd8de" roughness={0.95} />
+        </mesh>
+      </group>
+      {/* 点滴の台と袋、細い管は太めに */}
+      <group position={[-1.15, 0, -0.6]}>
+        <mesh position={[0, 0.9, 0]}>
+          <cylinderGeometry args={[0.015, 0.015, 1.8, 8]} />
+          <meshStandardMaterial color="#b0b4b8" roughness={0.3} metalness={0.7} />
+        </mesh>
+        <mesh position={[0, 0.02, 0]}>
+          <cylinderGeometry args={[0.2, 0.2, 0.03, 16]} />
+          <meshStandardMaterial color="#8a8e92" roughness={0.4} metalness={0.6} />
+        </mesh>
+        <mesh position={[0.06, 1.62, 0]} scale={[1, 1.4, 0.45]}>
+          <sphereGeometry args={[0.07, 16, 12]} />
+          <meshStandardMaterial color="#e6eef0" roughness={0.2} transparent opacity={0.75} />
+        </mesh>
+      </group>
+      {/* 心電図のモニター（壁の台の上）。線は太く、点だけがゆっくり進む */}
+      <group position={[-1.2, 1.25, -1.2]} rotation={[0, 0.5, 0]}>
+        <mesh castShadow>
+          <boxGeometry args={[0.42, 0.34, 0.32]} />
+          <meshStandardMaterial color="#4c4e4a" roughness={0.5} />
+        </mesh>
+        <mesh position={[0, 0.02, 0.161]}>
+          <planeGeometry args={[0.34, 0.22]} />
+          <meshStandardMaterial color="#051008" emissive="#0a2a14" emissiveIntensity={0.8} />
+        </mesh>
+        {wave.slice(0, -1).map(([x0, y0], i) => {
+          const [x1, y1] = wave[i + 1];
+          const len = Math.hypot(x1 - x0, y1 - y0);
+          return (
+            <mesh key={i} position={[(x0 + x1) / 2, 0.02 + (y0 + y1) / 2, 0.163]} rotation={[0, 0, Math.atan2(y1 - y0, x1 - x0)]}>
+              <planeGeometry args={[len + 0.006, 0.008]} />
+              <meshStandardMaterial color="#000" emissive="#6cff9a" emissiveIntensity={0.9} />
+            </mesh>
+          );
+        })}
+        <mesh position={[-0.18 + blip, 0.02, 0.164]}>
+          <circleGeometry args={[0.009, 12]} />
+          <meshStandardMaterial color="#000" emissive="#b8ffd0" emissiveIntensity={1.0} />
+        </mesh>
+        <pointLight position={[0, 0, 0.3]} intensity={0.6} distance={1.5} color="#6cff9a" />
+      </group>
+      {/* 仕切りのカーテン（大きなひだを3つ。細かいひだは作らない） */}
+      {[0, 1, 2].map((i) => (
+        <mesh key={i} position={[1.6, 1.3, -1.6 + i * 0.45]} rotation={[0, Math.PI / 2 + (i % 2 ? 0.25 : -0.25), 0]}>
+          <planeGeometry args={[0.5, 2.2]} />
+          <meshStandardMaterial color="#a9c2c0" roughness={0.95} side={THREE.DoubleSide} />
+        </mesh>
+      ))}
+    </Stage>
+  );
+};
 
 /* ---------- 刑務所の面会室（1980〜1989年。2026-11-30 ユーザー指摘：事務所の絵では何か分からない） ----------
  * コンクリートブロックの薄緑の壁、灰色の金属の机と椅子、天井の蛍光灯、机の上のカセットテープの録音機と法律用箋。
