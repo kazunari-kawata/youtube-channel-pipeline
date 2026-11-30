@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from common import build_dir, episode_dir, load_narration  # noqa: E402
 
-KIND_JA = {"card": "文字", "doc": "資料", "photo": "写真", "aerial": "航空写真", "map": "地図", "insert": "イメージ映像", "footage": "実写の映像"}
+KIND_JA = {"card": "文字", "doc": "資料", "photo": "写真", "aerial": "航空写真", "map": "地図", "insert": "イメージ映像", "footage": "実写の映像", "video": "映像", "quote": "引用の静止画"}
 
 
 def screen(v) -> str:

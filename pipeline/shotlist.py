@@ -41,7 +41,8 @@ import yaml  # noqa: E402
 
 from common import ROOT, build_dir, episode_dir, load_config, load_narration, write_json  # noqa: E402
 
-KIND_JA = {"card": "文字カード", "doc": "資料", "photo": "写真", "aerial": "航空写真", "map": "地図", "insert": "イメージ映像", "footage": "実写の映像", "video": "映像"}
+KIND_JA = {"card": "文字カード", "doc": "資料", "photo": "写真", "aerial": "航空写真", "map": "地図", "insert": "イメージ映像", "footage": "実写の映像", "video": "映像",
+           "quote": "引用の静止画"}
 INSERT_MAX = 10.0
 STILL_MAX = 16.0
 
@@ -190,7 +191,7 @@ def plan_sfx(shots: list[dict], lib: dict, scfg: dict, speech_end: float):
 
 def status(ep: str, v: dict) -> str:
     k = v["kind"]
-    if k in ("doc", "photo", "aerial"):
+    if k in ("doc", "photo", "aerial", "quote"):
         f = ROOT / "remotion" / "public" / ep.split("-")[0] / f"{v['src']}.jpg"
         return "あり" if f.exists() else "切り出し待ち"
     if k == "footage":  # 実写の映像（F-076）。切り出した区間を public/<回>/footage/<src>.mp4 に置く
@@ -209,7 +210,7 @@ def status(ep: str, v: dict) -> str:
 def material_key(v: dict) -> str | None:
     """同じ見た目かどうかの鍵。写真・資料・航空写真は素材の名前、地図は見せ方と点、イメージ映像は場面と種類"""
     k = v.get("kind")
-    if k in ("doc", "photo", "aerial"):
+    if k in ("doc", "photo", "aerial", "quote"):
         return f"{k}:{v['src']}"
     if k == "map":
         return f"map:{v.get('view')}:{','.join(v.get('points', []))}"
@@ -401,6 +402,14 @@ def main():
         # 遺族の言葉のように、途中で絵を替えないと決めたカードは visual.keep に理由を書く
         if sh["v"]["kind"] == "card" and sh["dur"] > card_max and not str(sh["v"].get("keep", "")).strip():
             warn.append(f"{sh['id']}：文字カードが {sh['dur']}秒（約4秒まで。{card_max:g}秒を超えたら区間の途中で cut して資料・地図・イメージ映像に替える。F-023）")
+    # 著作物の静止画の引用（F-086）は、ナレーションがその中身を語る長さまで（必要な範囲。主従）。出典の文字（credit）と作品名（title）も要る
+    quote_max = cfg.get("shots", {}).get("quote_max_sec", 9.0)
+    for sh in shots:
+        if sh["v"]["kind"] == "quote":
+            if sh["dur"] > quote_max:
+                warn.append(f"{sh['id']}：引用の静止画が {sh['dur']}秒（{quote_max:g}秒まで。必要な範囲だけ出す。F-086）")
+            if not str(sh["v"].get("credit", "")).strip() or not str(sh["v"].get("title", "")).strip():
+                warn.append(f"{sh['id']}：引用の静止画に作品名（title）か出典（credit）がない（F-086）")
     # 資料（日本語の説明つき）は、読み切れる長さだけ出す（F-044：003 で服装の段落が約5秒、直前のネクタイの写真が約11秒と偏っていた）
     doc_min = cfg.get("shots", {}).get("doc_min_sec", 5.0)
     for sh in shots:

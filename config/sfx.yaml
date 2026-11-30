@@ -43,6 +43,7 @@ sounds:
 rules:
   doc:              [{key: paper, at: 0.15}]
   photo:            [{key: photo, at: 0.15}]
+  quote:            [{key: photo, at: 0.15}]   # 著作物の静止画の引用（F-086）。写真と同じ厚紙の音
   aerial:           [{key: projector, at: 0.1}]
   map:              [{key: pin, at: 0.6}]
   card/chapter:     [{key: low_hit, at: 0.0}]
