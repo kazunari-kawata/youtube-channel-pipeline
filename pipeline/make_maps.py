@@ -75,12 +75,16 @@ def paths(shp: Path, view, keep=lambda rec: True, closed=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
+    ap.add_argument("--only", default="", help="作る地図の名前をカンマ区切りで（省くと全部）")
     a = ap.parse_args()
+    only = {x for x in a.only.split(",") if x}
     spec = yaml.safe_load((episode_dir(a.episode) / "maps.yaml").read_text(encoding="utf-8"))
     out_dir = ROOT / "remotion" / "public" / a.episode.split("-")[0]
     out_dir.mkdir(parents=True, exist_ok=True)
     places = spec["places"]
     for name, view in spec["views"].items():
+        if only and name not in only:
+            continue
         f = proj(view)
         hl = set(view.get("highlight", []))
         data = {
