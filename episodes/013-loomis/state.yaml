@@ -45,7 +45,9 @@ stages:
       へ：①人物 GHANTT_97 の2案（紺のワークシャツ／白い T シャツ）・CAMPBELL_97・CHAMBERS_97・MICHELLE_97・AGENT_97 を Figure-Check（GHANTT_97 の服は ask で残す）②場面17・角度55（plan.md の「新しく作るイメージ映像」の表。数が多いので、冒頭と第1〜2章の場面から）③地図3枚（southeast・charlotte_area・yucatan。面
       gaston と arrest_area）④ep013 の定義と registry・index の登録⑤VAULT_STILL は False のまま
   visuals:
-    status: todo
+    status: doing
+    run: 20261130T1237Z
+    started: '2026-11-30T12:37:09Z'
   checks:
     status: todo
   review:

@@ -23,6 +23,8 @@ import { InsertFigures010 } from "./People010";
 import { InsertDnaLab010, InsertInterviewRoom010, InsertPrepaidPhone010, InsertSketchDesk010 } from "./Scenes010a";
 import { InsertReddingHills010, InsertReddingRoadside010, InsertReddingTown010, InsertSheriffOffice010 } from "./Scenes010b";
 import { InsertCostaStreet010, InsertCostaWindow010, InsertI5Dawn010, InsertI5Truck010, InsertRentalCar010 } from "./Scenes010c";
+import { InsertFigures013 } from "./People013";
+import { InsertLoomisLot013, InsertVault013 } from "./Scenes013a";
 import { InsertExitDiagram003, InsertForestFloor003, InsertPlaneClouds003, InsertRainForest003, InsertRainWindow003, InsertRiverBank003 } from "./Scenes003b";
 
 export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
@@ -121,4 +123,8 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   costa_street: InsertCostaStreet010,
   costa_window: InsertCostaWindow010,
   rental_car: InsertRentalCar010,
+  // 013 ルーミス・ファーゴの金庫の現金（1997年、ノースカロライナ州シャーロット）
+  figures_013: InsertFigures013, // 確認用（ガントの2案、ほかの人物）。台本では使わない
+  loomis_lot: InsertLoomisLot013,
+  vault_97: InsertVault013,
 };

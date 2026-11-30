@@ -1,0 +1,66 @@
+{
+ "ca4_chambers_caption": [
+  1020,
+  882
+ ],
+ "ca4_chambers_hiding": [
+  1020,
+  235
+ ],
+ "ca4_chambers_plea": [
+  1020,
+  118
+ ],
+ "ca4_chambers_theft": [
+  1020,
+  237
+ ],
+ "ca4_ghantt_4m": [
+  1071,
+  129
+ ],
+ "ca4_ghantt_caption": [
+  1071,
+  559
+ ],
+ "ca4_ghantt_hiding": [
+  1071,
+  249
+ ],
+ "ca4_ghantt_name": [
+  1071,
+  229
+ ],
+ "ca4_ghantt_plea": [
+  1071,
+  293
+ ],
+ "ca4_ghantt_theft": [
+  1071,
+  250
+ ],
+ "courthouse_1934": [
+  682,
+  447
+ ],
+ "fbi_charloot": [
+  1692,
+  494
+ ],
+ "fbi_plot": [
+  1692,
+  249
+ ],
+ "fbi_result": [
+  1692,
+  251
+ ],
+ "naip_suttle_2012": [
+  1002,
+  559
+ ],
+ "naip_suttle_2025": [
+  2004,
+  1118
+ ]
+}
