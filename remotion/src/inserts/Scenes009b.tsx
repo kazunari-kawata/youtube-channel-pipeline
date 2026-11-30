@@ -3,8 +3,12 @@
  *   guard_desk：a 守衛室の机に座り、モニターを見る警備員の後ろ姿（モニターは灰色の光だけ。中身は描かない）
  *               b 机のインターホンとモニターに寄る（人物なし）
  *               c 録画機の棚。テープの抜けた差し込み口と、残ったテープの背（人物なし。ラベルの文字なし）
- *   basement_hall：a 地下の廊下。天井の配管と裸電球、閉じた扉（人物なし。縛る場面は描かない）
- *   museum_hall：中庭（ガラスの屋根、回廊のアーチ、ヴェネツィア風の窓、植物）。a 夜を1階の回廊から、b 夜を2階から見下ろす、
+ *   basement_hall：a 地下の廊下。天井の配管と裸電球、閉じた扉（人物なし）
+ *                  b 地下の別々の所で、両手を後ろに回されて床に横たわる警備員2人（2026-11-30 ユーザーが場面を指定：F-098。
+ *                    2015年の発表文「当番の警備の者を地下の別々の所に手錠でつないだ」に合わせ、2人をレンガの柱で分けた別の場所に置く。
+ *                    離れたところから静かに見せるだけ。縛る動き・テープ・けが・赤い色・襲う人物は描かない。2人とも動かない）
+ *   museum_hall：中庭（ガラスの屋根、回廊のアーチ、ヴェネツィア風の窓、植物）。a 夜を1階の回廊から、b 夜を2階から見下ろす
+ *                （2026-11-30 ユーザーの指示で、西の回廊を北へゆっくり進む懐中電灯の光を2つ足した。人物は描かない：F-098）、
  *                c 昼のガラスの屋根の光、d 昼の2階の窓から中庭の緑（2026年）、e 夕方の光が落ちる（どれも人物なし）
  *   dutch_room：オランダの間（緑の壁布、金の額、石の暖炉、木の梁の天井）。a 夜、額が並ぶ（盗難の前）、b 昼、空の額を正面から（2026年）、
  *               c 夜、空の額を斜めから、d 昼、窓の光と暖炉と空の額（どれも人物なし。刃物・切り口は描かない）
@@ -15,7 +19,7 @@
  * 壁布の模様は大きく・薄く（細かい模様は画素と干渉する）、金の額のつやを抑える、細い棒（マイクの柄）は太めに。
  */
 import React, { useMemo } from "react";
-import { random } from "remotion";
+import { random, useCurrentFrame } from "remotion";
 import * as THREE from "three";
 import { Build, Figure } from "../lib/Figure";
 import { BrickMaterial, CamKey, SceneProps, Stage } from "./Inserts";
@@ -334,7 +338,69 @@ export const InsertGuardDesk009: React.FC<SceneProps> = ({ variant = "a" }) => {
 
 /* ---------- basement_hall：地下の廊下 ---------- */
 
+/** 床に横向きに横たわる脚（002 の SIDE_POSE と同じ向き。b は膝の曲げを小さく） */
+const LYING_LEGS: Record<string, [number, number, number]> = { "DEF-thighL": [-0.95, 0, 0], "DEF-shinL": [1.25, 0, 0], "DEF-thighR": [-0.45, 0, 0], "DEF-shinR": [0.7, 0, 0] };
+const LYING_LEGS_B: Record<string, [number, number, number]> = { "DEF-thighL": [-0.55, 0, 0], "DEF-shinL": [0.9, 0, 0], "DEF-thighR": [-0.25, 0, 0], "DEF-shinR": [0.45, 0, 0] };
+/** 両手を腰の後ろで合わせた腕（fixed。node arm_pose.mjs Idle_Loop 0 で、肘 (±0.24, 1.17, -0.17)、手首 (±0.07, 0.98, -0.21) に置いた形） */
+const ARMS_BEHIND: Record<string, [number, number, number]> = {
+  "DEF-upper_armL": [1.841, 0.089, -3.439], "DEF-forearmL": [1.009, 0.002, -0.0],
+  "DEF-upper_armR": [2.516, -2.225, 3.997], "DEF-forearmR": [-1.233, 0.034, 0.157],
+};
+
+/** 地下の部屋（x -3.2〜3.2、z -4〜1.5、高さ2.6m）。左の奥に壁ぞいの配管、右に作業台。真ん中のレンガの柱で2つの場所に分ける */
+const BasementRoom: React.FC = () => {
+  const pipe = useMemo(() => new THREE.MeshStandardMaterial({ color: "#5a5650", roughness: 0.6, metalness: 0.3 }), []);
+  const bulbs: V3[] = [[-1.6, 2.35, -2.7], [1.8, 2.35, -1.0]];
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -1.25]} receiveShadow><planeGeometry args={[6.4, 5.5]} /><meshStandardMaterial color="#6e6a62" roughness={0.92} /></mesh>
+      <mesh position={[0, 2.6, -1.25]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[6.4, 5.5]} /><meshStandardMaterial color="#34322e" roughness={0.95} /></mesh>
+      <mesh position={[0, 1.3, -4]}><planeGeometry args={[6.4, 2.6]} /><BrickMaterial w={6.4} h={2.6} tint="#a39d90" painted /></mesh>
+      {[-3.2, 3.2].map((x) => (
+        <mesh key={x} position={[x, 1.3, -1.25]} rotation={[0, x < 0 ? Math.PI / 2 : -Math.PI / 2, 0]}>
+          <planeGeometry args={[5.5, 2.6]} /><BrickMaterial w={5.5} h={2.6} tint="#a39d90" painted />
+        </mesh>
+      ))}
+      {/* 真ん中のレンガの柱（2人が別々の所にいることが分かるように） */}
+      <mesh position={[0.15, 1.3, -2.2]} castShadow>
+        <boxGeometry args={[0.55, 2.6, 0.55]} /><meshStandardMaterial color="#8f887c" roughness={0.9} />
+      </mesh>
+      {/* 左の奥：壁ぞいの配管（縦2本と、床から45cm の横1本。太めに） */}
+      {[-2.6, -2.25].map((x) => (
+        <mesh key={x} position={[x, 1.3, -3.88]} material={pipe}><cylinderGeometry args={[0.07, 0.07, 2.6, 14]} /></mesh>
+      ))}
+      <mesh position={[-1.6, 0.45, -3.88]} rotation={[0, 0, Math.PI / 2]} material={pipe}><cylinderGeometry args={[0.06, 0.06, 3.2, 14]} /></mesh>
+      <mesh position={[-1.4, 2.42, -3.75]} rotation={[0, 0, Math.PI / 2]} material={pipe}><cylinderGeometry args={[0.08, 0.08, 3.6, 14]} /></mesh>
+      {/* 右：作業台と箱 */}
+      <Desk position={[2.55, 0, -2.4]} rotY={-Math.PI / 2} w={1.8} />
+      <FileBox position={[2.85, 0, 0.7]} rotY={0.2} seed={3} />
+      <FileBox position={[-2.8, 0, -1.2]} rotY={-0.3} seed={5} />
+      {/* 裸電球（光は動かさない） */}
+      {bulbs.map((b, k) => (
+        <group key={k}>
+          <mesh position={b}><sphereGeometry args={[0.05, 12, 12]} /><meshStandardMaterial color="#222" emissive="#ffd9a0" emissiveIntensity={2.0} /></mesh>
+          <pointLight position={[b[0], b[1] - 0.1, b[2]]} intensity={7} distance={7} color="#ffd2a0" />
+        </group>
+      ))}
+      {/* 警備員2人：別々の所で横向きに横たわり、両手は腰の後ろ（背中をカメラへ向け、手が見えるように）。動かない */}
+      {/* tilt で横に倒すと前が +z を向くので、rotationY ≈ π で背中をカメラ（+z）に向ける */}
+      <Figure clip="Idle_Loop" freeze={0} position={[-2.75, 0.17, -3.3]} rotationY={Math.PI} tilt={[0, Math.PI / 2]} pose={LYING_LEGS} fixed={ARMS_BEHIND} build={GUARD_90} glasses={false} />
+      <Figure clip="Idle_Loop" freeze={0} position={[0.95, 0.17, -1.15]} rotationY={Math.PI - 0.45} tilt={[0, Math.PI / 2]} pose={LYING_LEGS_B} fixed={ARMS_BEHIND} build={GUARD_90} glasses={false} />
+    </group>
+  );
+};
+
 export const InsertBasementHall009: React.FC<SceneProps> = ({ variant = "a" }) => {
+  if (variant === "b") {
+    // 部屋の前から、少し上から見下ろす。ほとんど動かさない（前へ 15cm）
+    const [f, t]: [CamKey, CamKey] = [{ pos: [0.1, 1.85, 2.9], target: [0.0, 0.35, -2.4], fov: 52 }, { pos: [0.1, 1.83, 2.75], target: [0.0, 0.35, -2.4], fov: 51.6 }];
+    return (
+      <Stage fog={0.03} exposure={1.25} bloom={0.4} bg="#0b0a09" hemi={["#b8b0a0", "#2a241c", 0.5]}>
+        <Cam006 from={f} to={t} near={0.05} far={40} />
+        <BasementRoom />
+      </Stage>
+    );
+  }
   const cams: Record<string, [CamKey, CamKey]> = {
     a: [{ pos: [0.35, 1.5, 1.8], target: [-0.1, 1.35, -18], fov: 40 }, { pos: [0.35, 1.5, 0.9], target: [-0.1, 1.35, -18], fov: 39.5 }],
   };
@@ -457,6 +523,55 @@ const Courtyard: React.FC<{ look: Look }> = ({ look }) => {
   );
 };
 
+/** 1階の回廊のアーチの中に差す光（やわらかい縁の、明るさだけの板） */
+const archGlowTex = () =>
+  canvasTex("archglow009", 128, 256, (c) => {
+    const g = c.createRadialGradient(64, 150, 6, 64, 150, 120);
+    g.addColorStop(0, "rgba(255,240,210,1)");
+    g.addColorStop(0.45, "rgba(255,230,190,0.45)");
+    g.addColorStop(1, "rgba(255,220,180,0)");
+    c.fillStyle = g; c.fillRect(0, 0, 128, 256);
+  });
+
+/**
+ * 懐中電灯の光2つ（museum_hall b。人物は描かない：ユーザー指定 F-098）。西の回廊（x=-5 の壁の向こう）を、2つ並んで北へゆっくり進む。
+ * 回廊のアーチの中がぼんやり明るくなり、アーチから中庭の床へ光の輪が出る。光の先は、ゆっくり（約3.5秒で1往復）小さく振れる。
+ * チラつき対策：速く動かさない（歩く速さ 毎秒0.7m）、光源の小さな光る点は置かない（細かく明滅する）、場面の bloom は 0 のまま
+ */
+const Torches: React.FC = () => {
+  const frame = useCurrentFrame();
+  const t = frame / 30;
+  const glowMap = archGlowTex();
+  const spots = useMemo(() => [0, 1].map(() => {
+    const l = new THREE.SpotLight("#ffeccc", 55, 16, 0.32, 0.75, 1.3);
+    return l;
+  }), []);
+  // 2人の位置（z）と光の向きの振れ。1人目が先、2人目は 1.3m うしろ
+  const zs = [1.6 - 0.7 * t, 1.6 - 0.7 * t + 1.3];
+  zs.forEach((z, k) => {
+    const sway = Math.sin(t * 1.8 + k * 1.7) * 0.7;
+    spots[k].position.set(-5.4, 1.2, z);
+    spots[k].target.position.set(-1.6 + Math.sin(t * 0.9 + k) * 0.4, 0, z - 1.6 + sway);
+    spots[k].target.updateMatrixWorld();
+  });
+  // 西の壁の1階のアーチ（4つ。中心の z）。懐中電灯が近いほど明るい
+  const arches = [5.25, 1.75, -1.75, -5.25];
+  return (
+    <group>
+      {spots.map((l, k) => (<group key={k}><primitive object={l} /><primitive object={l.target} /></group>))}
+      {arches.map((az) => {
+        const a = zs.reduce((s, z) => s + Math.exp(-((z - az) ** 2) / (2 * 1.1 ** 2)), 0);
+        return (
+          <mesh key={az} position={[-4.96, 2.2, az]} rotation={[0, Math.PI / 2, 0]}>
+            <planeGeometry args={[2.3, 4.4]} />
+            <meshBasicMaterial map={glowMap} transparent depthWrite={false} blending={THREE.AdditiveBlending} color="#ffe6c0" opacity={Math.min(0.85, a * 0.75)} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+};
+
 export const InsertMuseumHall009: React.FC<SceneProps> = ({ variant = "a" }) => {
   const cams: Record<string, [CamKey, CamKey]> = {
     // 1階の南の回廊から、アーチ越しに中庭（前後にゆっくり寄るだけ。柱の前で横に動かさない）
@@ -478,6 +593,7 @@ export const InsertMuseumHall009: React.FC<SceneProps> = ({ variant = "a" }) => 
       <Cam006 from={from} to={to} near={0.05} far={80} />
       <directionalLight position={look === "dusk" ? [-6, 20, 4] : [2, 22, 3]} intensity={L.sun[1]} color={L.sun[0]} />
       <Courtyard look={look} />
+      {variant === "b" ? <Torches /> : null}
       {variant === "d" ? (
         // 2階の窓の枠（手前）。アーチの穴の開いた板
         <mesh position={[-1.0, 7.3, 6.45]} rotation={[0, Math.PI, 0]}>
