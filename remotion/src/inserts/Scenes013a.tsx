@@ -130,8 +130,8 @@ export const Pickup97: React.FC<{ position: V3; rotationY?: number; color?: stri
       <mesh position={[2.365, 0.82, 0]} material={trim}><boxGeometry args={[0.02, 0.22, 0.8]} /></mesh>
       {[-0.62, 0.62].map((z) => <mesh key={z} position={[2.37, 0.84, z]} material={lamp}><boxGeometry args={[0.02, 0.14, 0.34]} /></mesh>)}
       {[-0.7, 0.7].map((z) => <mesh key={z} position={[-2.365, 0.92, z]} material={trim}><boxGeometry args={[0.02, 0.16, 0.14]} /></mesh>)}
-      {/* タイヤ */}
-      {[[1.5, 0.74], [1.5, -0.74], [-1.45, 0.74], [-1.45, -0.74]].map(([x, z], k) => (
+      {/* タイヤ（外の面を車体の横の面より2cm 外へ。同じ面に重なると縞になる：2026-11-30 checks の g で172コマ） */}
+      {[[1.5, 0.76], [1.5, -0.76], [-1.45, 0.76], [-1.45, -0.76]].map(([x, z], k) => (
         <mesh key={k} position={[x, 0.36, z]} rotation={[Math.PI / 2, 0, 0]} material={tire}><cylinderGeometry args={[0.36, 0.36, 0.24, 20]} /></mesh>
       ))}
       {/* ドアの合わせ目と取っ手（寄りの角度 g のときだけ） */}
@@ -402,8 +402,8 @@ export const InsertLoomisLot013: React.FC<SceneProps> = ({ variant = "a" }) => {
     e: [{ pos: [24, 1.8, 21], target: [-2, 2.8, -1], fov: 40 }, { pos: [24, 1.8, 21], target: [-2, 2.8, -1], fov: 40 }],
     // 金網越しに搬入口の白いバン
     f: [{ pos: [9.5, 1.6, 26.6], target: [9.5, 1.7, 3], fov: 26 }, { pos: [9.5, 1.6, 26.6], target: [9.5, 1.7, 3], fov: 26 }],
-    // 赤い小型トラックの運転席の扉に寄る（トラックと壁の間から）
-    g: [{ pos: [-23.7, 1.4, 2.3], target: [-26.15, 1.05, 1.25], fov: 40 }, { pos: [-23.85, 1.4, 2.2], target: [-26.15, 1.05, 1.25], fov: 39 }],
+    // 赤い小型トラックの運転席の扉（トラックと壁の間から。止める：2026-11-30 checks で、わずかに寄る動きでも奥のれんがの目地がチラついた（172コマ））
+    g: [{ pos: [-23.75, 1.4, 2.25], target: [-26.15, 1.05, 1.25], fov: 40 }, { pos: [-23.75, 1.4, 2.25], target: [-26.15, 1.05, 1.25], fov: 40 }],
     // 夜明け前の倉庫街を高くから
     h: [{ pos: [46, 32, 70], target: [-6, 0, 0], fov: 42 }, { pos: [46, 32, 70], target: [-6, 0, 0], fov: 42 }],
   };
