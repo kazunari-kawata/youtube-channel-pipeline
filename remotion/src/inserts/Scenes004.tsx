@@ -421,6 +421,10 @@ export const InsertCollegeStreet004: React.FC<SceneProps> = ({ variant = "a" }) 
     d: [{ pos: [3.0, 1.5, 6], target: [-2.0, 1.9, -40], fov: 40 }, { pos: [3.0, 1.5, 4.8], target: [-2.0, 1.9, -42], fov: 39 }],
     e: [{ pos: [0.2, 1.6, -14.2], target: [6.4, 2.1, -22.4], fov: 38 }, { pos: [0.4, 1.6, -14.6], target: [6.4, 2.1, -22.4], fov: 37 }],
     g: [{ pos: [-1.8, 1.6, 7], target: [-8, 2.6, -22], fov: 40 }, { pos: [-1.8, 1.6, 6.0], target: [-8, 2.6, -24], fov: 39 }],
+    // 2026-11-30 追加（ユタの夜、男の車が止まった通り。F-082）：h 止まった明るい色の車を遠目に、i その車に後ろから寄る、j 通りかかった車が止まる。人物は見せない
+    h: [{ pos: [3.4, 1.9, 7], target: [-2.4, 0.8, -7], fov: 36 }, { pos: [3.2, 1.9, 6.4], target: [-2.4, 0.8, -7], fov: 35 }],
+    i: [{ pos: [-1.0, 1.15, 0.2], target: [-2.5, 0.85, -7.5], fov: 38 }, { pos: [-1.1, 1.14, -0.3], target: [-2.5, 0.85, -7.5], fov: 37 }],
+    j: [{ pos: [4.0, 1.6, -0.4], target: [-0.6, 0.85, -8.5], fov: 38 }, { pos: [3.85, 1.6, -0.8], target: [-0.6, 0.85, -8.5], fov: 37 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   const look: Look = variant === "d" ? "morning" : variant === "g" ? "day" : "night";
@@ -465,6 +469,14 @@ export const InsertCollegeStreet004: React.FC<SceneProps> = ({ variant = "a" }) 
       <StreetLamp x={-4.2} z={-27} armDir={1} intensity={night ? 700 : 0} cone={false} />
       {/* 1961年の昼の住宅街（g）には80年代の車を置かない。e は玄関の手前に車が入るので置かない */}
       {variant === "g" || variant === "e" ? null : <Car80s position={[2.4, 0, -19]} rotationY={Math.PI / 2} color="#4b5450" />}
+      {/* h・i・j：道の端に止まった男の車（モールの場面と同じ明るい色）。j は通りかかった車がそばに止まり、ヘッドライトが前を照らす */}
+      {variant === "h" || variant === "i" || variant === "j" ? <Car80s position={[-2.4, 0, -7.5]} rotationY={Math.PI / 2} color="#bcae90" /> : null}
+      {variant === "j" ? (
+        <>
+          <Car80s position={[1.5, 0, -12.5]} rotationY={-Math.PI / 2} color="#3a4048" headlights={1} />
+          <spotLight position={[1.5, 0.7, -10.2]} target-position={[1.2, 0, -4]} angle={0.5} penumbra={0.7} intensity={60} distance={18} decay={1.6} color="#f4ecd4" />
+        </>
+      ) : null}
       {/* c・f：灯りのない家の正面を、通りの側から弱い月明かりの色で照らす（そのままだと真っ黒だった） */}
       {variant === "c" || variant === "f" ? <pointLight position={[-3.2, 3.0, -13.6]} intensity={22} distance={11} decay={2} color="#a8b8dc" /> : null}
     </Stage>
