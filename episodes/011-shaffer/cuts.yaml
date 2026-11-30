@@ -1,0 +1,18 @@
+# 011 バーの防犯カメラ：画面に出す切り出し（pipeline/cut_materials.py が読む）
+#   name: remotion/public/011/<name>.jpg。台本の visual.src と同じ名前。同じ資料の別の所は <src>__<focus>
+#   file: episodes/011-shaffer/build/materials/ の中のファイル（fetch_materials.py が作る）
+#   crop: [左, 上, 右, 下]（ページに対する割合）
+# 2026-11-29（定期実行の fetch）に画像で見て範囲を決めた。台本で使う所が決まったら足す・直す。
+# 使用可はまだ航空写真と Commons の写真だけ。FBI の警報（manual_fbi）が取れたら、名前が初めて出る所（F-039）の切り出しを足す。
+# 州の公報（ohio_bci_bulletin_2021）は check。使えると決まったら、左の推定画像と本文だけを切り出す（右の家族の写真2枚は入れない）。
+
+# ---------- 米農務省の航空写真（NAIP） ----------
+- {name: naip_gateway_2011, file: naip/south_campus_gateway_2011.png}   # 2011年10月、1m、約500m 四方。真ん中がハイ・ストリートの東の複合ビル。「2011年の航空写真」と出す
+- {name: naip_gateway_2023, file: naip/south_campus_gateway_2023.png}   # 2023年5月、0.3m。3D の模式図の下敷き
+- {name: naip_gateway_2023__block, file: naip/south_campus_gateway_2023.png, crop: [0.40, 0.29, 0.88, 0.56]}   # 複合ビルの一角に寄せた横長（16:9 に近い）。左の縦の道がハイ・ストリート
+
+# ---------- Wikimedia Commons の写真（CC BY-SA 4.0、概要欄にクレジット） ----------
+- {name: commons_gateway_2015, file: commons/the_south_campus_gateway_2015.jpg, crop: [0.0, 0.12, 0.88, 0.80]}   # 2015年12月。右端の店の看板（実在の店名）を外した。「2015年の様子」と出す
+
+# ---------- オハイオ州捜査局（BCI）の公報（2021年3月29日。2026-11-29 ユーザー決定で fair_use） ----------
+- {name: ohio_bci_bulletin_2021__left, file: ohio_ag/bci_bulletin_2021-03-29.pdf, page: 1, dpi: 200, crop: [0.01, 0.465, 0.60, 0.795]}   # 左の42歳の推定画像と人相の欄。右の家族の写真2枚（x 0.61〜）と、本文の電話番号は入れない

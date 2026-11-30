@@ -6,8 +6,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-python3 -c "import yaml, numpy, scipy, PIL, shapefile, soundfile, pyloudnorm, dotenv, rasterio" 2>/dev/null || \
-  pip install -q --break-system-packages numpy scipy pillow rasterio pyshp soundfile pyloudnorm pyyaml python-dotenv
+python3 -c "import yaml, numpy, scipy, PIL, shapefile, shapely, soundfile, pyloudnorm, dotenv, rasterio" 2>/dev/null || \
+  pip install -q --break-system-packages numpy scipy pillow rasterio pyshp shapely soundfile pyloudnorm pyyaml python-dotenv
 
 if [[ "${1:-}" == "--render" ]]; then
   [[ -d remotion/node_modules ]] || (cd remotion && npm ci --no-audit --no-fund --loglevel=error)

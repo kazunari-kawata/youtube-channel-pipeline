@@ -7,5 +7,9 @@ bgm:
   # 2026-11-28：構成案の段階。曲はユーザーに選んでもらうまで、002 用に記録済みの曲を仮で入れた
   tracks: [assets/bgm/aether.mp3, assets/bgm/red_shift.mp3]
 
-# 本人の姿（F-022）。コロンバス市警が公開した防犯カメラの静止画を候補にする（素材台帳では要確認）
-person_photos: [cpd_cctv_stills]
+# 本人の姿（F-022）：この回は例外（2026-11-29 ユーザー決定、F-079）。使用可の本人の写真・映像がない（防犯カメラは使わない、家族の写真は使わない）ので、
+# 冒頭30秒に本人の姿は出さず、顔のないシルエットの3Dで組む。42歳の推定画像（州、fair_use）は第4章で出す
+person_photos: []
+
+# 素材から画面用のファイルまで（python pipeline/build_assets.py 011-shaffer）。地図は米国勢調査局の境界（make_maps_011.py）
+assets_steps: ["fetch", "cut", "episodes/011-shaffer/make_maps_011.py", "episodes/011-shaffer/assets_011.py"]

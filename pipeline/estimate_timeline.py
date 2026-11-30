@@ -41,7 +41,9 @@ def main():
         dur = max(1.2, len(text) / cps)
         out.append({**s, "start": round(pos, 3), "end": round(pos + dur, 3),
                     "startFrame": int(round(pos * fps)), "endFrame": int(round((pos + dur) * fps))})
-        pos += dur + float(s.get("hold", 0))  # hold：声のあとに実写の映像の音を流す秒数（F-076）
+        pos += dur
+        # 実写の映像の音を聞かせる間（hold。F-076・F-077）。本番の声では tts_elevenlabs.py が同じ長さの無音を差し込む
+        pos += float(s.get("hold") or 0)
     pos += t["tail"]
     write_json(d / "timeline.json", {"fps": fps, "totalSeconds": round(pos, 3), "totalFrames": int(round(pos * fps)),
                                      "estimated": True, "segments": out})

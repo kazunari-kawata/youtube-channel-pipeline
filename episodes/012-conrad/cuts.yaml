@@ -1,0 +1,31 @@
+# 012 紙袋の21万5000ドルと52年の逃亡：画面に出す切り出し（pipeline/cut_materials.py が読む）
+#   name: remotion/public/012/<name>.jpg。台本の visual.src と同じ名前。同じ写真の別の切り出しは <src>__<focus>
+#   file: episodes/012-conrad/build/materials/ の中のファイル（fetch_materials.py が取る）
+#   crop: [左, 上, 右, 下]（写真に対する割合）
+# 切り出す範囲は 2026-11-29（定期実行の fetch）に画像で読んで決めた。
+# HABS の写真はフィルムの黒い縁と、上・右の手書きの番号（HABS No. OH-2128-◯）を落とす。DOCUMERICA はスライドの丸い黒い縁を落とす。
+# 黒塗り（redact）はなし：個人の名前・住所・番号の写る資料はまだない（連邦保安官局の発表文は手作業待ち manual_usms）
+
+# ---------- 銀行の本店（HABS OH-2128。1965〜66年は Martin Linsey の撮影。のちの調査は撮影年が未確認） ----------
+- {name: habs_1965_south, file: habs/habs_01_south_1965.jpg, crop: [0.043, 0.04, 0.962, 0.97]}   # 南からの外観、屋上の「Society NATIONAL BANK」の看板と時計。縦長。最初に銀行を見せる絵
+- {name: habs_1965_south__sign, file: habs/habs_01_south_1965.jpg, crop: [0.13, 0.08, 0.78, 0.29]}   # 屋上の看板「Society NATIONAL BANK Since 1849」だけ（銀行の名前を言う所）
+- {name: habs_1965_southeast, file: habs/habs_02_southeast_1965.jpg, crop: [0.055, 0.05, 0.958, 0.97]}   # 南東から。habs_1965_south と続けて出さない
+- {name: habs_1965_southwest, file: habs/habs_05_southwest_1965.jpg, crop: [0.052, 0.046, 0.953, 0.97]}   # 南西の角の街灯と銘板、うしろに教会と当時の車
+- {name: habs_1966_court, file: habs/habs_07_court_1966.jpg, crop: [0.025, 0.053, 0.957, 0.95]}   # 建物の中の吹き抜け（1966年）
+- {name: habs_later_entrance, file: habs/habs_15_entrance.jpg, crop: [0.015, 0.04, 0.95, 0.965]}   # 入口と「Society NATIONAL BANK」の文字（のちの記録写真）
+- {name: habs_later_banking_hall, file: habs/habs_81_banking_hall.jpg, crop: [0.02, 0.041, 0.95, 0.96]}   # 1階の窓口の広間（のちの記録写真）
+- {name: habs_later_new_accounts, file: habs/habs_91_new_accounts.jpg, crop: [0.043, 0.045, 0.957, 0.965]}   # 窓口の広間の柱と天井（縦長）
+- {name: habs_later_vault_door, file: habs/habs_113_vault_door.jpg, crop: [0.041, 0.045, 0.953, 0.97]}   # 閉じた金庫の扉（この建物の金庫。本人が働いた金庫かは分からない）
+- {name: habs_later_vault_open, file: habs/habs_112_vault_open.jpg, crop: [0.051, 0.045, 0.975, 0.97]}   # 開いた金庫の扉と奥の格子の扉。vault_door と続けて出さない
+
+# ---------- 当時の街（EPA の DOCUMERICA、国立公文書館の原本。事件の4年後の1973年。画面に「1973年のクリーブランド」などと出す） ----------
+- {name: doc_cleveland_terminal_tower, file: documerica/cleveland_terminal_tower_550198.tif, crop: [0.012, 0.02, 0.988, 0.985]}   # パブリック・スクエアのターミナル・タワー（1973年6月）
+- {name: doc_cleveland_superior, file: documerica/cleveland_superior_550122.tif, crop: [0.012, 0.01, 0.985, 0.985]}   # スペリオル通りのビル（縦長、1973年7月）
+- {name: doc_cleveland_euclid, file: documerica/cleveland_euclid_550142.tif, crop: [0.015, 0.015, 0.985, 0.985]}   # ユークリッド通りの看板と人（縦長、1973年6月）
+- {name: doc_cleveland_daybreak, file: documerica/cleveland_daybreak_550194.tif, crop: [0.012, 0.012, 0.988, 0.985]}   # 夜明けの中心街（1973年7月）。発覚の月曜の朝の区間に
+- {name: doc_brookpark_airport, file: documerica/brookpark_airport_550160.tif, crop: [0.2, 0.03, 0.95, 0.62]}   # ホプキンス空港へ降りる旅客機と屋根（1973年7月）。家の正面と車は入れない。旅客機を真ん中に
+- {name: doc_boston_common, file: documerica/boston_common_550051.tif, crop: [0.015, 0.012, 0.985, 0.985]}   # ボストン・コモン（縦長、1973年4月）
+- {name: doc_boston_copley, file: documerica/boston_copley_550065.tif, crop: [0.012, 0.015, 0.988, 0.985]}   # 朝のボストンの街並み（1973年5月）
+
+# ---------- 航空写真（米農務省 NAIP、2025年6月。画面に「2025年の航空写真」と出す） ----------
+- {name: naip_public_square, file: naip/public_square.png, crop: [0.0, 0.21, 1.0, 0.77]}   # パブリック・スクエアと銀行の建物の一角（16:9）

@@ -34,13 +34,13 @@ export const FilmFrame: React.FC<{ children: React.ReactNode; bg?: string }> = (
   );
 };
 
-const Source: React.FC<{ text?: string }> = ({ text }) =>
+export const Source: React.FC<{ text?: string }> = ({ text }) =>
   text ? (
     <div style={{ position: "absolute", right: 34, bottom: 24, fontFamily: FONT, fontSize: 15, color: "rgba(239,228,208,0.62)", letterSpacing: 1 }}>{text}</div>
   ) : null;
 
 /** 左上の種類と題名。sub は題名の下の短い説明（写っている物のどこが何か。F-073） */
-const Label: React.FC<{ kind: string; title?: string; sub?: string }> = ({ kind, title, sub }) => (
+export const Label: React.FC<{ kind: string; title?: string; sub?: string }> = ({ kind, title, sub }) => (
   <div style={{ position: "absolute", left: 40, top: 30, fontFamily: FONT }}>
     <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
       <span style={{ fontSize: 14, color: C.bg, background: C.amber, padding: "3px 10px", letterSpacing: 3, fontWeight: 700 }}>{kind}</span>

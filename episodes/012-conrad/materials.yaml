@@ -1,0 +1,394 @@
+# 素材台帳：紙袋の21万5000ドルと52年の逃亡（第12回・1969年7月11日、オハイオ州クリーブランド → 2021年、マサチューセッツ州リンフィールド）
+#
+# 1素材＝1項目。動画に出すものは、必ずここに載せてから使う（CLAUDE.md）。
+# status の意味は episodes/002-dahmer/materials.yaml の冒頭と pipeline/fetch_materials.py の STATUS を参照
+#   pd_federal / pd_no_notice / pd_other / cc_by / fair_use / own → 使用可
+#   check → 要確認（画面に出さない） / reference → 参照のみ / unusable → 使用不可
+# 取得：python pipeline/fetch_materials.py 012-conrad  → episodes/012-conrad/build/materials/
+#   参照のみ（reference）・要確認（check）の項目も、事実の確認と権利の判断のために原本を build/materials/ に取る（画面には出さない。cut_materials.py が止める）
+#
+# この回の注意（plan.md の「この回の注意」と同じ。台本と画面の説明の両方に当てはめる）
+# - 有罪は確定していない。本人（セオドア・ジョン・コンラッド）は1969年に連邦地裁で起訴されたが、裁判を受けないまま2021年5月に亡くなった。
+#   「犯人」「銀行強盗」と言い切らない。言うときは「連邦保安官局は〜と発表した」「横領と銀行の記録の虚偽記入の罪で起訴された」と出どころを付ける。
+#   武器を使った強盗ではなく、行員による持ち出し（起訴の罪名は横領。A&E 2026：強盗の罪ではない）。英語の報道の「bank robber」をそのまま訳さない
+# - 持ち出し方は「紙袋に入れて持ち出した」（連邦保安官局の発表）までにする。報道にある細かい手順（袋の中の物、だれと話して出たか など）は言わない（CLAUDE.md「犯行の手順を描写しない」）
+# - 加害者を持ち上げない。映画『華麗なる賭け』への憧れ、IQ 135、「逃げ切った男」は、当時の友人・報道・連邦保安官局の要約の見方として示し、記録と並べる。映画のスチル・ポスターは出さない
+# - 家族（妻・娘）は一般の人。家族は打ち明けられても罪に問われていない（NYT、Wikipedia の要約）。連邦保安官は家族も被害を受けた側だと話した（A&E 2026）。
+#   名前は、娘が自分から話した場面（2023年のポッドキャスト、CNN）でも、台本では「娘」と言えば足りる。家（リンフィールド）の写真・通りの名は出さない。地図は町が分かる縮尺まで
+# - 住所を出さない：cleveland.com 2021 には、1969年のアパートの通りの名と、母の家の通りの名が出てくる。台本でも画面でも使わない（いまも人が住む個人宅）
+# - 1969年の友人（cleveland.com・NPR に名前が出る親友、同級生）は名前を出さない。「当時の親友は」まで
+# - 2021年の手がかりを作家に知らせた人（A&E 2026：匿名のメール）は、だれかを推し量らない
+# - 亡くなった原因は「病気で」程度にとどめる（報道は肺がん。最初の治療のあとに打ち明けた、という時期の話も「亡くなる数か月前」まで）
+# - 銀行：ソサエティ・ナショナル銀行（のちのキーバンク）。いまの銀行の名前・ロゴは出さない。HABS の1965年の写真に写る当時の看板は、資料としてそのまま出してよい
+# - 2014年の破産の書類（本人名義）は、連邦保安官局が「突き合わせた書類の1つ」と発表した事実だけ使う。中身（財産・借金・家族）は使わない
+# - 2026-11-29（定期実行の materials）：クラウドのシェルから、nbcnews.com・npr.org・cbsnews.com・cleveland.com（2021年の記事）・news5cleveland.com・aetv.com・en.wikipedia.org の原文、
+#   Wikimedia Commons（HABS の写真。API は 429 が続き、何度か待って読めた）を取れることを確かめた。届かなかったもの：usmarshals.gov（403）、
+#   www.loc.gov（ボットよけの確認ページ。HABS は Commons の写しで取る）、cleveland.com の2008年の記事（403）。Internet Archive に FBI の手配書の写しは見つからなかった
+# - 2026-11-29（定期実行の fetch）：取れるものを build/materials/ に取り、cuts.yaml で切り出した（remotion/public/012/ に18枚）。
+#   Commons は API・縮小版とも 429 が多い（HABS は待ちながら幅1280 の縮小版で取れた）。DOCUMERICA は国立公文書館の原本（catalog.archives.gov/medialz の TIFF）から取った。
+#   国立公文書館の目録は catalog.archives.gov/proxy/records/search?naId=<番号> でクラウドから読める（題・撮影年月・撮影者・利用制限）。
+#   cleveland.com の2021年の記事は、この実行では 403（materials の実行では読めた。中身は ref_cleveland_com_2021 の note と timeline.md に残してある）
+
+case: Theodore John Conrad（1969年7月11日、オハイオ州クリーブランドのソサエティ・ナショナル銀行の本店から21万5000ドル。2021年11月12日、連邦保安官局がマサチューセッツ州リンフィールドで同年5月に亡くなった「トーマス・ランデル」と同一人物と発表）
+series: profile
+checked_on: 2026-11-29
+
+items:
+  # ---------- 連邦保安官局（連邦政府の著作物。文章と、局が作った画像は pd_federal） ----------
+  - id: usms_pr_2021
+    title: "連邦保安官局の発表文「One of America's Most Wanted Fugitives Identified After 52 Years」（2021年11月12日、オハイオ州北部地区）"
+    file: usms/pr_2021-11-12.pdf
+    original: https://www.usmarshals.gov/news/chron/2021/111221.htm
+    status: pd_federal
+    note: "連邦政府の文章で著作権なし。この回の背骨の一次資料。2026-11-29：クラウドから 403、Internet Archive の写し（web.archive.org/web/20211114000603/…）もつながらない。手作業（ask manual_usms）。取れるまでは、発表文を引いた報道（ref_nbc_2021、ref_npr_2021、ref_cbs_2021、ref_news5_2021）で中身を確かめる。報道が引く発表の中身：1969年7月11日（金）、20歳の行員が勤務のあと21万5000ドル（2021年の価値で170万ドル余り）を紙袋に入れて出て姿を消した。週明けの月曜の朝まで気づかれず、2日の先行。1970年からボストンの郊外でトーマス・ランデルとして暮らしていた。1960年代のコンラッドの書類と、のちのランデルの書類（2014年の連邦の破産の申し立てを含む）を突き合わせて確認した。ランデルの生年月日は1947年7月10日、本当は1949年7月10日。5月にリンフィールドで肺がんで亡くなった（71歳）。映画『華麗なる賭け』を前の年に6回以上見て、銀行から金を取るのは簡単だと友人に話していた。捜査はワシントン D.C.、カリフォルニア、テキサス、オレゴン、ハワイに及んだ。「America's Most Wanted」「Unsolved Mysteries」で取り上げられた。ピーター・エリオット連邦保安官の言葉（父の調べた大学時代の書類とランデルの書類を突き合わせた、「現実は映画のようには終わらない」）。名前が初めて出る所の資料（F-039）の第1候補"
+  - id: usms_photos_2021
+    title: 連邦保安官局の発表に付いた写真（1969年ごろの本人の写真ほか。報道の写真説明は「USMS」「The U.S. Marshal's Office」）
+    file: ""
+    original: https://www.usmarshals.gov/news/chron/2021/111221.htm
+    status: check
+    note: "冒頭30秒の本人の姿（F-022）の第1候補。局が配った写真でも、撮ったのが局とは限らない（1969年の写真は、高校の卒業アルバム（1967年）か、銀行・家族の写真の可能性がある。news5 2017：「長いあいだ、連邦保安官の手元の写真は、1967年のレイクウッド高校の卒業生のころと、20歳のころのものだけだった」）。手作業で発表文を写真ごと保存してもらい（manual_usms）、写真の説明・出どころを見てから status を決める。局が作った画像（年を重ねた推定画像など）なら pd_federal。ニュース局が載せた写し（ロゴ入り）は使わない"
+  - id: usms_age_progression_2017
+    title: 連邦保安官局が作った、年を重ねた姿の推定画像（2017年2月ごろ公開。68歳の姿の想定）
+    file: ""
+    status: check
+    note: "news5（WEWS）2017年2月：「連邦保安官局が、いまの姿を想定した推定画像を作った」。ハワイで似た人を見たという情報があり、そこで広めた。局の職員が作ったものなら連邦の著作物（pd_federal）。作った所（局か、外部の機関か）と原本の公開先を確かめるまで check。usmarshals.gov はクラウドから届かない（manual_usms で一緒に探してもらう）。Cleveland Scene 2021 の見出し画像も「Original age progression graphic」とあるが、局の原本ではない写しなので使わない。使うなら「2017年に連邦保安官局が公開した推定画像」と出し、本人の実際の顔ではないと分かるようにする"
+  - id: usms_wanted_poster
+    title: 連邦保安官局の手配書（Wanted。コンラッドの名前・写真・罪名）
+    file: ""
+    status: check
+    note: "あるかどうか未確認（A&E 2026：「彼の顔は手配書に載った」）。usmarshals.gov の過去の手配のページか、オハイオ州北部地区のページにあった可能性。名前が書かれた実物の資料（F-039）として使える。manual_usms で発表文と一緒に探してもらう。写真の部分は usms_photos_2021 と同じ扱い（撮ったのがだれか）"
+  # ---------- FBI ----------
+  - id: fbi_wanted_1969
+    title: 1969年の FBI の手配書（Identification Order / Wanted flyer）
+    file: ""
+    status: check
+    note: "あるかどうか未確認。1969年は FBI が銀行の事件として捜査し（cleveland.com 2021：全米の支局の捜査官が加わり、記録はバインダー20冊、Plain Dealer 2008 の要約）、のちに連邦保安官局が逃亡の追跡を受け持った。2026-11-29：Internet Archive の検索（Theodore John Conrad、FBI・wanted）では見つからない。FBI Vault・fbi.gov はクラウドから届かない。見つかれば FBI の文章は pd_federal（写真は FBI の作とは限らない）。急がない（usms_pr_2021 が取れれば足りる）"
+  # ---------- 連邦裁判所 ----------
+  - id: court_indictment_1969
+    title: 連邦地裁オハイオ州北部地区の起訴状（1969年9月、横領と銀行の記録の虚偽記入）
+    file: ""
+    status: pd_federal
+    note: "連邦の大陪審・連邦検事の文書で著作権なし。ネットに原本は見当たらない（PACER より前の時代）。原本は国立公文書館（NARA）の五大湖地域の分館（シカゴ）にあるはず。取るなら写しの請求が要る（手作業。いまは頼まない）。日付は報道で食い違う：AP（Akron Beacon Journal 1969年9月13日）は9月に起訴、A&E 2026 は「1969年10月、連邦の逮捕状が横領と虚偽記入で」。cleveland.com 2021：罪はいまも連邦地裁（クリーブランド）の記録の上に残っている。台本では「1969年の秋、連邦の大陪審が起訴した」とし、月は一次資料で確かめるまで言わない"
+  - id: court_bankruptcy_2014
+    title: ランデル名義の2014年の破産の申し立て（連邦破産裁判所マサチューセッツ地区）
+    file: ""
+    status: unusable
+    note: "連邦保安官局は、署名などを突き合わせた書類の1つと発表した（報道）。中身は本人と家族の財産・借金・住所なので、画面にも台本にも使わない。「2014年の裁判所の書類」と言えば足りる"
+  # ---------- 銀行の建物（歴史的アメリカ建築調査 HABS、議会図書館。連邦政府の調査の記録） ----------
+  # HABS OH-2128（議会図書館の分類 HABS OHIO,18-CLEV,14-）。写真は113枚（Commons の写し。1〜8 は1965〜66年、9〜10 は設計図の写し、11〜115 はのちの調査）
+  # loc.gov は 2026-11-29 にクラウドからボットよけの確認ページで読めない。Commons の写し（議会図書館の原本の TIFF から作られたもの）の縮小版（幅1280）を取る
+  - id: habs_1965_south
+    title: HABS「GENERAL EXTERIOR VIEW FROM THE SOUTH」（1965年9月20日、Martin Linsey 撮影。HABS OHIO,18-CLEV,14-1）
+    file: habs/habs_01_south_1965.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Historic_American_Buildings_Survey%2C_Martin_Linsey%2C_Photographer_September_20%2C_1965_GENERAL_EXTERIOR_VIEW_FROM_THE_SOUTH._-_Society_National_Bank_Building%2C_127-145_Public_Square%2C_HABS_OHIO%2C18-CLEV%2C14-1.tif/lossy-page1-1280px-thumbnail.tif.jpg
+    original: https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_Martin_Linsey,_Photographer_September_20,_1965_GENERAL_EXTERIOR_VIEW_FROM_THE_SOUTH._-_Society_National_Bank_Building,_127-145_Public_Square,_HABS_OHIO,18-CLEV,14-1.tif
+    status: pd_federal
+    note: "国立公園局の歴史的アメリカ建築調査（HABS）の記録写真。Commons の表示は Public domain（議会図書館の HABS は「No known restrictions」）。2026-11-29（fetch）：議会図書館はボットよけで読めないが、Commons のファイルの頁（14-113 で確かめた）の権利の欄は「国立公園局の職員が職務で作ったもの（米連邦政府の著作物）でパブリックドメイン」、出どころは loc.gov/pictures/item/oh0011.photos.*。撮影年はのちの調査の写真には書いていない。2026-11-29 に縮小版で中身を確かめた：パブリック・スクエアの角に立つ赤い石の10階建て、屋上に「Society NATIONAL BANK」の看板、手前に当時の車。事件の4年前の、その銀行の本店そのもの。最初に銀行を見せる絵の第1候補。画面に「1965年の銀行の本店」と出す。原本は 4013×4966"
+  - id: habs_1965_southeast
+    title: HABS「GENERAL EXTERIOR VIEW FROM THE SOUTHEAST」（1965年10月2日、Martin Linsey。14-2）
+    file: habs/habs_02_southeast_1965.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Historic_American_Buildings_Survey%2C_Martin_Linsey%2C_Photographer_October_2%2C_1965_GENERAL_EXTERIOR_VIEW_FROM_THE_SOUTHEAST._-_Society_National_Bank_Building%2C_127-145_Public_Square_HABS_OHIO%2C18-CLEV%2C14-2.tif/lossy-page1-1280px-thumbnail.tif.jpg
+    original: https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_Martin_Linsey,_Photographer_October_2,_1965_GENERAL_EXTERIOR_VIEW_FROM_THE_SOUTHEAST._-_Society_National_Bank_Building,_127-145_Public_Square_HABS_OHIO,18-CLEV,14-2.tif
+    status: pd_federal
+    note: "2026-11-29 縮小版で確認：南東から。屋上の看板（「Society NATIONAL BANK」の文字が斜めに見える）、通りと車。habs_1965_south と似た見た目なので続けて出さない（F-029）"
+  - id: habs_1965_northeast
+    title: HABS「GENERAL EXTERIOR VIEW FROM THE NORTHEAST」（1965年10月2日、Martin Linsey。14-3）
+    file: habs/habs_03_northeast_1965.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Historic_American_Buildings_Survey%2C_Martin_Linsey%2C_Photographer_October_2%2C_1965_GENERAL_EXTERIOR_VIEW_FROM_THE_NORTHEAST._-_Society_National_Bank_Building%2C_127-145_Public_Square_HABS_OHIO%2C18-CLEV%2C14-3.tif/lossy-page1-1280px-thumbnail.tif.jpg
+    original: https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_Martin_Linsey,_Photographer_October_2,_1965_GENERAL_EXTERIOR_VIEW_FROM_THE_NORTHEAST._-_Society_National_Bank_Building,_127-145_Public_Square_HABS_OHIO,18-CLEV,14-3.tif
+    status: pd_federal
+    note: 2026-11-29 縮小版で確認：建物の裏（北東）側。看板は写らない。予備
+  - id: habs_1965_southwest
+    title: HABS「DETAIL OF SOUTHWEST CORNER (WITH 'OLD STONE' PRESBYTERIAN CHURCH IN THE BACKGROUND)」（1965年10月2日、Martin Linsey。14-5）
+    file: habs/habs_05_southwest_1965.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Historic_American_Buildings_Survey%2C_Martin_Linsey%2C_Photographer_October_2%2C_1965_DETAIL_OF_SOUTHWEST_CORNER_%28WITH_%27OLD_STONE%27_PRESBYTERIAN_CHURCH_IN_THE_BACKGROUND._-_Society_HABS_OHIO%2C18-CLEV%2C14-5.tif/lossy-page1-1280px-thumbnail.tif.jpg
+    original: https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_Martin_Linsey,_Photographer_October_2,_1965_DETAIL_OF_SOUTHWEST_CORNER_(WITH_%27OLD_STONE%27_PRESBYTERIAN_CHURCH_IN_THE_BACKGROUND._-_Society_HABS_OHIO,18-CLEV,14-5.tif
+    status: pd_federal
+    note: "2026-11-29 縮小版で確認：銀行の南西の角の街灯と銘板、うしろに教会と当時の車、歩道に郵便ポスト。60年代のパブリック・スクエアの空気。銀行の入口のあたりを語る区間に"
+  - id: habs_1966_court
+    title: HABS「NORTHWEST CORNER OF INTERIOR COURT」（1966年3月7日、Martin Linsey。14-7）
+    file: habs/habs_07_court_1966.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Historic_American_Buildings_Survey%2C_Martin_Linsey%2C_Photographer_March_7%2C_1966_NORTHWEST_CORNER_OF_INTERIOR_COURT._-_Society_National_Bank_Building%2C_127-145_Public_Square%2C_HABS_OHIO%2C18-CLEV%2C14-7.tif/lossy-page1-1280px-thumbnail.tif.jpg
+    original: https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_Martin_Linsey,_Photographer_March_7,_1966_NORTHWEST_CORNER_OF_INTERIOR_COURT._-_Society_National_Bank_Building,_127-145_Public_Square,_HABS_OHIO,18-CLEV,14-7.tif
+    status: pd_federal
+    note: 2026-11-29 縮小版で確認：建物の中の吹き抜け（上の階の事務所の窓の並びと天窓）。1966年の建物の中。行員として働いた場所の空気
+  - id: habs_1966_stair
+    title: HABS「STAIRWAY IN NORTHEAST CORNER OF INTERIOR」（1966年2月28日、Martin Linsey。14-8）
+    file: habs/habs_08_stair_1966.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Historic_American_Buildings_Survey%2C_Martin_Linsey%2C_Photographer_February_28%2C_1966_STAIRWAY_IN_NORTHEAST_CORNER_OF_INTERIOR._-_Society_National_Bank_Building%2C_127-145_Public_HABS_OHIO%2C18-CLEV%2C14-8.tif/lossy-page1-1280px-thumbnail.tif.jpg
+    original: https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_Martin_Linsey,_Photographer_February_28,_1966_STAIRWAY_IN_NORTHEAST_CORNER_OF_INTERIOR._-_Society_National_Bank_Building,_127-145_Public_HABS_OHIO,18-CLEV,14-8.tif
+    status: pd_federal
+    note: 2026-11-29 縮小版で確認：鉄の飾りの手すりの階段。予備
+  - id: habs_later_entrance
+    title: HABS（のちの調査）銀行の入口（14-15。撮影年は未確認）
+    file: habs/habs_15_entrance.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-15.tif/lossy-page1-1280px-Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-15.tif.jpg
+    original: https://commons.wikimedia.org/wiki/File:Society_National_Bank_Building,_127-145_Public_Square,_Cleveland,_Cuyahoga_County,_OH_HABS_OHIO,18-CLEV,14-15.tif
+    status: pd_federal
+    note: "2026-11-29 縮小版（幅330）で確認：アーチの入口と、入口の上の「Society National Bank」の文字。写真の上の書き込みは「HABS No. OH-2128-15」。撮影年は Commons に書いていない。隣にキー・タワー（当時の名はソサエティ・センター）が建ち、この建物が大きく改修される前（1980年代の終わりごろ）の調査とみられる（要確認。fetch で議会図書館の目録を読めたら書く）。年が分かるまで、画面には年を出さず「銀行の入口（のちの記録写真）」とする"
+  - id: habs_later_banking_hall
+    title: HABS（のちの調査）1階の銀行の窓口の広間（14-81。撮影年は未確認）
+    file: habs/habs_81_banking_hall.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-81.tif/lossy-page1-1280px-Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-81.tif.jpg
+    original: https://commons.wikimedia.org/wiki/File:Society_National_Bank_Building,_127-145_Public_Square,_Cleveland,_Cuyahoga_County,_OH_HABS_OHIO,18-CLEV,14-81.tif
+    status: pd_federal
+    note: "2026-11-29 縮小版で確認：格天井と天窓、大理石の窓口のカウンターが続く広間（14-81〜88 が同じ広間の別の角度）。1890年の建物のままの内装で、1969年の行員が働いた本店の1階の様子に近い（事件当時の写真ではない）。行員の仕事・現金の金庫を語る区間に。撮影年は habs_later_entrance と同じく未確認。金庫そのものの写真は、見た範囲（14-1〜101）にはなかった（14-102〜115 は未確認）"
+  - id: habs_later_banking_hall_b
+    title: HABS（のちの調査）窓口の広間を別の角度から（14-86。撮影年は未確認）
+    file: habs/habs_86_banking_hall.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-86.tif/lossy-page1-1280px-Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-86.tif.jpg
+    original: https://commons.wikimedia.org/wiki/File:Society_National_Bank_Building,_127-145_Public_Square,_Cleveland,_Cuyahoga_County,_OH_HABS_OHIO,18-CLEV,14-86.tif
+    status: pd_federal
+    note: 2026-11-29 縮小版で確認：柱のあいだに窓口のカウンターが並ぶ。habs_later_banking_hall と同じ広間なので、続けて出さない（F-021・F-029）
+  - id: habs_later_new_accounts
+    title: HABS（のちの調査）窓口の広間の柱と「NEW ACCOUNTS」の窓口（14-91。撮影年は未確認）
+    file: habs/habs_91_new_accounts.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-91.tif/lossy-page1-1280px-Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-91.tif.jpg
+    original: https://commons.wikimedia.org/wiki/File:Society_National_Bank_Building,_127-145_Public_Square,_Cleveland,_Cuyahoga_County,_OH_HABS_OHIO,18-CLEV,14-91.tif
+    status: pd_federal
+    note: "2026-11-29 幅1280で確認（1280×1575）：上に「HABS No. OH-2128-91」の書き込み、ステンドグラスの天井、柱、ガラス越しの事務所、「NEW ACCOUNTS」の文字。縦長"
+  # 2026-11-29（fetch）：14-100〜115 を縮小版（幅330）で見た。101〜102 は窓口の広間の壁画、104 はステンドグラス、105・109・110 は地下の機械室と基礎、
+  #   111〜115 が金庫（鉄格子の扉、開いた金庫の扉、閉じた金庫の扉、扉の錠の輪、金庫の前の廊下）。103・106・108 は縮小版が 429 で見ていない
+  # 金庫の写真は「この建物の金庫（のちの記録写真）」とだけ言う。本人が働いた金庫がどれかは分かっていない（報道は「現金の金庫」とだけ書く）。
+  #   金庫を開ける・破る話には使わない（本人は中で働く行員で、金庫を破ったのではない。起訴の罪名は横領）
+  - id: habs_later_vault_door
+    title: HABS（のちの調査）閉じた金庫の扉（14-113。撮影年は未確認）
+    file: habs/habs_113_vault_door.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-113.tif/lossy-page1-1280px-Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-113.tif.jpg
+    original: https://commons.wikimedia.org/wiki/File:Society_National_Bank_Building,_127-145_Public_Square,_Cleveland,_Cuyahoga_County,_OH_HABS_OHIO,18-CLEV,14-113.tif
+    status: pd_federal
+    note: "2026-11-29 縮小版で確認：丸いハンドルと閂の並ぶ大きな金庫の扉（扉の銘板は金庫の製造会社）。「金庫で現金を包み、窓口と支店へ届ける仕事」の区間の第1候補。画面には「この建物の金庫（のちの記録写真）」"
+  - id: habs_later_vault_open
+    title: HABS（のちの調査）開いた金庫の扉と中の格子の扉（14-112。撮影年は未確認）
+    file: habs/habs_112_vault_open.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-112.tif/lossy-page1-1280px-Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-112.tif.jpg
+    original: https://commons.wikimedia.org/wiki/File:Society_National_Bank_Building,_127-145_Public_Square,_Cleveland,_Cuyahoga_County,_OH_HABS_OHIO,18-CLEV,14-112.tif
+    status: pd_federal
+    note: "2026-11-29 縮小版で確認：厚い扉が開き、奥に格子の扉。行員が毎日出入りした金庫の様子（どの金庫かは分からない）。habs_later_vault_door と続けて出さない（似た見た目。F-029）"
+  - id: habs_later_vault_gate
+    title: HABS（のちの調査）金庫の前の鉄格子の扉（14-111。撮影年は未確認）
+    file: habs/habs_111_vault_gate.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-111.tif/lossy-page1-1280px-Society_National_Bank_Building%2C_127-145_Public_Square%2C_Cleveland%2C_Cuyahoga_County%2C_OH_HABS_OHIO%2C18-CLEV%2C14-111.tif.jpg
+    original: https://commons.wikimedia.org/wiki/File:Society_National_Bank_Building,_127-145_Public_Square,_Cleveland,_Cuyahoga_County,_OH_HABS_OHIO,18-CLEV,14-111.tif
+    status: pd_federal
+    note: 2026-11-29 縮小版で確認：白い壁の部屋の奥に、開いた鉄格子の扉。予備
+  - id: habs_drawing_plan
+    title: HABS「PHOTOCOPY OF ARCHITECTS' DRAWING OF THE NINTH FLOOR PLAN」（設計図の写し。14-10）
+    file: ""
+    original: https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_PHOTOCOPY_OF_ARCHITECTS%27_DRAWING_OF_THE_NINTH_FLOOR_PLAN._ORIGINAL_IN_THE_POSSESSION_OF_THE_SOCIETY_NATIONAL_BANK,_CLEVELAND,_OHIO._-_HABS_OHIO,18-CLEV,14-10.tif
+    status: pd_federal
+    note: "1889年ごろの設計図の写し（年が古くパブリックドメイン）。9階の平面図で、金庫や窓口の階ではないので使う予定はない。1階の平面図は HABS の中に見つからなかった（14-9 は北側の立面図）。3Dで銀行の中を作るときの参考に"
+  # ---------- 当時の街（EPA の DOCUMERICA、1972〜77年。連邦政府の写真） ----------
+  # 事件と無関係な写真は「1973年のクリーブランド」のように年と場所が分かる表示をつける（CLAUDE.md）
+  # 2026-11-29（fetch）：Commons は API も縮小版も 429 が続いたので、国立公文書館の原本（catalog.archives.gov/medialz の TIFF、1枚12〜18MB）から取る。
+  #   撮影年月・撮影者・番号は国立公文書館の目録（catalog.archives.gov/proxy/records/search?naId=<番号> がクラウドから読める）で確かめた。
+  #   クリーブランドの並び（550095〜550239）はすべて Frank J. Aleksandrowicz の1973年4〜7月の写真。事件の4年後で、「1973年のクリーブランド」と出す
+  - id: doc_cleveland_superior
+    title: DOCUMERICA「DOWNTOWN BUILDINGS ON SUPERIOR AVENUE」（クリーブランドの中心街、1973年7月、Frank J. Aleksandrowicz。NARA 550122、412-DA-7637）
+    file: documerica/cleveland_superior_550122.tif
+    url: https://catalog.archives.gov/medialz/stillpix/412-da/412-DA-07637_10-1016M.TIF
+    original: https://catalog.archives.gov/id/550122
+    status: pd_federal
+    note: "EPA の DOCUMERICA（NARA 412-DA）。目録の利用制限は Unrestricted。2026-11-29 に目録で撮影年月（1973年7月）と撮影者を確かめた。スペリオル通りはパブリック・スクエアから北東へ延びる通り"
+  - id: doc_cleveland_terminal_tower
+    title: DOCUMERICA「TERMINAL TOWER, OVERLOOKING THE PUBLIC SQUARE, DOMINATES THE CLEVELAND SKYLINE」（1973年6月、Aleksandrowicz。NARA 550198、412-DA-7713）
+    file: documerica/cleveland_terminal_tower_550198.tif
+    url: https://catalog.archives.gov/medialz/stillpix/412-da/412-DA-07713_10-1092M.TIF
+    original: https://catalog.archives.gov/id/550198
+    status: pd_federal
+    note: "パブリック・スクエアを見下ろすターミナル・タワー。銀行の本店はスクエアの北東の角（HABS の写真）。1973年のパブリック・スクエアのあたりを見せる第1候補。「1973年のクリーブランド」と出す"
+  - id: doc_cleveland_euclid
+    title: DOCUMERICA「EUCLID AVENUE, CLEVELAND'S MAIN SHIPPING STREET, A WELTER OF SHOPPERS AND SIGNS」（1973年6月、Aleksandrowicz。NARA 550142、412-DA-7657）
+    file: documerica/cleveland_euclid_550142.tif
+    url: https://catalog.archives.gov/medialz/stillpix/412-da/412-DA-07657_10-1036M.TIF
+    original: https://catalog.archives.gov/id/550142
+    status: pd_federal
+    note: "パブリック・スクエアから東へ延びる中心街の通り。人と看板。当時の街の空気（「1973年のクリーブランド」）。看板の店名が大きく写る所は切り出しで避ける"
+  - id: doc_brookpark_airport
+    title: DOCUMERICA「BROOK PARK HOMES ARE IN LANDING PATTERN OF HOPKINS AIRPORT JET PLANES」（1973年7月、Aleksandrowicz。NARA 550160、412-DA-7675）
+    file: documerica/brookpark_airport_550160.tif
+    url: https://catalog.archives.gov/medialz/stillpix/412-da/412-DA-07675_10-1054M.TIF
+    original: https://catalog.archives.gov/id/550160
+    status: pd_federal
+    note: "ホプキンス空港へ降りる旅客機と、その下の家並み（ブルックパーク）。報道（cleveland.com 2021 が引く連邦保安官局の要約）で、7月11日の夜にタクシーで空港へ向かったとされる区間の候補。「1973年、クリーブランドの空港の近く」と出し、事件の夜の写真ではないと分かるようにする。家の番地が読める所は切り出しで避ける（同じ並びの 550156 は Commons の名前が分からず取っていない）"
+  - id: doc_cleveland_daybreak
+    title: DOCUMERICA「CLEVELAND AT DAYBREAK」（1973年7月、Aleksandrowicz。NARA 550194、412-DA-7709）
+    file: documerica/cleveland_daybreak_550194.tif
+    url: https://catalog.archives.gov/medialz/stillpix/412-da/412-DA-07709_10-1088M.TIF
+    original: https://catalog.archives.gov/id/550194
+    status: pd_federal
+    note: 夜明けの中心街。週明けの月曜の朝（7月14日、発覚）の区間の候補。「1973年のクリーブランド」と出す
+  - id: doc_cleveland_candidates
+    title: DOCUMERICA のクリーブランドのほかの写真（1973年4〜7月、Aleksandrowicz。NARA 550095〜550239）
+    file: ""
+    original: https://catalog.archives.gov/
+    status: check
+    note: "連邦政府の写真で著作権なし。2026-11-29 に目録の題で 550095〜550239 を見た（工場の煙・川の汚れ・ごみ収集が多い）。使えそうな残り：550100 中心街の駐車場、550134 湖とクリーブランド、550139 東9丁目の新しいビルと古い看板、550153 エリー湖を望む、550202 連邦ビルの屋上から西（ターミナル・タワー）、550107・550111 レイクウッド（本人が育った町）の商店の並び。使うときは pd_federal の項目に分ける"
+  - id: doc_boston_common
+    title: DOCUMERICA「THE COMMON AND ADJOINING PUBLIC GARDENS PROVIDE REST AND RECREATION IN THE CENTER OF METROPOLITAN BOSTON」（1973年4月、Ernst Halberstadt。NARA 550051、412-DA-7566）
+    file: documerica/boston_common_550051.tif
+    url: https://catalog.archives.gov/medialz/stillpix/412-da/412-DA-07566_10-0945M.TIF
+    original: https://catalog.archives.gov/id/550051
+    status: pd_federal
+    note: "ボストンの中心のボストン・コモン。「1970年、ボストンの郊外へ」の区間の候補。「1973年のボストン」と出す（リンフィールドではない）"
+  - id: doc_boston_copley
+    title: DOCUMERICA「LOOKING TOWARD COPLEY SQUARE FROM PIER 4, SOUTH BOSTON, IN THE EARLY MORNING」（1973年5月、Halberstadt。NARA 550065、412-DA-7580）
+    file: documerica/boston_copley_550065.tif
+    url: https://catalog.archives.gov/medialz/stillpix/412-da/412-DA-07580_10-0959M.TIF
+    original: https://catalog.archives.gov/id/550065
+    status: pd_federal
+    note: "朝のボストンの街並み（目録：窓を板でふさいだジョン・ハンコック・ビル）。ボストンの区間の2枚目の候補。「1973年のボストン」と出す"
+  - id: doc_boston_candidates
+    title: DOCUMERICA のボストンとその周りのほかの写真（1973年。ローガン空港の近くの家並みなど）
+    file: ""
+    original: https://catalog.archives.gov/
+    status: check
+    note: "「1970年、ボストンの郊外へ」の区間の候補。2026-11-29 に目録の検索（boston documerica、254件）で、ボストン・コモン（550048・550051）、ボストン港（550021・550039）、ローガン空港（548428・548434）を見た。ローガン空港の写真は、どうやってボストンへ来たかが分かっていないので使わない（飛行機で来たと見える）。リンフィールドの町そのものは写さない（家族がいまも住む町）。「1970年代のボストン」と表示する"
+  # ---------- 航空写真・地図 ----------
+  - id: naip_public_square
+    title: 米農務省の航空写真（NAIP）。パブリック・スクエアと銀行の建物の一角（北緯41.50056度、西経81.69444度。Wikipedia の建物の記事の座標）
+    file: naip/public_square.png
+    naip: {lat: 41.50056, lon: -81.69444, half_m: 300}
+    status: pd_federal
+    note: "fetch で取る。いまの航空写真なので、隣にキー・タワー（1991年完成）が写る。画面に出すなら年を出す（「20xx年の航空写真」）。銀行の建物はいまもあり、商業ビルなので建物まで寄ってよい。1969年に近い航空写真（USGS の単写真）は EarthExplorer のログインが要り、クラウドから取れない（usgs_aerial_1960s）"
+  - id: usgs_aerial_1960s
+    title: USGS の航空写真（1960年代〜70年代、クリーブランドの中心街）
+    file: ""
+    original: https://earthexplorer.usgs.gov/
+    status: pd_federal
+    note: 未選定。EarthExplorer はダウンロードにログインが要る。急がない（HABS の1965年の写真で、当時の銀行と通りは見せられる）
+  - id: own_maps
+    title: 自作の地図（実データ：Natural Earth、米国勢調査局 TIGER）。クリーブランドとパブリック・スクエア、生まれと学校（コロラド州デンバー、レイクウッド、ニューハンプシャー州のニューイングランド大学の町。2026-11-30 plan で足した）、ワシントン D.C.・カリフォルニア州イングルウッド（1969年の手紙の消印）、捜査が及んだ所（テキサス州西部、オレゴン州、ホノルル）、ボストンとリンフィールドの町
+    file: ""
+    status: own
+    note: "リンフィールドは町の境界まで（米国勢調査局の county subdivision）。家の位置・通りは出さない。捜査が及んだ所は点で、「情報が寄せられた所」と書く（本人がいたとは言わない）。1969年の夜の空港（クリーブランド・ホプキンス国際空港）は、報道（cleveland.com 2021 が引く連邦保安官局の要約）でタクシーで向かったとされる。点を置くなら「報道によると」"
+  - id: own_3d
+    title: 自作のイメージ映像（3D）：1969年のパブリック・スクエアの石の銀行（HABS の写真をもとに）、行員の顔のないシルエット、紙袋、60年代の空港の夜、手紙の封筒と消印、ゴルフ場、車の販売店、連邦保安官の机とバインダー、新聞の死亡記事の欄（文字は作り物）
+    file: ""
+    status: own
+    note: "実在の銀行の今のロゴ・車名・店名・ゴルフ場の名前は入れない。死亡記事は実物（家族が書いた著作物）を出さず、生年月日の2年のずれ（1947年7月10日と1949年7月10日）と両親の名前・大学の一致を、作り物の紙面か文字カードで見せる。家族（妻・娘）は絵に出さない（出すなら顔のないシルエットで、離れて）。持ち出す動きは描かない（紙袋を持って建物を出る後ろ姿まで）"
+  # ---------- 本人の写真の候補（権利が決まるまで画面に出さない） ----------
+  - id: yearbook_1967
+    title: レイクウッド高校の1967年の卒業アルバムの本人の写真
+    file: ""
+    status: check
+    note: "news5 2017：連邦保安官の手元の写真は1967年の卒業アルバムのころのものと、20歳のころのもの。1978年より前に著作権の表示なしで出た本は米国でパブリックドメインになりうる（pd_other。表示の有無をアルバムの実物か、公の図書館の写しで確かめる）。いまは手に入れる道がない（卒業アルバムの有料サイトの写しは使わない）。usms_photos_2021 の写真がこれかどうかも確かめる"
+  # ---------- 参照のみ（報道。事実の確認に使う。画面には出さない） ----------
+  - id: ref_nbc_2021
+    title: NBC News（2021年11月13日）「Fugitive who pulled off one of Cleveland's biggest bank heists identified 52 years later」
+    file: ref/nbc_2021-11-13.html
+    url: https://www.nbcnews.com/news/us-news/fugitive-who-pulled-one-cleveland-s-biggest-bank-heists-identified-n1283851
+    original: https://www.nbcnews.com/news/us-news/fugitive-who-pulled-one-cleveland-s-biggest-bank-heists-identified-n1283851
+    status: reference
+    note: "2026-11-29 原文で確認。連邦保安官局の発表を引く：1969年7月11日に出勤、勤務のあと21万5000ドル（2021年で170万ドル余り）を紙袋に入れて出て姿を消した。1970年からボストンの郊外でトーマス・ランデルとして暮らした。1960年代のコンラッドの記録と、のちのランデルの書類（2014年の連邦の破産の申し立てを含む）のつながりで確認。ランデルの生年月日は1947年7月10日、本当は1949年7月10日。5月にリンフィールドで肺がんで亡くなった（71歳）。『華麗なる賭け』を6回以上見た。捜査はワシントン D.C.・カリフォルニア・テキサス・オレゴン・ハワイ。ピーター・エリオット連邦保安官の言葉（父は2020年に亡くなるまで探し続けた、父が見つけた大学時代の書類とランデルの書類を突き合わせた）。写真の説明「USMS」"
+  - id: ref_npr_2021
+    title: NPR（2021年11月14日）「After a 52-year chase, authorities ID the man behind an infamous Ohio bank heist」
+    file: ref/npr_2021-11-14.html
+    url: https://www.npr.org/2021/11/14/1055659885/cleveland-ohio-bank-robber-identified-marshals-service
+    original: https://www.npr.org/2021/11/14/1055659885/cleveland-ohio-bank-robber-identified-marshals-service
+    status: reference
+    note: "2026-11-29 原文で確認。発表を引く：金曜だったので、月曜の朝に金庫を確かめるまで気づかれなかった。月曜に出勤しなかった。2日の先行。エリオット保安官「現実のすべてが映画のように終わるわけではない」。記事の本人の写真は「Fairfax Media via Getty Images」（no_getty_photo。使わない）。当時の親友の話（cleveland.com から。名前は台本で出さない）"
+  - id: ref_cbs_2021
+    title: CBS News（2021年11月）「One of the country's most wanted fugitives identified after more than 50 years」
+    file: ref/cbs_2021-11.html
+    url: https://www.cbsnews.com/news/theodore-john-conrad-thomas-randele-bank-robber-most-wanted-fugitives-identified/
+    original: https://www.cbsnews.com/news/theodore-john-conrad-thomas-randele-bank-robber-most-wanted-fugitives-identified/
+    status: reference
+    note: "2026-11-29 原文で確認。発表の引用「テッド・コンラッドの逃亡の捜査は、50年のあいだ多くの捜査員を悩ませてきた」。銀行は月曜の朝、本人が出勤しなかったときに金庫の金がないことに気づいた。1970年にリンフィールドへ（映画の撮影地の近く）。「目立たない暮らし」。父ジョン・K・エリオットが大学時代の書類を掘り起こした。冒頭の1文は名前を取り違えている（「ランデルは架空の名前コンラッドを使った」は逆）ので、その文は使わない"
+  - id: ref_cleveland_com_2021
+    title: "cleveland.com（The Plain Dealer、2021年11月12日）「Mystery solved: Theodore Conrad vanished after robbing Cleveland bank where he worked in 1969; marshals traced him to Boston suburb」"
+    file: ref/cleveland_com_2021-11-12.html
+    url: https://www.cleveland.com/crime/2021/11/mystery-solved-theodore-conrad-vanished-after-robbing-cleveland-bank-where-he-worked-in-1969-marshals-traced-him-to-boston-suburb.html
+    original: https://www.cleveland.com/crime/2021/11/mystery-solved-theodore-conrad-vanished-after-robbing-cleveland-bank-where-he-worked-in-1969-marshals-traced-him-to-boston-suburb.html
+    status: reference
+    note: "2026-11-29 原文で確認（いちばん詳しい。連邦保安官局の『捜査記録の要約』を引く）。1969年1月に本店で働き始め、金庫で現金を包んで窓口・支店へ届ける仕事（毎日数十万ドルに触れた）。要約の言葉「どう見ても、性格を疑われることのない、絵に描いたような青年で、荒れた時代に責任感の手本のようだった」。両親は1958年に離婚し、母・姉妹とレイクウッドへ。高校のあと父が教えるニューイングランド大学で1年生の代表、最初の学期のあとクリーブランドに戻り、カヤホガ・コミュニティ・カレッジ。7月11日（金）、上司は手術で不在。午後4時30分に紙袋を持って銀行を出た（中身の話は台本に使わない）。タクシーで空港へ、午後8時30分には姿を消した。副保安官ジョン・エリオットが大学の願書を押さえ、のちの筆跡と比べるためにとっておいた。インターポールにも。1990年に退職。2008年の Plain Dealer への言葉「英雄やロビン・フッドではない。ただの泥棒だ」（使うなら一言、捜査員の見方として）。2003年、ピーター・エリオットが39歳で連邦保安官に。2020年、ジョン死去（83歳）。死亡記事の手がかり（ニューイングランド大学、両親エドワードとルーサベス、母の旧姓クルーガー）。エリオットはどうやってランデルを知ったかを言わなかった。盗んだ金は残らず、近年は金に困っていた（記録）。罪はいまも連邦地裁の記録に残る。1969年のアパートと母の家の通りの名が出てくるが、使わない（この回の注意）。親友・同級生・妻の名前は台本で出さない"
+  - id: ref_news5_2017
+    title: news5 Cleveland（WEWS、2017年2月）「Cleveland federal agents continue search for 1969 bank heist fugitive Theodore John Conrad and $215k」
+    file: ref/news5_2017-02.html
+    url: https://news5cleveland.com/news/local-news/my-ohio/cleveland-federal-agents-continue-search-for-1969-bank-heist-fugitive-theodore-john-conrad-and-215k
+    original: https://news5cleveland.com/news/local-news/my-ohio/cleveland-federal-agents-continue-search-for-1969-bank-heist-fugitive-theodore-john-conrad-and-215k
+    status: reference
+    note: "2026-11-29 原文で確認。80歳のジョン・エリオット元副保安官「あの令状は私のものだ」、48年たっても追う。息子のピーター・エリオットが地区の連邦保安官として捜査の中心。食卓で「マッシュポテトを取って、コンラッドはどこだ」ばかり聞いた（息子が7歳のころ）。写真は卒業アルバムと20歳のころのものだけだったが、局が推定画像を作った。ハワイ（ホノルル）で見たという夫婦の情報。1969年に恋人へ手紙が2通、消印はワシントン D.C. と南カリフォルニア。局の見立て：家族を持ち、家族は過去を知らずに暮らしているかもしれない（2021年に当たった）。21万5000ドルは2017年で130万ドル"
+  - id: ref_news5_2021
+    title: news5 Cleveland（WEWS、2021年11月12日）「Theodore Conrad, who pulled off one of the biggest bank robberies in Cleveland, identified」
+    file: ref/news5_2021-11-12.html
+    url: https://www.news5cleveland.com/news/local-news/cleveland-metro/theodore-conrad-who-pulled-off-one-of-the-biggest-bank-robberies-in-cleveland-identified
+    original: https://www.news5cleveland.com/news/local-news/cleveland-metro/theodore-conrad-who-pulled-off-one-of-the-biggest-bank-robberies-in-cleveland-identified
+    status: reference
+    note: "2026-11-29 原文で確認。発表の文の長い引用（パブリック・スクエア127番地の本店、月曜まで気づかれず2日の先行、ワシントン D.C.・イングルウッド・テキサス・オレゴン・ハワイ、2014年にボストンの連邦裁判所で破産を申し立てたときの書類、ほかの捜査の情報も合わせて確認）。エリオット保安官の声明「父は1969年から1990年まで…コンラッドが私たちの近くに住み働いていたので早くから関心を持った」。写真の説明は「The U.S. Marshal's Office」（usms_photos_2021 の出どころの手がかり）"
+  - id: ref_aetv_2026
+    title: A&E Crime + Investigation（2026年8月13日更新）「A Cleveland Bank Vault Teller Stole $215,000—and Hid in Plain Sight for 52 Years」
+    file: ref/aetv_2026-08.html
+    url: https://www.aetv.com/articles/cleveland-bank-teller-ted-conrad-heist-fugitive
+    original: https://www.aetv.com/articles/cleveland-bank-teller-ted-conrad-heist-fugitive
+    status: reference
+    note: "2026-11-29 原文で確認。エリオット保安官と作家（クリーブランドの事件の本の著者）への取材を含む。大事な点：(1) 2021年11月2日、作家に匿名のメールが届き、ランデルの死亡記事が送られてきた。作家は誕生日（年が違うだけ）、デンバー生まれ、ニューイングランド大学、両親の名前と母の旧姓の一致に気づき、エリオットに知らせた（2021年の報道ではエリオットは手がかりの出どころを言わなかった）。(2) エリオットは、2014年の破産の書類のランデルの署名を、1960年代の書類のコンラッドの筆跡と突き合わせた（「それが決め手だった」）。そのあとボストンへ行き家族に会った。(3) 1969年10月、連邦の逮捕状が横領と虚偽記入で（強盗の罪ではない。金庫の中で働いていたから）。(4) 恋人への手紙の消印はワシントン D.C. とカリフォルニア州イングルウッド。手紙からは、時効が過ぎれば帰れると考えていたらしいが、起訴されたので時効は進まなかった（エリオット）。(5) 1970年にボストンへ来て、偽の身元で新しい社会保障番号を取り、銀行口座を開いた。(6) 家族は亡くなって1年たってから届けるつもりだったが、連邦保安官が先に着いた。エリオットは家族も被害者だと話した。(7) 21万5000ドルの使い道は分かっていない。銀行を出る前の細かい行動の話（本の引用）は台本に使わない。年齢を「73歳」と書いているが、それはランデルの書類の上の年（本当は71歳）"
+  - id: ref_wikipedia
+    title: Wikipedia「Theodore John Conrad」（2026-11-29 に読んだ版）
+    file: ref/wikipedia.txt
+    url: https://en.wikipedia.org/w/index.php?title=Theodore_John_Conrad&action=raw
+    original: https://en.wikipedia.org/wiki/Theodore_John_Conrad
+    status: reference
+    note: "出典を探すためだけに使う（事実の根拠にしない）。主な出典：NYT 2021-11-13、cleveland.com 2021、Plain Dealer 2008、AP 1969（Lancaster Eagle-Gazette 7月15日、Akron Beacon Journal 9月13日）、連邦保安官局の発表、CNN 2023。デンバー生まれ、両親エドワードとルーサベス（旧姓クルーガー）。指紋を取られたことがなかった（NYT）。1969年、恋人への手紙で罪を認め、悔やんでいた（NYT）。ペンブローク・カントリークラブのゴルフのプロから支配人、高級車の販売を40年。1982年に結婚、娘が1人。亡くなったのは2021年5月18日。情報の範囲：ワシントン D.C.、イングルウッド、テキサス州西部、オレゴン、ホノルル。家族は罪に問われていない。冒頭の情報欄の「姿を消した日 1969年7月14日」は発覚の月曜の日付で、持ち出しは7月11日（本文と食い違う）。本人の写真は非自由（no_wikipedia_photo）"
+  - id: ref_nyt_2021
+    title: The New York Times（2021年11月13日）「Father and Son Help Crack Unsolved 1969 Bank Robbery」
+    file: ""
+    original: https://www.nytimes.com/2021/11/13/us/ohio-bank-robber-dead-massachusetts.html
+    status: reference
+    note: 有料の壁で未読。Wikipedia が引く中身：指紋を取られていなかった、1969年に恋人への手紙で罪を認めた、家族は罪に問われない。使うなら原文を確かめる（Windows の Chrome で、必要になったら頼む）
+  - id: ref_plain_dealer_2008
+    title: The Plain Dealer（2008年1月13日）「Theodore Conrad, the FBI has a long memory. 39 years long」
+    file: ""
+    original: https://www.cleveland.com/metro/2008/01/theodore_john_conrad_the_fbi_h.html
+    status: reference
+    note: 2026-11-29：クラウドから 403。Wikipedia が引く中身：金庫で現金を包んで支店へ届ける「信頼された行員の持ち場」、FBI の全支局が加わり記録はバインダー20冊、IQ 135、生徒会。ジョン・エリオットの「ただの泥棒だ」もここ（cleveland.com 2021 が再録）
+  - id: ref_ap_1969
+    title: AP の1969年の記事（Lancaster Eagle-Gazette 1969年7月15日「Claim $215,000 Embezzlement」、Akron Beacon Journal 1969年9月13日「Indicted in $215,000 Embezzlement」）
+    file: ""
+    original: https://www.newspapers.com/clip/89036614/conrad-indicted-sept-1969/
+    status: reference
+    note: 当時の新聞（著作物）。画面に出さない。発覚の直後に逮捕状、9月の起訴の日付の出どころ。newspapers.com の切り抜きは会員向けで未読
+  - id: ref_cnn_2023
+    title: CNN（2023年12月3日）娘の話「On his deathbed, her father told her a secret」
+    file: ""
+    original: https://www.cnn.com/2023/12/03/us/thomas-randele-ted-conrad-bank-robber-confession-cec/index.html
+    status: reference
+    note: "未読。娘が自分から話した内容（ポッドキャスト「Smokescreen: My Fugitive Dad」2023年の宣伝を兼ねる）。使うなら「娘はのちに、亡くなる前に父から打ち明けられたと話している」と一言まで。テレビの犯罪ドラマを見ているときに打ち明けた、などの細部は家族の私的な場面なので、使うかを plan で決める"
+  - id: ref_obituary_2021
+    title: トーマス・ランデルの死亡記事（2021年5月、葬儀社のページ・Boston Globe の死亡欄）
+    file: ""
+    original: https://www.legacy.com/us/obituaries/bostonglobe/name/thomas-randele-obituary?id=11454418
+    status: reference
+    note: 家族が書いた文章（著作物）で、家族の名前が並ぶ。画面に出さない・取らない。台本に使うのは、報道と連邦保安官局が挙げた一致する点（生年月日の月日、デンバー、ニューイングランド大学、両親の名と母の旧姓）だけ。Cleveland Scene 2021 が引く死亡記事の文（コロラドで育った、ペンブローク・カントリークラブのゴルフのプロ、冬はフロリダのツアー、高級車の販売40年近く）も報道の引用として扱う
+  - id: ref_cleveland_scene_2021
+    title: Cleveland Scene（2021年11月12日）「U.S. Marshals Solve 50-Year-Old Cleveland Bank Heist and the Mystery of Ted Conrad」
+    file: ""
+    original: https://www.clevescene.com/?p=279256
+    status: reference
+    note: 2026-11-29 原文で確認。死亡記事の長い引用。見出しの画像は推定画像の写し（使わない）
+  # ---------- 使用不可 ----------
+  - id: no_getty_photo
+    title: 報道に使われた本人の写真（「Fairfax Media via Getty Images」など、報道写真の会社の写真）
+    file: ""
+    status: unusable
+    note: 報道写真の会社の著作物
+  - id: no_wikipedia_photo
+    title: Wikipedia の本人の写真（Theodore John Conrad.jpeg）
+    file: ""
+    status: unusable
+    note: 非自由（フェアユースの扱い）の画像で、出どころも書かれていない。research の工程で確認済み
+  - id: no_movie
+    title: 映画『華麗なる賭け』（1968年）のスチル・ポスター・映像
+    file: ""
+    status: unusable
+    note: 映画会社の著作物。台本で映画の名前を言うのはよいが、絵は出さない（作り物の映画館の看板も、題名の文字は入れない）
+  - id: no_media
+    title: "テレビ番組（America's Most Wanted、Unsolved Mysteries）・ニュース局の映像と写真、ポッドキャスト「Smokescreen: My Fugitive Dad」の素材、本『Ohio Heists』"
+    file: ""
+    status: unusable
+    note: 局・番組・出版社の著作物
+  - id: no_family_photos
+    title: ランデル家の写真（娘や妻が報道・ポッドキャスト・SNS で出した写真、晩年の本人の写真）
+    file: ""
+    status: unusable
+    note: 家族の著作物で、一般の人の私生活。出さない
