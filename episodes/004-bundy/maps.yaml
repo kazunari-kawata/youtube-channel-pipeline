@@ -89,12 +89,14 @@ views:
     points: [seattle, tacoma]
     labels:
       - {lat: 47.42, lon: -122.62, text: "ピュージェット湾", kind: water}
-  issaquah:   # 湖畔の州立公園と、遺骨が見つかった山（1974年9月）
-    lon: [-122.30, -121.80]
-    lat: [47.42, 47.68]
+  issaquah:   # 湖畔の州立公園と、遺骨が見つかった山（1974年9月）。湖の形がデータにないので、シアトルと海まで入れて場所の見当をつける
+    lon: [-122.52, -121.80]
+    lat: [47.40, 47.72]
     states: true
     lake_rank: 12
-    points: [sammamish, issaquah]
+    points: [seattle, sammamish, issaquah]
+    labels:
+      - {lat: 47.62, lon: -122.47, text: "ピュージェット湾", kind: water}
   wasatch:    # ソルトレイクシティの近くの町（1974年10月）
     lon: [-112.55, -111.25]
     lat: [40.15, 41.0]
