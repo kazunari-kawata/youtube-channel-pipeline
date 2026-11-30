@@ -395,6 +395,7 @@ YouTubeチャンネル（Syncage）の動画を、毎回同じ品質で作るた
 | 回ごとの素材台帳・時系列 | `episodes/<id>/materials.yaml`, `timeline.md`（取得した素材は `build/materials/`） |
 | 実写の映像の切り出し・ぼかし・音消し | `episodes/<id>/clips.yaml` → `pipeline/prep_clips.py`（画面の部品は `remotion/src/lib/video.tsx`） |
 | クラウドから届かないサイト（fbi.gov など）の素材の取り方 | `docs/browser-downloads.md`（Windows の Chrome で取り、ダウンロードから移す） |
+| 本編のナレーションの訳の字幕（YouTube のキャプション用 SRT） | `episodes/<id>/subtitles/`（訳 `<言語>.json` → `python pipeline/srt_export.py <回> <言語>` → `narration.<言語>.srt`。時刻は本編の timeline.json。書き出し直したら作り直す） |
 | 回ごとの生成物（音声・動画・QA結果） | `episodes/<id>/build/`（Gitに入らない） |
 | 処理スクリプト | `pipeline/` |
 | 動画の部品（地形・カメラ・カード・音） | `remotion/src/lib/` |
