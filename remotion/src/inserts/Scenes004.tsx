@@ -6,7 +6,7 @@
  *   hotline         夜の電話相談の部屋（机に並ぶダイヤル式の電話、卓上の灯り）。a
  *   campaign        1970年代の選挙事務所（積んだ白いビラ、文字のない看板、タイプライター）。a、b 別の角度
  *   lakepark        夏の湖畔の州立公園の駐車場（木々、湖面、止まった当時の車）。a 引き、b 助手席の窓につり布の掛かった小さな車、c 午後遅くの遠景
- *   carseat         止めた車の中（助手席の腕のつり布と、畳んだ上着）。a 運転席の側から、b 後ろの座席から前へ
+ *   carseat         車の中。a 助手席の腕のつり布と畳んだ上着（台本では使わない）、b 後ろの座席から前へ、c 後ろから運転席の本人と助手席の女性、d 走る車の中の2人を前の角から（F-080）
  *   mall            夜のショッピングモールの駐車場（平屋の建物、看板の文字なし、ナトリウム灯）。a 引き、b 灯りの下の明るい色の小さな車
  *   winterjail      雪の小さな町の、れんがの郡の建物（夜）。a
  *   courtroom       1979年の法廷（判事席、陪審席、弁護人の机、テレビカメラ）。
@@ -31,8 +31,8 @@ import { BrickMaterial, Camera, CamKey, SceneProps, Stage, StreetLamp } from "./
 export const BUNDY_STUDENT: Build = { shoulder: 0.9, width: 1.0, jacket: "#4b4a3e", trousers: "#55524a", shoes: "#1a1512", skin: "#16110e", hair: "#2c2018", suit: { shirt: "#c9c1ad" } };
 // 1979年の法廷：スーツ、白いシャツ、ネクタイ（F-036：襟と V とネクタイまで見せる）
 export const BUNDY_SUIT: Build = { shoulder: 0.9, width: 1.0, jacket: "#3a3a3c", trousers: "#333335", shoes: "#141210", skin: "#16110e", hair: "#2c2018", suit: { shirt: "#d6d2c8", tie: "#2b2f3d" } };
-/** 1974年夏、湖畔の公園の本人（F-074）。明るい色のシャツとズボン、左腕のつり布。記録の服装は未確認（ユーザーの確認待ち） */
-export const BUNDY_SUMMER: Build = { shoulder: 0.9, width: 1.0, jacket: "#e4dfd2", trousers: "#b9b19e", shoes: "#d9d3c6", skin: "#16110e", hair: "#2c2018", suit: { shirt: "#e4dfd2" }, sling: "#f1ede4" };
+/** 1974年夏、湖畔の公園の本人（F-074）。赤茶のシャツとジーンズ、左腕の白いつり布。服を白にするとつり布が服に溶けて見えないので、服は濃い色にする（F-080。記録の服装は未確認） */
+export const BUNDY_SUMMER: Build = { shoulder: 0.9, width: 1.0, jacket: "#7d4a2c", trousers: "#3a4660", shoes: "#2a231d", skin: "#16110e", hair: "#2c2018", suit: { shirt: "#7d4a2c" }, sling: "#f1ede4" };
 /** つり布の左腕の形（Figure の fixed）。上腕は下へ少し前に、前腕は体の前を横に（肘 約90度）。remotion/arm_pose.mjs で肘と手首の位置から求めた */
 export const SLING_ARM: Record<string, [number, number, number]> = { "DEF-upper_armL": [1.619, -0.038, -2.702], "DEF-forearmL": [1.005, 0.552, 0.622] };
 /** 右手を、右隣を歩く女性の二の腕に添える（歩きながら。F-074）。remotion/arm_pose.mjs で肘と手首の位置から求めた */
@@ -43,11 +43,11 @@ export const SHOW_ARM: Record<string, [number, number, number]> = { "DEF-upper_a
 export const BUNDY_PLAIN: Build = { shoulder: 0.9, width: 1.0, jacket: "#4a4640", trousers: "#2f2d2a", shoes: "#141210", skin: "#16110e", hair: "#2c2018", suit: { shirt: "#cfc8b8" } };
 const BUNDY_PLAIN_WALLET: Build = { ...BUNDY_PLAIN, wallet: "#2a1c14" };
 /** 1974年夏の女性（湖畔の公園。F-074）。顔のないシルエット。白いブラウスとデニムのスカート、まとめ髪 */
-export const WOMAN_74_SUMMER: Build = { shoulder: 0.76, width: 0.84, jacket: "#ece6d8", trousers: "#16110e", shoes: "#cdbfa8", skin: "#16110e", hair: "#5b3f28", skirt: "#506f96", bun: false, longHair: true };
+export const WOMAN_74_SUMMER: Build = { shoulder: 0.76, width: 0.84, jacket: "#ece6d8", trousers: "#16110e", shoes: "#cdbfa8", skin: "#16110e", hair: "#5b3f28", skirt: "#506f96", bun: false, longHair: true, female: "blouse" };
 /** 1974年夏の女性、もう1人（公園の人出） */
-export const WOMAN_74_SUMMER_B: Build = { shoulder: 0.76, width: 0.84, jacket: "#d6b14c", trousers: "#16110e", shoes: "#e0d8c8", skin: "#16110e", hair: "#2e2018", skirt: "#e3ddcf", bun: false, longHair: true };
+export const WOMAN_74_SUMMER_B: Build = { shoulder: 0.76, width: 0.84, jacket: "#d6b14c", trousers: "#16110e", shoes: "#e0d8c8", skin: "#16110e", hair: "#2e2018", skirt: "#e3ddcf", bun: false, longHair: true, female: "blouse" };
 /** 1974年11月の夜の女性（ユタのモール。F-074）。キャメルのコートと濃い色のスカート、タイツ */
-export const WOMAN_74_NIGHT: Build = { shoulder: 0.76, width: 0.86, jacket: "#8a6646", trousers: "#2a2526", shoes: "#1c1714", skin: "#16110e", hair: "#4a3424", skirt: "#33343f", bun: false, longHair: true };
+export const WOMAN_74_NIGHT: Build = { shoulder: 0.76, width: 0.86, jacket: "#8a6646", trousers: "#2a2526", shoes: "#1c1714", skin: "#16110e", hair: "#4a3424", skirt: "#33343f", bun: false, longHair: true, female: "coat" };
 
 /* ---------- 共通の部品 ---------- */
 
@@ -176,8 +176,9 @@ const Bench: React.FC<{ x: number; z: number; rotY?: number }> = ({ x, z, rotY =
       <boxGeometry args={[1.8, 0.08, 0.45]} />
       <meshStandardMaterial color="#5a4632" roughness={0.9} />
     </mesh>
-    <mesh position={[0, 0.8, -0.2]} castShadow>
-      <boxGeometry args={[1.8, 0.4, 0.06]} />
+    {/* 背もたれ：下の端を座面の上面（0.49m）に付け、後ろの面を座面の後ろの端にそろえる（2026-11-29 ユーザーの指摘：宙に浮いていた） */}
+    <mesh position={[0, 0.7, -0.195]} castShadow>
+      <boxGeometry args={[1.8, 0.42, 0.06]} />
       <meshStandardMaterial color="#5a4632" roughness={0.9} />
     </mesh>
     {[-0.75, 0.75].map((dx) => (
@@ -786,9 +787,11 @@ export const InsertLakePark004: React.FC<SceneProps> = ({ variant = "a" }) => {
   );
 };
 
-/** 座る人物の置き場所（座る動きの腰の高さを、座席のクッションに合わせる。横から確かめる：F-053） */
+/** 座る人物の置き場所（座る動きの腰の高さを、座席のクッションに合わせる。横から確かめる：F-053）
+ *  座る動き（Sitting_*・Driving_Loop）では、腰が足もとの原点より 0.33m 後ろに来る。後ろ向き（rotationY = π）に置くので +z へずれる。
+ *  0.12 にしていたときは腰が z 0.45 で背もたれ（0.32）の後ろに出ていた（2026-11-30、前から見る d で分かった）。腰をクッションの真ん中（z 0.12）に */
 const SIT_Y = 0.08;
-const SIT_Z = 0.12;
+const SIT_Z = 0.12 - 0.33;
 
 /** 当時の車の中（ダッシュボード、2つの前の座席、窓の外は夏の公園） */
 export const InsertCarSeat004: React.FC<SceneProps> = ({ variant = "a" }) => {
@@ -796,7 +799,14 @@ export const InsertCarSeat004: React.FC<SceneProps> = ({ variant = "a" }) => {
     a: [{ pos: [-0.22, 1.18, 0.02], target: [0.4, 0.55, 0.05], fov: 58 }, { pos: [-0.2, 1.16, 0.0], target: [0.4, 0.55, 0.05], fov: 57 }], // 運転席の側から、助手席
     b: [{ pos: [0.3, 1.12, -0.5], target: [0.3, 0.6, 0.4], fov: 56 }, { pos: [0.3, 1.11, -0.45], target: [0.3, 0.6, 0.4], fov: 55 }], // 前の窓の側から振り返って、助手席と後ろの座席
     c: [{ pos: [0.12, 1.32, 1.42], target: [0.0, 0.92, -1.4], fov: 62 }, { pos: [0.12, 1.31, 1.34], target: [0.0, 0.92, -1.4], fov: 61 }], // 後ろの窓の側から：運転席の本人と助手席の女性（F-074）
+    // d：走る車の中の2人を、助手席の前の角から（F-080。2026-11-30 ユーザー指示：つり布と畳んだ上着だけの a は何か分からないので、乗っている2人に）
+    //    カメラは車の前からフロントガラス越しに。2人を同じ大きさで、頭まで入れる（車の中からだと近すぎて、女性の胸の大写しになった）
+    d: [{ pos: [0.03, 1.3, -1.34], target: [0.0, 1.06, 0.2], fov: 50 }, { pos: [0.02, 1.29, -1.28], target: [0.0, 1.06, 0.2], fov: 49 }],
   };
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const moving = variant === "d";
+  const riders = variant === "c" || variant === "d";
   const [from, to] = cams[variant] ?? cams.a;
   const seat = (x: number) => (
     <group position={[x, 0, 0]}>
@@ -808,8 +818,8 @@ export const InsertCarSeat004: React.FC<SceneProps> = ({ variant = "a" }) => {
         <boxGeometry args={[0.5, 0.62, 0.12]} />
         <meshStandardMaterial color="#6b5a44" roughness={0.85} />
       </mesh>
-      {/* 頭当て。人が座る c では付けない（後ろから見ると頭に箱がかぶって見えた） */}
-      {variant === "c" ? null : (
+      {/* 頭当て。人が座る c・d では付けない（後ろから見ると頭に箱がかぶって見えた） */}
+      {riders ? null : (
         <mesh position={[0, 1.22, 0.4]} castShadow>
           <boxGeometry args={[0.3, 0.16, 0.1]} />
           <meshStandardMaterial color="#6b5a44" roughness={0.85} />
@@ -847,7 +857,8 @@ export const InsertCarSeat004: React.FC<SceneProps> = ({ variant = "a" }) => {
         <boxGeometry args={[1.5, 0.28, 0.4]} />
         <meshStandardMaterial color="#4a3e30" roughness={0.7} />
       </mesh>
-      <mesh position={[-0.38, 0.98, -0.6]} rotation={[-1.0, 0, 0]}>
+      {/* ハンドル：運転する動き（Driving_Loop）の手の位置に合わせて、ダッシュボードより手前に出す */}
+      <mesh position={[-0.36, 0.98, -0.42]} rotation={[-1.0, 0, 0]}>
         <torusGeometry args={[0.17, 0.022, 8, 28]} />
         <meshStandardMaterial color="#1c1a18" roughness={0.5} />
       </mesh>
@@ -879,9 +890,35 @@ export const InsertCarSeat004: React.FC<SceneProps> = ({ variant = "a" }) => {
         <planeGeometry args={[1.3, 0.4]} />
         <meshBasicMaterial color="#b9cbd6" side={THREE.DoubleSide} fog={false} />
       </mesh>
-      {variant === "c" ? (
+      {moving
+        ? /* 走っている：横の窓の外の木が、ゆっくり後ろへ流れる（緑の板 x=±8 より手前。速さを抑える。近い木を速く流すとチラつく） */
+          [-1, 1].flatMap((side) =>
+            [0, 1, 2, 3, 4, 5].map((i) => {
+              const z = ((i * 9 + (frame / fps) * 3.2 + (side > 0 ? 4 : 0)) % 54) - 27;
+              return (
+                <group key={`${side}${i}`} position={[side * (4.6 + (i % 3) * 0.9), 0, z]}>
+                  <mesh position={[0, 1.4, 0]}>
+                    <cylinderGeometry args={[0.18, 0.24, 2.8, 8]} />
+                    <meshStandardMaterial color="#3e3326" roughness={1} />
+                  </mesh>
+                  <mesh position={[0, 3.6, 0]}>
+                    <sphereGeometry args={[2.1, 14, 10]} />
+                    <meshStandardMaterial color="#4f6236" roughness={1} />
+                  </mesh>
+                </group>
+              );
+            }),
+          )
+        : null}
+      {moving ? (
+        <mesh position={[-8, 1.0, 0]} rotation={[0, Math.PI / 2, 0]}>
+          <planeGeometry args={[60, 6]} />
+          <meshBasicMaterial color="#7a8c58" fog={false} />
+        </mesh>
+      ) : null}
+      {riders ? (
         <>
-          {/* 運転席に本人（左腕はつり布のまま）、助手席に女性。後ろから頭と肩だけが見える */}
+          {/* 運転席に本人（左腕はつり布のまま）、助手席に女性。c は後ろから頭と肩だけ、d は前の角から2人の上半身 */}
           <Figure clip="Driving_Loop" position={[-0.36, SIT_Y, SIT_Z]} rotationY={Math.PI} glasses={false} build={BUNDY_SUMMER} fixed={SLING_ARM} />
           <Figure clip="Sitting_Idle_Loop" position={[0.36, SIT_Y, SIT_Z]} rotationY={Math.PI} glasses={false} build={WOMAN_74_SUMMER} timeOffset={0.7} />
         </>
@@ -1280,6 +1317,26 @@ export const InsertFigures004: React.FC<SceneProps> = ({ variant = "a" }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   // w<角度>：近づき方の場面の人物5人（F-074）。左から 夏の女性、夏の女性（もう1人）、つり布の本人、夜の女性、上着の本人
+  if (variant === "p") {
+    // p：同じ5人を、それぞれ右を向かせて横顔で並べる（胸とお尻の張り出しを横から確かめる。F-080）
+    const cp: CamKey = { pos: [0, 1.2, 6.4], target: [0, 0.95, 0], fov: 34 };
+    const side = Math.PI / 2;
+    return (
+      <Stage fog={0} exposure={1.0} bloom={0} bg="#7a7a7a" hemi={["#ffffff", "#444444", 1.6]} grade="none">
+        <Camera from={cp} to={cp} />
+        <directionalLight position={[3, 5, 4]} intensity={2.2} />
+        <mesh rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[20, 20]} />
+          <meshStandardMaterial color="#6e6e6e" roughness={1} />
+        </mesh>
+        <Figure clip="Idle_Loop" position={[-1.6, 0, 0]} rotationY={side} glasses={false} build={WOMAN_74_SUMMER} />
+        <Figure clip="Idle_Loop" position={[-0.8, 0, 0]} rotationY={side} glasses={false} build={WOMAN_74_SUMMER_B} timeOffset={0.6} />
+        <Figure clip="Idle_Loop" position={[0, 0, 0]} rotationY={side} glasses={false} build={BUNDY_SUMMER} fixed={SLING_ARM} />
+        <Figure clip="Idle_Loop" position={[0.8, 0, 0]} rotationY={side} glasses={false} build={WOMAN_74_NIGHT} timeOffset={1.1} />
+        <Figure clip="Idle_Loop" position={[1.6, 0, 0]} rotationY={side} glasses={false} build={BUNDY_PLAIN} timeOffset={0.3} />
+      </Stage>
+    );
+  }
   if (variant.startsWith("w")) {
     const deg = Number(variant.slice(1).replace("s", "")) || 0;
     const solo = variant.endsWith("s");

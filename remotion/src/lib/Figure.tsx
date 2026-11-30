@@ -41,6 +41,9 @@ export type Build = {
   wallet?: string;
   /** 左腕のつり布の色（004 の本人。F-074）。前腕を包む布と、首にかける帯。腕の形は Figure の fixed で決める */
   sling?: string;
+  /** 女性の体つき（F-080。skirt と一緒に使う）。胸のふくらみ、細い腰、広い腰回りとお尻。
+   *  "blouse"：上着をスカートに入れる（腰の細さがスカートの上の端で見える）。"coat"：上着を腰の下まで垂らし、裾を腰回りに合わせて広げる */
+  female?: "blouse" | "coat";
 };
 
 // 痩せ型の成人男性、90年代の私服（ジャケットとジーンズ）
@@ -75,6 +78,42 @@ const JACKET_BODY = [
   [1.54, 0.072, 0.067, -0.042, 0], // 襟（首は描かないので、あごの下まで立てる）
   [1.578, 0.072, 0.068, -0.048, 0.045], // 後ろは高く立てて、後頭部の下のすき間を隠す
 ];
+// 女性の上着（F-080）：胸の高さで前へ、腰（1.12m）で細く。blouse は裾をスカートに入れる（0.97m で止める）
+const FEMALE_UPPER = [
+  [1.1, 0.12, 0.096, 0.008, 0],
+  [1.2, 0.142, 0.106, 0.0, 0],
+  [1.3, 0.16, 0.114, -0.006, 0],
+  [1.38, 0.162, 0.112, -0.016, 0],
+  [1.42, 0.157, 0.108, -0.026, 0],
+  [1.462, 0.142, 0.098, -0.032, 0],
+  [1.495, 0.11, 0.086, -0.037, 0],
+  [1.518, 0.084, 0.075, -0.04, 0],
+  [1.54, 0.072, 0.067, -0.042, 0],
+  [1.578, 0.072, 0.068, -0.048, 0.045],
+];
+const FEMALE_BLOUSE = [[0.97, 0.138, 0.108, 0.006, 0], [1.04, 0.126, 0.1, 0.009, 0], ...FEMALE_UPPER];
+// coat：裾は腰回り（お尻）に合わせて広げ、後ろへ張り出す
+const FEMALE_COAT = [[0.862, 0.215, 0.165, -0.03, 0], [0.95, 0.2, 0.152, -0.022, 0], [1.05, 0.14, 0.108, 0.008, 0], ...FEMALE_UPPER];
+// 女性のスカート（F-080）。blouse：腰の上の端（1.045m）で上着の裾を隠し、腰回りとお尻（0.84〜0.92m、後ろへ張り出す）を広く
+const FEMALE_SKIRT_BLOUSE = [
+  [1.045, 0.136, 0.108, 0.008],
+  [0.98, 0.195, 0.15, -0.022],
+  [0.9, 0.25, 0.18, -0.046],
+  [0.8, 0.236, 0.162, -0.028],
+  [0.68, 0.212, 0.142, -0.006],
+  [0.6, 0.206, 0.136, 0.0],
+];
+// coat：上の方はコートの中に収まる太さ。裾から下はコートの裾よりわずかに細く
+const FEMALE_SKIRT_COAT = [
+  [1.0, 0.142, 0.112, 0.006],
+  [0.92, 0.172, 0.128, -0.012],
+  [0.86, 0.192, 0.145, -0.026],
+  [0.74, 0.19, 0.138, -0.014],
+  [0.6, 0.19, 0.13, 0.0],
+];
+// 胸のふくらみ（F-080）：[中心の高さ, 中心の左右（幅をかける前）, 半径 横・縦・前後, 外へ向ける角度]
+const BUST = { y: 1.285, x: 0.07, r: [0.074, 0.07, 0.07], out: 0.22, sink: 0.022 };
+
 // ズボンの腰まわり（ジャケットの下に隠れる）
 const TROUSER_SEAT = [
   [1.03, 0.138, 0.108, 0.006],
@@ -338,6 +377,44 @@ const suitFront = (torso: Ring[], build: Build, body: THREE.SkinnedMesh, e = 2.4
   ];
 };
 
+/** 胸のふくらみ（F-080）：上着の胴の前の面に半分埋めた2つの楕円体。頂点の骨の重みは同じ高さの胴の輪から取る（上着と一緒に動く） */
+const bust = (torso: Ring[], build: Build, body: THREE.SkinnedMesh, e = 2.4) => {
+  const W = build.width;
+  const at = (y: number) => {
+    let i = 0;
+    while (i < torso.length - 2 && torso[i + 1].c.y < y) i++;
+    const a = torso[i], b = torso[i + 1];
+    const t = THREE.MathUtils.clamp((y - a.c.y) / (b.c.y - a.c.y), 0, 1);
+    const skin: Influence = [...a.skin.map(([k, w]): [number, number] => [k, w * (1 - t)]), ...b.skin.map(([k, w]): [number, number] => [k, w * t])];
+    return { cz: THREE.MathUtils.lerp(a.c.z, b.c.z, t), ru: THREE.MathUtils.lerp(a.ru, b.ru, t), rv: THREE.MathUtils.lerp(a.rv, b.rv, t), skin };
+  };
+  const out: THREE.SkinnedMesh[] = [];
+  for (const sx of [1, -1]) {
+    const x = sx * BUST.x * W;
+    const r = at(BUST.y);
+    const k = Math.min(0.97, Math.abs(x) / r.rv);
+    const frontZ = r.cz + r.ru * Math.pow(1 - Math.pow(k, e), 1 / e);
+    const g = new THREE.SphereGeometry(1, 20, 14);
+    g.scale(BUST.r[0], BUST.r[1], BUST.r[2]);
+    g.rotateX(0.12); // 少し下を向ける
+    g.rotateY(sx * BUST.out); // 外へ向ける
+    g.translate(x, BUST.y, frontZ - BUST.sink);
+    const p = g.getAttribute("position");
+    const si: number[] = [], sw: number[] = [];
+    for (let v = 0; v < p.count; v++) {
+      const merged = new Map<number, number>();
+      at(p.getY(v)).skin.forEach(([b, w]) => merged.set(b, (merged.get(b) ?? 0) + w));
+      const top = [...merged.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
+      const sum = top.reduce((a, b) => a + b[1], 0) || 1;
+      for (let j = 0; j < 4; j++) { si.push(top[j]?.[0] ?? 0); sw.push(top[j] ? top[j][1] / sum : 0); }
+    }
+    g.setAttribute("skinIndex", new THREE.Uint16BufferAttribute(si, 4));
+    g.setAttribute("skinWeight", new THREE.Float32BufferAttribute(sw, 4));
+    out.push(cloth(g, build.jacket, body));
+  }
+  return out;
+};
+
 const cloth = (geo: THREE.BufferGeometry, color: string, body: THREE.SkinnedMesh, roughness = 0.88) => {
   const m = new THREE.SkinnedMesh(geo, new THREE.MeshStandardMaterial({ color, roughness, side: THREE.DoubleSide }));
   m.bind(body.skeleton, body.bindMatrix);
@@ -363,8 +440,9 @@ const makeClothes = (body: THREE.SkinnedMesh, build: Build) => {
   const F = new THREE.Vector3(0, 0, 1);
   const UP = new THREE.Vector3(0, 1, 0);
 
-  // ジャケットの胴
-  const torso = stackRings(JACKET_BODY, [
+  // ジャケットの胴（女性は胸・腰の細さ・腰回りを付けた表。F-080）
+  const torsoTable = build.female === "blouse" ? FEMALE_BLOUSE : build.female === "coat" ? FEMALE_COAT : JACKET_BODY;
+  const torso = stackRings(torsoTable, [
     [head("DEF-spine.001").y, 0.05, bi("DEF-hips"), bi("DEF-spine.001")],
     [head("DEF-spine.002").y, 0.05, bi("DEF-spine.001"), bi("DEF-spine.002")],
     [head("DEF-spine.003").y, 0.05, bi("DEF-spine.002"), bi("DEF-spine.003")],
@@ -372,6 +450,7 @@ const makeClothes = (body: THREE.SkinnedMesh, build: Build) => {
   ], W);
   out.push(cloth(tubeGeometry(torso, { exp: 2.4 }), build.jacket, body));
   if (build.suit) out.push(...suitFront(torso, build, body));
+  if (build.female) out.push(...bust(torso, build, body));
 
   // ズボンの腰（スカートのときはスカートの中に隠れるので描かない）
   if (!build.skirt) {
@@ -379,7 +458,8 @@ const makeClothes = (body: THREE.SkinnedMesh, build: Build) => {
     out.push(cloth(tubeGeometry(seat, { exp: 2.4, capEnd: true }), build.trousers, body));
   } else {
     // スカート：腰は腰の骨。下へ行くほど、左半分は左の太もも、右半分は右の太ももに付ける（脚を開いても裾から脚が突き抜けない）
-    const g = tubeGeometry(stackRings(SKIRT, [[0, 0, bi("DEF-hips"), bi("DEF-hips")]], W), { exp: 2.2 });
+    const skirtTable = build.female === "blouse" ? FEMALE_SKIRT_BLOUSE : build.female === "coat" ? FEMALE_SKIRT_COAT : SKIRT;
+    const g = tubeGeometry(stackRings(skirtTable, [[0, 0, bi("DEF-hips"), bi("DEF-hips")]], W), { exp: 2.2 });
     const gp = g.getAttribute("position"), gi = g.getAttribute("skinIndex"), gw = g.getAttribute("skinWeight");
     const [hip, tl, tr] = [bi("DEF-hips"), bi("DEF-thigh.L"), bi("DEF-thigh.R")];
     for (let v = 0; v < gp.count; v++) {
