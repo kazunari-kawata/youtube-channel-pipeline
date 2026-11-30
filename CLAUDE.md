@@ -391,11 +391,10 @@ YouTubeチャンネル（Syncage）の動画を、毎回同じ品質で作るた
 | 回ごとの台本・設定・概要欄 | `episodes/<id>/`（`narration.json`, `episode.yaml`, `metadata.yaml`, `plan.md`。自動の回は `state.yaml`） |
 | 自動化（定期実行）の手順・設定・題材の候補 | `automation/` |
 | ショートの公開後の数字（視聴された・平均再生率・維持率の落ち込み） | `docs/shorts-results.md` |
-| 本編の外国語の字幕（YouTube に上げる SRT。画面には焼き込まない） | `episodes/<id>/captions/<言語>.json`（訳と区切り）→ `python pipeline/srt_build.py <回> <言語>` → `<言語>.srt` |
+| 本編の外国語の字幕（YouTube に上げる SRT。画面には焼き込まない） | 作り方が2つある（2026-11-30 に別々の会話で同時に作った。1つにまとめるまで併用）。002：`episodes/<id>/captions/<言語>.json`（区切りと、区切りが始まる台本の語）→ `python pipeline/srt_build.py <回> <言語>` → `captions/<言語>.srt`。003：`episodes/<id>/subtitles/<言語>.json`（台本の文ごとの訳。1文を何枚かに分けるときは縦棒で区切る）→ `python pipeline/srt_export.py <回> <言語>` → `subtitles/narration.<言語>.srt`（字幕の頭を声の出だしに合わせる、名前の途中で行を折らない）。どちらも時刻は本編の timeline.json なので、書き出し直したら作り直す |
 | 回ごとの素材台帳・時系列 | `episodes/<id>/materials.yaml`, `timeline.md`（取得した素材は `build/materials/`） |
 | 実写の映像の切り出し・ぼかし・音消し | `episodes/<id>/clips.yaml` → `pipeline/prep_clips.py`（画面の部品は `remotion/src/lib/video.tsx`） |
 | クラウドから届かないサイト（fbi.gov など）の素材の取り方 | `docs/browser-downloads.md`（Windows の Chrome で取り、ダウンロードから移す） |
-| 本編のナレーションの訳の字幕（YouTube のキャプション用 SRT） | `episodes/<id>/subtitles/`（訳 `<言語>.json` → `python pipeline/srt_export.py <回> <言語>` → `narration.<言語>.srt`。時刻は本編の timeline.json。書き出し直したら作り直す） |
 | 回ごとの生成物（音声・動画・QA結果） | `episodes/<id>/build/`（Gitに入らない） |
 | 処理スクリプト | `pipeline/` |
 | 動画の部品（地形・カメラ・カード・音） | `remotion/src/lib/` |
