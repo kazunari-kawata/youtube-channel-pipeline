@@ -17,6 +17,7 @@ import { INSERT_SCENES } from "../inserts/registry";
 import { FONT } from "../lib/font";
 import { C, CardShot, CardV, DocMeta, FilmFrame, PaperShot, Reveal } from "../lib/shots";
 import { bgmVolume, ClipMeta, clipSoundRanges, VideoShot, VideoV } from "../lib/video";
+import { QuoteStill } from "../lib/quote";
 import { Map006 } from "./ep006-map";
 import { segs, TL } from "../lib/timeline";
 import SIZES from "./ep009-assets.json";
@@ -139,6 +140,12 @@ const ShotView: React.FC<{ v: Visual; reveal?: Reveal }> = ({ v, reveal }) => {
       if (!size) return <Pending what={v.kind === "photo" ? "写真" : "資料"} id={v.src} note={v.note} />;
       const meta = v.kind === "photo" && v.label ? { ...m, title: v.label } : m;
       return <PaperShot src={`${DIR}/${name}.jpg`} meta={meta} photo={v.kind === "photo"} aspect={size[0] / size[1]} ja={v.ja} />;
+    }
+    case "quote": {
+      // 著作物の静止画の引用（F-089。lib/quote.tsx）。加工せず、枠と出典を付けて止めて出す
+      const size = ASSET_SIZES[v.src];
+      if (!size) return <Pending what="引用の静止画" id={v.src} note={v.note} />;
+      return <QuoteStill file={`${DIR}/${v.src}.jpg`} aspect={size[0] / size[1]} title={v.title} credit={v.credit} />;
     }
     case "map":
       return <Map006 file={`${DIR}/map_${v.view}.json`} points={v.points ?? []} route={v.route} reveal={reveal} hl={v.hl} labels={v.labels} />;

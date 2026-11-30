@@ -1,0 +1,62 @@
+{
+ "usao_affidavit_bottle": [
+  1547,
+  396
+ ],
+ "usao_affidavit_dna": [
+  1547,
+  330
+ ],
+ "usao_affidavit_end": [
+  1547,
+  396
+ ],
+ "usao_affidavit_familial": [
+  1547,
+  207
+ ],
+ "usao_affidavit_interview": [
+  1547,
+  678
+ ],
+ "usao_affidavit_rental": [
+  1547,
+  535
+ ],
+ "usao_affidavit_summary": [
+  1547,
+  807
+ ],
+ "usao_complaint_p1": [
+  1588,
+  902
+ ],
+ "usao_info_calvcb": [
+  1564,
+  275
+ ],
+ "usao_info_story": [
+  1564,
+  869
+ ],
+ "usao_information_p1": [
+  1598,
+  1177
+ ],
+ "usao_plea_factual": [
+  1564,
+  479
+ ],
+ "usao_plea_factual__interview": [
+  1564,
+  227
+ ],
+ "usao_plea_factual__return": [
+  1564,
+  154
+ ],
+ "usao_plea_p1": [
+  1598,
+  506
+ ]
+}

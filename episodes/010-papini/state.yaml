@@ -35,27 +35,38 @@ stages:
       に切り出し7枚を足した（pdftotext の行の位置で範囲を決めた。visuals で画像を見て確かめる）。config/sfx.yaml にこの回の場面の環境音。香盤表の注意は F-022 の1件だけ（質問 f022）。visuals への申し送り：plan.md の「新しく作るイメージ映像」（13場面、本人のシルエットは2か所、Figure-Check が要る）、地図2枚（norcal・california、route
       の線）、build_assets で切り出し15枚。visuals は rights_sso_interview・translation・blur_husband の質問で止まっている（映像なしで組むなら、その質問を閉じてから）
   visuals:
-    status: todo
+    status: done
+    finished: '2026-11-30T03:48:38Z'
+    note: '会話（2026-11-30）。ユーザーの答えで rights_sso_interview（フェアユース。原本は公開記録の請求待ち、records_request.md）・translation（画面の下、F-076）・blur_husband（ぼかさない）を閉じた。録画なし（INTERVIEW = False）で組んだ。場面13・49角度（Scenes010a 室内、010b 北カリフォルニア、010c
+      高速道路と南カリフォルニア）、本人の人物2つ（People010、female: blouse、座る位置 SEAT_OFFSET）、ep010-papini.tsx、地図2枚（s018 に点線と約235km：F-068）。video に訳の subs を足した。香盤表の注意は F-022 の1件だけ（f022）'
   checks:
-    status: todo
+    status: done
+    finished: '2026-11-30T03:48:38Z'
+    note: 会話（2026-11-30）。102カットの真ん中の静止画をすべて見て直した。この回で使う57角度をカットの長さで書き出してチラつき0（episodes/010-papini/check_scenes.py）。plan.md の「確認してほしいこと」12項目。Windows の仮編集は draft_review.ps1
   review:
     status: todo
 gates:
 - id: rights_sso_interview
   q: シャスタ郡保安官事務所の事情聴取の録画（sso_interview_2020）を使うか（カリフォルニア州の郡の映像。使うなら fair_use と日付）。使わないなら、ボディカメラのシリーズにならない
   blocks: visuals
-  status: open
+  status: closed
   asked: '2026-11-28T00:00:00Z'
+  answer: フェアユースで使う（2026-11-30 ユーザー）。前提は保安官事務所・郡の公式の公開か公開記録の請求の原本。公式の公開先はまだ見つからない（ニュース局の写しだけ）ので、CPRA の請求の下書きを records_request.md に置いた（送るのはユーザー）。届くまで INTERVIEW = False（宣誓供述書の切り出しと3D）で組む
+  closed: '2026-11-30T02:03:48Z'
 - id: translation
   q: 映像の中の英語の会話を日本語でどう伝えるか（plan.md の案 A・B・C。案は C）。CLAUDE.md の未決
   blocks: visuals
-  status: open
+  status: closed
   asked: '2026-11-28T00:00:00Z'
+  answer: 画面の下に日本語の訳を出す（2026-11-29、004 でユーザーが決めたチャンネルの決まり F-076。plan.md の案 C）。録画が届いたら video の subs に書く
+  closed: '2026-11-30T02:03:48Z'
 - id: blur_husband
   q: 夫（当時）の顔をぼかすか（plan.md の案：うそをつかれた側としてぼかす）
   blocks: visuals
-  status: open
+  status: closed
   asked: '2026-11-28T00:00:00Z'
+  answer: ぼかさない（2026-11-30 ユーザー）
+  closed: '2026-11-30T02:03:48Z'
 - id: video_component
   q: 実写の映像を出す部品（video）、ぼかし、音の差し替えの仕組みがまだない。作ってよいか、段取りを決めてほしい（CLAUDE.md「作る前にユーザーに伝える」）
   blocks: visuals
