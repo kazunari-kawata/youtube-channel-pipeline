@@ -1,7 +1,7 @@
 # 自動化の状態（pipeline/auto.py が書く。人が直してもよい。説明は automation/README.md）
 # mode: auto＝定期実行が進める / manual＝人の会話で進める（定期実行は触らない）
 mode: auto
-priority: 2
+priority: 7
 title: カメラに映らずに出る道は、本当になかったのか（仮）
 series: profile
 created: '2026-11-28T00:00:00Z'

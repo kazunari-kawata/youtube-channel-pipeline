@@ -1,0 +1,27 @@
+# 自動化の状態（pipeline/auto.py が書く。人が直してもよい。説明は automation/README.md）
+# mode: auto＝定期実行が進める / manual＝人の会話で進める（定期実行は触らない）
+mode: auto
+priority: 4
+title: 子どもを学校に送った母親が消え、11年後に自分から名乗り出た（仮）
+series: profile
+created: '2026-11-30T02:12:35Z'
+stages:
+  research:
+    status: done
+    finished: '2026-11-30T02:13:39Z'
+    note: 人の会話で調べた（2026-11-29、vidIQ。claude.ai の Project「伸びる候補リスト_2026-11-29」）。2026-11-30 にユーザーの指示で、上位5本（013〜017）をおすすめ順に自動で進める。数字と一次資料の候補は plan.md の「題材に選んだ理由」。materials へ：一次資料の原文を探して台帳を作る
+  materials:
+    status: todo
+  fetch:
+    status: todo
+  plan:
+    status: todo
+  script:
+    status: todo
+  visuals:
+    status: todo
+  checks:
+    status: todo
+  review:
+    status: todo
+gates: []

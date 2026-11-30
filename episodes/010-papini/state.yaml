@@ -1,7 +1,7 @@
 # 自動化の状態（pipeline/auto.py が書く。人が直してもよい。説明は automation/README.md）
 # mode: auto＝定期実行が進める / manual＝人の会話で進める（定期実行は触らない）
 mode: auto
-priority: 3
+priority: 8
 title: 「DNAはうそをつかない」22日間"誘拐"されていた妻（仮）
 series: bodycam
 created: '2026-11-28T00:00:00Z'

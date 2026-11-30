@@ -1,7 +1,7 @@
 # 自動化の状態（pipeline/auto.py が書く。人が直してもよい。説明は automation/README.md）
 # mode: auto＝定期実行が進める / manual＝人の会話で進める（定期実行は触らない）
 mode: auto
-priority: 4
+priority: 9
 title: 紙袋の21万5000ドルと52年の逃亡、正体を明かしたのは1通の死亡記事だった（仮）
 series: profile
 created: '2026-11-29T18:42:05Z'
