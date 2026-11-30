@@ -213,6 +213,10 @@ def lint(rep: Report):
     rep.add("イメージ映像に「イメージ」の表示を入れていない", not bad, bad or "なし", "なし", "F-015")
     ok = all(k in ins for k in ("FILM_GRADE", "<Bloom")) and (src / "inserts" / "Era80s.tsx").exists()
     rep.add("イメージ映像に時代の質感（フィルムの色・にじみ・小道具）", ok, "あり" if ok else "外れている", "あり", "F-011")
+    vid = text.get(src / "lib" / "video.tsx", "")
+    ok = not vid or (not re.search(r"FILM_GRADE|FilmFrame|Bloom|sepia", vid) and "<Credit" in vid)
+    rep.add("実写の映像は加工せず、撮った機関と日付を出す", ok, "あり" if ok else "外れている", "あり",
+            "CLAUDE.md「実写の映像」：フィルムの加工を掛けるとイメージ映像と見分けがつかない")
     pipe = Path(__file__).resolve().parents[1] / "pipeline"
     bad = [n for n in ("tts_elevenlabs.py", "tts_voice_samples.py") if "numbers_to_kana" in (pipe / n).read_text(encoding="utf-8")]
     rep.add("音声合成に渡す文の数字をひらがなに直していない", not bad, bad or "なし", "なし", "F-018")
@@ -239,6 +243,17 @@ def narration_cut_checks(episode: str, rep: Report):
             bad.append(f"{i / 48000:.1f}秒（{lvl:.0f}dB）")
     rep.add("声の途切れ（区間の変わり目の「ブツッ」「スッ」）", not bad, f"{len(bad)}か所 " + "、".join(bad[:5]) if bad else "なし",
             "なし（無音に入る直前10msが -45dB 未満）", "F-019")
+
+
+def video_frame_ranges(episode: str, xf: int = 12) -> list[tuple[int, int]]:
+    """実写の映像（kind: video）のカットのフレームの範囲。前後の切り替え（xf フレーム）も含める"""
+    try:
+        from shotlist import load_shots
+        _, shots = load_shots(episode)
+    except (SystemExit, FileNotFoundError):  # 台本や尺がまだない回
+        return []
+    return [(max(0, int(sh["start"] * 30) - 2), int(sh["end"] * 30) + xf + 2) for sh in shots
+            if isinstance(sh["v"], dict) and sh["v"].get("kind") == "video"]
 
 
 def dark_insert_checks(episode: str, video: Path, q: dict, rep: Report):
@@ -375,6 +390,17 @@ def main():
     n, flicker, black = pre if pre else scan_frames(video, q)
     if pre:
         print("（チラつき・真っ黒は、区間ごとの検査 build/qa_scan/ の結果を使った）")
+    # 実写の映像（kind: video）のカットの中は数えない。映像そのものの明滅（カメラの切り替え、録画のノイズ）は直せない。
+    # 別の行に数だけ出す（切り替えの前後も含める）
+    vr = video_frame_ranges(args.episode)
+    in_v = lambda i: any(a <= i < b for a, b in vr)  # noqa: E731
+    v_fl = [x for x in flicker if in_v(x[0])]
+    v_bl = [i for i in black if in_v(i)]
+    flicker = [x for x in flicker if not in_v(x[0])]
+    black = [i for i in black if not in_v(i)]
+    if vr:
+        rep.add("実写の映像の中の明滅・黒（数えない）", True, f"明滅 {len(v_fl)}フレーム、黒 {len(v_bl)}フレーム（映像のカット {len(vr)}）", "—",
+                "映像そのものの明滅。ぼかしの枠の出入りで起きていないかは build/clips_check の静止画で確かめる")
     worst = max((c for _, c in flicker), default=0)
     rep.add("チラつき", len(flicker) <= q["flicker_max_frames"], f"{len(flicker)}フレーム（最大{worst}画素）",
             f"{q['flicker_max_frames']}フレーム", "該当: " + ranges([i for i, _ in flicker]) if flicker else "")

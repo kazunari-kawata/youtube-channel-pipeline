@@ -43,6 +43,7 @@ sounds:
 rules:
   doc:              [{key: paper, at: 0.15}]
   photo:            [{key: photo, at: 0.15}]
+  quote:            [{key: photo, at: 0.15}]   # 著作物の静止画の引用（F-089）。写真と同じ厚紙の音
   aerial:           [{key: projector, at: 0.1}]
   map:              [{key: pin, at: 0.6}]
   card/chapter:     [{key: low_hit, at: 0.0}]
@@ -82,6 +83,52 @@ rules:
   insert/field_office: [{key: amb_office, at: 0.0}]
   insert/fbi_lab:      [{key: amb_room, at: 0.0}]   # 2001年の FBI の研究所（静かな室内。003 の DNA の試料の場面）
   insert/exit_diagram: [{key: pin, at: 1.2}]   # 727 の模式図で、赤い部分が出るところに印の音（003）
+  # 009 ガードナー美術館（1990年のボストン）。いまある環境音を使い回す（無線・電話・人の声は入れない）
+  insert/museum_side:   [{key: amb_street, at: 0.0}]   # 夜の通用口
+  insert/fenway_night:  [{key: amb_street, at: 0.0}]
+  insert/guard_desk:    [{key: amb_room, at: 0.0}]     # 守衛室
+  insert/basement_hall: [{key: amb_room, at: 0.0}]
+  insert/museum_hall:   [{key: amb_room, at: 0.0}]     # 中庭と回廊
+  insert/dutch_room:    [{key: amb_room, at: 0.0}]
+  insert/case_room:     [{key: amb_room, at: 0.0}]     # 2010年代の事務所
+  # 011 オハイオの医学生（2006年のコロンバス）。いまある環境音を使い回す（店の音楽・人の声・電話の呼び出し音は入れない）
+  insert/gateway_model:     [{key: pin, at: 1.2}]          # 模式図で青の扇形・赤い線が出るところに印の音（003 の exit_diagram と同じ）
+  insert/gateway_escalator: [{key: amb_concourse, at: 0.0}] # 夜のビルの中（通りから2階へのエスカレーター）
+  insert/gateway_lobby:     [{key: amb_concourse, at: 0.0}] # 2階のロビーと店の入口の前
+  insert/bar_inside:        [{key: amb_concourse, at: 0.0}] # 店の中（店の音楽・話し声は入れない）
+  insert/high_street:       [{key: amb_street, at: 0.0}]
+  insert/construction_zone: [{key: amb_room, at: 0.0}]      # 工事中の区画（静かな室内）
+  insert/columbus_day:      [{key: amb_street, at: 0.0}]    # 川の岸は台本で amb_river に替える
+  insert/phone_2006:        [{key: amb_room, at: 0.0}]      # 呼び出し音・話し声は入れない
+  insert/airport_2006:      [{key: amb_airport, at: 0.0}]
+  insert/detective_desk:    [{key: amb_office, at: 0.0}]
+  # 010 偽装誘拐（2016〜2022年のカリフォルニア州）。いまある環境音を使い回す（人の声・無線・サイレン・電話の呼び出し音は入れない）
+  insert/interview_room:    [{key: amb_room, at: 0.0}]      # 2020年の聴取の部屋（静かな室内）
+  insert/sheriff_office:    [{key: amb_court, at: 0.0}]     # 役所の建物の外
+  insert/redding_hills:     [{key: amb_road, at: 0.0}]      # 乾いた丘と松の郊外の道
+  insert/i5_dawn:           [{key: amb_road, at: 0.0}]      # 夜明け前の高速道路のそば（止めたトラックは台本で amb_idle に替える）
+  insert/sketch_desk:       [{key: amb_room, at: 0.0}]      # 2017年の FBI の事務所（タイプライターの音の amb_office は使わない）
+  insert/redding_town:      [{key: amb_street, at: 0.0}]
+  insert/dna_lab:           [{key: amb_room, at: 0.0}]
+  insert/costa_street:      [{key: amb_street, at: 0.0}]
+  insert/costa_window:      [{key: amb_room, at: 0.0}]
+  insert/rental_car:        [{key: amb_street, at: 0.0}]
+  insert/prepaid_phone:     [{key: amb_room, at: 0.0}]      # 呼び出し音・着信音は入れない
+  insert/redding_roadside:  [{key: amb_road, at: 0.0}]      # 道ばたの携帯電話
+  insert/i5_truck:          [{key: amb_idle, at: 0.0}]      # 路肩に止まったトラック（無線の声は入れない）
+  # 012 紙袋の21万5000ドル（1969年のクリーブランド〜2021年のボストン）。いまある環境音を使い回す（人の声・電話の呼び出し音・テレビの音は入れない）
+  insert/conrad_bank_1969:  [{key: amb_street, at: 0.0}]    # 夕方のパブリック・スクエア
+  insert/vault_desk_1969:   [{key: amb_room, at: 0.0}]      # 金庫の前の机（静かな室内）
+  insert/airport_1969:      [{key: amb_airport, at: 0.0}]   # 60年代の夜の空港（アナウンスの声は入れない）
+  insert/marshal_office_69: [{key: amb_office, at: 0.0}]    # 1969〜90年の事務所（遠いタイプライター、時計）
+  insert/papers_1969:       [{key: paper, at: 0.3}]         # 机の上の願書・手紙（紙を置く音）
+  insert/dinner_70s:        [{key: amb_room, at: 0.0}]      # 1970年代の家の食卓（人の声は入れない）
+  insert/golf_70s:          [{key: amb_road, at: 0.0}]      # 秋のゴルフ場（風、虫）
+  insert/showroom:          [{key: amb_room, at: 0.0}]      # 車の販売店のショールーム
+  insert/tv_room_90:        [{key: tv_click, at: 0.1}]      # 1990年ごろの居間のテレビ（番組の声・音楽は入れない）
+  insert/marshal_office_03: [{key: amb_room, at: 0.0}]      # 2003〜2021年の事務所（タイプライターの音の amb_office は使わない）
+  insert/obituary_2021:     [{key: paper, at: 0.3}]         # 新聞の死亡欄（紙をめくる音）
+  insert/signatures:        [{key: amb_room, at: 0.0}]      # 2つの書類を並べた机
 
 # 使わない音（台帳に足すときも、ファイル名・検索語に入っていたら香盤表が止める）
 forbidden:

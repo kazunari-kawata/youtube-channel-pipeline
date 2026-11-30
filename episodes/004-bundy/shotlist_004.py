@@ -21,6 +21,8 @@ EP = "004-bundy"
 # イメージ映像の場面の環境音（2026-11-28。場面は Scenes004.tsx）
 RULES = {
     "insert/campus":     [{"key": "amb_road", "at": 0.0}],     # 大学の中庭（風と虫。人の声は入れない）
+    "insert/aspen_court": [{"key": "amb_road", "at": 0.0}],    # アスペンの裁判所の前の芝生（風。人の声・叫び・着地の強い音は入れない）
+    "insert/slc_hall":   [{"key": "amb_road", "at": 0.0}],     # ソルトレイクの裁判所の前の広場（風。人の声は入れない）
     "insert/hotline":    [{"key": "amb_office", "at": 0.0}],   # 電話相談の部屋（呼び出し音・話し声は入れない）
     "insert/campaign":   [{"key": "amb_office", "at": 0.0}],   # 選挙事務所（話し声は入れない）
     "insert/carseat":    [{"key": "amb_road", "at": 0.0}],     # 止めた車の中（外の風と虫）
@@ -30,6 +32,8 @@ RULES = {
     "insert/mall":       [{"key": "amb_street", "at": 0.0}],   # 夜のモールの駐車場
     "insert/courtroom":  [{"key": "amb_room", "at": 0.0}],     # 法廷（静かな室内。人の声は入れない）
     "insert/winterjail": [{"key": "amb_street", "at": 0.0}],   # 雪の町の夜
+    "insert/hospital":   [{"key": "amb_room", "at": 0.0}],     # 病院の治療室（静かな室内。機械の音・人の声は入れない）
+    "insert/interview":  [{"key": "amb_room", "at": 0.0}, {"key": "paper", "at": 0.3}],  # 刑務所の面会室（法律用箋をめくる音。話し声は入れない）
 }
 
 _load_sfx, _status = shotlist.load_sfx, shotlist.status

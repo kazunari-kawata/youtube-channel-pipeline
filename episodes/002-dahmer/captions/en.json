@@ -1,0 +1,1062 @@
+{
+ "note": "002 本編の英語字幕。区間ごとに字幕の区切り（en）と、その区切りが始まる日本語の台本の語（ja。最初の区切りは区間の頭なので null）。時刻は pipeline/srt_build.py が声の聞き取りから付ける",
+ "segments": [
+  {
+   "id": "s001",
+   "cues": [
+    {
+     "en": "July 22, 1991. Night. Milwaukee, Wisconsin.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s002",
+   "cues": [
+    {
+     "en": "Around 11:25 p.m., a man with a handcuff on one wrist",
+     "ja": null
+    },
+    {
+     "en": "flagged down a passing police car.",
+     "ja": "通りかかった"
+    }
+   ]
+  },
+  {
+   "id": "s003",
+   "cues": [
+    {
+     "en": "After hearing his story, the two officers",
+     "ja": null
+    },
+    {
+     "en": "headed to Apartment 213 in a nearby building.",
+     "ja": "近くのアパート"
+    }
+   ]
+  },
+  {
+   "id": "s004",
+   "cues": [
+    {
+     "en": "The tenant was 31-year-old Jeffrey Dahmer.",
+     "ja": null
+    },
+    {
+     "en": "He was arrested that night.",
+     "ja": "この夜"
+    }
+   ]
+  },
+  {
+   "id": "s005",
+   "cues": [
+    {
+     "en": "In the investigation that followed, it emerged that he had taken 17 lives.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s006",
+   "cues": [
+    {
+     "en": "The first crime was in 1978.",
+     "ja": null
+    },
+    {
+     "en": "It took 13 years before he was arrested.",
+     "ja": "逮捕まで"
+    }
+   ]
+  },
+  {
+   "id": "s007",
+   "cues": [
+    {
+     "en": "In the meantime, he was convicted once in a different case",
+     "ja": null
+    },
+    {
+     "en": "and crossed paths with police several times.",
+     "ja": "警察とも"
+    }
+   ]
+  },
+  {
+   "id": "s008",
+   "cues": [
+    {
+     "en": "Why did no one stop him for 13 years?",
+     "ja": null
+    },
+    {
+     "en": "In this video, we look for the answer in FBI and police records.",
+     "ja": "この動画では"
+    }
+   ]
+  },
+  {
+   "id": "s009",
+   "cues": [
+    {
+     "en": "In 2022, the case drew worldwide attention once again.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s010",
+   "cues": [
+    {
+     "en": "It was the Netflix series \"Dahmer – Monster: The Jeffrey Dahmer Story.\"",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s010b",
+   "cues": [
+    {
+     "en": "The 10-episode series began streaming on September 21, 2022.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s011",
+   "cues": [
+    {
+     "en": "Within 60 days, it passed one billion hours viewed,",
+     "ja": null
+    },
+    {
+     "en": "only the third Netflix title to reach that mark.",
+     "ja": "Netflixの作品で"
+    }
+   ]
+  },
+  {
+   "id": "s012",
+   "cues": [
+    {
+     "en": "Lead actor Evan Peters won a Golden Globe,",
+     "ja": null
+    },
+    {
+     "en": "and Niecy Nash, who played neighbor Glenda Cleveland, won an Emmy.",
+     "ja": "隣人"
+    }
+   ]
+  },
+  {
+   "id": "s013",
+   "cues": [
+    {
+     "en": "But the series is based on real events and includes dramatization.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s014",
+   "cues": [
+    {
+     "en": "This video does not use any scenes from the series.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s014a",
+   "cues": [
+    {
+     "en": "Using public FBI files, police reports, the complaint, and real aerial photos,",
+     "ja": null
+    },
+    {
+     "en": "we will follow only what can be verified.",
+     "ja": "確かめられる"
+    }
+   ]
+  },
+  {
+   "id": "s014b",
+   "cues": [
+    {
+     "en": "The FBI files were released in seven parts,",
+     "ja": null
+    },
+    {
+     "en": "including Milwaukee field office records and FBI Laboratory reports.",
+     "ja": "ミルウォーキー支局"
+    }
+   ]
+  },
+  {
+   "id": "s014c",
+   "cues": [
+    {
+     "en": "Milwaukee Police reports and the criminal complaint",
+     "ja": null
+    },
+    {
+     "en": "have also been released, 243 pages in all.",
+     "ja": "243ページ"
+    }
+   ]
+  },
+  {
+   "id": "s015",
+   "cues": [
+    {
+     "en": "We will not show photos of the victims or describe the crimes in detail.",
+     "ja": null
+    },
+    {
+     "en": "Our focus is on the moments when he might have been stopped.",
+     "ja": "焦点は"
+    }
+   ]
+  },
+  {
+   "id": "s016",
+   "cues": [
+    {
+     "en": "Jeffrey Dahmer was born in Milwaukee on May 21, 1960.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s017",
+   "cues": [
+    {
+     "en": "Around age six, his family moved to Ohio.",
+     "ja": null
+    },
+    {
+     "en": "That is what he later told police.",
+     "ja": "のちの"
+    }
+   ]
+  },
+  {
+   "id": "s018",
+   "cues": [
+    {
+     "en": "They lived in northeastern Ohio, north of Akron,",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s018a",
+   "cues": [
+    {
+     "en": "near Bath Township.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s019",
+   "cues": [
+    {
+     "en": "Ohio in the 1970s: homes spreading across the suburbs,",
+     "ja": null
+    },
+    {
+     "en": "an era when high school students drove to school.",
+     "ja": "高校生"
+    }
+   ]
+  },
+  {
+   "id": "s020",
+   "cues": [
+    {
+     "en": "In 1978, he graduated from Revere High School.",
+     "ja": null
+    },
+    {
+     "en": "This photo appeared in that year's yearbook.",
+     "ja": "これは"
+    }
+   ]
+  },
+  {
+   "id": "s021",
+   "cues": [
+    {
+     "en": "The same yearbook also has a cartoon of him drawn by a classmate.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s022",
+   "cues": [
+    {
+     "en": "And in his graduation year, 1978,",
+     "ja": null
+    },
+    {
+     "en": "the first crime took place in Bath Township.",
+     "ja": "バス・タウンシップで"
+    }
+   ]
+  },
+  {
+   "id": "s023",
+   "cues": [
+    {
+     "en": "No one knew about this crime until he described it himself 13 years later.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s024",
+   "cues": [
+    {
+     "en": "This is where the first gap begins.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s025",
+   "cues": [
+    {
+     "en": "In 1979, the year after graduating, he joined the U.S. Army.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s026",
+   "cues": [
+    {
+     "en": "He was posted to a U.S. Army base in Baumholder, then West Germany.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s027",
+   "cues": [
+    {
+     "en": "This photo was taken in 1979, while he was in West Germany.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s028",
+   "cues": [
+    {
+     "en": "He told police he spent three years in the military.",
+     "ja": null
+    },
+    {
+     "en": "According to Encyclopaedia Britannica, he was discharged over a drinking problem.",
+     "ja": "ブリタニカ"
+    }
+   ]
+  },
+  {
+   "id": "s029",
+   "cues": [
+    {
+     "en": "While he was in the Army, his conduct was never investigated as a crime.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s030",
+   "cues": [
+    {
+     "en": "After his discharge, he returned to Wisconsin",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s030b",
+   "merge_next": true,
+   "cues": [
+    {
+     "en": "and moved into his grandmother's house in West Allis, next to Milwaukee.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s030c",
+   "cues": []
+  },
+  {
+   "id": "s032",
+   "cues": [
+    {
+     "en": "Milwaukee in the 1980s: a city of beer and manufacturing,",
+     "ja": null
+    },
+    {
+     "en": "lined with brick factories and apartment buildings.",
+     "ja": "れんが"
+    }
+   ]
+  },
+  {
+   "id": "s033",
+   "cues": [
+    {
+     "en": "In 1991, prosecutors charged him.",
+     "ja": null
+    },
+    {
+     "en": "The criminal complaint lists a date and place for each victim.",
+     "ja": "その起訴状"
+    }
+   ]
+  },
+  {
+   "id": "s034",
+   "cues": [
+    {
+     "en": "It shows three crimes at his grandmother's house in West Allis:",
+     "ja": null
+    },
+    {
+     "en": "January 1988,",
+     "ja": "1988年1月"
+    },
+    {
+     "en": "March 1988,",
+     "ja": "1988年3月"
+    },
+    {
+     "en": "and March 1989.",
+     "ja": "1989年3月"
+    }
+   ]
+  },
+  {
+   "id": "s035",
+   "cues": [
+    {
+     "en": "Note the date of the third one.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s036",
+   "cues": [
+    {
+     "en": "Two months earlier, on January 30, 1989,",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s036b",
+   "cues": [
+    {
+     "en": "he had been convicted in a separate case.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s037",
+   "cues": [
+    {
+     "en": "The charges included second-degree sexual assault of a child.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s038",
+   "cues": [
+    {
+     "en": "In other words, the justice system had him right in front of it as an offender.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s039",
+   "cues": [
+    {
+     "en": "Even so, no one noticed the crimes that were happening after the verdict.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s040",
+   "cues": [
+    {
+     "en": "This was the first moment when he might have been stopped.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s041",
+   "cues": [
+    {
+     "en": "Eventually he left his grandmother's house",
+     "ja": null
+    },
+    {
+     "en": "and moved to 924 North 25th Street in Milwaukee,",
+     "ja": "ミルウォーキー市内"
+    },
+    {
+     "en": "Apartment 213 of the Oxford Apartments.",
+     "ja": "オックスフォード"
+    }
+   ]
+  },
+  {
+   "id": "s042",
+   "cues": [
+    {
+     "en": "The building has since been demolished; the site is now a vacant lot.",
+     "ja": null
+    },
+    {
+     "en": "This aerial photo was taken in 2022.",
+     "ja": "この航空写真"
+    }
+   ]
+  },
+  {
+   "id": "s043",
+   "cues": [
+    {
+     "en": "Most of the crimes listed in the complaint happened in this apartment.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s044",
+   "cues": [
+    {
+     "en": "May 27, 1991, before dawn.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s045",
+   "cues": [
+    {
+     "en": "A 14-year-old boy was found on a street near the apartment.",
+     "ja": null
+    },
+    {
+     "en": "He was Konerak Sinthasomphone.",
+     "ja": "コネラク"
+    }
+   ]
+  },
+  {
+   "id": "s046",
+   "cues": [
+    {
+     "en": "Responding to a call, police officers arrived.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s047",
+   "cues": [
+    {
+     "en": "Then Dahmer appeared and explained",
+     "ja": null
+    },
+    {
+     "en": "that the boy was an acquaintance who was just drunk.",
+     "ja": "少年は"
+    }
+   ]
+  },
+  {
+   "id": "s048",
+   "cues": [
+    {
+     "en": "The officers accepted his explanation",
+     "ja": null
+    },
+    {
+     "en": "and returned the boy to his apartment.",
+     "ja": "少年を"
+    }
+   ]
+  },
+  {
+   "id": "s049",
+   "cues": [
+    {
+     "en": "Count 11 of the complaint records this date: May 27, 1991.",
+     "ja": null
+    },
+    {
+     "en": "The boy was killed that same day.",
+     "ja": "少年は"
+    }
+   ]
+  },
+  {
+   "id": "s050",
+   "cues": [
+    {
+     "en": "Once the case came to light, the police response that night drew fierce criticism.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s051",
+   "cues": [
+    {
+     "en": "Just two years earlier, he had been convicted of sexually assaulting a minor.",
+     "ja": null
+    },
+    {
+     "en": "That record already existed.",
+     "ja": "その記録"
+    }
+   ]
+  },
+  {
+   "id": "s053",
+   "cues": [
+    {
+     "en": "This was the second moment when he might have been stopped.",
+     "ja": null
+    },
+    {
+     "en": "It also drew the harshest criticism once the case came out.",
+     "ja": "事件が明らかに"
+    }
+   ]
+  },
+  {
+   "id": "s054",
+   "cues": [
+    {
+     "en": "The series centers on neighbor Glenda Cleveland",
+     "ja": null
+    },
+    {
+     "en": "calling the police again and again about that night.",
+     "ja": "この夜のことで"
+    }
+   ]
+  },
+  {
+   "id": "s055",
+   "cues": [
+    {
+     "en": "In reality, she lived not in Dahmer's building, but in the one next door.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s055b",
+   "cues": [
+    {
+     "en": "It was her daughter and niece who found the boy on the street.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s055b2",
+   "cues": [
+    {
+     "en": "After her concerns were dismissed, Cleveland called police repeatedly",
+     "ja": null
+    },
+    {
+     "en": "and later contacted the FBI as well.",
+     "ja": "のちに"
+    }
+   ]
+  },
+  {
+   "id": "s055c",
+   "cues": [
+    {
+     "en": "The two officers who responded that night were fired in September 1991.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s055d",
+   "cues": [
+    {
+     "en": "But in 1994, a court ruled the punishment too harsh and ordered them reinstated.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s056",
+   "cues": [
+    {
+     "en": "What is certain is that on that night, the chance to stop him was right there.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s057",
+   "cues": [
+    {
+     "en": "Two months later.",
+     "ja": null
+    },
+    {
+     "en": "We return to the night of July 22, 1991.",
+     "ja": "1991年7月22日"
+    }
+   ]
+  },
+  {
+   "id": "s058",
+   "cues": [
+    {
+     "en": "The handcuffed man told officers he had escaped from Dahmer's apartment.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s059",
+   "cues": [
+    {
+     "en": "When the two officers went to Apartment 213,",
+     "ja": null
+    },
+    {
+     "en": "they found the evidence of the crimes inside.",
+     "ja": "室内には"
+    },
+    {
+     "en": "Dahmer was arrested on the spot.",
+     "ja": "ダーマーは"
+    }
+   ]
+  },
+  {
+   "id": "s060",
+   "cues": [
+    {
+     "en": "This is the photo police took when he was arrested.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s061",
+   "cues": [
+    {
+     "en": "And this is the inside of Apartment 213, as documented by police.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s062",
+   "cues": [
+    {
+     "en": "On July 23, the remains of 11 people were found in the apartment.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s063",
+   "cues": [
+    {
+     "en": "Milwaukee police asked the FBI Laboratory for forensic analysis.",
+     "ja": null
+    },
+    {
+     "en": "This is the FBI file that preserves that correspondence.",
+     "ja": "これが"
+    }
+   ]
+  },
+  {
+   "id": "s064",
+   "cues": [
+    {
+     "en": "Under questioning, Dahmer admitted to 17 killings, including the 1978 one in Ohio.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s065",
+   "cues": [
+    {
+     "en": "The first crime, unknown to anyone for 13 years, finally came to light.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s066",
+   "cues": [
+    {
+     "en": "The issue at trial was not whether he had committed the crimes.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s067",
+   "cues": [
+    {
+     "en": "He admitted his guilt but claimed he was not responsible because of mental illness.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s067b",
+   "cues": [
+    {
+     "en": "If found not responsible, he'd have gone to a psychiatric facility, not prison.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s068",
+   "cues": [
+    {
+     "en": "On February 15, 1992, after about five hours of deliberation,",
+     "ja": null
+    },
+    {
+     "en": "the jury found him legally responsible on all 15 counts.",
+     "ja": "15件"
+    }
+   ]
+  },
+  {
+   "id": "s069",
+   "cues": [
+    {
+     "en": "Two days later, on February 17, Judge Gram imposed 15 consecutive life terms.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s069b",
+   "cues": [
+    {
+     "en": "Wisconsin abolished the death penalty in 1853.",
+     "ja": null
+    },
+    {
+     "en": "This was the harshest sentence available.",
+     "ja": "これが"
+    }
+   ]
+  },
+  {
+   "id": "s070",
+   "cues": [
+    {
+     "en": "In May of the same year, a 16th life sentence was handed down in Ohio.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s071",
+   "cues": [
+    {
+     "en": "He was sent to the Columbia Correctional Institution in Portage, Wisconsin.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s072",
+   "cues": [
+    {
+     "en": "On November 28, 1994, he was attacked by another inmate there and died.",
+     "ja": null
+    },
+    {
+     "en": "He was 34.",
+     "ja": "34歳"
+    }
+   ]
+  },
+  {
+   "id": "s073",
+   "cues": [
+    {
+     "en": "Not everything about the case was told at trial.",
+     "ja": null
+    },
+    {
+     "en": "Still, the records remained.",
+     "ja": "それでも"
+    }
+   ]
+  },
+  {
+   "id": "s074",
+   "cues": [
+    {
+     "en": "The Oxford Apartments were bought for $325,000 in 1992 and torn down.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s075",
+   "cues": [
+    {
+     "en": "In a 2022 aerial photo, the site is still a vacant lot.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s076",
+   "cues": [
+    {
+     "en": "So let us return to our question.",
+     "ja": null
+    },
+    {
+     "en": "Why did no one stop him for 13 years?",
+     "ja": "なぜ"
+    }
+   ]
+  },
+  {
+   "id": "s077",
+   "cues": [
+    {
+     "en": "The records alone show at least two moments when he might have been stopped.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s078",
+   "cues": [
+    {
+     "en": "In 1989, the justice system convicted him but missed the crimes still going on.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s079",
+   "cues": [
+    {
+     "en": "In May 1991, police believed him over the boy standing right in front of them.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s080",
+   "cues": [
+    {
+     "en": "And the first crime in 1978 was not even on record until he spoke of it himself.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s081",
+   "cues": [
+    {
+     "en": "At every one of these moments, someone held a clue.",
+     "ja": null
+    },
+    {
+     "en": "But those clues were never connected.",
+     "ja": "ただ"
+    }
+   ]
+  },
+  {
+   "id": "s082",
+   "cues": [
+    {
+     "en": "After the series premiered, victims' families also voiced criticism.",
+     "ja": null
+    }
+   ]
+  },
+  {
+   "id": "s083",
+   "cues": [
+    {
+     "en": "Rita Isbell, the sister of victim Errol Lindsey, wrote",
+     "ja": null
+    },
+    {
+     "en": "that seeing her words from the trial recreated in the series was painful,",
+     "ja": "裁判での"
+    },
+    {
+     "en": "and that no one had consulted her beforehand.",
+     "ja": "事前に"
+    }
+   ]
+  },
+  {
+   "id": "s084",
+   "cues": [
+    {
+     "en": "The case became a story.",
+     "ja": null
+    },
+    {
+     "en": "But behind the records are 17 lives, and their families.",
+     "ja": "けれど"
+    }
+   ]
+  },
+  {
+   "id": "s085",
+   "cues": [
+    {
+     "en": "Thank you for watching to the end.",
+     "ja": null
+    },
+    {
+     "en": "Let us know in the comments what other cases you'd like us to cover.",
+     "ja": "他に"
+    }
+   ]
+  }
+ ]
+}

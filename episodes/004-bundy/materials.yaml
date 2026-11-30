@@ -36,7 +36,7 @@ items:
     file: fbi/top_ten_360.jpg
     original: https://www.fbi.gov/wanted/topten/topten-history/hires_images/FBI-360-TheodoreRobertBundy.jpg/view
     status: pd_federal
-    note: FBIの作成。本人の顔写真が載っている → 最初の30秒に出す本人の姿（F-022）の第1候補。手配書の中の写真は地方の警察が撮ったものの可能性があるが、手配書そのものはFBIの刊行物。URL は表示ページなので、画像は手作業で保存する
+    note: FBIの作成。本人の顔写真と名前（THEODORE ROBERT BUNDY）。手配書の中の写真は地方の警察が撮ったものの可能性があるが、手配書そのものはFBIの刊行物。2026-11-29 に Windows の Chrome で画像の URL（hires_images/FBI-360-TheodoreRobertBundy.jpg、620×744）を開き、原寸で画面を写した。最初に顔を見せる所は裁判の映像に替えたので、使うのは 6:02 の1回（F-076）
   # FBI の文書（The Black Vault の写しの中の、FBI の職員が書いたページ。2026-11-28 に画像で見て作成者と中身を確かめた）
   # 権利は FBI の著作物であることによる（写しの置き場所は根拠にしない）。新聞の切り抜き（p22、26、83、101、103、117 など）と写真（p133、145、146）は使わない
   - id: fbi_bv_p28
@@ -80,7 +80,7 @@ items:
     file: fbi/foia_web_2009.jpg
     original: https://webarchive.library.unt.edu/eot2008/20090117185753/http:/foia.fbi.gov/foiaindex/bundy.htm
     status: pd_federal
-    note: FBI のウェブページ（北テキサス大学の政府ウェブ保存）。画面の写しを Windows の Chrome で撮ってから使う（まだ撮っていない → 素材待ち）
+    note: FBI のウェブページ（北テキサス大学の政府ウェブ保存、2009年1月17日の保存）。2026-11-29 に Windows の Chrome で開き、ページを1.55倍にして画面を写した（1415×669）。本文の「as many as 36 murders in Colorado, Oregon, Utah, Florida and Washington」を確かめた
   # 判決文（文字を組み直した引用。cuts_004.yaml の kind: text）。裁判所の意見は著作権の対象外
   - id: ct_fla455_counts
     title: フロリダ州最高裁 455 So.2d 330（1984年6月21日）の冒頭の文：有罪の罪名と死刑
@@ -174,7 +174,7 @@ items:
     file: florida/144978_bundy_1980.jpg
     original: https://www.floridamemory.com/items/show/144978
     status: pd_other
-    note: Florida Memory（PDM 1.0、クレジット必須）。画像番号はページで確かめる
+    note: Florida Memory（PDM 1.0、クレジット必須）。2026-11-29 にページで確かめた：画像番号 N035654、General collection、4×5インチのネガ、撮影者の記載なし、1980年2月13日撮影。写っているのはフロリダ州矯正局（FLA DOC）の名札を下げた本人（名札に番号と FEB 13 1980）。Windows の Chrome で画像（fpc/general/n035654.jpg、600×849）を原寸で2回に分けて写し、つないだ（重なりの差0）
   - id: fm_custody_1978
     title: 拘束中のバンディ、1978年7月（Florida Memory N035653 と N035656。Wikimedia Commons に転載あり）
     file: florida/n035653_custody_1978.jpg
@@ -268,7 +268,8 @@ items:
     title: 1979年のマイアミの裁判のテレビ中継の映像
     file: ""
     status: fair_use
-    note: 2026-11-29 ユーザーがフェアユースとして使うと判断（F-076）。放送局（ABC News など）の著作物。州の公文書館などの自由に使える映像は見つからなかった。局の申し立て・違反の警告の可能性はユーザーに伝えた。取得元と区間は取得したら書く
+    file: build/footage_src/（footage_004.yaml の sources）
+    note: 2026-11-29 ユーザーがフェアユースとして使うと判断（F-076）。放送局（ABC News、シアトルの公共テレビ KCTS など）の著作物。州の公文書館などの自由に使える映像は見つからなかった。局の申し立て・違反の警告の可能性はユーザーに伝えた。取得元は Internet Archive の ted-bundy-trial-full（第三者が YouTube から集めた写し）。写した人の加工（透かし・時刻・ロゴ・枠）のない3本だけを使う。切り出す区間は footage_004.yaml
   # ---------- 使用不可 ----------
   - id: no_victims
     title: 被害者の写真、現場の写真、歯型・かみ跡の写真、遺体発見現場の写真

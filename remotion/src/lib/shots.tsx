@@ -34,13 +34,13 @@ export const FilmFrame: React.FC<{ children: React.ReactNode; bg?: string }> = (
   );
 };
 
-const Source: React.FC<{ text?: string }> = ({ text }) =>
+export const Source: React.FC<{ text?: string }> = ({ text }) =>
   text ? (
     <div style={{ position: "absolute", right: 34, bottom: 24, fontFamily: FONT, fontSize: 15, color: "rgba(239,228,208,0.62)", letterSpacing: 1 }}>{text}</div>
   ) : null;
 
 /** 左上の種類と題名。sub は題名の下の短い説明（写っている物のどこが何か。F-073） */
-const Label: React.FC<{ kind: string; title?: string; sub?: string }> = ({ kind, title, sub }) => (
+export const Label: React.FC<{ kind: string; title?: string; sub?: string }> = ({ kind, title, sub }) => (
   <div style={{ position: "absolute", left: 40, top: 30, fontFamily: FONT }}>
     <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
       <span style={{ fontSize: 14, color: C.bg, background: C.amber, padding: "3px 10px", letterSpacing: 3, fontWeight: 700 }}>{kind}</span>
@@ -96,11 +96,16 @@ export const CardShot: React.FC<{ v: CardV; reveal?: Reveal }> = ({ v, reveal })
       </div>
     );
   } else if (v.style === "fact" || v.style === "span") {
+    // 大きな文字は、長い語（「反社会性パーソナリティ障害」の13字など）でも画面の幅に収まるように、字数で大きさを下げる
+    //（2026-11-30 ユーザー指摘：文字が画面にきれいに収まっていない。作業解像度は横 1280px で、130px のままだと13字で約1750px）。
+    // 1字を全角と見て、横 1120px（左右に 80px ずつの余白）まで
+    const big = v.style === "span" ? 110 : 130;
+    const bigSize = Math.min(big, Math.floor(1120 / Math.max(1, Array.from(v.text ?? "").length)) - 4);
     body = (
       <div style={{ ...base, opacity: a, transform: `translateY(${rise}px)` }}>
         {/* lead：大きな数字の前に置く短い断り（「本人の話では」など。数字が本人の供述であることを示す） */}
         {v.lead ? <div style={{ fontSize: 36, letterSpacing: 4, marginBottom: 6, color: C.cream }}>{v.lead}</div> : null}
-        <div style={{ fontSize: v.style === "span" ? 110 : 130, fontWeight: 800, color: C.amber, letterSpacing: 4, ...glow }}>{v.text}</div>
+        <div style={{ fontSize: bigSize, fontWeight: 800, color: C.amber, letterSpacing: 4, whiteSpace: "nowrap", ...glow }}>{v.text}</div>
         <div style={{ fontSize: 32, marginTop: 14, letterSpacing: 2 }}>{v.sub}</div>
       </div>
     );

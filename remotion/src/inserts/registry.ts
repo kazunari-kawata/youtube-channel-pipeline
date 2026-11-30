@@ -13,7 +13,16 @@ import { InsertIslandBoat006, InsertIslandFar006 } from "./Scenes006a";
 import { InsertCellEvening006, InsertCellFront006, InsertCellhouse006, InsertCellVent006, InsertFigures006, InsertPipeCorridor006, InsertTierCount006 } from "./Scenes006c";
 import { InsertSfOffice006 } from "./Scenes006d";
 import { InsertAngelSearch006, InsertBayNight006, InsertBeachDay006, InsertPatrolBoat006, InsertShoreNight006, InsertSwimRescue006 } from "./Scenes006b";
-import { InsertCampaign004, InsertCampus004, InsertCarSeat004, InsertCollegeStreet004, InsertCourtroom004, InsertCourtroomFed004, InsertFigures004, InsertHotline004, InsertLakePark004, InsertMall004, InsertWinterJail004 } from "./Scenes004";
+import { InsertAspenCourt004, InsertSlcHall004, InsertCampaign004, InsertCampus004, InsertCarSeat004, InsertCollegeStreet004, InsertCourtroom004, InsertCourtroomFed004, InsertFigures004, InsertHospital004, InsertHotline004, InsertInterview004, InsertLakePark004, InsertMall004, InsertWinterJail004 } from "./Scenes004";
+import { InsertFenwayNight009, InsertFigures009, InsertMuseumSide009 } from "./Scenes009";
+import { InsertBasementHall009, InsertCaseRoom009, InsertDutchRoom009, InsertGuardDesk009, InsertMuseumHall009 } from "./Scenes009b";
+import { InsertFigures011 } from "./People011";
+import { InsertBarInside011, InsertConstruction011, InsertGatewayEscalator011, InsertGatewayLobby011, InsertGatewayModel011 } from "./Scenes011a";
+import { InsertAirport011, InsertColumbusDay011, InsertDetectiveDesk011, InsertHighStreet011, InsertPhone011 } from "./Scenes011b";
+import { InsertFigures010 } from "./People010";
+import { InsertDnaLab010, InsertInterviewRoom010, InsertPrepaidPhone010, InsertSketchDesk010 } from "./Scenes010a";
+import { InsertReddingHills010, InsertReddingRoadside010, InsertReddingTown010, InsertSheriffOffice010 } from "./Scenes010b";
+import { InsertCostaStreet010, InsertCostaWindow010, InsertI5Dawn010, InsertI5Truck010, InsertRentalCar010 } from "./Scenes010c";
 import { InsertExitDiagram003, InsertForestFloor003, InsertPlaneClouds003, InsertRainForest003, InsertRainWindow003, InsertRiverBank003 } from "./Scenes003b";
 
 export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
@@ -66,10 +75,50 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   hotline: InsertHotline004,
   campaign: InsertCampaign004,
   lakepark: InsertLakePark004,
+  interview: InsertInterview004,
+  hospital: InsertHospital004,
+  aspen_court: InsertAspenCourt004,
+  slc_hall: InsertSlcHall004,
   carseat: InsertCarSeat004,
   mall: InsertMall004,
   winterjail: InsertWinterJail004,
   courtroom: InsertCourtroom004,
   courtroom_fed: InsertCourtroomFed004,
   figures_004: InsertFigures004, // 確認用（本人の2つの服装）。台本では使わない
+  // 009 ガードナー美術館の盗難（1990年）
+  museum_side: InsertMuseumSide009,
+  fenway_night: InsertFenwayNight009,
+  guard_desk: InsertGuardDesk009,
+  basement_hall: InsertBasementHall009,
+  museum_hall: InsertMuseumHall009,
+  dutch_room: InsertDutchRoom009,
+  case_room: InsertCaseRoom009,
+  figures_009: InsertFigures009, // 確認用（警官の服装の2人、警備員）。台本では使わない
+  // 011 オハイオの医学生の失踪（2006年、コロンバス）
+  figures_011: InsertFigures011, // 確認用（本人の2案、ほかの客）。台本では使わない
+  gateway_model: InsertGatewayModel011,
+  gateway_escalator: InsertGatewayEscalator011,
+  gateway_lobby: InsertGatewayLobby011,
+  bar_inside: InsertBarInside011,
+  construction_zone: InsertConstruction011,
+  high_street: InsertHighStreet011,
+  columbus_day: InsertColumbusDay011,
+  phone_2006: InsertPhone011,
+  airport_2006: InsertAirport011,
+  detective_desk: InsertDetectiveDesk011,
+  // 010 偽装誘拐（2016年、カリフォルニア州レディング）
+  figures_010: InsertFigures010, // 確認用（本人の2つの服装）。台本では使わない
+  interview_room: InsertInterviewRoom010,
+  sheriff_office: InsertSheriffOffice010,
+  sketch_desk: InsertSketchDesk010,
+  dna_lab: InsertDnaLab010,
+  prepaid_phone: InsertPrepaidPhone010,
+  redding_hills: InsertReddingHills010,
+  redding_roadside: InsertReddingRoadside010,
+  redding_town: InsertReddingTown010,
+  i5_dawn: InsertI5Dawn010,
+  i5_truck: InsertI5Truck010,
+  costa_street: InsertCostaStreet010,
+  costa_window: InsertCostaWindow010,
+  rental_car: InsertRentalCar010,
 };

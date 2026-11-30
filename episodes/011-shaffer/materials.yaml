@@ -5,22 +5,29 @@
 #   pd_federal / pd_no_notice / pd_other / cc_by / fair_use / own → 使用可
 #   check → 要確認（画面に出さない） / reference → 参照のみ / unusable → 使用不可
 # 取得：python pipeline/fetch_materials.py 011-shaffer  → episodes/011-shaffer/build/materials/
+#   参照のみ（reference）・要確認（check）の項目も、事実の確認と権利の判断のために原本を build/materials/ に取る（画面には出さない。cut_materials.py が止める）
 #
 # この回の注意
 # - 未解決の行方不明。コロンバス市警は2026年4月の時点で「捜査は続いている」（Columbus Dispatch）。本人は見つかっていない。生きているとも亡くなったとも言わない
 # - 一緒にいた友人、店の外で話した2人の女性、恋人、ネットや番組で名前が挙がった人は、名前を出さない・ほのめかさない（CLAUDE.md「未解決事件では特定の人をほのめかさない」）。
-#   ネット上の書き込みをめぐる名誉毀損の裁判が実際に起きている（2024年の報道）。2026年の「同じ名前の情報が20年ぶりに届いた」という報道も使わない
-# - 自死の説（ネットの書き込み）は扱わない。父の死（2008年）は一言だけ、場面にしない
-# - 「密室から消えた」と言い切らない。店の出口とエスカレーターにはカメラがあった（2006年の警察の説明）が、工事中の区画と仮設の搬入用エレベーターは映っていなかったと報じられている（MEL Magazine）。
+#   ネット上の書き込みをめぐる名誉毀損の裁判が実際に起きている（2024年の報道）。2026年の「同じ名前の情報が20年ぶりに届いた」という報道も使わない。
+#   報道の原文（NBC 2006、The Lantern 2009、MEL 2016、A&E 2026）には、うそ発見器の検査を断った人・受けた人の名前と、その人を疑う家族の話が多く出てくる。台本には一切使わない
+# - 自死の説（ネットの書き込み、A&E 2026 のポッドキャストの話）は扱わない。父の死（2008年）は一言だけ、場面にしない
+# - 「密室から消えた」と言い切らない。店の2つの出口と、通りへ下りるエスカレーターにはカメラがあった（NBC 2006 の番組の説明）。一方で、店の外にはカメラに映らない階段とエレベーターがあり、
+#   1階からは工事現場へ抜ける業務用の出口があった（同じ番組の説明。当時の担当の巡査部長は「工事がひどく、しらふでも通りにくい」と話した）。
 #   「カメラに映る道」と「映らない道」を分けて見せるのが、この回の芯
-# - 本人の写真は家族の提供（家族の著作物）。FBI・州のページに載っていても、写真は FBI の作ではない。防犯カメラの静止画（コロンバス市警の提供）を本人の姿の第1候補にする
+# - 本人の写真は家族の提供（家族の著作物）。FBI・州のページに載っていても、写真は FBI・州の作ではない。防犯カメラの静止画（コロンバス市警の提供）を本人の姿の第1候補にする
 # - コロンバス市・オハイオ州の文書と画像は州・市の著作物の扱いがフロリダと違う可能性がある。ユーザーが判断するまで check
-# - fbi.gov はクラウドからも Windows の作業用シェルからも開けない（403）。Windows の Chrome で開き、保存はユーザーの許可のあと
-# - 台帳の状態は調査の初回（2026-11-28）。この会話では WebFetch の許可が取れず、検索結果の抜粋で確かめた。原本はまだ1点も保存していない
+#   2026-11-29 ユーザー決定：州の捜査局の公報（2021年）の推定画像は fair_use で使う。防犯カメラの静止画・映像は使わない（3Dの模式図で組む）
+# - fbi.gov はクラウドからも Windows の作業用シェルからも開けない（403）。Windows の Chrome で開き、保存はユーザーの許可のあと（manual_fbi）
+# - 2026-11-28：調査の初回。WebFetch の許可が取れず、検索結果の抜粋で書いた
+# - 2026-11-29（定期実行の fetch）：クラウドのシェルから、オハイオ州司法長官のページ・公報、報道の原文（NBC 2006、The Lantern 2009、MEL 2016、A&E 2026、Charley Project）、
+#   NAIP の航空写真、Wikimedia Commons の写真を取れることを確かめた。届かなかったもの：fbi.gov（403）、web.archive.org（つながらない。WebFetch も許可が取れなかった）、
+#   columbusmonthly.com と dispatch.com（402。有料の壁）、aol.com の Dispatch の転載（404）
 
 case: Disappearance of Brian Shaffer（2006年4月1日 午前1時55分が最後の映像、オハイオ州コロンバス、South Campus Gateway の2階のバー。コロンバス市警の事件番号 060286094）
 series: profile
-checked_on: 2026-11-28
+checked_on: 2026-11-29
 
 items:
   # ---------- FBI（連邦政府の著作物。写真は除く） ----------
@@ -29,13 +36,13 @@ items:
     file: ""
     original: https://www.fbi.gov/wanted/vicap/missing-persons/brian-shaffer
     status: pd_federal
-    note: "FBI の文章は著作権なし。検索結果の抜粋で確認：2006年4月1日、理由が分からないまま姿を消した。27歳、身長6フィート2インチ、体重160〜165ポンド、茶色の髪、ヘーゼルの目、右の二の腕にパール・ジャムの入れ墨。NamUs の番号 MP#1709。ページの写真は家族の提供とみられるので、文字の部分だけを使う（写真は fbi_vicap_photos で別に確かめる）"
+    note: "FBI の文章は著作権なし。検索結果の抜粋で確認：2006年4月1日、理由が分からないまま姿を消した。27歳、身長6フィート2インチ、体重160〜165ポンド、茶色の髪、ヘーゼルの目、右の二の腕にパール・ジャムの入れ墨。NamUs の番号 MP#1709。ページの写真は家族の提供とみられるので、文字の部分だけを使う（写真は fbi_vicap_photos で別に確かめる）。2026-11-29：クラウドから 403、Internet Archive の写しも読めなかった。手作業（ask manual_fbi）。取れたら fbi/vicap_page.pdf（Chrome の「PDF で保存」）に置く"
   - id: fbi_vicap_alert
     title: "FBI ViCAP の警報（ViCAP Alert #2006-06-01、2018年9月7日改訂）PDF"
     file: ""
     original: https://www.fbi.gov/wanted/vicap/missing-persons/brian-shaffer/shaffera-9-7-18.pdf
     status: pd_federal
-    note: "検索結果の抜粋で確認：「Missing: 04/01/2006」「最後に分かっている接触は午前1時55分、オハイオ州立大学のそばのバーで友人と飲んでいたとき」、市警の事件番号 060286094、連絡先はコロンバス市警の担当の刑事。名前が初めて出る所の資料（F-039）。担当者の名前とメール・電話は画面の説明で繰り返さない（資料の上はそのまま）"
+    note: "検索結果の抜粋で確認：「Missing: 04/01/2006」「最後に分かっている接触は午前1時55分、オハイオ州立大学のそばのバーで友人と飲んでいたとき」、市警の事件番号 060286094、連絡先はコロンバス市警の担当の刑事。名前が初めて出る所の資料（F-039）。担当者の名前とメール・電話は画面の説明で繰り返さない（資料の上はそのまま）。2026-11-29：手作業（ask manual_fbi）。Internet Archive に 2026-03-21 の写しがある（web.archive.org/web/20260321213544/…）が、クラウドからは届かない。取れたら fbi/shaffera-9-7-18.pdf に置き、file を書く"
   - id: fbi_vicap_photos
     title: FBI のページと警報に載っている本人の写真
     file: ""
@@ -45,25 +52,33 @@ items:
   - id: cpd_cctv_stills
     title: 防犯カメラの静止画（2006年4月1日。午前1時15分ごろエスカレーターで2階へ上がる姿、1時55分ごろ店の入口の外で話す姿）
     file: ""
-    status: check
-    note: "報道では「Surveillance Image Courtesy: Columbus Police」（WSYX）、「Credit: Columbus Division of Police」（MEL）。撮ったのはビルの防犯カメラ、公開したのはコロンバス市警。原本は市警の公開先か公開記録の請求で取る（ニュース局の写しは使わない）。本人の姿（F-022）の第1候補。同じ画面に映る友人・2人の女性の顔はぼかす"
+    status: unusable
+    note: "2026-11-29 ユーザー決定：使わない（市警に公開記録を請求しても返事は見込めない。静止画の場面は3Dの模式図で組む。rights_cctv）。報道では「Surveillance Image Courtesy: Columbus Police」（WSYX）、「Credit: Columbus Division of Police」（MEL）。撮ったのはビルの防犯カメラ、公開したのはコロンバス市警。原本は市警の公開先か公開記録の請求で取る（ニュース局の写しは使わない）。本人の姿（F-022）の第1候補。同じ画面に映る友人・2人の女性の顔はぼかす。2026-11-29：検索では、市警の公式サイト・公式の発表に静止画や映像の公開先は見つからなかった（出てくるのは局の写しだけ）。使うなら、市警への公開記録の請求が要る見込み"
   - id: cpd_cctv_video
     title: 防犯カメラの映像（同じ夜。1時15分と1時55分の場面）
     file: ""
-    status: check
-    note: 静止画と同じ扱い。映像の長さ・何台のカメラかは未確認。店の外の映像に映る客の顔はぼかす
+    status: unusable
+    note: 2026-11-29 ユーザー決定：静止画と同じく使わない（rights_cctv）。映像の長さ・何台のカメラかは未確認。公式の公開先は見つかっていない
   - id: ohio_ag_poster
-    title: オハイオ州司法長官の行方不明者のページとポスター（Missing Adult – Brian Randal Shaffer）
-    file: ""
+    title: オハイオ州司法長官の行方不明者のページ（Missing Adult – Brian Randal Shaffer）
+    file: ohio_ag/missing_adult_shaffer.html
+    url: https://www.ohioattorneygeneral.gov/Files/Law-Enforcement/Investigator/Ohio-Missing-Persons/Missing-Adults-1/Shaffer
     original: https://ohioattorneygeneral.gov/Files/Law-Enforcement/Investigator/Ohio-Missing-Persons/Missing-Adults-1/Shaffer
     status: check
-    note: "検索結果の抜粋で確認：最後の服装はジーンズ、青か緑の縞のシャツ、テニスシューズ。連絡先はコロンバス市警。オハイオ州の作の権利の扱いを確かめる（文字の部分は事実なので台本には使える）"
+    note: "2026-11-29 原文で確認：Missing since 4/1/2006、Missing age 27、6'2\"、170 lbs（FBI は160〜165ポンド。台本では体重を言わない）、茶色の髪、ヘーゼルの目。「午前2時ごろ、オハイオ州立大学のそばの、ノース・ハイ・ストリートの1500番台のあたりのバーで最後に見られた」、右の二の腕にパール・ジャムのしるしの入れ墨、最後の服装はジーンズ、青か緑の縞のシャツ、テニスシューズ。連絡先はコロンバス市警。ページの写真3枚（Exif の日付は2006年5月）は家族の提供とみられ、使わない。文字は事実なので台本に使える。画面に出すかは州の作の権利の判断のあと"
+  - id: ohio_bci_bulletin_2021
+    title: "オハイオ州捜査局（BCI）犯罪情報課の公報「Missing Person - Age Progression」（2021年3月29日、第17巻第2号）PDF"
+    file: ohio_ag/bci_bulletin_2021-03-29.pdf
+    url: https://www.ohioattorneygeneral.gov/Files/Briefing-Room/News-Releases/BCI/Volume-17-Number-02-Missing-Person-Brian-Shaffer-A.aspx
+    status: fair_use
+    note: "2026-11-29 ユーザー決定：フェアユースとして使う（rights_ohio_ag）。使うのは左の推定画像と人相の欄だけ（cuts.yaml の ohio_bci_bulletin_2021__left）。右の家族の写真2枚は使わない。2026-11-29 取得。1ページ。左に BCI の似顔絵係が作った42歳の推定画像（画像の下に「Ohio Bureau of Criminal Investigation Age Progression」）、右に家族の写真2枚。本文：2006年4月1日から行方不明、午前2時ごろ大学のそばのバーで最後に見られた、服装、42歳の推定画像。ページの下に「This publication may be disseminated to the general public（一般に広めてよい）」とある。州の作（推定画像と本文）を画面に出すか、出すなら status（pd_other か fair_use）をユーザーが決める（ask rights_ohio_ag）。出すときは右の家族の写真を切り出しから外す。「20年」の章の候補"
   - id: ohio_ag_age_progression
-    title: オハイオ州の捜査局（BCI）が作った42歳の姿の推定画像（2021年3月、州司法長官の発表）
-    file: ""
+    title: オハイオ州司法長官の発表文「Age-Progression Image Released in Brian Shaffer Case」（2021年3月29日）
+    file: ohio_ag/news_release_2021-03-29.html
+    url: https://www.ohioattorneygeneral.gov/Media/News-Releases/March-2021/Age-Progression-Image-Released-in-Brian-Shaffer-Ca
     original: https://www.ohioattorneygeneral.gov/Media/News-Releases/March-2021/Age-Progression-Image-Released-in-Brian-Shaffer-Ca
     status: check
-    note: "URL は他のチャンネルの概要欄にあったもの（末尾が切れている可能性。開いて確かめる）。州の作の権利を確かめる。「20年」の章で使う候補"
+    note: "2026-11-29 原文で確認（URL は切れていなかった）：司法長官の捜査局（BCI）とコロンバス市警が42歳の推定画像を公開し、情報を求めた。「2006年4月1日から行方不明。午前2時ごろ、大学のそばのハイ・ストリートのあたりのバーで最後に見られた」「27歳で行方不明になり、いまは42歳」。推定画像そのものは ohio_bci_bulletin_2021 に載っている"
   - id: cpd_poster_2006
     title: 2006年にコロンバス市警が電柱に貼った行方不明のポスター、クライム・ストッパーズのちらし
     file: ""
@@ -71,69 +86,101 @@ items:
     note: 報道（MEL、WSYX）で存在を確認。原本の写しは未入手。写真は家族の提供の可能性
   # ---------- 当時の実物資料・場所 ----------
   - id: naip_gateway
-    title: 米農務省の航空写真（NAIP）。South Campus Gateway の一角（北緯39.99382度、西経83.00657度。Wikipedia の記事の座標）
-    file: naip/south_campus_gateway.png
-    naip: {lat: 39.99382, lon: -83.00657, half_m: 250}
+    title: 米農務省の航空写真（NAIP、2011年10月）。South Campus Gateway の一角（北緯39.99382度、西経83.00657度。Wikipedia の記事の座標）
+    file: naip/south_campus_gateway_2011.png
+    naip: {lat: 39.99382, lon: -83.00657, half_m: 250, year: 2011}
     status: pd_federal
-    note: "fetch_materials.py は新しい年の写真から取る。2006年ごろの写真が要るなら、取得の前に年を選べるようにするか、USGS EarthExplorer で探す。商業ビルなので建物まで寄ってよい。座標は Wikipedia のもので、住所（1546 North High Street）と合うか地図で確かめる"
+    note: "2026-11-29 取得。Planetary Computer の NAIP はこの場所で2011年（1m）が最も古い（2006年に近い年。2006年の NAIP は USGS EarthExplorer にあるが、ログインが要りクラウドから取れない）。512×510。座標はハイ・ストリートの東側、9番街と11番街の間の大きな複合ビル（駐車場の建物を含む一角）に当たっている。2011年は、すぐ南の区画がまだ空き地。画面に出すときは「2011年の航空写真」と出す（事件の5年後）。商業ビルなので建物まで寄ってよい"
+  - id: naip_gateway_2023
+    title: 米農務省の航空写真（NAIP、2023年5月、0.3m）。同じ一角
+    file: naip/south_campus_gateway_2023.png
+    naip: {lat: 39.99382, lon: -83.00657, half_m: 250, year: 2023}
+    status: pd_federal
+    note: "2026-11-29 取得。1706×1699（細かい）。ビルの形・屋上・ハイ・ストリートとの位置関係を3Dの模式図に写すときの下敷き。南の区画にその後の建物が建っているので、画面に出すなら「2023年の航空写真」と出す"
+  - id: commons_gateway_2015
+    title: South Campus Gateway の写真（2015年12月5日、Wikimedia Commons「The South Campus Gateway.JPG」、撮影 Carvalho.26）
+    file: commons/the_south_campus_gateway_2015.jpg
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/The_South_Campus_Gateway.JPG/1280px-The_South_Campus_Gateway.JPG
+    original: https://commons.wikimedia.org/wiki/File:The_South_Campus_Gateway.JPG
+    status: cc_by
+    note: "CC BY-SA 4.0（撮影者自身の作品）。概要欄に「Photo: Carvalho.26, CC BY-SA 4.0, via Wikimedia Commons」。Wikipedia の記事の説明では、店は右の建物の上の階にあった。原本は2448×3264（縦）。原本の URL はクラウドから 429（混雑）になるので、Commons の決まった大きさの縮小版（1280×1707）を取る。事件の9年後の様子なので「2015年の様子」と出す。2026-11-29 に画で確認：晴れた昼、ハイ・ストリートの交差点の向こうに「GATEWAY」の縦の看板とガラスの塔、右にれんがの建物。人は写っていない、車のナンバーは読めない。右の建物の店の看板（実在の店名）は切り出しで外す"
   - id: photo_building_2006
     title: 当時のビルの外観の写真（Flickr の DRust など）
     file: ""
     status: check
-    note: MEL の写真説明で存在を確認。ライセンスが CC なら cc_by。なければ使わず、3D で作る
+    note: "MEL の写真説明で存在を確認。ライセンスが CC なら cc_by。なければ使わず、3D で作る。2026-11-29：Commons の検索で候補が見つかった（ライセンスは未確認。Commons が混んでいて読めなかった）：「SCampusGateway.JPG」「CampusGateway.JPG」、DPLA（米デジタル公共図書館）経由の「South Campus on North High Street and 11th Avenue」「South Campus at North High Street」「North High Street looking North」「North High Street looking West」。年とライセンスを確かめ、使えるものは別の項目にする。2026-11-29 の script でも Commons の API は 429（visuals で再度確かめる）"
   # ---------- 自作 ----------
   - id: own_3d_building
-    title: 自作の模式図（3D）：ビルの1階の入口とエスカレーター、2階のロビー、店の入口、工事中の区画、仮設の搬入用エレベーター、カメラの位置と向き
+    title: 自作の模式図（3D）：ビルの1階の入口とエスカレーター、2階のロビー、店の入口、店の外の階段とエレベーター、1階の業務用の出口と工事現場、カメラの位置と向き
     file: ""
     status: own
-    note: "配置は報道の説明で確かめた範囲だけ（2006年の NBC の番組の説明：店の出口は2つともカメラが見ていて、通りへ下りるエスカレーターも映っていた。MEL：ビルは工事中で、仮設の搬入用エレベーターは監視をすり抜けた）。右上に「模式図」、下に「報道による配置の目安」と出す（CLAUDE.md）。カメラが首を振っていたかなど、確かめていない細部は入れない"
+    note: "配置は報道の説明で確かめた範囲だけ。NBC 2006（原文で確認）：店の出口は2つともカメラが見ていて、通りへ下りるエスカレーターも同じ。店の外のカメラに映らない所に、1階へ下りる階段とエレベーターがある。1階から映らずに出るには、工事現場へ通じる業務用の出口を通るしかなく、そこに通りへの扉がある。MEL 2016：ビルは工事中で、仮設の搬入用エレベーターは監視の外。Wikipedia（Columbus Monthly 2009 が出典、原文は未入手）：業務用の扉は最後に映った所のすぐ近く、1階の廊下から工事区画へ。その区画のカメラは、1台は首を振り続け、1台は手で動かしていた。右上に「模式図」、下に「報道による配置の目安」と出す（CLAUDE.md）。首を振るカメラは、Columbus Monthly 2009 の原文で確かめるまで描かない。下敷きは naip_gateway_2023"
   - id: own_maps
     title: 自作の地図（実データ：Natural Earth、Copernicus DEM、米国勢調査局 TIGER）。コロンバス、オハイオ州立大学、ハイ・ストリート、ヒリアード
     file: ""
     status: own
-    note: maps.yaml で作る。ヒリアードは「携帯電話の基地局の記録が出た町」の縮尺まで。本人の住まいは出さない
-  # ---------- 参照のみ ----------
+    note: maps.yaml で作る。ヒリアードは「携帯電話の基地局の記録が出た町」の縮尺まで。本人の住まいは出さない（報道では店から数ブロック。台本でも通りの名を言わない）
+  # ---------- 参照のみ（報道。事実の確認に使う。画面には出さない） ----------
   - id: ref_dispatch_2026
     title: Columbus Dispatch（2026年3〜4月）「20 years after he vanished, here's what to know about Brian Shaffer」
     file: ""
     original: https://www.aol.com/articles/20-years-vanishing-heres-know-100541914.html
     status: reference
-    note: 市警はメールで「捜査は続いている」と回答。今も情報が届き、州の捜査局（BCI）の助けを得ている、情報には聞き取りを含めて当たっている
+    note: 市警はメールで「捜査は続いている」と回答。今も情報が届き、州の捜査局（BCI）の助けを得ている、情報には聞き取りを含めて当たっている。2026-11-29：aol の転載は 404、dispatch.com は有料の壁（402）。検索の抜粋のまま
   - id: ref_nbc_2006
-    title: NBC Dateline（2006年）「Into thin air」
-    file: ""
+    title: NBC Dateline（2006年5月8日）「Into thin air」
+    file: ref/nbc_dateline_2006-05-08.html
+    url: https://www.nbcnews.com/news/amp/wbna12689476
     original: https://www.nbcnews.com/news/amp/wbna12689476
     status: reference
-    note: 当時の担当の巡査部長の説明：クレジットカード・携帯電話・バス・飛行機の使った跡がない。番組の説明（ナレーション）：店の出口は2つともカメラが見ていて、通りへ下りるエスカレーターも同じ
+    note: "2026-11-29 原文で確認（公開 2006-05-08、失踪の5週間後）。当時の担当の巡査部長の話：クレジットカード・携帯電話・バス・飛行機の使った跡がない、「（工事の区画は）だれも通る理由がない。工事がひどく、しらふでも通りにくい」。番組の説明：午前1時15分、エスカレーターで店へ上がる姿が映っていた。1時55分、店の外で女性たちと話しているのが最後の映像で、そのあと画面の外へ。警察は、店の中へ戻ったように見えると言っている。閉店は2時ごろ。店の出口は2つともカメラが見ていて、通りへ下りるエスカレーターも同じ。店の外のカメラに映らない所に1階へ下りる階段とエレベーター、1階から映らずに出るには工事現場へ通じる業務用の出口しかない。母は失踪の4週間前に亡くなった（ほかの報道は3週間）。人名が多いので、事実だけを使う"
   - id: ref_mel
-    title: MEL Magazine「A Guy Walks Into a Bar and Is Never Seen Again」
-    file: ""
+    title: MEL Magazine（2016年11月3日）「A Guy Walks Into a Bar and Is Never Seen Again」
+    file: ref/mel_2016-11-03.html
+    url: https://melmagazine.com/en-us/story/a-guy-walks-into-a-bar-and-is-never-seen-again
     original: https://melmagazine.com/en-us/story/a-guy-walks-into-a-bar-and-is-never-seen-again
     status: reference
-    note: 1時15分にエスカレーターで上がる映像、ビルは工事中で仮設の搬入用エレベーターが監視をすり抜けた、9月に携帯電話が鳴りヒリアード（中心部から北西に14マイル）の基地局の記録が出た。人名が多いので、事実だけを使う
-  - id: ref_columbus_monthly_2009
-    title: Columbus Monthly（2009年）の長い記事（Wikipedia の主な出典）
-    file: ""
+    note: "2026-11-29 原文で確認。警察が押さえたのは店の入口のあたりを見るカメラのテープで、1時15分にエスカレーターで上がる姿。もう1台は非常口の外。ビルは工事中で、仮設の搬入用エレベーターは監視の外だった。近くの3つの店のカメラにも映っていない。9月、恋人がかけた電話が3回鳴り、ヒリアード（中心部から北西に14マイル）の基地局の記録。父は2008年9月の嵐の日に事故で亡くなった。書き手の想像（はしごを下りた など）と、うわさの書き込み（いたずらの情報）は使わない。人名が多いので、事実だけを使う"
+  - id: ref_lantern_2009
+    title: The Lantern（オハイオ州立大学の学生新聞、2009年4月12日）「Is Brian Shaffer alive?」
+    file: ref/lantern_2009-04-12.html
+    url: https://www.thelantern.com/2009/04/is-brian-shaffer-alive/
+    original: https://www.thelantern.com/2009/04/is-brian-shaffer-alive/
     status: reference
-    note: 未入手。当夜の流れ、月曜朝のマイアミ行きの便に現れず届けが出たこと、市内の防犯カメラの多さ。人名は使わない
+    note: "2026-11-29 原文で確認：最後の映像は午前1時55分、店の外。父は2008年9月14日、嵐の日に家の外で木の枝に当たって亡くなった。母は失踪の3週間前に亡くなった。記事の中心は、うそ発見器の検査を断った人とその弁護士の話（台本に使わない。名前も出さない）"
   - id: ref_aetv_2026
     title: A&E（2026年3月31日）「What Happened to Brian Shaffer?」
-    file: ""
+    file: ref/aetv_2026-03-31.html
+    url: https://www.aetv.com/articles/brian-shaffer-disappearance-2006
     original: https://www.aetv.com/articles/brian-shaffer-disappearance-2006
     status: reference
-    note: 母が亡くなったのは失踪の3週間前、4月3日のマイアミ行きの便に乗らず届けが出た。記事の中の人名は使わない
+    note: "2026-11-29 原文で確認：母が亡くなったのは失踪の3週間前、4月3日のマイアミ行きの便に乗らず届けが出た。1時55分ごろ、店の入口のすぐ外で女性2人と数分話し、店の入口の方へ戻って画面から消えた。業務用の扉（客はふだん使わない）が工事区画へ通じていた。元刑事は退職後の取材で、自分の意思で去った可能性を挙げた（個人の見方。使うなら、そう断る）。ポッドキャストの主の話（自死の説、特定の人の話）は使わない"
+  - id: ref_charley
+    title: The Charley Project（行方不明者のまとめ。2021年3月30日更新）
+    file: ref/charley_project.html
+    url: https://charleyproject.org/case/brian-randall-shaffer
+    original: https://charleyproject.org/case/brian-randall-shaffer
+    status: reference
+    note: "2026-11-29 原文で確認：午前1時30分〜2時の間に最後に見られた。携帯電話・クレジットカード・銀行口座は使われていない。車はアパートの前にあった。服装は「オリーブグリーンの半袖のポロシャツの下に白い長袖、ジーンズ、白いスニーカー、黄色いゴムのがん支援のブレスレット」（州のページの「青か緑の縞のシャツ」と食い違う）、針金の縁の眼鏡をかける、と書いている。父は2008年9月の事故で亡くなった。生年月日は資料によって食い違う（2月11日と2月25日）ので、台本では言わない"
+  - id: ref_wikipedia
+    title: Wikipedia「Disappearance of Brian Shaffer」（2026-11-29 に読んだ版）
+    file: ref/wikipedia.html
+    url: https://en.wikipedia.org/wiki/Disappearance_of_Brian_Shaffer
+    original: https://en.wikipedia.org/wiki/Disappearance_of_Brian_Shaffer
+    status: reference
+    note: "出典を探すためだけに使う（事実の根拠にしない）。主な出典は Columbus Monthly 2009（ref_columbus_monthly_2009）と 2014。2009 から：業務用の扉は最後に映った所のすぐ近く、1階の廊下から工事区画へ、その区画には外への出口があった。その区画のカメラは1台が首を振り続け、1台は手で動かしていた。近くの3つの店のカメラにも映っていない。2014 から：当時の捜査員の1人が、映像を見直して「エスカレーターから出ていないことは100%確か」と話した"
+  - id: ref_columbus_monthly_2009
+    title: Columbus Monthly（2009年4月）「In the Name of the Father」（Wikipedia の主な出典）
+    file: ""
+    original: https://web.archive.org/web/20160313231009/http://www.columbusmonthly.com/content/stories/2009/04/randy-shaffer-in-the-name-of-the-father.html
+    status: reference
+    note: "未入手。columbusmonthly.com は有料の壁（402）、Internet Archive の写しはクラウドから届かない（2026-11-29）。カメラと工事区画の配置の、いちばん詳しい出どころ。Windows の Chrome で Internet Archive の写しを開いて保存してもらう（ask manual_cm2009）。人名は使わない"
   - id: ref_wsyx_2026
     title: WSYX ABC6（2026年3月27日）元担当刑事の話
     file: ""
     original: https://abc6onyourside.com/on-your-side/6-on-your-side/cold-case-missing-ohio-state-medical-student-brian-shaffer-vanished-after-night-out-ugly-tuna-saloona-never-seen-again-2006-osu-campus-gateway-disappearance-police-detective-john-hurst
     status: reference
-    note: 元刑事の見方（亡くなっていて、事件に巻き込まれた可能性が高い）。個人の見方として扱い、使うなら「当時の担当刑事は、退職したあとの取材で〜と話した」。局の写真・映像は使わない
-  - id: ref_charley
-    title: The Charley Project（行方不明者のまとめ）
-    file: ""
-    original: https://charleyproject.org/case/brian-randall-shaffer
-    status: reference
-    note: 父は2008年9月の事故で亡くなった。生年月日は資料によって食い違う（2月11日と2月25日）ので、台本では言わない
+    note: 元刑事の見方（亡くなっていて、事件に巻き込まれた可能性が高い）。個人の見方として扱い、使うなら「当時の担当刑事は、退職したあとの取材で〜と話した」。局の写真・映像は使わない。A&E 2026 の別の元刑事は逆の見方（自分の意思で去った）。並べるなら両方を同じ重さで、どちらも確かめられていないと言う
   # ---------- 使用不可 ----------
   - id: no_media_footage
     title: テレビ局・新聞社の写真と映像、番組・ポッドキャストの素材、Reddit などの書き込み
@@ -144,4 +191,9 @@ items:
     title: 家族・恋人が提供した写真
     file: ""
     status: unusable
-    note: 家族の著作物。fbi_vicap_photos と同じ扱い（ユーザーが家族の許可の有無を決めるまで出さない）
+    note: 家族の著作物。fbi_vicap_photos と同じ扱い（ユーザーが家族の許可の有無を決めるまで出さない）。州の公報（ohio_bci_bulletin_2021）の右の2枚、州のページの3枚もこれ
+  - id: no_mexico_image
+    title: 2019年ごろネットで広まった、メキシコの男性の写真（本人に似ているとされた）
+    file: ""
+    status: unusable
+    note: 実在の別人の写真。FBI の顔の照合で本人ではないとされた（Wikipedia、614NOW 2020）。台本でも扱わない

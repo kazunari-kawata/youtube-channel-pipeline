@@ -11,6 +11,7 @@ remotion/public/ と build/ は Git に入らないので、クラウドの定�
   2. episodes/<回>/prepare_materials.py    回だけの前処理（PDF のページ画像など）
   3. cut_materials.py <回>                  cuts.yaml の切り出し・黒塗り
   4. make_maps.py <回>                      maps.yaml の地図（Natural Earth が無ければ fetch_data.py --light）
+  5. prep_clips.py <回>                     clips.yaml の実写の映像（切り出し・ぼかし・音消し）
 episode.yaml に assets_steps（コマンドの並び）を書くと、既定の代わりにそれを順に実行する。
   例：assets_steps: ["fetch", "episodes/003-db-cooper/prepare_materials.py", "cut", "maps",
                      "episodes/003-db-cooper/prepare_materials.py --assets"]
@@ -28,6 +29,7 @@ BUILTIN = {
     "fetch": ["pipeline/fetch_materials.py"],
     "cut": ["pipeline/cut_materials.py"],
     "maps": ["pipeline/make_maps.py"],
+    "clips": ["pipeline/prep_clips.py"],
 }
 
 
@@ -40,6 +42,8 @@ def default_steps(ep: str) -> list[str]:
         steps.append("cut")
     if (d / "maps.yaml").exists():
         steps.append("maps")
+    if (d / "clips.yaml").exists():
+        steps.append("clips")
     return steps
 
 

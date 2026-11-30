@@ -12,6 +12,10 @@ kind
   aerial  航空写真（src は同上、label を地図の上に出す）
   map     実データの地図（view と points）
   insert  イメージ映像（scene は remotion/src/inserts/registry.ts の名前）
+  video   実写の映像（src は episodes/<id>/clips.yaml の name。pipeline/prep_clips.py が下ごしらえする。offset：切り出しの中の何秒から、volume：映像の音の大きさ）
+
+区間に "hold": 秒 を書くと、その区間の声のあとに、その秒数だけナレーションを止める（実写の映像の音・会話を聞かせる間）。
+尺が変わるので、書いたら estimate_timeline.py（本番の声なら tts_elevenlabs.py。声は作り直さない）を回し直す
 
 効果音（F-012）：画面の種類ごとの既定は config/sfx.yaml の rules。区間に sfx を書くと変えられる
   "sfx": "none"                         そのカットの既定の効果音を付けない
@@ -37,7 +41,8 @@ import yaml  # noqa: E402
 
 from common import ROOT, build_dir, episode_dir, load_config, load_narration, write_json  # noqa: E402
 
-KIND_JA = {"card": "文字カード", "doc": "資料", "photo": "写真", "aerial": "航空写真", "map": "地図", "insert": "イメージ映像", "footage": "実写の映像"}
+KIND_JA = {"card": "文字カード", "doc": "資料", "photo": "写真", "aerial": "航空写真", "map": "地図", "insert": "イメージ映像", "footage": "実写の映像", "video": "映像",
+           "quote": "引用の静止画"}
 INSERT_MAX = 10.0
 STILL_MAX = 16.0
 
@@ -78,7 +83,7 @@ def shots_of(segs: list[dict], lead_sec: float = 8 / 30) -> list[dict]:
     for i, sh in enumerate(shots):
         sh["vis_end"] = shots[i + 1]["vis"] if i + 1 < len(shots) else sh["segs"][-1]["end"]
         sh["id"] = f"K{i + 1:02d}"
-        nxt = shots[i + 1]["start"] if i + 1 < len(shots) else sh["segs"][-1]["end"]
+        nxt = shots[i + 1]["start"] if i + 1 < len(shots) else sh["segs"][-1]["end"] + float(sh["segs"][-1].get("hold") or 0)
         sh["end"] = nxt
         sh["dur"] = round(nxt - sh["start"], 1)
         # 動きのない時間（カットの頭と後出しの間の最長）
@@ -186,12 +191,15 @@ def plan_sfx(shots: list[dict], lib: dict, scfg: dict, speech_end: float):
 
 def status(ep: str, v: dict) -> str:
     k = v["kind"]
-    if k in ("doc", "photo", "aerial"):
+    if k in ("doc", "photo", "aerial", "quote"):
         f = ROOT / "remotion" / "public" / ep.split("-")[0] / f"{v['src']}.jpg"
         return "あり" if f.exists() else "切り出し待ち"
     if k == "footage":  # 実写の映像（F-076）。切り出した区間を public/<回>/footage/<src>.mp4 に置く
         f = ROOT / "remotion" / "public" / ep.split("-")[0] / "footage" / f"{v['src']}.mp4"
         return "あり" if f.exists() else "切り出し待ち"
+    if k == "video":
+        f = ROOT / "remotion" / "public" / ep.split("-")[0] / "clips" / f"{v['src']}.mp4"
+        return "あり" if f.exists() else "下ごしらえ待ち"
     if k == "insert":
         reg = ROOT / "remotion" / "src" / "inserts" / "registry.ts"
         txt = reg.read_text(encoding="utf-8") if reg.exists() else ""
@@ -202,7 +210,7 @@ def status(ep: str, v: dict) -> str:
 def material_key(v: dict) -> str | None:
     """同じ見た目かどうかの鍵。写真・資料・航空写真は素材の名前、地図は見せ方と点、イメージ映像は場面と種類"""
     k = v.get("kind")
-    if k in ("doc", "photo", "aerial"):
+    if k in ("doc", "photo", "aerial", "quote"):
         return f"{k}:{v['src']}"
     if k == "map":
         return f"map:{v.get('view')}:{','.join(v.get('points', []))}"
@@ -210,6 +218,8 @@ def material_key(v: dict) -> str | None:
         return f"insert:{v.get('scene')}.{v.get('var', '')}"
     if k == "footage":  # 同じ映像の同じ区間（切り出しの名前）。別の区間は別の素材として数える
         return f"footage:{v.get('src')}"
+    if k == "video":  # 同じ映像の同じ区間（同じ切り出しの同じ所から）。別の区間は別の素材として数える
+        return f"video:{v['src']}:{v.get('offset', 0)}"
     return None
 
 
@@ -329,6 +339,26 @@ def reuse_warnings(shots: list[dict], cfg: dict) -> list[str]:
     return out
 
 
+def video_warnings(ep: str, shots: list[dict]) -> list[str]:
+    """実写の映像のカットが、切り出しより長くないか（足りない分は最後のコマで止まる。1秒を超えたら注意）"""
+    f = ROOT / "remotion" / "src" / "episodes" / f"ep{ep.split('-')[0]}-clips.json"
+    clips = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    out = []
+    for sh in shots:
+        v = sh["v"]
+        if v.get("kind") != "video":
+            continue
+        m = clips.get(v["src"])
+        if not m:
+            out.append(f"{sh['id']}：映像 {v['src']} の切り出しがない（clips.yaml に書いて prep_clips.py を回す）")
+            continue
+        left = m["dur"] - float(v.get("offset", 0))
+        if sh["dur"] > left + 1.0:
+            out.append(f"{sh['id']}：映像 {v['src']} のカットが {sh['dur']}秒、切り出しの残りは {left:.1f}秒（最後のコマで {sh['dur'] - left:.1f}秒止まる。"
+                       f"clips.yaml の out を延ばすか、次の絵を早めに出す）")
+    return out
+
+
 def load_shots(episode: str) -> tuple[dict, list[dict]]:
     """timeline.json の時刻に台本の画面指定を重ねて、カットの列にする（qa/check_video.py からも使う）"""
     tl = json.loads((build_dir(episode) / "timeline.json").read_text(encoding="utf-8"))
@@ -357,7 +387,8 @@ def main():
         if v["kind"] == "insert":
             if sh["dur"] > INSERT_MAX:
                 warn.append(f"{sh['id']}：イメージ映像が {sh['dur']}秒（{INSERT_MAX:.0f}秒まで）")
-            if i > 0 and shots[i - 1]["v"]["kind"] == "insert" and shots[i - 1]["v"]["scene"] == v["scene"]:
+            # 同じ場所で続く1つの動き（声をかける → 並んで歩く など）は、visual.cont に理由を書けば続けてよい（F-074）
+            if i > 0 and shots[i - 1]["v"]["kind"] == "insert" and shots[i - 1]["v"]["scene"] == v["scene"] and not str(v.get("cont", "")).strip():
                 warn.append(f"{sh['id']}：同じイメージ映像（{v['scene']}）が続いている")
         elif v["kind"] in ("doc", "photo", "card") and sh["still"] > STILL_MAX:
             warn.append(f"{sh['id']}：静止画が {sh['still']}秒動かない（{STILL_MAX:.0f}秒を超えたら分けるか動きを足す）")
@@ -371,6 +402,14 @@ def main():
         # 遺族の言葉のように、途中で絵を替えないと決めたカードは visual.keep に理由を書く
         if sh["v"]["kind"] == "card" and sh["dur"] > card_max and not str(sh["v"].get("keep", "")).strip():
             warn.append(f"{sh['id']}：文字カードが {sh['dur']}秒（約4秒まで。{card_max:g}秒を超えたら区間の途中で cut して資料・地図・イメージ映像に替える。F-023）")
+    # 著作物の静止画の引用（F-089）は、ナレーションがその中身を語る長さまで（必要な範囲。主従）。出典の文字（credit）と作品名（title）も要る
+    quote_max = cfg.get("shots", {}).get("quote_max_sec", 9.0)
+    for sh in shots:
+        if sh["v"]["kind"] == "quote":
+            if sh["dur"] > quote_max:
+                warn.append(f"{sh['id']}：引用の静止画が {sh['dur']}秒（{quote_max:g}秒まで。必要な範囲だけ出す。F-089）")
+            if not str(sh["v"].get("credit", "")).strip() or not str(sh["v"].get("title", "")).strip():
+                warn.append(f"{sh['id']}：引用の静止画に作品名（title）か出典（credit）がない（F-089）")
     # 資料（日本語の説明つき）は、読み切れる長さだけ出す（F-044：003 で服装の段落が約5秒、直前のネクタイの写真が約11秒と偏っていた）
     doc_min = cfg.get("shots", {}).get("doc_min_sec", 5.0)
     for sh in shots:
@@ -387,6 +426,7 @@ def main():
         if len(run) >= run_n:
             warn.append(f"{run[0]['id']}〜{run[-1]['id']}（{int(run[0]['start'] // 60)}:{run[0]['start'] % 60:04.1f}から）：{run_sec:g}秒未満の絵が {len(run)}回続く（せわしない。カードをまとめるか、イメージ映像を区間をまたいで長めに出す。F-034）")
         run = []
+    warn += video_warnings(a.episode, shots)
     warn += reuse_warnings(shots, cfg)
     warn += year_warnings(shots)
     warn += lead_warnings(a.episode, cfg)
@@ -403,8 +443,9 @@ def main():
     hit_rate = hits / (total / 60)
     lo, hi = scfg["target_interval_sec"]
     # わざと音を付けないカット（遺族の言葉など、rules が [] か sfx: none）にかかる空白は注意に出さない
+    # 実写の映像のカットも数えない（映像の音を聞かせる。足す効果音は付けない）
     quiet = [(sh["start"], sh["end"]) for sh in shots
-             if own_sfx(sh) == [] or (own_sfx(sh) is None and lib["rules"].get(rule_key(sh["v"])) == [])]
+             if own_sfx(sh) == [] or (own_sfx(sh) is None and lib["rules"].get(rule_key(sh["v"])) == []) or sh["v"]["kind"] == "video"]
     long_gaps = [(t0, g) for t0, g in gaps if g > scfg["max_gap_sec"]
                  and not any(q0 < t0 + g and t0 < q1 for q0, q1 in quiet)]
     if not lo <= avg <= hi:

@@ -155,7 +155,8 @@ export const Map006: React.FC<{ file: string; points: string[]; route?: string[]
             </div>
           );
         })}
-        {route ? route.filter((k) => data.points[k]?.label && labels[k] !== undefined).map((k) => {
+        {/* 点としても出している地点（points）は、点の横に名前があるので、矢印の先の文字を重ねない（010 で名前が2回出た） */}
+        {route ? route.filter((k) => data.points[k]?.label && labels[k] !== undefined && !points.includes(k)).map((k) => {
           // 矢印の先の文字（「太平洋へ」）は、その区切りが出たときに
           const p = data.points[k];
           const i = route.indexOf(k) - 1;

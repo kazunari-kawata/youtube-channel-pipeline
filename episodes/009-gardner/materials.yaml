@@ -18,6 +18,7 @@
 #   Commons のファイルページで PD-Art の表示を1枚ずつ確かめてから pd_other にする。立体（青銅の器、旗の飾り）の写真は撮った人に権利があるので別に確かめる
 # - fbi.gov はクラウドからも Windows の作業用シェルからも開けない（403）。Windows の Chrome（Claude in Chrome）で開き、保存はユーザーの許可のあと（制作の引き継ぎ「fbi.gov の素材の取り方」）
 # - 台帳の状態は調査の初回（2026-11-28）。この会話では WebFetch の許可が取れず、検索結果の抜粋で確かめた。原本はまだ1点も開いていない
+# - 大きな TIFF（HABS の実測図、1904年の写真）は台帳の tif: の URL から prepare_materials.py が取って、file の画像（縮めた PNG・JPEG）を作る
 # - 2026-11-29（定期実行の fetch）：クラウドのシェルから justice.gov の「Gardner Museum Theft」のページ、盗まれた13点の画像とまとめの PDF、
 #   前夜の映像（400.5秒）と静止画4枚、議会図書館の HABS（歴史的建造物の実測図・写真・解説。連邦の記録）と1904年の写真を取った。
 #   justice.gov の発表文（/usao-ma/pr/ の2本）はボットよけの確認ページが出て、シェルからも WebFetch からも読めない（手作業。state.yaml の manual_pr）。
@@ -34,13 +35,13 @@ items:
     file: ""
     original: https://www.fbi.gov/gardner
     status: pd_federal
-    note: "FBI の文章は著作権なし。2013年の会見の要旨（ボストン支局の特別捜査官の言葉：絵は盗難のあとの数年でコネチカットとフィラデルフィアの地域へ運ばれた、いまの場所は分からない）がある（検索結果の抜粋で確認）。ページに載っている写真（盗まれた作品の写真、空の額）は美術館の提供の可能性があるので、画像は1枚ずつ別の項目で確かめる。開くのは Windows の Chrome"
+    note: "FBI の文章は著作権なし。2013年の会見の要旨（ボストン支局の特別捜査官の言葉：絵は盗難のあとの数年でコネチカットとフィラデルフィアの地域へ運ばれた、いまの場所は分からない）がある（検索結果の抜粋で確認）。ページに載っている写真（盗まれた作品の写真、空の額）は美術館の提供の可能性があるので、画像は1枚ずつ別の項目で確かめる。開くのは Windows の Chrome。2026-11-30：fbi.gov/gardner は FBI の記事「$5 Million Reward Offered for Return of Stolen Gardner Museum Artwork」（2013年3月18日）に転送される。中身は連邦検事局の2013年の発表と同じ（作品の価値は約5億ドル、フェルメールは現存36点のうちの1点）。画面には出さない（reference と同じ扱い）"
   - id: fbi_suspect_sketches
     title: "FBI の画像「Sketches of Suspects」（1990年3月18日の盗難の2人の似顔絵）"
     file: ""
     original: https://www.fbi.gov/image-repository/gardner-suspects.jpeg/view
-    status: check
-    note: "FBI のページの説明では、米国で最大の財産犯罪の容疑者の似顔絵。描いたのが FBI かボストン市警かが未確認（市警なら州・市の著作物で check のまま）。名前の分からない2人の似顔絵なので、出しても特定の人をほのめかすことにはならない。F-022（最初の30秒の人物）の候補"
+    status: unusable
+    note: "FBI のページの説明では、米国で最大の財産犯罪の容疑者の似顔絵。描いたのが FBI かボストン市警かが未確認（市警なら州・市の著作物で check のまま）。名前の分からない2人の似顔絵なので、出しても特定の人をほのめかすことにはならない。F-022（最初の30秒の人物）の候補。2026-11-30 に Windows の Chrome で確かめた：原寸が 219×144 画素（7KB）しかなく、`/@@images/image` も同じ。画面に出すには小さすぎる（F-040）ので使わない（unusable）。冒頭の人物は前夜の男の静止画のまま"
   - id: fbi_artwork_composite
     title: "FBI の画像「Composite of Stolen Artwork」（盗まれた13点を並べた画像）"
     file: ""
@@ -67,10 +68,16 @@ items:
     note: 2026-11-28 に vidIQ の検索結果で確認。FBI が作った映像だが、話しているのは美術館の警備責任者（美術館の職員）で、館内の映像は美術館の許可で撮ったもの。使うかどうかと権利の状態はユーザーと決める。事実確認には使える
   - id: usao_2015_release
     title: "マサチューセッツ州連邦検事局の発表「Historic Footage Connected to Gardner Museum Burglary Released - Public Assistance Sought」（2015年8月6日）"
-    file: ""
+    file: usao/press/usao_2015_release_top.png
     original: https://justice.gov/usao-ma/pr/historic-footage-connected-gardner-museum-burglary-released-public-assistance-sought
     status: pd_federal
-    note: "連邦検事局の文章は著作権なし。要旨（検索結果の抜粋で確認）：盗難の前夜、同じ扉から無許可の人物が入った。車が裏口の横に止まり、降りた男が美術館の決まりに反して警備員に中へ入れられる。車は盗難の直前に外に止まっていたと報告された車の特徴と合う。犯人は当夜の監視の録画を持ち去ったが、前夜の分は持ち去らなかった。発表文を Windows の Chrome で保存して、資料の画面に出す。2026-11-29：クラウドのシェルではボットよけの確認ページ（interstitial）が返り、WebFetch も許可が取れなかった（手作業。manual_pr）。同じ発表は FBI ボストン支局のページ（fbi.gov/contact-us/field-offices/boston/news/press-releases/historic-footage-connected-to-gardner-museum-burglary-released-public-assistance-sought）にもある"
+    note: "連邦検事局の文章は著作権なし。要旨（検索結果の抜粋で確認）：盗難の前夜、同じ扉から無許可の人物が入った。車が裏口の横に止まり、降りた男が美術館の決まりに反して警備員に中へ入れられる。車は盗難の直前に外に止まっていたと報告された車の特徴と合う。犯人は当夜の監視の録画を持ち去ったが、前夜の分は持ち去らなかった。発表文を Windows の Chrome で保存して、資料の画面に出す。2026-11-29：クラウドのシェルではボットよけの確認ページ（interstitial）が返り、WebFetch も許可が取れなかった（手作業。manual_pr）。同じ発表は FBI ボストン支局のページ（fbi.gov/contact-us/field-offices/boston/news/press-releases/historic-footage-connected-to-gardner-museum-burglary-released-public-assistance-sought）にもある。2026-11-30 に Windows の Chrome で原文を開いて読み、画面の写し（ページは等倍、Chrome の拡大の写し。PNG）を build/materials/usao/press/ に置いた。写しは URL から取り直せないので、ほかの PC では Windows の同じ場所から写す（見出しと第1段落）。原文で確かめたこと：前夜の訪問者は犯人と同じ扉から入った。映像は美術館の監視カメラ。車が裏口の横に止まり、盗難の直前に外に止まっていたと報告された車の大まかな特徴と合う。名前の分からない男が車を降り、美術館の決まりに反して警備員に中へ入れられた。1990年3月17日午前0時49分、犯人が入るほぼ24時間前。犯人は当夜の録画を持ち去ったが、前夜の分は持ち去らなかった。当夜の2人はボストン市警の制服で、騒ぎの通報に来たと言って入った。武器は見せていない"
+  - id: usao_2015_release_video
+    title: "同じ発表（2015年8月6日）の第3・4段落（映像に映っていること：車、名前の分からない男、午前0時49分）"
+    file: usao/press/usao_2015_release_video.png
+    original: https://www.justice.gov/usao-ma/pr/historic-footage-connected-gardner-museum-burglary-released-public-assistance-sought
+    status: pd_federal
+    note: "2026-11-30 に Windows の Chrome で原文を開いて読み、画面の写し（ページは等倍、Chrome の拡大の写し。PNG）を build/materials/usao/press/ に置いた。写しは URL から取り直せないので、ほかの PC では Windows の同じ場所から写す"
   - id: usao_theft_page
     title: "連邦検事局のページ「Gardner Museum Theft」（2013年・2015年の発表、前夜の映像、静止画4枚、盗まれた作品へのリンク。2023年5月5日更新）"
     file: usao/theft_page.html
@@ -84,46 +91,58 @@ items:
     title: 前夜の映像の静止画1（裏口の横に止まった車、ライトがついている）
     file: usao/still1.jpg
     url: https://www.justice.gov/media/27346/dl?inline
-    status: check
-    note: 2026-11-29 に取得（273×198）
+    status: fair_use
+    note: "2026-11-29 に取得（273×198）。2026-11-29 ユーザーが使うと判断（fair_use。state.yaml の rights_usao_video）"
   - id: usao_2015_still2
     title: 前夜の映像の静止画2（止まった車）
     file: usao/still2.jpg
     url: https://www.justice.gov/media/27351/dl?inline
-    status: check
-    note: 2026-11-29 に取得（279×236）
+    status: fair_use
+    note: "2026-11-29 に取得（279×236）。2026-11-29 ユーザーが使うと判断（fair_use。state.yaml の rights_usao_video）"
   - id: usao_2015_still3
     title: 前夜の映像の静止画3（男の横顔。ぼやけている）
     file: usao/still3.jpg
     url: https://www.justice.gov/media/27356/dl?inline
-    status: check
-    note: 2026-11-29 に取得（385×409）。連邦検事局が身元を探している男。名前の分からない人なので、出しても特定の人をほのめかすことにはならない
+    status: fair_use
+    note: "2026-11-29 に取得（385×409）。連邦検事局が身元を探している男。名前の分からない人なので、出しても特定の人をほのめかすことにはならない。2026-11-29 ユーザーが使うと判断（fair_use。state.yaml の rights_usao_video）"
   - id: usao_2015_still4
     title: 前夜の映像の静止画4（机の前の人物）
     file: usao/still4.jpg
     url: https://www.justice.gov/media/27361/dl?inline
-    status: check
-    note: 2026-11-29 に取得（372×409）。机の前の人物は警備員の可能性がある（当夜の当事者の1人）。出すならぼかす案（ユーザーと決める）
+    status: fair_use
+    note: "2026-11-29 に取得（372×409）。机の前の人物は警備員の可能性がある（当夜の当事者の1人）。出すならぼかす案（ユーザーと決める）。2026-11-29 ユーザーが使うと判断（fair_use。state.yaml の rights_usao_video）。机の前の人物はぼかして出す（切り出しは、ぼかしを作るまで作らない）"
   - id: usao_2015_video
     title: "盗難の前夜の監視カメラ映像（1990年3月17日 午前0時49分ごろ、6分39秒。2015年8月6日に連邦検事局と FBI が公開）"
     file: usao/gardner-museum_surveillance_1990-03-17_excerpt.mp4
     url: https://www.justice.gov/usao-ma/media/1246231/dl?inline
     original: http://www.justice.gov/usao-ma/gardner-museum-theft
-    status: check
-    note: "撮ったのは美術館の監視カメラ、公開したのは連邦検事局と FBI（報道では FBI の YouTube にも載った）。連邦機関が撮った映像ではないので pd_federal にしない。ユーザーが使うと判断したら fair_use（日付を note に）。入手は連邦検事局のページか FBI の公式 YouTube から（ニュース局の写しは使わない）。長さは 6分39秒（WBUR）と 6分40秒（ロイター）の報道。前夜の映像に映る警備員の顔は、当夜の当事者の1人なので、出し方をユーザーと決める（ぼかす案）。2026-11-29 に連邦検事局のページのリンクから取得：ファイル名は excerpt だが長さは 400.5秒（6分40秒）、720×480、毎秒30コマ。使うかどうかは state.yaml の rights_usao_video"
+    status: fair_use
+    note: "撮ったのは美術館の監視カメラ、公開したのは連邦検事局と FBI（報道では FBI の YouTube にも載った）。連邦機関が撮った映像ではないので pd_federal にしない。ユーザーが使うと判断したら fair_use（日付を note に）。入手は連邦検事局のページか FBI の公式 YouTube から（ニュース局の写しは使わない）。長さは 6分39秒（WBUR）と 6分40秒（ロイター）の報道。前夜の映像に映る警備員の顔は、当夜の当事者の1人なので、出し方をユーザーと決める（ぼかす案）。2026-11-29 に連邦検事局のページのリンクから取得：ファイル名は excerpt だが長さは 400.5秒（6分40秒）、720×480、毎秒30コマ。使うかどうかは state.yaml の rights_usao_video。2026-11-29 ユーザーが使うと判断（fair_use。state.yaml の rights_usao_video）"
   - id: usao_fbi_2013_release
     title: "FBI ボストン支局・連邦検事局の発表文（2013年3月18日）「FBI Provides New Information Regarding the 1990 Isabella Stewart Gardner Museum Art Heist」"
-    file: ""
+    file: usao/press/usao_2013_release_top.png
     original: https://www.justice.gov/usao-ma/pr/fbi-provides-new-information-regarding-1990-isabella-stewart-gardner-museum-art
     status: pd_federal
-    note: "WGBH の記事に全文の引用がある（検索結果の抜粋）。要旨：犯人の身元は高い確度で分かっている、犯人は中部大西洋岸とニューイングランドを拠点にする犯罪組織の者、絵はコネチカットとフィラデルフィアの地域へ運ばれた、時効は過ぎている。2026-11-29：原文は連邦検事局（上の original）と FBI の旧サイト（archives.fbi.gov/archives/boston/press-releases/2013/fbi-provides-new-information-regarding-the-1990-isabella-stewart-gardner-museum-art-heist）にある。どちらもクラウドから読めない（justice.gov はボットよけの確認ページ、archives.fbi.gov は 403）。手作業（manual_pr）"
+    note: "WGBH の記事に全文の引用がある（検索結果の抜粋）。要旨：犯人の身元は高い確度で分かっている、犯人は中部大西洋岸とニューイングランドを拠点にする犯罪組織の者、絵はコネチカットとフィラデルフィアの地域へ運ばれた、時効は過ぎている。2026-11-29：原文は連邦検事局（上の original）と FBI の旧サイト（archives.fbi.gov/archives/boston/press-releases/2013/fbi-provides-new-information-regarding-the-1990-isabella-stewart-gardner-museum-art-heist）にある。どちらもクラウドから読めない（justice.gov はボットよけの確認ページ、archives.fbi.gov は 403）。2026-11-30 に Windows の Chrome で原文を開いて読み、画面の写し（ページは等倍、Chrome の拡大の写し。PNG）を build/materials/usao/press/ に置いた。写しは URL から取り直せないので、ほかの PC では Windows の同じ場所から写す（見出しと第1段落）。原文で確かめたこと：FBI は、作品が盗難のあとの数年でコネチカットとフィラデルフィアの地域へ運ばれ、一部はフィラデルフィアで盗んだ者たちによって売りに出された、と高い確度で考えている。同じ確度で、盗んだ者たちを特定した（中部大西洋岸とニューイングランドを拠点にする犯罪組織の者）。売ろうとしたのは発表の約10年前で、そのあとの行方はほとんど分からない。名前は出していない。連邦検事は、作品が戻ることにつながる情報なら、罪に問わないことも考えると述べた。**時効のことは書かれていない**（timeline.md の1995ごろの行は報道だけ）"
+  - id: usao_2013_release_id
+    title: "同じ発表（2013年3月18日）の第2段落（作品の行き先と、盗んだ者たちの特定。ボストン支局の特別捜査官の言葉）"
+    file: usao/press/usao_2013_release_id.png
+    original: https://www.justice.gov/usao-ma/pr/fbi-provides-new-information-regarding-1990-isabella-stewart-gardner-museum-art
+    status: pd_federal
+    note: "2026-11-30 に Windows の Chrome で原文を開いて読み、画面の写し（ページは等倍、Chrome の拡大の写し。PNG）を build/materials/usao/press/ に置いた。写しは URL から取り直せないので、ほかの PC では Windows の同じ場所から写す。段落に特別捜査官の名前（当時の支局長。職務で発表した公人）がある"
+  - id: usao_2013_release_immunity
+    title: "同じ発表（2013年3月18日）の連邦検事の言葉（作品が戻る情報なら、罪に問わないことも考える）"
+    file: usao/press/usao_2013_release_immunity.png
+    original: https://www.justice.gov/usao-ma/pr/fbi-provides-new-information-regarding-1990-isabella-stewart-gardner-museum-art
+    status: pd_federal
+    note: "2026-11-30 に Windows の Chrome で原文を開いて読み、画面の写し（ページは等倍、Chrome の拡大の写し。PNG）を build/materials/usao/press/ に置いた。写しは URL から取り直せないので、ほかの PC では Windows の同じ場所から写す。連邦検事（当時）の名前がある（職務で発表した公人）"
   - id: usao_artwork_summary
     title: "連邦検事局の「Gardner Museum Theft - Stolen Artwork Summary」（PDF 7ページ、2021年1月15日作成。盗まれた13点の写真と、作者・題・年・材料）"
     file: usao/stolen_artwork_summary.pdf
     url: https://www.justice.gov/usao-ma/page/file/1518671/dl?inline
     original: https://www.justice.gov/usao-ma/gardner-museum-theft/stolen-artwork
     status: pd_federal
-    note: "2026-11-29 に取得。作成者は連邦検事局マサチューセッツ地区の広報（PDF の情報）。文章とページの組みは連邦の著作物。中の写真のうち、平面の作品（絵・素描・版画）は忠実な複製なので新しい著作権が生じない（Bridgeman v. Corel、1999年）。立体の写真（3ページ下の青銅の器、7ページの鷲の飾り）は撮った人に権利があるので、そのページ・その部分は切り出さない（art_gu・art_finial と同じ check）。13点の正式な題と年はこの PDF で確かめた（timeline.md）"
+    note: "2026-11-29 に取得。作成者は連邦検事局マサチューセッツ地区の広報（PDF の情報）。文章とページの組みは連邦の著作物。中の写真のうち、平面の作品（絵・素描・版画）は忠実な複製なので新しい著作権が生じない（Bridgeman v. Corel、1999年）。立体の写真（3ページ下の青銅の器、7ページの鷲の飾り）は撮った人に権利がある。2026-11-29 にユーザーが使うと判断したので（art_gu・art_finial と同じ fair_use）、そのページも切り出してよい。13点の正式な題と年はこの PDF で確かめた（timeline.md）"
   # ---------- 盗まれた作品（パブリックドメインの名画） ----------
   # 2026-11-29：画像は連邦検事局の「Stolen Artwork」のページ（2015年8月5日掲載）のものに替えた。Commons の写しより大きく（1,000〜3,400画素）、
   # 13点がそろい、連邦機関の公開の写しなので出どころがはっきりしている（F-040：見やすい版）。平面の作品は作者の死後数百年たったパブリックドメインで、
@@ -146,6 +165,16 @@ items:
     url: https://www.justice.gov/sites/default/files/pages/images/2015/08/05/rembrandt_stormontheseaofgalilee.jpg
     status: pd_other
     note: "連邦検事局の画像（2,286×2,841）。レンブラントは1669年没。正式な題は Christ in the Storm on the Sea of Galilee（まとめの PDF）。「知られている唯一の海の絵」は美術館の2018年1月の発表の言葉（美術館の見方として言う）"
+  - id: quote_simpsons_s21e17
+    title: アニメ『ザ・シンプソンズ』シーズン21第17話「American History X-cellent」（2010年4月11日、FOX）の1コマ：大富豪の屋敷の壁の『合奏』と『ガリラヤの海の嵐』に警官が気づく場面
+    file: quote/simpsons_s21e17.png
+    original: https://simpsonswiki.com/wiki/MABF08
+    status: fair_use
+    note: "2026-11-30 ユーザー判断（案 B）：日本の著作権法32条の引用として、静止画1枚だけを、枠・作品名・出典を付けて加工せずに出す（F-089、lib/quote.tsx）。
+      映像は使わない（公式のクリップがない。正規の配信・ディスクは録画防止つきで、切り出すには回避が要る）。
+      1コマはユーザーがディズニープラスで一時停止して画面を写す（2026-11-30 の時点で未取得）。真っ黒に写るなら、別の正規の入手先を探す。
+      権利者はディズニー（20th Television）。Content ID は静止画には反応しにくいが、手動の申し立ての可能性は残る（公開前にユーザーに伝える）。
+      場面の中身の確かめ：放送翌日の記事（thehistoryblog.com、artsjournal.org、2010年4月）、Wikisimpsons の MABF08"
   - id: art_rembrandt_couple
     title: レンブラント「黒い服の婦人と紳士」（1633年、カンヴァスに油彩）
     file: usao/art/rembrandt_aladyandgentlemaninblack.jpg
@@ -205,14 +234,14 @@ items:
     title: 中国の青銅の器「觚（こ）」（殷の時代、紀元前1200〜1100年）
     file: usao/art/chinese_bronze_beaker_ku.jpg
     url: https://www.justice.gov/sites/default/files/pages/images/2015/08/05/chinese_bronze_beaker_ku.jpg
-    status: check
-    note: "連邦検事局の画像（3,418×4,667）。立体の写真なので、撮った人（美術館の可能性）に権利がある。連邦検事局が載せていても連邦の著作物とは限らない。使うなら権利をユーザーと決める。使わないなら 3D で形だけ（模式図）。オランダの間から"
+    status: fair_use
+    note: "連邦検事局の画像（3,418×4,667）。立体の写真なので、撮った人（美術館の可能性）に権利がある。連邦検事局が載せていても連邦の著作物とは限らない。使うなら権利をユーザーと決める。使わないなら 3D で形だけ（模式図）。オランダの間から。2026-11-29 ユーザーが使うと判断（fair_use。state.yaml の rights_objects）"
   - id: art_finial
     title: ナポレオンの近衛連隊の旗の先の鷲の飾り（1813〜14年、金めっきの青銅）
     file: usao/art/finial.jpg
     url: https://www.justice.gov/sites/default/files/pages/images/2015/08/05/finial.jpg
-    status: check
-    note: 連邦検事局の画像（450×750、白黒。小さい）。立体の写真で、撮った人に権利がある。別の懸賞金10万ドルの対象（美術館の発表。報道で確認）。短い画廊から
+    status: fair_use
+    note: "連邦検事局の画像（450×750、白黒。小さい）。立体の写真で、撮った人に権利がある。別の懸賞金10万ドルの対象（美術館の発表。報道で確認）。短い画廊から。2026-11-29 ユーザーが使うと判断（fair_use。state.yaml の rights_objects）。画像が小さい（450×750）。大きい版が見つかれば替える（F-040）"
   - id: art_sargent_portrait
     title: サージェント「イザベラ・スチュワート・ガードナー」（1888年、油彩）
     file: ""
@@ -221,15 +250,15 @@ items:
   # ---------- 美術館の写真（当時と今） ----------
   - id: loc_1904_museum
     title: フェンウェイの水辺から見た美術館（1904年、Detroit Publishing Company。米議会図書館 LC-D4-17068）
-    file: loc/det_4a11389u.tif
-    url: https://tile.loc.gov/storage-services/master/pnp/det/4a10000/4a11000/4a11300/4a11389u.tif
+    file: loc/det_4a11389.jpg
+    tif: https://tile.loc.gov/storage-services/master/pnp/det/4a10000/4a11000/4a11300/4a11389u.tif
     original: https://www.loc.gov/item/2016803493/
     status: pd_other
     note: "2026-11-29 に取得。議会図書館の権利の欄は「No known restrictions on publication」、1904年に著作権表示つきで出版（ネガに Copyright 1904 by Detroit Photographic Co.）。1929年より前の出版なので米国でパブリックドメイン。題は「Mrs. Jack Gardner's Venetian Palace, Boston, Mass.」"
   - id: loc_1904_museum_street
     title: 道から見た美術館（1904年、Detroit Publishing Company。米議会図書館、同じ題のもう1枚）
-    file: loc/det_4a11390u.tif
-    url: https://tile.loc.gov/storage-services/master/pnp/det/4a10000/4a11000/4a11300/4a11390u.tif
+    file: loc/det_4a11390.jpg
+    tif: https://tile.loc.gov/storage-services/master/pnp/det/4a10000/4a11000/4a11300/4a11390u.tif
     original: https://www.loc.gov/item/2016803494/
     status: pd_other
     note: 2026-11-29 に取得。loc_1904_museum と同じ理由でパブリックドメイン。高い塀と非常階段、角の窓が見える（建物の向きは HABS の図で確かめる）
@@ -252,38 +281,38 @@ items:
     note: 2026-11-29 に取得。写真30枚の番号と説明
   - id: habs_sheet_site
     title: HABS 実測図 2枚目「配置図」（パレス・ロード、エヴァンズ・ウェイ、テトロウ通り、フェンウェイに囲まれた敷地）
-    file: habs/sheet02.tif
-    url: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00002a.tif
+    file: habs/sheet02.png
+    tif: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00002a.tif
     status: pd_federal
     note: 2026-11-29 に取得（14,416×9,600、白黒2値）。隣の集合住宅の名前が図にあるので、切り出すなら美術館と道の名前の範囲まで
   - id: habs_sheet_floor1
     title: HABS 実測図 3枚目「1階と地下の平面図」（中庭、青の間、黄の間、スペインの回廊など）
-    file: habs/sheet03.tif
-    url: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00003a.tif
+    file: habs/sheet03.png
+    tif: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00003a.tif
     status: pd_federal
     note: 2026-11-29 に取得。青の間（マネ「トルトーニにて」が掛かっていた部屋。美術館の説明で確かめる）の位置。地下の平面図もある（警備員が連れて行かれた地下。部屋の名前は2008年のもの）
   - id: habs_sheet_floor2
     title: HABS 実測図 4枚目「2階と3階の平面図」（2階にオランダの間・短い画廊・タペストリーの間・ラファエロの間）
-    file: habs/sheet04.tif
-    url: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00004a.tif
+    file: habs/sheet04.png
+    tif: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00004a.tif
     status: pd_federal
     note: 2026-11-29 に取得。オランダの間と短い画廊が同じ階の端と端にあることが分かる
   - id: habs_sheet_elev_ns
     title: HABS 実測図 6枚目「北と南の立面図」
-    file: habs/sheet06.tif
-    url: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00006a.tif
+    file: habs/sheet06.png
+    tif: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00006a.tif
     status: pd_federal
     note: 2026-11-29 に取得。3D の館の形の参考
   - id: habs_sheet_elev_w
     title: HABS 実測図 8枚目「西の立面図」（パレス・ロード側）
-    file: habs/sheet08.tif
-    url: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00008a.tif
+    file: habs/sheet08.png
+    tif: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00008a.tif
     status: pd_federal
     note: "2026-11-29 に取得。解説では敷地の西がパレス・ロード。1990年の通用口がどの扉かは一次資料で確かめるまで図で指さない"
   - id: habs_sheet_section
     title: HABS 実測図 9枚目「断面図 A-A」（中庭を囲む4階建て、ガラスの屋根）
-    file: habs/sheet09.tif
-    url: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00009a.tif
+    file: habs/sheet09.png
+    tif: https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1700/ma1748/sheet/00009a.tif
     status: pd_federal
     note: 2026-11-29 に取得。3D の中庭の参考にもなる
   - id: habs_photo_courtyard
@@ -397,6 +426,12 @@ items:
     url: https://www.gardnermuseum.org/sites/default/files/uploads/files/Theft%20Extension%20-%20FINAL.pdf
     status: reference
     note: "2026-11-29 に取得。美術館の文章（画面に出さない）。懸賞金の経過の一次の出どころ：1997年に100万ドルから500万ドル（当時、民間の懸賞金で世界最大）、2017年5月に1,000万ドル（2017年12月31日まで）、2018年1月に期限なしで延長。条件は「13点が無事に戻ることに直接つながる情報」（information that leads directly to the successful return of 13 works）。ボストン市警の警官に変装した2人、5億ドルを超える、フェルメールは36点しかない、「ガリラヤの海の嵐」はレンブラントの知られている唯一の海の絵（どれも美術館の言葉）"
+  - id: ref_museum_2018_stolen
+    title: 美術館の発表（2018年4月）「Isabella Stewart Gardner Museum releases "Stolen," the first-ever book about the 13 works of art taken in 1990 theft」（PDF）
+    file: museum/stolen_book_2018.pdf
+    url: https://www.gardnermuseum.org/sites/default/files/uploads/files/Stolen%20Press%20Release%20-%20FINAL%20.pdf
+    status: reference
+    note: "2026-11-29（定期実行の script）に取得。美術館の文章（画面に出さない）。美術館の本「Stolen」に、警備の責任者の章「81 Minutes」（盗難の出来事と時間の流れ）がある＝「81分」の美術館の出どころ。ボストン市警の警官に変装した2人、5億ドルを超える、フェルメールは36点しかない、「ガリラヤの海の嵐」はレンブラントの知られている唯一の海の絵（2018年1月の発表と同じ言葉）。本は部屋ごとに盗まれた作品と、その部屋の前後の写真を載せている（部屋と13点の対応を確かめるなら、この本）"
   - id: ref_ap_2026
     title: AP（2026年4月26日）「What to know about the world's largest art heist from a Boston museum」（PBS NewsHour に転載）
     file: ""

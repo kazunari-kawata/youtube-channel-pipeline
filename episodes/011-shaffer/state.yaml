@@ -1,7 +1,7 @@
 # 自動化の状態（pipeline/auto.py が書く。人が直してもよい。説明は automation/README.md）
 # mode: auto＝定期実行が進める / manual＝人の会話で進める（定期実行は触らない）
 mode: auto
-priority: 2
+priority: 7
 title: カメラに映らずに出る道は、本当になかったのか（仮）
 series: profile
 created: '2026-11-28T00:00:00Z'
@@ -15,25 +15,51 @@ stages:
     finished: '2026-11-28T00:00:00Z'
     note: 台帳と時系列の初回（2026-11-28、人の会話）。原本はまだ保存していない。WebFetch が通らず、検索の抜粋で書いた所は note に書いてある
   fetch:
-    status: todo
+    status: done
+    run: 20261129T0837Z
+    started: '2026-11-29T08:37:29Z'
+    finished: '2026-11-29T08:57:08Z'
+    note: 州司法長官のページ・発表文と BCI の公報（2021、check）、報道の原文6本（NBC 2006 など、reference）、NAIP 2011・2023、Commons の2015年の写真（cc_by）を取得し、cuts.yaml で4枚切り出した。時系列は州の原文で◎（午前2時ごろ・2021年の推定画像）、カメラと建物の配置は NBC 2006 の原文（店の外に映らない階段とエレベーター、1階から工事現場へ抜ける業務用の出口）。FBI
+      の警報（manual_fbi）と Columbus Monthly 2009（manual_cm2009）は手作業待ち。台本への申し送り：使用可の資料が少ないので、名前が出る所（F-039）は FBI の警報が届くまで仮。Commons の検索で見つけた別の写真（SCampusGateway.JPG、CampusGateway.JPG、DPLA の High Street の写真）は 429
+      でライセンスを読めなかった：script か visuals で確かめる。母の死は「数週間前」、体重は言わない（timeline.md の食い違い）
   plan:
     status: done
     finished: '2026-11-28T00:00:00Z'
     note: 構成案の第1稿（2026-11-28、人の会話。Claude Docs と plan.md）。fetch で原文を確かめたら、章立てと「要確認」を見直す
   script:
-    status: todo
+    status: done
+    run: 20261129T1037Z
+    started: '2026-11-29T10:37:35Z'
+    finished: '2026-11-29T10:55:15Z'
+    note: 台本の第1稿（make_narration.py → narration.json、67区間・見積もり9.8分。構成案の12分より短い：plan.md の章立てを直した）。問いは案A、題は第1案で仮。権利の決まっていない防犯カメラ・州の推定画像は画面に出さず、make_narration.py の CCTV・OHIO_AG（False）で切り替える。香盤表の注意は F-022 の1件だけ（質問
+      f022・rights_cctv）。時間の後戻りを直した（閉店のあとの録画の話を2時の場面へ）。visuals への申し送り：rights_cctv が blocks visuals。新しい場面10・59角度（plan.md の一覧。ビルの中は1つのセット、通りも1つのセットにまとめると速い）、本人の人物（Figure-Check でユーザーの OK）、地図2つ（columbus、hilliard）、FBI
+      の切り出し3つは manual_fbi 待ち。config/sfx.yaml にこの回の場面の環境音の決まりを足した。画面の内訳はイメージ映像77%（使える資料が少ない）。Commons の当時の写真の候補はまた 429 で確かめられなかった
   visuals:
-    status: todo
+    status: done
+    run: conv-20261129T1132Z
+    started: '2026-11-29T11:32:42Z'
+    finished: '2026-11-29T12:18:39Z'
+    note: 会話（2026-11-29）。地図2枚（make_maps_011.py、米国勢調査局の境界）、場面10・59角度（Scenes011a.tsx：模式図・エスカレーター・ロビー・店・工事中の区画、Scenes011b.tsx：通り・昼の町・携帯電話・空港・事務所。registry 登録済み）、本人の人物（People011.tsx。2案、返事待ち：figure_shaffer）、ep011-shaffer.tsx
+      と index.ts（tsc 通過）、assets_011.py。build_assets.py 011-shaffer が通り、香盤表の注意0件。79カットの真ん中の静止画をすべて見て直した。残り：FBI の警報とページ（manual_fbi。いまは素材待ちの画面）。checks への申し送り：新しい角度のチラつき検査（会話で危ない19角度から始めた）、暗さは静止画で上位10%の明るさ18以上
   checks:
-    status: todo
+    status: done
+    run: 20261129T1437Z
+    started: '2026-11-29T12:18:44Z'
+    note: 定期実行 20261129T1437Z。止まった物だけの39角度を本編のカットの長さで書き出して（scene_clips.mjs）006 の check_scenes.py で検査し、すべてチラつき0件・真っ黒0・明るさp90は37以上。2回使う gateway_escalator:l は短い8.1秒でも0件。会話の19角度とあわせて、使っている58角度すべて検査済み。香盤表の注意0件（見積もりの尺）。plan.md
+      の「確認してほしいこと」を更新。review への申し送り：Windows の draft_review.ps1 で仮編集を見てもらう。開いている質問は question・title・series・manual_fbi・manual_cm2009・figure_shaffer（本人はいま案A）
+    updated: '2026-11-29T15:10:41Z'
+    finished: '2026-11-29T15:30:22Z'
   review:
     status: todo
 gates:
 - id: rights_cctv
-  q: 防犯カメラの静止画と映像（cpd_cctv_stills、cpd_cctv_video。報道ではコロンバス市警の提供、撮ったのはビルのカメラ）を使うか。この回の中心で、冒頭の本人の姿（F-022）もこれ。使うなら status を決めてほしい
+  q: 防犯カメラの静止画と映像（cpd_cctv_stills、cpd_cctv_video。報道ではコロンバス市警の提供、撮ったのはビルのカメラ）を使うか。この回の中心で、冒頭の本人の姿（F-022）もこれ。使うなら status と入手先を決めてほしい。2026-11-29：検索では市警の公式サイト・公式の発表に公開先が見つからず、出てくるのはテレビ局の写し（使えない）だけだった。市警への公開記録の請求が要る見込み。使えないときの案：静止画の場面は模式図の3D（エスカレーターと店の入口、カメラの見ている範囲）で見せ、冒頭の本人の姿（F-022）は州の推定画像（rights_ohio_ag）か、家族の許可を取った写真にする（F-022
+    の決まりと合うかもあわせて決めてほしい）
   blocks: visuals
-  status: open
+  status: closed
   asked: '2026-11-28T00:00:00Z'
+  answer: 2026-11-29 ユーザー：使わない。請求しても返事は見込めないので、3Dの模式図で組む（素材台帳は unusable）
+  closed: '2026-11-29T11:22:17Z'
 - id: question
   q: 問いと結論は plan.md の案から決めてほしい（いまは第1案で進める）
   status: open
@@ -50,3 +76,31 @@ gates:
   q: fbi.gov の ViCAP のページと PDF（shaffera-9-7-18.pdf）を Windows の Chrome で保存してほしい
   status: open
   asked: '2026-11-28T00:00:00Z'
+- id: manual_cm2009
+  q: Columbus Monthly 2009年4月「In the Name of the Father」を、Windows の Chrome で Internet Archive の写し（https://web.archive.org/web/20160313231009/http://www.columbusmonthly.com/content/stories/2009/04/randy-shaffer-in-the-name-of-the-father.html
+    ）から「PDF で保存」し、episodes/011-shaffer/build/materials/ref/columbus_monthly_2009.pdf に置いてほしい。カメラと工事区画の配置（この回の芯）のいちばん詳しい出どころで、クラウドからは本家が有料の壁（402）、Internet Archive はつながらない。取れるまでは NBC 2006 の説明だけで模式図を組む
+  blocks: null
+  status: open
+  asked: '2026-11-29T08:56:39Z'
+- id: rights_ohio_ag
+  q: オハイオ州捜査局（BCI）の公報（2021年3月29日、ohio_bci_bulletin_2021）の42歳の推定画像と本文を、「20年」の章で資料として出してよいか。州の作で、公報の下に「This publication may be disseminated to the general public（一般に広めてよい）」とある。案：出す。status は pd_other（州が一般に広めてよいと書いている）か
+    fair_use（日付）をユーザーが決める。右の家族の写真2枚は切り出しから外す。決まるまでは使わない区間で組む
+  blocks: null
+  status: closed
+  asked: '2026-11-29T08:56:39Z'
+  answer: 2026-11-29 ユーザー：42歳の推定画像を fair_use で使う（左の推定画像と人相の欄だけ。s061）
+  closed: '2026-11-29T11:22:17Z'
+- id: f022
+  q: 冒頭30秒の本人の姿（F-022）：素材台帳で使用可の本人の写真・映像がまだない（防犯カメラの静止画は rights_cctv、州の推定画像は rights_ohio_ag、家族の写真は unusable）。台本の第1稿は、顔のないシルエットの3D（エスカレーターを上がる3人、店の入口の前で話す姿）で冒頭を組み、香盤表に F-022 の注意が1件残っている。案：防犯カメラの静止画が使えるなら
+    s003（1時55分）に出す（make_narration.py の CCTV を True）。どれも使えないなら、この回は F-022 の例外にする（CLAUDE.md に書く）か、家族に写真の許可を取るかを決めてほしい
+  blocks: null
+  status: closed
+  asked: '2026-11-29T10:55:15Z'
+  answer: 2026-11-29 ユーザー：この回だけ例外。冒頭30秒に本人の姿は出さない（F-079。person_photos は空）
+  closed: '2026-11-29T11:22:17Z'
+- id: figure_shaffer
+  q: 本人の人物：記録の服装「ジーンズ、青か緑の縞のシャツ、テニスシューズ」から、シャツの色を2案（案A 青寄り・案B 緑寄り）にした（縞は描かず、襟の開きでシャツに見せる。背は188cm に合わせて1.04倍、肩と胴は細め）。確認の静止画は episodes/011-shaffer/build/figure_check/本人_案A青_案B緑.png（2026-11-29 に会話で送った）。返事が来るまで案A
+    で場面に入れてある（People011.tsx の SHAFFER_06。案B にするなら SHAFFER_06B に替えるだけ）
+  blocks: null
+  status: open
+  asked: '2026-11-29T12:18:39Z'

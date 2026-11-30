@@ -7,11 +7,14 @@ CLAUDE.md の「イメージ映像のルール」「時代とアメリカらし�
 1. 地図：`episodes/<回>/maps.yaml` → `python pipeline/make_maps.py <回>`（実データだけ。範囲は面で：F-055、地点は赤く：F-026）
 2. 資料：fetch の工程の cuts.yaml の切り出し（足りなければ足す）
 3. イメージ映像：回の場面は `remotion/src/inserts/Scenes<番号>*.tsx` に新しく作る。人物の設定は plan.md のとおり、前の回の体つきを流用しない（F-010）
+   - 記録に服装がない人物（警備員など）は、ありふれた形の案を2つ作り、Figure-Check の静止画を並べて残す（F-078）。定期実行では案を1つ選んで進め、`ask <回> figure_<名前>` に2案の静止画のファイル名を書く。色は値ではなく静止画で確かめる（明るい色は確認の照明で白く飛ぶ）
    - 場面の登録は共有の `remotion/src/inserts/registry.ts` に1行ずつ足す（ほかの回の行は変えない）
    - 新しい角度は、静止画（`cd remotion && node scene_stills.mjs <出力> 場面:角度,… [フレーム]`。回を登録する前でも、setup.sh が置いた 003 の仮の尺で描ける）と、区間の長さ分の短い動画でチラつきを確かめる（checks の工程でまとめてもよい）
-4. 動画の定義：`remotion/src/episodes/ep<回>.tsx`（資料の日本語の説明 `JA` を含む）。`remotion/src/episodes/index.ts` への登録は、
+4. 実写の映像（台本に `video` があれば）：`clips.yaml` → `python pipeline/prep_clips.py <回>`。`build/clips_check/` の静止画で、ぼかしが顔・番号を覆っているか確かめる。
+   動画の定義では `remotion/src/lib/video.tsx` の `VideoShot`（`ep<番号>-clips.json` を読み込んで meta に渡す）を使い、Sound の BGM は `bgmVolume`（映像の音の所でも下げる）
+5. 動画の定義：`remotion/src/episodes/ep<回>.tsx`（資料の日本語の説明 `JA` を含む）。`remotion/src/episodes/index.ts` への登録は、
    `cd remotion && npx tsc --noEmit` が通ってから（書き間違いがあると、ほかの回の Studio と書き出しも止まる）
-5. 素材から画面用のファイルまでを `python pipeline/build_assets.py <回>` で作り直せるようにする（Windows で同じものを作るため）
+6. 素材から画面用のファイルまでを `python pipeline/build_assets.py <回>` で作り直せるようにする（Windows で同じものを作るため）
 
 ## 区切り方
 

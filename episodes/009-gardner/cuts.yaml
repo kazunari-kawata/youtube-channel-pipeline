@@ -1,0 +1,74 @@
+# 009 ガードナー美術館：画面に出す切り出し（pipeline/cut_materials.py が読む）
+#   name: remotion/public/009/<name>.jpg。台本の visual.src と同じ名前。同じ資料の別の所は <src>__<focus>
+#   file: episodes/009-gardner/build/materials/ の中のファイル（fetch_materials.py と prepare_materials.py が作る）
+#   crop: [左, 上, 右, 下]（ページに対する割合）
+# 2026-11-29（定期実行の fetch）に画像で読んで範囲を決めた。台本で使う所が決まったら足す・直す。
+# 黒塗りの要るもの（人の名前・住所・電話番号）は、いまの切り出しには入っていない（HABS の図の署名は図を描いた人の名前で、切り出しの外）。
+
+# ---------- 盗まれた作品（連邦検事局の画像。平面の11点は pd_other、立体2点は 2026-11-29 にユーザーが fair_use と判断） ----------
+- {name: art_vermeer_concert, file: usao/art/vermeer_theconcert.jpg}
+- {name: art_rembrandt_storm, file: usao/art/rembrandt_stormontheseaofgalilee.jpg}
+- {name: art_rembrandt_couple, file: usao/art/rembrandt_aladyandgentlemaninblack.jpg}
+- {name: art_rembrandt_etching, file: usao/art/rembrandt_selfportrait_etch.jpg}
+- {name: art_flinck, file: usao/art/flinck_landscapeobelisk.jpg}
+- {name: art_manet, file: usao/art/manet_cheztortoni.jpg}
+- {name: art_degas_paddock, file: usao/art/degas_lasortiedepesage.jpg}
+- {name: art_degas_cortege, file: usao/art/degas_cortegeauxenvironsdeflorence.jpg}
+- {name: art_degas_jockeys, file: usao/art/degas_threemountedjockeys.jpg}
+- {name: art_degas_program1, file: usao/art/degas_programforanartistic_1.jpg}
+- {name: art_degas_program2, file: usao/art/degas_programforanartistic.jpg}
+- {name: art_gu, file: usao/art/chinese_bronze_beaker_ku.jpg}
+- {name: art_finial, file: usao/art/finial.jpg}   # 450×750 しかない
+- {name: art_vermeer_concert__trio, file: usao/art/vermeer_theconcert.jpg, crop: [0.32, 0.26, 0.92, 0.76]}   # 2026-11-29（visuals）：同じ絵の細部（演奏する3人）。台本 s031 の2つ目のカット
+
+# ---------- 連邦検事局のまとめの PDF（盗まれた13点の一覧。資料の画面として） ----------
+- {name: usao_summary_p1, file: usao/stolen_artwork_summary.pdf, page: 1}   # 1) フェルメール「合奏」 2) レンブラント「黒い服の婦人と紳士」
+- {name: usao_summary_p1__vermeer, file: usao/stolen_artwork_summary.pdf, page: 1, crop: [0.1, 0.03, 0.9, 0.42]}   # 2026-11-29（visuals）：1ページ目の上（フェルメール「合奏」と題）。台本 s013
+- {name: usao_summary_p2, file: usao/stolen_artwork_summary.pdf, page: 2}   # 3) 「ガリラヤの海の嵐」 4) 自画像（エッチング）
+- {name: usao_summary_p3, file: usao/stolen_artwork_summary.pdf, page: 3, crop: [0.0, 0.0, 1.0, 0.43]}   # 5) フリンクだけ
+- {name: usao_summary_p3__gu, file: usao/stolen_artwork_summary.pdf, page: 3, crop: [0.0, 0.43, 1.0, 0.82]}   # 6) 殷の青銅の器（立体の写真。fair_use）
+- {name: usao_summary_p4, file: usao/stolen_artwork_summary.pdf, page: 4}   # 7)・8) ドガ
+- {name: usao_summary_p5, file: usao/stolen_artwork_summary.pdf, page: 5}   # 9)・10) ドガ
+- {name: usao_summary_p6, file: usao/stolen_artwork_summary.pdf, page: 6}   # 11) ドガ 12) マネ「トルトーニにて」
+- {name: usao_summary_p7, file: usao/stolen_artwork_summary.pdf, page: 7, crop: [0.0, 0.0, 1.0, 0.40]}   # 13) ナポレオンの旗の鷲の飾り（立体の写真。fair_use）
+
+# ---------- 議会図書館 HABS の実測図（2008年。prepare_materials.py が 1/3 に縮めた PNG から） ----------
+- {name: habs_floor1, file: habs/sheet03.png, crop: [0.07, 0.05, 0.47, 0.95]}   # 1階の平面図（左の図）と題
+- {name: habs_floor1__front, file: habs/sheet03.png, crop: [0.075, 0.68, 0.465, 0.90]}   # 1階の正面側：黄の間・青の間・入口・マックナイトの間
+- {name: habs_floor2, file: habs/sheet04.png, crop: [0.51, 0.05, 0.915, 0.95]}   # 2階の平面図（右の図）と題・北の矢印
+- {name: habs_floor2__dutch, file: habs/sheet04.png, crop: [0.715, 0.08, 0.905, 0.30]}   # 2階：オランダの間
+- {name: habs_floor2__front, file: habs/sheet04.png, crop: [0.545, 0.65, 0.905, 0.87]}   # 2階の正面側：小さな客間・短い画廊・ラファエロの間・初期イタリアの間
+
+# ---------- 議会図書館 HABS の写真（2008年。フィルムの黒い縁と上の番号は落とす） ----------
+- {name: habs_courtyard, file: habs/photo04.jpg, crop: [0.035, 0.06, 0.965, 0.955]}
+- {name: habs_courtyard_s, file: habs/photo06.jpg, crop: [0.035, 0.06, 0.965, 0.955]}
+- {name: habs_cloister, file: habs/photo09.jpg, crop: [0.035, 0.06, 0.965, 0.955]}
+- {name: habs_dutch_fireplace, file: habs/photo12.jpg, crop: [0.035, 0.06, 0.965, 0.955]}
+- {name: habs_north, file: habs/photo15.jpg, crop: [0.035, 0.06, 0.965, 0.955]}
+- {name: habs_west, file: habs/photo25.jpg, crop: [0.15, 0.06, 0.965, 0.955]}   # 左の配送トラック（会社の文字）は入れない。右の車のナンバーは読めない大きさ
+- {name: habs_nw, file: habs/photo26.jpg, crop: [0.035, 0.06, 0.965, 0.955]}
+
+# ---------- 議会図書館の1904年の写真（Detroit Publishing。下の題と著作権表示の帯、黒い縁は落とす） ----------
+- {name: loc_1904_fens, file: loc/det_4a11389.jpg, crop: [0.015, 0.015, 0.985, 0.87]}
+- {name: loc_1904_street, file: loc/det_4a11390.jpg, crop: [0.015, 0.015, 0.985, 0.87]}
+
+# ---------- 議会図書館 HABS の解説（Data Pages。連邦の文章） ----------
+- {name: habs_data_will, file: habs/ma1748data.pdf, page: 11, dpi: 200, crop: [0.19, 0.46, 0.88, 0.553]}   # 1924年7月17日に死去、遺言の条件（並べたとおりに保つ。変えたらハーバード大学へ、パリで売る）。出どころは注7（New York Times 1924年7月23日）
+# 2026-11-29（定期実行の script）：台本で使う段落を足した（60dpi の画で範囲を決めた。visuals で見直す）
+- {name: habs_data_title, file: habs/ma1748data.pdf, page: 1, dpi: 200, crop: [0.03, 0.005, 0.9, 0.11]}   # 2026-11-29 checks：表紙の上の題の行だけ（全体だと白い所が多く、題が小さくて読めなかった）。表紙：FENWAY COURT (Isabella Stewart Gardner Museum)、ボストン。F-039（名前が初めて出る所）
+- {name: habs_data_collection, file: habs/ma1748data.pdf, page: 14, dpi: 200, crop: [0.12, 0.13, 0.88, 0.313]}   # Page 13 の第1段落：父の遺産のあと買い集める。1892年にフェルメール「合奏」
+- {name: habs_data_home, file: habs/ma1748data.pdf, page: 7, dpi: 200, crop: [0.1, 0.415, 0.9, 0.585]}   # Page 6：1902年に4階に住み、1903年1月1日に公開。1924年7月17日に死去
+- {name: habs_data_open, file: habs/ma1748data.pdf, page: 15, dpi: 200, crop: [0.12, 0.46, 0.88, 0.563]}   # Page 14：1903年1月1日の夜の内覧会と演奏、一般の公開は2月23日（入館料1ドル）
+
+# ---------- 前夜の監視カメラ映像の静止画（連邦検事局のページ。2026-11-29 にユーザーが fair_use と判断。小さい画像なので大きく引き伸ばさない） ----------
+- {name: usao_still_car1, file: usao/still1.jpg}   # 裏口の横に止まった車（ライト）
+- {name: usao_still_car2, file: usao/still2.jpg}   # 止まった車
+- {name: usao_still_man, file: usao/still3.jpg}   # 連邦検事局が身元を探している男の横顔
+# 静止画4（机の前の人物。警備員の可能性）は、ぼかして出す決まり。cut_materials.py は黒塗りしかできないので、ぼかしを作るまで切り出さない
+
+# ---------- 連邦検事局の発表文（2026-11-30、Windows の Chrome で原文の写し。usao/press/） ----------
+- {name: usao_2015_release, file: usao/press/usao_2015_release_top.png}   # 2015年8月6日：見出し・日付・第1段落（前夜の訪問者、同じ扉、24時間前）
+- {name: usao_2015_release__video, file: usao/press/usao_2015_release_video.png}   # 同じ発表の第3・4段落（車、名前の分からない男、0時49分）
+- {name: usao_fbi_2013_release, file: usao/press/usao_2013_release_top.png}   # 2013年3月18日：見出し・日付・第1段落
+- {name: usao_fbi_2013_release__id, file: usao/press/usao_2013_release_id.png}   # 同じ発表の第2段落（コネチカットとフィラデルフィア、特定、約10年前の売り込み）
+- {name: usao_fbi_2013_release__immunity, file: usao/press/usao_2013_release_immunity.png}   # 同じ発表の連邦検事の言葉（作品が戻る情報なら罪に問わないことも考える）

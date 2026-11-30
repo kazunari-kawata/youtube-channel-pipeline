@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import subprocess  # noqa: E402
 import tempfile  # noqa: E402
 
-from common import build_dir, decode_audio, ffmpeg_bin, load_config, load_narration, require_env, write_json  # noqa: E402
+from common import apply_holds, build_dir, decode_audio, ffmpeg_bin, load_config, load_narration, require_env, write_json  # noqa: E402
 
 API = "https://api.elevenlabs.io/v1"
 SR = 48000
@@ -150,7 +150,7 @@ def build_segmentwise(segs, t, fps, key, cache, seg_dir, only):
     timeline, billed = [], 0
     for i, s in enumerate(segs):
         if i > 0:
-            g = (t["chapter_gap"] if s.get("chapter") else t["gap"]) + float(segs[i - 1].get("hold", 0))
+            g = t["chapter_gap"] if s.get("chapter") else t["gap"]
             pieces.append(np.zeros(int(g * SR), np.float32))
             pos += g
         text = tts_text(s)
@@ -175,7 +175,7 @@ def build_segmentwise(segs, t, fps, key, cache, seg_dir, only):
                          "startFrame": int(round(pos * fps)), "endFrame": int(round((pos + dur) * fps))})
         print(f"{s['id']} {dur:5.2f}s [{tag}] {s['caption'][:28]}")
         pos += dur
-    pieces.append(np.zeros(int((t["tail"] + float(segs[-1].get("hold", 0))) * SR), np.float32))
+    pieces.append(np.zeros(int(t["tail"] * SR), np.float32))
     pos += t["tail"]
 
     # 区間の音量をそろえる（無音の間は pieces の偶数番目、声は奇数番目）
@@ -196,12 +196,11 @@ VOICE_DB = -45              # 声の始まり・終わりとみなす音量
 
 
 def plan_chunks(segs, limit):
-    """章の始まりで分け、limit 字を超える章は区間の切れ目で分ける。
-    hold（声のあとに実写の映像の音を流す秒数。F-076）のある区間のあとでも分ける（まとまりの間に無音を入れるため）"""
+    """章の始まりで分け、limit 字を超える章は区間の切れ目で分ける（hold では分けない。hold の無音は main の apply_holds が差し込む）"""
     chunks, cur, n = [], [], 0
     for s in segs:
         m = len(tts_text(s))
-        if cur and (s.get("chapter") or n + m > limit or cur[-1].get("hold")):
+        if cur and (s.get("chapter") or n + m > limit):
             chunks.append(cur)
             cur, n = [], 0
         cur.append(s)
@@ -364,7 +363,7 @@ def build_chunked(segs, t, fps, key, cache, seg_dir, only, max_new=None):
     audios = level_segments(audios)
     for k, (x, (ch, spans, s_keep)) in enumerate(zip(audios, metas)):
         if k > 0:
-            g = (t["chapter_gap"] if ch[0].get("chapter") else t["gap"]) + float(metas[k - 1][0][-1].get("hold", 0))
+            g = t["chapter_gap"] if ch[0].get("chapter") else t["gap"]
             pieces.append(np.zeros(int(g * SR), np.float32))
             pos += g
         for s, (s0, s1) in zip(ch, spans):
@@ -374,7 +373,7 @@ def build_chunked(segs, t, fps, key, cache, seg_dir, only, max_new=None):
                              "startFrame": int(round(a0 * fps)), "endFrame": int(round(a1 * fps))})
         pieces.append(x)
         pos += len(x) / SR
-    pieces.append(np.zeros(int((t["tail"] + float(segs[-1].get("hold", 0))) * SR), np.float32))
+    pieces.append(np.zeros(int(t["tail"] * SR), np.float32))
     return pieces, timeline, billed
 
 
@@ -442,6 +441,11 @@ def main():
     wav = limit_peaks(wav * gain)
     after = meter.integrated_loudness(wav[int(t["lead"] * SR): len(wav) - int(t["tail"] * SR)])
     print(f"ナレーションの音量 {after:.1f} LUFS（目標 {cfg['audio']['narration_lufs']}）、ピーク {20 * np.log10(np.abs(wav).max() + 1e-9):.1f} dBFS")
+    # 実写の映像の音を聞かせる間（台本の区間の "hold"。F-076・F-077）。声は作り直さず、区間の切れ目に無音を差し込む。
+    # 2026-11-30 の合流：004 の版（まとまりの間の無音に hold を足し、hold のあとでまとまりを分ける）と二重にかかるので、こちらだけにした。
+    # まとまりの分け方が hold で変わらないので、あとから hold を直しても声を作り直さずに済む
+    wav, timeline = apply_holds(wav, SR, timeline, fps)
+    pos = len(wav) / SR
     sf.write(out / "narration.wav", wav.astype(np.float32), SR, subtype="PCM_16")
     write_json(out / "timeline.json", {"fps": fps, "totalSeconds": round(pos, 3),
                                        "totalFrames": int(np.ceil(pos * fps)), "segments": timeline})
