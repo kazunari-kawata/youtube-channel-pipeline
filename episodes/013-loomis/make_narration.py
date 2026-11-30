@@ -143,8 +143,9 @@ a = S.append
 #   morning_street_98：朝の住宅地の通り（家は特定できない形）/ courtroom_99：連邦の法廷（004 の courtroom_fed が土台）/ case_boxes：判決の紙の束と段ボールの箱
 # 人物（plan.md の「人物の設定」。Figure-Check で OK をもらってから場面に入れる）：GHANTT_97（2案）、CAMPBELL_97、CHAMBERS_97、MICHELLE_97、AGENT_97
 # 地図（maps.yaml。visuals で作る）
-#   southeast：アメリカ南東部とユカタン半島。点 charlotte・jacksonville・columbia・atlanta・neworleans・cancun
-#   charlotte_area：シャーロットと西のガストン郡（郡の境界を薄い赤の面で：F-055。点 gaston が面）。点 charlotte・facility・cramerton
+#   southeast：アメリカ南東部とユカタン半島。点 charlotte・jacksonville・atlanta・neworleans・cancun
+#   carolinas：ノースカロライナ州とサウスカロライナ州（s032。southeast では2点が近すぎて点線が見えない）。点 charlotte・columbia
+#   charlotte_area：シャーロットと西のガストン郡（郡の境界を薄い赤の面で：F-055。点 gaston が面）。点 charlotte・cramerton（facility は名前が重なるので出さない）
 #   yucatan：カンクンからコスメル島。点 cancun・playa・cozumel・arrest_area（コスメル島とプラヤ・デル・カルメンの間を含む丸い面「逮捕された辺り」）
 
 # ---------------- 冒頭 ----------------
@@ -237,8 +238,8 @@ a(seg("s031", "ch2", "別の判決によると、置き場が足りず、300万�
            "1997年10月4日、夫のスティーヴンと仲間が、施設からトラック1台分の現金を持ち去った。ミシェルも共謀に加わり、準備を手伝った。",
            "置き場が足りず300万ドルあまりを置いていき、仲間が手にしたのは1,400万ドル近く。"])))
 a(seg("s032", "ch2", "判決によると、ガントが持って出たのは、3万ドルに満たないお金。ガントの話では、その夜、南のサウスカロライナ州コロンビアへ向かいました。",
-      mp("southeast", ["charlotte", "columbia"], "アメリカ南東部。シャーロットからコロンビアへ点線で結ぶ（矢じりなし。距離は言わないので書かない）。コロンビアを赤く",
-         hl=["columbia"], line=["charlotte", "columbia"], labels={"charlotte": "シャーロット", "columbia": "コロンビア（サウスカロライナ州）"}),
+      mp("carolinas", ["charlotte", "columbia"], "ノースカロライナ州とサウスカロライナ州。シャーロットからコロンビアへ点線で結ぶ（矢じりなし。距離は言わないので書かない）。コロンビアを赤く。southeast の縮尺では2点が近すぎて点線が見えないので、寄った地図にした（2026-11-30 visuals）",
+         hl=["columbia"], line=["charlotte", "columbia"], labels={"charlotte": "シャーロット", "columbia": "コロンビア"}),
       reveal=1, reveal_at=0.72))
 a(seg("s033", "ch2", "ところが、空港は、もう閉まっていました。",
       ins("airport_closed_97", "a", "夜の小さな空港のターミナル。ガラスの扉の奥は暗く、外の灯りだけが点いている。駐車場に止まった小型トラック（車名なし）。人物は遠いシルエット1人。"
@@ -280,8 +281,8 @@ a(seg("s044", "ch4", "1997年10月。チェンバース夫妻は、森の中の�
 a(seg("s045", "ch4", "数週間後、夫妻は、丘の上の石造りの家へ。捜査の書類によると、63万5000ドルの家です。",
       ins("stone_house", "a", "秋の昼、丘の上の大きな石造りの家（実在の家に似せない。門と通りは出さない）。手入れされた芝と木々。人物なし。カメラはゆっくり寄る")))
 a(seg("s046", "ch4", "家は、シャーロットの西どなりのガストン郡、クラマートンという町にありました。",
-      mp("charlotte_area", ["charlotte", "facility", "gaston", "cramerton"], "シャーロットと西のガストン郡。ガストン郡の境界を薄い赤の面で（F-055、TIGER）。クラマートンの町を赤く。家の位置・通りは出さない。地図は動かさず、点と面を順に出す",
-         hl=["cramerton"], labels={"charlotte": "シャーロット", "facility": "会社の施設（シャーロットの西）", "gaston": "ガストン郡", "cramerton": "クラマートン（ガストン郡）"})))
+      mp("charlotte_area", ["charlotte", "gaston", "cramerton"], "シャーロットと西のガストン郡。ガストン郡の境界を薄い赤の面で（F-055、TIGER）。クラマートンの町を赤く。家の位置・通りは出さない。地図は動かさず、点と面を順に出す。会社の施設の点は出さない（シャーロットの中心から約2.5km で、この縮尺では名前が重なる。ナレーションも指さない：2026-11-30 visuals）",
+         hl=["cramerton"], labels={"charlotte": "シャーロット", "gaston": "ガストン郡", "cramerton": "クラマートン"})))
 a(seg("s047", "ch4", "夫妻は、車や家具、宝石を、現金で買い込んでいきます。",
       ins("stone_house", "b", "石造りの家の車寄せに並んだ新しい車2台（車名・ナンバーなし。つやは抑える）。家の玄関の一部だけ。人物なし。カメラは止める")))
 a(seg("s048", "ch4", "判決によると、ミシェルは、口座の小切手で高い品を次々に買い、小切手が落ちる前に、預金を引き出していました。",

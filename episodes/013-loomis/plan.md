@@ -7,6 +7,7 @@
   題は第1案で仮。見積もりは約12分50秒。本人の写真がないので、冒頭は判決の表紙の名前（F-039）と顔のないシルエットで組む（質問 f022 の案A）。
   2026-11-30（定期実行 20261130T1037Z の script）：台本の第1稿（`make_narration.py` → `narration.json`、`script.md`、`shotlist.md`）。79区間・87カット、見積もり11分50秒。
   香盤表の注意は F-022 の1件だけ（person_photos が mugshots_1998 のまま。f022）。下の「台本の工程で決めたこと」。次は visuals
+  2026-11-30（定期実行 20261130T1237Z の visuals、1回目）：地図4枚・人物・回の定義（ep013-loomis.tsx、index.ts に登録）と、場面17のうち loomis_lot（8角度）・vault_97（5角度）。下の「画面づくりの工程で決めたこと」
 - 素材台帳：`materials.yaml`、時系列：`timeline.md`（下の「素材台帳の工程で分かったこと」）
 - BGM：`episode.yaml` に 002 の2曲を仮で入れた（ユーザーが選ぶまで「仮」）
 - 事件のあらまし（説明欄と報道の要約。一次資料での確認は materials・fetch で）：
@@ -96,6 +97,20 @@
 - **殺害の企みの電話**は「チェンバースと仲間の1人」（AP 1998 はマッキニーの名前を出すが、だれが殺人の共謀で罪を認めたかが分かるまで名前と結びつけない）
 - 効果音の環境音を `config/sfx.yaml` に足した（013 の17場面。いまある音の使い回し）。ホテルの部屋（s052）は台本で amb_room
 
+## 画面づくりの工程で決めたこと（2026-11-30 visuals）
+
+- **地図**（`maps.yaml` → `make_maps_013.py`。米国勢調査局の境界と Natural Earth。`build_assets.py 013-loomis` の手順に入れた）：
+  `southeast`（第1章のジャクソンビル、第3章のアトランタ → ニューオーリンズ → カンクン）、`carolinas`（第2章のコロンビアへの点線。southeast の縮尺では2点が約50px しか離れず点線が見えないので、寄った地図を足した。s032 の view を替えた）、
+  `charlotte_area`（ガストン郡の面と名前は面の中、クラマートンを赤く）、`yucatan`（逮捕された辺りの丸い面。名前は丸の上に置き、中の2点の名前と重ねない）
+- **s046 の地図から会社の施設の点を外した**（シャーロットの中心から約2.5km で、この縮尺では「シャーロット」と名前が重なり、画面の右にはみ出した。ナレーションも施設を指さない）。make_narration.py と narration.json を直した
+- 第3章の経路（s041）は 006 の地図の部品の矢印（青い弧と矢じり）で出す。plan では「矢じりなし」としていたが、移った向きを示す経路なので矢じりを残した（距離の点線 F-068 とは別）
+- **人物**（`remotion/src/inserts/People013.tsx`。確認の静止画は Scene-Check の `figures_013:a`（ガントの2案）と `figures_013:b`（ほかの人物））：
+  人形の袖は長袖しかないので、ガントのシャツは長袖にした。野球帽は人形の部品にないので、メキシコの場面のガントはかぶらない（明るい水色のシャツと薄いベージュのズボン）。
+  ミシェルのブラウスは、ベージュだと胸の形と合わせて肌の色に見えたので、青みのブラウスにした
+- 場面（`remotion/src/inserts/Scenes013a.tsx`）：赤い小型トラックは建物の西の角の横に、前を通りへ向けて止める（夜明けの a の角度から、建物に隠れない位置）。
+  金庫の台車を押す姿（vault_97 f）は、押す動き（Push_Loop）だと腕が頭の高さに上がって「手を上げた」姿に見えたので、歩く動きに、押し手を握る腕の形（arm_pose.mjs）を重ねた
+- 雨の夜（loomis_lot d）と夜明け前の倉庫街（h）は、はじめ暗すぎて何の場所か分からなかった（F-052）ので、空と環境光を明るくし、搬入口の壁の灯りに光を足した
+
 ## 新しく作るイメージ映像（2026-11-30 script。角度ごとの中身は narration.json の visual.note）
 
 人物は GHANTT_97（2案：紺の半袖のワークシャツとグレーの作業ズボン／白い T シャツとジーンズ。メキシコでは明るい色の半袖シャツと野球帽）、CAMPBELL_97、CHAMBERS_97、MICHELLE_97、AGENT_97（90年代のスーツ、記章なし）。Figure-Check で OK をもらってから場面に入れる。
@@ -120,7 +135,7 @@
 | courtroom_99 | a b | 1999年の連邦の法廷（004 の courtroom_fed を土台に）。a 後ろから、b 横から |
 | case_boxes | a b c | 判決の紙の束と段ボールの箱。a 箱と紙、b 紙の束と眼鏡（冒頭）、c 紙の束に寄る |
 
-地図（maps.yaml）：`southeast`（点 charlotte・jacksonville・columbia・atlanta・neworleans・cancun。第2章の charlotte→columbia は line、第3章の atlanta→neworleans→cancun は route）、
+地図（maps.yaml）：`southeast`（点 charlotte・jacksonville・atlanta・neworleans・cancun。第3章の atlanta→neworleans→cancun は route）、`carolinas`（第2章の charlotte→columbia の line。visuals で足した）、
 `charlotte_area`（点 charlotte・facility・cramerton と、ガストン郡の面 gaston）、`yucatan`（点 cancun・playa・cozumel と、面 arrest_area「逮捕された辺り」）。
 Map006 の面は points に入れた key の area を描く（006・010 と同じ部品を使うなら、gaston と arrest_area は maps.yaml の areas に書く）
 

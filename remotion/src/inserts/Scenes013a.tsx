@@ -19,7 +19,7 @@ import * as THREE from "three";
 import { Figure } from "../lib/Figure";
 import { BrickMaterial, CamKey, SceneProps, Stage, useInsertDur } from "./Inserts";
 import { AGENT_97, AGENT_97B, GHANTT_97, WORKERS_97 } from "./People013";
-import { CeilingLights } from "./Props003";
+import { CeilingLights, Forest } from "./Props003";
 import { Cam006 } from "./Scenes006a";
 import { canvasTex } from "./Scenes009";
 import { Sky010, Stops } from "./Scenes010b";
@@ -51,11 +51,11 @@ const rollTex = () =>
     for (let y = 0; y < 256; y += 16) { c.fillStyle = "rgba(0,0,0,0.18)"; c.fillRect(0, y, 128, 3); c.fillStyle = "rgba(255,255,255,0.08)"; c.fillRect(0, y + 3, 128, 2); }
   });
 
-/** 金網（ひし形の目。背景は透明）。1枚で 0.3m 四方、目は約0.1m（実物より大きめにして遠くで潰れないように） */
+/** 金網（ひし形の目。背景は透明）。1枚で 0.2m 四方、目は約0.07m（実物より少し大きめにして遠くで潰れないように） */
 const fenceTex = () => {
   const t = canvasTex("fence013", 128, 128, (c) => {
     c.clearRect(0, 0, 128, 128);
-    c.strokeStyle = "rgba(170,172,170,0.95)"; c.lineWidth = 5;
+    c.strokeStyle = "rgba(160,162,160,0.85)"; c.lineWidth = 3.5;
     for (let k = -2; k <= 2; k++) {
       c.beginPath(); c.moveTo(k * 43, 0); c.lineTo(k * 43 + 128, 128); c.stroke();
       c.beginPath(); c.moveTo(k * 43 + 128, 0); c.lineTo(k * 43, 128); c.stroke();
@@ -87,11 +87,11 @@ const LOOKS: Record<string, Look013> = {
   // 土曜の夕暮れ：灯りが点き始める
   dusk: { sky: [[0, "#d9b6a4"], [0.12, "#9b9cbc"], [0.5, "#4d6496"], [1, "#1e2c58"]], bg: "#8e8aa0", hemi: ["#8e9cc0", "#2a241e", 0.9], sun: ["#f0b48e", 0.5, [-90, 14, -40]], exp: 1.2, fog: 0.006, lamp: 1, ground: "#47484c", wet: false },
   // 雨の夜：濡れた路面にナトリウム灯がにじむ
-  rain: { sky: [[0, "#2a2a33"], [0.3, "#141824"], [1, "#07090f"]], bg: "#151821", hemi: ["#3a4660", "#0a0806", 0.55], sun: ["#9aa6c4", 0.05, [0, 50, 0]], exp: 1.25, fog: 0.02, lamp: 1, ground: "#1e1f22", wet: true },
+  rain: { sky: [[0, "#3a3a46"], [0.3, "#1c2230"], [1, "#0a0d16"]], bg: "#1e222c", hemi: ["#6a7898", "#14100c", 1.0], sun: ["#9aa6c4", 0.15, [0, 50, 0]], exp: 1.6, fog: 0.014, lamp: 1, ground: "#2a2b2e", wet: true },
   // 昼
   day: { sky: [[0, "#dcdcd4"], [0.16, "#a9c1d9"], [1, "#5c86b6"]], bg: "#d2d6d6", hemi: ["#eef2f4", "#6a5a3e", 1.15], sun: ["#fff1d8", 2.3, [-60, 70, 50]], exp: 1.0, fog: 0.003, lamp: 0, ground: "#5d5e62", wet: false },
   // 夜明け前（倉庫街を高くから）
-  predawn: { sky: [[0, "#7c6f86"], [0.12, "#3f4870"], [0.5, "#1d2646"], [1, "#0a0f22"]], bg: "#33364c", hemi: ["#5a6a98", "#120e0c", 0.7], sun: ["#c8a4a0", 0.15, [80, 10, 30]], exp: 1.3, fog: 0.004, lamp: 1, ground: "#35363a", wet: false },
+  predawn: { sky: [[0, "#a08a94"], [0.12, "#5a6488"], [0.5, "#2a3558"], [1, "#101830"]], bg: "#4a4c62", hemi: ["#8a98c0", "#1a1612", 1.2], sun: ["#d8b0a0", 0.35, [80, 10, 30]], exp: 1.45, fog: 0.003, lamp: 1, ground: "#3e3f44", wet: false },
 };
 
 /* ---------- 部品：車 ---------- */
@@ -215,8 +215,8 @@ const LotLamp: React.FC<{ x: number; z: number; on: number; armDir?: number; lig
 };
 
 /** 倉庫（下はれんが、上は鉄板。正面は +z、x0〜x1、奥行き d、高さ h）。docks は搬入口の x の並び */
-const Warehouse: React.FC<{ x0: number; x1: number; z: number; d: number; h: number; docks?: number[]; door?: boolean; wallLamps?: number; tint?: string; rotY?: number; brickH?: number }> = ({
-  x0, x1, z, d, h, docks = [], door = false, wallLamps = 0, tint = "#9a9488", rotY = 0, brickH = 3.0,
+const Warehouse: React.FC<{ x0: number; x1: number; z: number; d: number; h: number; docks?: number[]; door?: boolean; wallLamps?: number; tint?: string; rotY?: number; brickH?: number; roof?: string; wallLight?: boolean }> = ({
+  x0, x1, z, d, h, docks = [], door = false, wallLamps = 0, tint = "#9a9488", rotY = 0, brickH = 3.0, roof = "#4a4844", wallLight = false,
 }) => {
   const w = x1 - x0, cx = (x0 + x1) / 2;
   const metal = useMemo(() => {
@@ -249,7 +249,7 @@ const Warehouse: React.FC<{ x0: number; x1: number; z: number; d: number; h: num
       <mesh position={[x0 - 0.03, brickH / 2, z - d / 2]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[d, brickH]} /><BrickMaterial w={d} h={brickH} tint="#9a7c6c" /></mesh>
       <mesh position={[x1 + 0.03, brickH / 2, z - d / 2]} rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[d, brickH]} /><BrickMaterial w={d} h={brickH} tint="#9a7c6c" /></mesh>
       {/* 屋根のふち */}
-      <mesh position={[cx, h + 0.15, z - d / 2]}><boxGeometry args={[w + 0.2, 0.3, d + 0.2]} /><meshStandardMaterial color="#4a4844" roughness={0.8} /></mesh>
+      <mesh position={[cx, h + 0.15, z - d / 2]}><boxGeometry args={[w + 0.2, 0.3, d + 0.2]} /><meshStandardMaterial color={roof} roughness={0.8} /></mesh>
       {/* 搬入口：床の高さ 1.2m の巻き上げ扉と、黒いゴムの当て */}
       {docks.map((x) => (
         <group key={x}>
@@ -257,6 +257,8 @@ const Warehouse: React.FC<{ x0: number; x1: number; z: number; d: number; h: num
           <mesh position={[x, 1.2 + 1.6, z + 0.05]}><planeGeometry args={[3.3, 3.45]} /><meshStandardMaterial color="#3a3836" roughness={0.8} /></mesh>
           {[-1.35, 1.35].map((o) => <mesh key={o} position={[x + o, 0.95, z + 0.12]}><boxGeometry args={[0.25, 0.4, 0.2]} /><meshStandardMaterial color="#111" roughness={0.9} /></mesh>)}
           {wallLamps > 0 ? <mesh position={[x, 4.9, z + 0.2]} material={wallLamp}><boxGeometry args={[0.32, 0.22, 0.25]} /></mesh> : null}
+          {/* 壁の灯りの光（夜の建物が見えるように。地面と扉を照らす） */}
+          {wallLamps > 0 && wallLight ? <pointLight position={[x, 4.6, z + 1.2]} intensity={60 * wallLamps} distance={14} decay={1.6} color={SODIUM} /> : null}
         </group>
       ))}
       {/* 事務所の入口（正面の左の端。ガラスの扉と小さなひさし、窓2つ） */}
@@ -285,7 +287,7 @@ const ChainFence: React.FC<{ x0: number; x1: number; z: number; gap?: [number, n
       {parts.map(([a, b], i) => {
         const w = b - a;
         const tex = mat.clone();
-        tex.repeat.set(w / 0.3, 2.4 / 0.3); tex.needsUpdate = true;
+        tex.repeat.set(w / 0.2, 2.4 / 0.2); tex.needsUpdate = true;
         return (
           <group key={i}>
             <mesh position={[(a + b) / 2, 1.2, z]}>
@@ -332,7 +334,7 @@ const Lot: React.FC<{ look: Look013; lines?: number[] }> = ({ look, lines = [] }
   const mat = useMemo(() => {
     const t = asphaltTex().clone();
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(60, 60); t.needsUpdate = true;
-    return new THREE.MeshStandardMaterial({ map: t, color: look.ground, roughness: look.wet ? 0.22 : 0.92, metalness: look.wet ? 0.35 : 0.05 });
+    return new THREE.MeshStandardMaterial({ map: t, color: look.ground, roughness: look.wet ? 0.28 : 0.92, metalness: look.wet ? 0.1 : 0.05 });
   }, [look.ground, look.wet]);
   return (
     <group>
@@ -347,30 +349,36 @@ const Lot: React.FC<{ look: Look013; lines?: number[] }> = ({ look, lines = [] }
 };
 
 /** 線路の向こうの低い倉庫と、遠くの木立（背景） */
-const Backdrop: React.FC<{ look: Look013 }> = ({ look }) => (
-  <group>
-    <Warehouse x0={-60} x1={-18} z={52} d={20} h={6} tint="#7e7a72" rotY={Math.PI} brickH={2.2} />
-    <Warehouse x0={-10} x1={40} z={50} d={18} h={7.5} tint="#8a8680" rotY={Math.PI} brickH={2.2} />
-    {Array.from({ length: 26 }, (_, i) => {
-      const x = -110 + i * 9 + random(`bt${i}`) * 4, z = -60 - random(`bz${i}`) * 25, s = 5 + random(`bs${i}`) * 5;
-      return <mesh key={i} position={[x, s * 0.8, z]}><sphereGeometry args={[s, 10, 8]} /><meshStandardMaterial color={look.wet || look.lamp > 0.5 ? "#141a16" : "#3a4634"} roughness={1} /></mesh>;
-    })}
-  </group>
-);
+const Backdrop: React.FC<{ look: Look013 }> = ({ look }) => {
+  // 松の木立（ノースカロライナの低い松林）。夜は暗い色
+  const pine = look.wet || look.lamp > 0.5 ? "#141a16" : look.lamp > 0 ? "#26302a" : "#2e3a2c";
+  return (
+    <group>
+      <Warehouse x0={-60} x1={-18} z={52} d={20} h={6} tint="#7e7a72" rotY={Math.PI} brickH={2.2} />
+      <Warehouse x0={-10} x1={40} z={50} d={18} h={7.5} tint="#8a8680" rotY={Math.PI} brickH={2.2} />
+      {/* 西どなりの倉庫（地平線が空かないように） */}
+      <Warehouse x0={-82} x1={-46} z={10} d={30} h={6.5} tint="#86827a" brickH={2.4} />
+      <Warehouse x0={34} x1={70} z={6} d={26} h={6} tint="#7e7a72" brickH={2.4} />
+      <Forest seed={13} n={70} x={[-150, 150]} z={[-110, -62]} h={[11, 17]} color={pine} />
+      <Forest seed={14} n={50} x={[-150, 150]} z={[66, 100]} h={[10, 15]} color={pine} />
+      <Forest seed={15} n={30} x={[-150, -88]} z={[-50, 60]} h={[10, 16]} color={pine} />
+    </group>
+  );
+};
 
 /** 施設の一式（倉庫・フェンス・線路・灯り）。lampOn は灯りごとの点き具合 */
-const Facility: React.FC<{ look: Look013; lampOn: number[]; lines?: boolean }> = ({ look, lampOn, lines = true }) => (
+const Facility: React.FC<{ look: Look013; lampOn: number[]; lines?: boolean; hide?: number[] }> = ({ look, lampOn, lines = true, hide = [] }) => (
   <group>
     <Sky010 stops={look.sky} />
     <Lot look={look} lines={lines ? [-6, -3, 0] : []} />
-    <Warehouse x0={-24} x1={24} z={0} d={32} h={7.5} docks={[4, 9.5, 15]} door wallLamps={look.lamp} />
+    <Warehouse x0={-24} x1={24} z={0} d={32} h={7.5} docks={[4, 9.5, 15]} door wallLamps={look.lamp} wallLight={look.lamp > 0.5} />
     <ChainFence x0={-40} x1={40} z={24} gap={[13, 19]} />
     <Rails z={31} />
     <Backdrop look={look} />
     {/* 灯り：駐車場の2本と、建物の西の横の1本 */}
-    <LotLamp x={-9} z={12} on={lampOn[0] ?? 0} />
-    <LotLamp x={9} z={12} on={lampOn[1] ?? 0} />
-    <LotLamp x={-31} z={-1} on={lampOn[2] ?? 0} armDir={1} />
+    {hide.includes(0) ? null : <LotLamp x={-9} z={12} on={lampOn[0] ?? 0} />}
+    {hide.includes(1) ? null : <LotLamp x={9} z={12} on={lampOn[1] ?? 0} />}
+    {hide.includes(2) ? null : <LotLamp x={-31} z={-1} on={lampOn[2] ?? 0} armDir={1} />}
   </group>
 );
 
@@ -393,9 +401,9 @@ export const InsertLoomisLot013: React.FC<SceneProps> = ({ variant = "a" }) => {
     // 昼の施設の外（白いバン2台、遠い作業員）
     e: [{ pos: [24, 1.8, 21], target: [-2, 2.8, -1], fov: 40 }, { pos: [24, 1.8, 21], target: [-2, 2.8, -1], fov: 40 }],
     // 金網越しに搬入口の白いバン
-    f: [{ pos: [8.2, 1.6, 26.6], target: [9.6, 1.9, 3], fov: 30 }, { pos: [8.2, 1.6, 26.6], target: [9.6, 1.9, 3], fov: 30 }],
+    f: [{ pos: [9.5, 1.6, 26.6], target: [9.5, 1.7, 3], fov: 26 }, { pos: [9.5, 1.6, 26.6], target: [9.5, 1.7, 3], fov: 26 }],
     // 赤い小型トラックの運転席の扉に寄る（トラックと壁の間から）
-    g: [{ pos: [-24.4, 1.45, 3.7], target: [-26.15, 1.1, 1.25], fov: 38 }, { pos: [-24.5, 1.45, 3.55], target: [-26.15, 1.1, 1.25], fov: 37 }],
+    g: [{ pos: [-23.7, 1.4, 2.3], target: [-26.15, 1.05, 1.25], fov: 40 }, { pos: [-23.85, 1.4, 2.2], target: [-26.15, 1.05, 1.25], fov: 39 }],
     // 夜明け前の倉庫街を高くから
     h: [{ pos: [46, 32, 70], target: [-6, 0, 0], fov: 42 }, { pos: [46, 32, 70], target: [-6, 0, 0], fov: 42 }],
   };
@@ -418,7 +426,8 @@ export const InsertLoomisLot013: React.FC<SceneProps> = ({ variant = "a" }) => {
         <directionalLight position={look.sun[2]} intensity={look.sun[1]} color={look.sun[0]} />
         <Sky010 stops={look.sky} />
         <Lot look={look} />
-        {blocks.map(([x0, x1, z, d, h], i) => <Warehouse key={i} x0={x0} x1={x1} z={z} d={d} h={h} tint={i % 2 ? "#7e7a72" : "#8e8a82"} docks={i === 0 ? [4, 9.5, 15] : []} brickH={2.6} />)}
+        {blocks.map(([x0, x1, z, d, h], i) => <Warehouse key={i} x0={x0} x1={x1} z={z} d={d} h={h} tint={i % 2 ? "#7e7a72" : "#8e8a82"} docks={i === 0 ? [4, 9.5, 15] : []} brickH={2.6} roof={i % 2 ? "#77746e" : "#85827a"} />)}
+        <Forest seed={16} n={80} x={[-160, 160]} z={[-130, -80]} h={[11, 17]} color="#1e2620" />
         <Rails z={31} />
         <Rails z={-14} />
         {poles.map(([x, z], k) => (
@@ -432,7 +441,7 @@ export const InsertLoomisLot013: React.FC<SceneProps> = ({ variant = "a" }) => {
       <Cam006 from={from} to={to} near={0.1} far={900} />
       <directionalLight position={look.sun[2]} intensity={look.sun[1]} color={look.sun[0]} castShadow={variant === "b" || variant === "e" || variant === "f"} shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-50} shadow-camera-right={50} shadow-camera-top={50} shadow-camera-bottom={-50} />
-      <Facility look={look} lampOn={lamps} lines={variant !== "d"} />
+      <Facility look={look} lampOn={lamps} lines={variant !== "d"} hide={variant === "a" ? [0] : variant === "f" ? [1] : []} />
       {/* 赤い小型トラック（d の空の駐車場と、h 以外） */}
       {variant !== "d" ? <Pickup97 {...PICKUP} doorSeam={variant === "g"} /> : null}
       {/* 白いバン：c は搬入口に1台、e は2台、f は搬入口の1台 */}
@@ -532,6 +541,12 @@ const Cart: React.FC<{ position: V3; rotY?: number; load?: number }> = ({ positi
   );
 };
 
+/** 台車の押し手を握る腕（手首は前へ約0.34m、高さ約1.04m、左右に約0.25m。arm_pose.mjs Walk_Loop 0.3） */
+const PUSH_ARMS: Record<string, [number, number, number]> = {
+  "DEF-upper_armR": [0.458, -0.534, 2.078], "DEF-forearmR": [0.296, -0.001, 0.004],
+  "DEF-upper_armL": [0.553, 0.379, -2.281], "DEF-forearmL": [0.246, -0.002, 0.035],
+};
+
 /** 天井の小さなドーム型の防犯カメラ */
 const DomeCam: React.FC<{ position: V3 }> = ({ position }) => (
   <group position={position}>
@@ -578,7 +593,7 @@ export const InsertVault013: React.FC<SceneProps> = ({ variant = "a" }) => {
     // 朝の空の棚：入口の近くから奥へゆっくり（前へ約0.8m）
     a: [{ pos: [0.3, 1.65, 0.4], target: [0, 1.2, -10], fov: 50 }, { pos: [0.3, 1.65, -0.4], target: [0, 1.2, -10.5], fov: 50 }],
     // 夜、棚の束を台車に載せる後ろ姿（右の棚の前。カメラは止める）
-    b: [{ pos: [0.6, 1.6, -1.2], target: [3.4, 1.1, -5.6], fov: 44 }, { pos: [0.6, 1.6, -1.25], target: [3.4, 1.1, -5.6], fov: 44 }],
+    b: [{ pos: [0.4, 1.6, -0.6], target: [3.0, 1.0, -5.3], fov: 44 }, { pos: [0.4, 1.6, -0.65], target: [3.0, 1.0, -5.3], fov: 44 }],
     // 台車に積み上がった束に寄る（人物は画面の外）
     d: [{ pos: [1.25, 1.15, -3.0], target: [2.55, 0.5, -4.6], fov: 34 }, { pos: [1.3, 1.12, -3.08], target: [2.55, 0.5, -4.6], fov: 33.5 }],
     // 夜の空の棚と置き去りの台車を引いて
@@ -589,8 +604,8 @@ export const InsertVault013: React.FC<SceneProps> = ({ variant = "a" }) => {
   const [from, to] = cams[variant] ?? cams.a;
   const night = variant !== "a";
   const full = variant === "a" || variant === "e" ? 0 : 0.85;
-  // f：台車を押して奥へ（毎秒0.45m、6m 先で止まる）。押す人は台車のうしろ 0.95m
-  const pushZ = -2.0 - Math.min(6, t * 0.45);
+  // f：台車を押して奥へ（毎秒0.44m、4.4m 先で止まる）。押す人は台車のうしろ 0.95m。歩く動きは同じ速さに落とす（Walk_Loop は毎秒約1.15m）
+  const pushZ = -4.2 - Math.min(4.4, t * 0.44);
   return (
     <Stage fog={0.01} exposure={night ? 1.05 : 1.15} bg="#22231f" hemi={["#c8ccc4", "#2a2824", night ? 0.45 : 0.75]} bloom={0.2}>
       <Cam006 from={from} to={to} near={0.05} far={60} />
@@ -598,15 +613,16 @@ export const InsertVault013: React.FC<SceneProps> = ({ variant = "a" }) => {
       {/* a：床に残った束が少し */}
       {variant === "a" ? <><CashPile position={[1.6, 0, -6.2]} cols={2} rows={1} layers={1} seed={41} rotY={0.4} /><CashPile position={[-2.6, 0, -4.1]} cols={1} rows={1} layers={1} seed={42} rotY={-0.3} /></> : null}
       {/* b・d：右の棚の前の台車（束を4段積んだ所）。b は棚に向かう後ろ姿 */}
-      {variant === "b" || variant === "d" ? <Cart position={[2.55, 0, -4.4]} rotY={Math.PI / 2} load={4} /> : null}
-      {variant === "b" ? <Figure clip="Interact" position={[3.05, 0, -5.9]} rotationY={Math.PI / 2 + 0.3} build={GHANTT_97} glasses={false} /> : null}
+      {variant === "d" ? <Cart position={[2.55, 0, -4.4]} rotY={Math.PI / 2} load={4} /> : null}
+      {variant === "b" ? <Cart position={[2.4, 0, -6.1]} rotY={Math.PI / 2} load={4} /> : null}
+      {variant === "b" ? <Figure clip="Interact" position={[3.15, 0, -4.3]} rotationY={Math.PI / 2 + 0.3} build={GHANTT_97} glasses={false} /> : null}
       {/* e：置き去りの空の台車 */}
       {variant === "e" ? <Cart position={[0.5, 0, -4.2]} rotY={0.5} load={0} /> : null}
       {/* f：台車を押して奥へ */}
       {variant === "f" ? (
         <>
           <Cart position={[0.1, 0, pushZ]} rotY={Math.PI / 2} load={3} />
-          <Figure clip="Push_Loop" rate={0.8} path={() => [0.1, 0, pushZ + 0.95]} rotationY={Math.PI} build={GHANTT_97} glasses={false} />
+          <Figure clip="Walk_Loop" rate={0.38} path={() => [0.1, 0, pushZ + 0.95]} rotationY={Math.PI} build={GHANTT_97} glasses={false} fixed={PUSH_ARMS} />
         </>
       ) : null}
     </Stage>
