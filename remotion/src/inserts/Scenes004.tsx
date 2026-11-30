@@ -424,7 +424,8 @@ export const InsertCollegeStreet004: React.FC<SceneProps> = ({ variant = "a" }) 
     e: [{ pos: [0.2, 1.6, -14.2], target: [6.4, 2.1, -22.4], fov: 38 }, { pos: [0.4, 1.6, -14.6], target: [6.4, 2.1, -22.4], fov: 37 }],
     g: [{ pos: [-1.8, 1.6, 7], target: [-8, 2.6, -22], fov: 40 }, { pos: [-1.8, 1.6, 6.0], target: [-8, 2.6, -24], fov: 39 }],
     // 2026-11-30 追加（ユタの夜、男の車が止まった通り。F-082）：h 止まった明るい色の車を遠目に、i その車に後ろから寄る、j 通りかかった車が止まる。人物は見せない
-    h: [{ pos: [3.4, 1.9, 7], target: [-2.4, 0.8, -7], fov: 36 }, { pos: [3.2, 1.9, 6.4], target: [-2.4, 0.8, -7], fov: 35 }],
+    // h はカメラを止める（ゆっくり寄せると、遠くの外灯の柱と家の縁で1コマ明滅した）
+    h: [{ pos: [3.4, 1.9, 7], target: [-2.4, 0.8, -7], fov: 36 }, { pos: [3.4, 1.9, 7], target: [-2.4, 0.8, -7], fov: 36 }],
     i: [{ pos: [-1.0, 1.15, 0.2], target: [-2.5, 0.85, -7.5], fov: 38 }, { pos: [-1.1, 1.14, -0.3], target: [-2.5, 0.85, -7.5], fov: 37 }],
     // k：1978年のタラハシー（F-085）。灯りの消えた右の家を通りの向かいから
     k: [{ pos: [-2.0, 1.6, 3.5], target: [11, 2.8, -8.2], fov: 38 }, { pos: [-2.0, 1.6, 2.8], target: [11, 2.8, -8.2], fov: 37 }],
@@ -1954,8 +1955,9 @@ export const InsertInterview004: React.FC<SceneProps> = ({ variant = "a" }) => {
   const cams: Record<string, [CamKey, CamKey]> = {
     a: [{ pos: [2.5, 1.75, 2.1], target: [0, 0.95, -0.2], fov: 44 }, { pos: [2.35, 1.73, 1.9], target: [0, 0.95, -0.2], fov: 43 }],
     b: [{ pos: [0.62, 1.12, 0.5], target: [0.22, 0.8, 0.05], fov: 34 }, { pos: [0.56, 1.08, 0.44], target: [0.22, 0.8, 0.05], fov: 33 }],
-    c: [{ pos: [0.5, 1.4, 1.75], target: [-0.05, 1.05, -0.9], fov: 40 }, { pos: [0.46, 1.38, 1.6], target: [-0.05, 1.05, -0.9], fov: 39 }],
-    d: [{ pos: [2.3, 1.25, -0.8], target: [0, 1.0, -0.55], fov: 38 }, { pos: [2.15, 1.24, -0.75], target: [0, 1.0, -0.55], fov: 37 }],
+    // c・d は本人の手がカメラに近く、話す手振りが明滅と判定された（9〜10コマ）。少し引き、手振りを遅くする
+    c: [{ pos: [0.6, 1.45, 2.2], target: [-0.05, 1.05, -0.9], fov: 38 }, { pos: [0.56, 1.44, 2.08], target: [-0.05, 1.05, -0.9], fov: 37 }],
+    d: [{ pos: [2.9, 1.3, -0.85], target: [0, 1.0, -0.6], fov: 36 }, { pos: [2.78, 1.29, -0.8], target: [0, 1.0, -0.6], fov: 35 }],
     e: [{ pos: [-2.4, 1.6, -1.9], target: [0, 0.95, 0.3], fov: 44 }, { pos: [-2.25, 1.58, -1.75], target: [0, 0.95, 0.3], fov: 43 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
@@ -2034,7 +2036,7 @@ export const InsertInterview004: React.FC<SceneProps> = ({ variant = "a" }) => {
       <MetalChair x={0} z={-0.85} rotY={0} />
       <MetalChair x={0} z={0.85} rotY={Math.PI} />
       {people ? (
-        <Figure clip="Sitting_Talking_Loop" position={seatFigure([0, -0.85], 0)} rotationY={0} glasses={false} build={BUNDY_PRISON89} />
+        <Figure clip="Sitting_Talking_Loop" position={seatFigure([0, -0.85], 0)} rotationY={0} glasses={false} build={BUNDY_PRISON89} rate={variant === "c" || variant === "d" ? 0.55 : 1} />
       ) : null}
       {people && other ? (
         <Figure clip="Sitting_Idle_Loop" position={seatFigure([0, 0.85], Math.PI)} rotationY={Math.PI} glasses={false} build={other} timeOffset={0.9} />
