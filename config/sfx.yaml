@@ -115,6 +115,19 @@ rules:
   insert/prepaid_phone:     [{key: amb_room, at: 0.0}]      # 呼び出し音・着信音は入れない
   insert/redding_roadside:  [{key: amb_road, at: 0.0}]      # 道ばたの携帯電話
   insert/i5_truck:          [{key: amb_idle, at: 0.0}]      # 路肩に止まったトラック（無線の声は入れない）
+  # 012 紙袋の21万5000ドル（1969年のクリーブランド〜2021年のボストン）。いまある環境音を使い回す（人の声・電話の呼び出し音・テレビの音は入れない）
+  insert/conrad_bank_1969:  [{key: amb_street, at: 0.0}]    # 夕方のパブリック・スクエア
+  insert/vault_desk_1969:   [{key: amb_room, at: 0.0}]      # 金庫の前の机（静かな室内）
+  insert/airport_1969:      [{key: amb_airport, at: 0.0}]   # 60年代の夜の空港（アナウンスの声は入れない）
+  insert/marshal_office_69: [{key: amb_office, at: 0.0}]    # 1969〜90年の事務所（遠いタイプライター、時計）
+  insert/papers_1969:       [{key: paper, at: 0.3}]         # 机の上の願書・手紙（紙を置く音）
+  insert/dinner_70s:        [{key: amb_room, at: 0.0}]      # 1970年代の家の食卓（人の声は入れない）
+  insert/golf_70s:          [{key: amb_road, at: 0.0}]      # 秋のゴルフ場（風、虫）
+  insert/showroom:          [{key: amb_room, at: 0.0}]      # 車の販売店のショールーム
+  insert/tv_room_90:        [{key: tv_click, at: 0.1}]      # 1990年ごろの居間のテレビ（番組の声・音楽は入れない）
+  insert/marshal_office_03: [{key: amb_room, at: 0.0}]      # 2003〜2021年の事務所（タイプライターの音の amb_office は使わない）
+  insert/obituary_2021:     [{key: paper, at: 0.3}]         # 新聞の死亡欄（紙をめくる音）
+  insert/signatures:        [{key: amb_room, at: 0.0}]      # 2つの書類を並べた机
 
 # 使わない音（台帳に足すときも、ファイル名・検索語に入っていたら香盤表が止める）
 forbidden:
