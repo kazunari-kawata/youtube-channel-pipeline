@@ -920,8 +920,8 @@ export const InsertBank013: React.FC<SceneProps> = ({ variant = "a" }) => {
     a: [{ pos: [1.55, 1.6, 3.2], target: [0.1, 1.2, -1.6], fov: 40 }, { pos: [1.5, 1.6, 3.1], target: [0.1, 1.2, -1.6], fov: 40 }],
     // 貸金庫の部屋：奥と左の壁が出会う隅を斜めから（止める）
     b: [{ pos: [2.2, 1.5, 1.9], target: [-2.0, 1.15, -2.5], fov: 46 }, { pos: [2.2, 1.5, 1.9], target: [-2.0, 1.15, -2.5], fov: 46 }],
-    // カウンターの上の手元（女性の側から）
-    c: [{ pos: [0.78, 1.5, -1.38], target: [-0.04, 1.1, -1.86], fov: 38 }, { pos: [0.78, 1.5, -1.38], target: [-0.04, 1.1, -1.86], fov: 38 }],
+    // カウンターの上のバッグと札の束（女性の側から。ゆっくり寄る。2026-11-30 checks：手元は丸い塊と腕の切り口に見えたので、手を描かない）
+    c: [{ pos: [0.8, 1.52, -1.32], target: [-0.04, 1.1, -1.86], fov: 38 }, { pos: [0.7, 1.46, -1.42], target: [-0.04, 1.1, -1.86], fov: 38 }],
     // 貸金庫の部屋の別の角度：机の細長い箱と、奥の壁（止める）
     d: [{ pos: [-1.5, 1.4, 1.55], target: [0.25, 0.9, -1.2], fov: 42 }, { pos: [-1.5, 1.4, 1.55], target: [0.25, 0.9, -1.2], fov: 42 }],
     // 別の銀行：格子の扉の前の捜査官2人（止める）
@@ -941,14 +941,12 @@ export const InsertBank013: React.FC<SceneProps> = ({ variant = "a" }) => {
       {variant === "c" ? (
         <group position={[0, 1.08, -1.85]}>
           <MoneyBag position={[-0.28, 0, -0.05]} rotY={0.3} />
-          {/* 札の束：手で前へ（窓口の方へ）ゆっくり押し出す */}
-          <group position={[0.08, 0, 0.12 - p * 0.07]}>
+          {/* 窓口の方へ差し出した札の束（止めて置く） */}
+          <group position={[0.08, 0, 0.06]}>
             <CashBundle position={[0, 0, 0]} rotY={0.08} />
             <CashBundle position={[0.004, 0.024, 0.003]} rotY={0.1} />
             <CashBundle position={[0.17, 0, -0.01]} rotY={-0.04} />
-            <Forearm position={[0.08, 0.035, 0.1]} rotation={[0.3, Math.PI - 0.1, 0]} sleeve="#6f86a0" />
           </group>
-          <Forearm position={[-0.16, 0.04, 0.1]} rotation={[0.25, Math.PI + 0.4, 0]} sleeve="#6f86a0" />
         </group>
       ) : null}
       {variant === "d" ? <DepositBox position={[0.1, 0.9, -0.6]} rotY={0.25} /> : null}

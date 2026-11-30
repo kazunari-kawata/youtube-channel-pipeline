@@ -20,12 +20,13 @@ import { Forest, Jet727 } from "./Props003";
 import { Cam006 } from "./Scenes006a";
 import { canvasTex } from "./Scenes009";
 import { Sky010, Stops } from "./Scenes010b";
-import { Forearm } from "./Scenes011b";
 import { Pickup97, Van97 } from "./Scenes013a";
 
 type V3 = [number, number, number];
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = (x: number) => x * x * (3 - 2 * x);
+/** 電話を耳に当てる右腕（Scenes013b の PHONE_ARM と同じ形） */
+const PHONE_ARM_013: Record<string, [number, number, number]> = { "DEF-upper_armR": [1.15, 0, 0.55], "DEF-forearmR": [1.9, 0, 0] };
 const seat = (x: number, z: number, rotY: number): V3 => [x + 0.3 * Math.sin(rotY), 0, z + 0.3 * Math.cos(rotY)];
 const rep = (t: THREE.Texture, rx: number, ry: number) => {
   const c = t.clone();
@@ -292,17 +293,13 @@ export const InsertHome013: React.FC<SceneProps> = ({ variant = "a" }) => {
   const cams: Record<string, [CamKey, CamKey]> = {
     // 夕方のテーブル：封筒の束とマグ（少しだけ寄る）
     a: [{ pos: [1.05, 1.2, 1.05], target: [0.48, 0.76, 0.3], fov: 38 }, { pos: [1.02, 1.18, 1.0], target: [0.48, 0.76, 0.3], fov: 38 }],
-    // 夜の壁の電話：受話器を持つ手元（横から）
-    b: [{ pos: [1.98, 1.46, -1.12], target: [2.4, 1.27, -0.5], fov: 40 }, { pos: [2.0, 1.46, -1.1], target: [2.4, 1.27, -0.5], fov: 40 }],
+    // 夜の壁の電話：受話器を耳に当てて立つガントを、台所の中から斜め後ろに（2026-11-30 checks：手元の寄りは、手が丸い塊に見えたので引いた。カメラは吊り下げの灯りとガントを結ぶ線の上に置き、壁に落ちる影を本人の後ろに隠す）
+    b: [{ pos: [0.12, 1.55, 0.72], target: [2.2, 1.25, -0.8], fov: 42 }, { pos: [0.18, 1.55, 0.66], target: [2.2, 1.25, -0.8], fov: 42 }],
     // 夜のテーブル：メモと鉛筆、奥に暗い窓
     c: [{ pos: [1.3, 1.2, 1.35], target: [0.2, 0.86, -0.4], fov: 40 }, { pos: [1.28, 1.19, 1.31], target: [0.2, 0.86, -0.4], fov: 40 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   const evening = variant === "a";
-  // b：受話器を耳もとへ持ち上げる途中（下からゆっくり上へ）
-  const lift = variant === "b" ? interpolate(p, [0.05, 0.6], [0, 1], { ...clamp, easing: ease }) : 0;
-  const hs: V3 = [2.36, 1.2 + lift * 0.08, -0.45];
-  const tilt: V3 = [0.34, 0.94, 0];
   return (
     <Stage fog={0.02} exposure={1.0} bloom={0} bg={evening ? "#4a3a2e" : "#0b0c10"} hemi={evening ? ["#f0d8b8", "#4a3a2a", 0.7] : ["#7a7a8a", "#1a140e", 0.35]}>
       <Cam006 from={from} to={to} near={0.02} far={40} />
@@ -322,16 +319,12 @@ export const InsertHome013: React.FC<SceneProps> = ({ variant = "a" }) => {
       ) : null}
       {variant === "b" ? (
         <group>
-          {/* 外した受話器（耳当てを手前の人の側へ）と、下から握る右手。腕は手前の下へ */}
-          <group position={hs} rotation={[0, 0, -0.35]}>
-            <group rotation={[0, -Math.PI / 2, 0]}><Handset /></group>
-          </group>
-          <group position={[hs[0] - 0.034 - 0.012, hs[1] - 0.056, hs[2] + 0.035]} rotation={[0, 0, -0.35]}>
-            <group rotation={[0, Math.PI / 2, 0]}>
-              <Forearm position={[0, 0, 0]} rotation={[-Math.PI / 2, 0, 0]} sleeve="#2b3a56" />
-            </group>
-          </group>
-          <CoilCord from={[2.45, 1.35, -0.6]} to={[hs[0] - tilt[0] * 0.1, hs[1] - tilt[1] * 0.1, hs[2]]} sag={0.14} />
+          {/* 壁の電話の前で、受話器を右の耳に当てて立つガント（壁の方を向く。顔なし）。コードは電話から耳もとへ（細かいらせんは遠目でチラつくので、なめらかな線） */}
+          <Figure clip="Idle_Loop" position={[2.0, 0, -0.85]} rotationY={Math.PI / 2} build={GHANTT_97} glasses={false} pose={PHONE_ARM_013} />
+          <mesh>
+            <tubeGeometry args={[new THREE.CatmullRomCurve3([new THREE.Vector3(2.44, 1.36, -0.6), new THREE.Vector3(2.3, 1.12, -0.6), new THREE.Vector3(2.14, 1.2, -0.68), new THREE.Vector3(2.07, 1.5, -0.74)]), 24, 0.006, 6, false]} />
+            <meshStandardMaterial color="#c8bea4" roughness={0.6} />
+          </mesh>
         </group>
       ) : null}
       {variant === "c" ? (

@@ -20,7 +20,7 @@ import { Forest } from "./Props003";
 import { Cam006 } from "./Scenes006a";
 import { canvasTex } from "./Scenes009";
 import { Ranch010, Sky010, Stops } from "./Scenes010b";
-import { Forearm, Sedan06 } from "./Scenes011b";
+import { Sedan06 } from "./Scenes011b";
 import { LeafWood } from "./Scenes013c";
 import { HANDS_BEHIND } from "./ScenesArrest";
 
@@ -290,16 +290,42 @@ const WhiteBlock: React.FC<{ position: V3; w: number; h: number; d: number; tone
   );
 };
 
-/** 口を折った茶色の紙袋（中身は描かない） */
+/** 口を折った茶色の紙袋（中身は描かない）。少しふくらんでしわのある胴と、前へ折り下ろした口（2026-11-30 checks：菱形の胴に四角い帯がのって切り株に見えたので作り直した） */
+const bagGeo = (w: number, h: number, d: number) => {
+  const g = new THREE.BoxGeometry(w, h, d, 8, 10, 6);
+  const pos = g.attributes.position;
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    const u = (v.y + h / 2) / h;
+    // 胴の真ん中がふくらむ。しわは位置で決まる小さなでこぼこ（面の境目で同じ点は同じだけ動くので割れない）
+    const bulge = 1 + 0.05 * Math.sin(Math.PI * Math.min(1, u * 1.15));
+    const key = `${v.x.toFixed(3)},${v.y.toFixed(3)},${v.z.toFixed(3)}`;
+    const n = (random(`bag${key}`) - 0.5) * 0.0025;
+    pos.setXYZ(i, v.x * bulge + n, v.y + n * 0.5, v.z * bulge - n);
+  }
+  g.computeVertexNormals();
+  return g;
+};
 const PaperBag: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => {
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: kraftTex(), roughness: 0.95 }), []);
+  const flap = useMemo(() => new THREE.MeshStandardMaterial({ map: kraftTex(), color: "#e8dcc8", roughness: 0.95 }), []);
+  const crease = useMemo(() => new THREE.MeshStandardMaterial({ color: "#6e5232", roughness: 0.95 }), []);
+  const geo = useMemo(() => bagGeo(0.16, 0.2, 0.1), []);
   return (
     <group position={position} rotation={[0, rotY, 0]}>
-      {/* 少し膨らんだ袋の胴（上へ向けて細く） */}
-      <mesh position={[0, 0.11, 0]} scale={[1, 1, 0.62]} material={mat} castShadow receiveShadow><cylinderGeometry args={[0.1, 0.108, 0.22, 4, 1]} /></mesh>
-      {/* 口を2回折って押さえた帯（胴より少し暗い） */}
-      <mesh position={[0, 0.235, 0.006]} rotation={[0, Math.PI / 4, 0]} scale={[1, 1, 0.62]} castShadow><cylinderGeometry args={[0.072, 0.072, 0.03, 4, 1]} /><meshStandardMaterial color="#94744c" roughness={0.95} /></mesh>
-      <mesh position={[0, 0.257, 0.02]} rotation={[0.35, 0, 0]}><boxGeometry args={[0.1, 0.022, 0.05]} /><meshStandardMaterial color="#8a6a44" roughness={0.95} /></mesh>
+      <mesh position={[0, 0.1, 0]} geometry={geo} material={mat} castShadow receiveShadow />
+      {/* 口：上を平らに押さえ、前へ折り下ろした帯（帯の下の影の線で、折ってあると分かるように） */}
+      <mesh position={[0, 0.204, 0.0]} material={mat} castShadow><boxGeometry args={[0.165, 0.012, 0.1]} /></mesh>
+      <mesh position={[0, 0.183, 0.057]} rotation={[-0.08, 0, 0]} material={flap} castShadow><boxGeometry args={[0.168, 0.05, 0.008]} /></mesh>
+      <mesh position={[0, 0.157, 0.058]}><boxGeometry args={[0.168, 0.004, 0.004]} /><meshStandardMaterial color="#5a4128" roughness={0.95} /></mesh>
+      {/* 横のまちの折り目（縦の線と、上の V の字） */}
+      {[-1, 1].map((sx) => (
+        <group key={sx} position={[sx * 0.0865, 0, 0]}>
+          <mesh position={[0, 0.085, 0]} material={crease}><boxGeometry args={[0.003, 0.14, 0.003]} /></mesh>
+          {[-1, 1].map((sz) => <mesh key={sz} position={[0, 0.17, sz * 0.018]} rotation={[sz * 0.55, 0, 0]} material={crease}><boxGeometry args={[0.003, 0.045, 0.003]} /></mesh>)}
+        </group>
+      ))}
     </group>
   );
 };
@@ -321,9 +347,10 @@ export const InsertCancun013: React.FC<SceneProps> = ({ variant = "a" }) => {
   const dusk = variant === "c";
   const sky: Stops = dusk ? [[0, "#f0b07a"], [0.1, "#c08a98"], [0.45, "#5a6aa0"], [1, "#2a3a6a"]] : [[0, "#e8f0f0"], [0.12, "#9fd0e6"], [1, "#3f86c4"]];
   if (variant === "b") {
-    // ホテルの部屋の机：紙袋と手元。窓の外は海の光
-    const cam: CamKey = { pos: [0.36, 1.13, 0.44], target: [-0.03, 0.87, -0.3], fov: 38 };
-    const cam2: CamKey = { pos: [0.345, 1.125, 0.42], target: [-0.03, 0.87, -0.3], fov: 38 };
+    // ホテルの部屋の机：紙袋。窓の外は海の光
+    // 2026-11-30 checks：手は丸い塊に見えたので描かない。袋だけをゆっくり寄って見せる
+    const cam: CamKey = { pos: [0.4, 1.16, 0.5], target: [-0.03, 0.87, -0.3], fov: 38 };
+    const cam2: CamKey = { pos: [0.34, 1.12, 0.4], target: [-0.03, 0.87, -0.3], fov: 38 };
     return (
       <Stage fog={0.01} exposure={1.0} bloom={0} bg="#d8dcd8" hemi={["#f4f2ea", "#7a6a50", 1.0]}>
         <Cam006 from={cam} to={cam2} near={0.02} far={30} />
@@ -341,8 +368,6 @@ export const InsertCancun013: React.FC<SceneProps> = ({ variant = "a" }) => {
         <mesh position={[0, 0.74, -0.35]} castShadow receiveShadow><boxGeometry args={[1.3, 0.04, 0.6]} /><meshStandardMaterial color="#8a6a48" roughness={0.6} /></mesh>
         {[[-0.6, -0.6], [0.6, -0.6], [-0.6, -0.1], [0.6, -0.1]].map(([x, z], k) => <mesh key={k} position={[x, 0.36, z]}><boxGeometry args={[0.05, 0.72, 0.05]} /><meshStandardMaterial color="#6a4e34" /></mesh>)}
         <PaperBag position={[-0.02, 0.76, -0.3]} rotY={0.25} />
-        {/* 袋の横に添えた右手（腕は右へ） */}
-        <Forearm position={[0.17, 0.79, -0.3]} rotation={[0, -Math.PI / 2, 0]} sleeve="#7fb0b4" />
         {/* 机の端の鍵（部屋の鍵の札は無地）とグラス */}
         <mesh position={[0.42, 0.765, -0.42]} rotation={[-Math.PI / 2, 0, 0.4]}><planeGeometry args={[0.03, 0.08]} /><meshStandardMaterial color="#c8a868" roughness={0.4} metalness={0.4} /></mesh>
         <mesh position={[-0.45, 0.81, -0.45]}><cylinderGeometry args={[0.035, 0.03, 0.1, 18]} /><meshStandardMaterial color="#d8e8ec" transparent opacity={0.45} roughness={0.05} /></mesh>
