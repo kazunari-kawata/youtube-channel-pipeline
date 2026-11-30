@@ -204,7 +204,7 @@ const StoneHouse: React.FC<{ lit: number }> = ({ lit }) => {
 type HouseLook = { sky: Stops; bg: string; hemi: [string, string, number]; sun: [string, number, V3]; exp: number; lit: number; grass: string; leaves: string[] };
 const HOUSE: Record<string, HouseLook> = {
   autumn: { sky: [[0, "#e2dccc"], [0.15, "#b4c6d6"], [1, "#6a8cb4"]], bg: "#c8ccc8", hemi: ["#f0ece2", "#5a5038", 1.0], sun: ["#fff0d6", 2.3, [-30, 40, 40]], exp: 1.0, lit: 0, grass: "#5f6a3a", leaves: ["#b8742e", "#a85e28", "#c8963e", "#7a6a30"] },
-  winterNight: { sky: [[0, "#2a3048"], [0.15, "#161c32"], [1, "#070a16"]], bg: "#10131c", hemi: ["#6a7898", "#14120e", 0.6], sun: ["#9aaacc", 0.35, [20, 40, 30]], exp: 1.35, lit: 1.1, grass: "#4a4a3e", leaves: ["#3a3a30"] },
+  winterNight: { sky: [[0, "#2a3048"], [0.15, "#161c32"], [1, "#070a16"]], bg: "#10131c", hemi: ["#6a7898", "#14120e", 0.9], sun: ["#9aaacc", 0.7, [20, 40, 30]], exp: 1.35, lit: 1.1, grass: "#4a4a3e", leaves: ["#3a3a30"] },
   dusk: { sky: [[0, "#e8a274"], [0.1, "#a88ea0"], [0.45, "#56669a"], [1, "#27345e"]], bg: "#6a6478", hemi: ["#b0a8c0", "#3a3024", 0.8], sun: ["#ffae7a", 0.9, [-40, 8, 20]], exp: 1.2, lit: 0.9, grass: "#4e5634", leaves: ["#6a5a3a", "#5a4a32"] },
 };
 
@@ -214,7 +214,7 @@ export const InsertStoneHouse013: React.FC<SceneProps> = ({ variant = "a" }) => 
     a: [{ pos: [-10, 5.2, 42], target: [1, 5.6, 2], fov: 38 }, { pos: [-9.6, 5.2, 40.6], target: [1, 5.6, 2], fov: 38 }],
     // 車寄せの車2台と玄関の一部（止める）
     b: [{ pos: [-9.5, 6.4, 17], target: [-1.6, 6.0, 6.5], fov: 40 }, { pos: [-9.5, 6.4, 17], target: [-1.6, 6.0, 6.5], fov: 40 }],
-    // 冬の夜を遠くから（止める）
+    // 冬の夜を遠くから（止める）。2026-11-30 checks：真ん中の1コマの上位10%の明るさが 19 で、基準 18 すれすれだったので、月明かりと空の光を強めた
     c: [{ pos: [16, 3.4, 58], target: [2, 7, 0], fov: 34 }, { pos: [16, 3.4, 58], target: [2, 7, 0], fov: 34 }],
     // 夕暮れを遠くから（左の斜めから。止める）
     d: [{ pos: [-34, 2.6, 50], target: [2, 7, 0], fov: 34 }, { pos: [-34, 2.6, 50], target: [2, 7, 0], fov: 34 }],
