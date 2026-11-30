@@ -12,6 +12,7 @@
  *   courtroom       1979年の法廷（判事席、陪審席、弁護人の机、テレビカメラ）。
  *                   a 引き（演台に立つ被告の後ろ姿）、b 傍聴席の後ろから（無人）、c テレビカメラに寄る、d 陪審席、e 判事席を見上げる、g 弁護人の机の法律用箋
  *   courtroom_fed   1987年の連邦裁判所の法廷（昼の窓の光、明るい木）。a 引き、b 証言台、c 窓の光の判事席
+ *   interview       刑務所の面会室（1980〜1989年）。a 本人と捜査官、b 録音機に寄る、c 捜査官の肩越し、d 録音機に向かって話す本人、e 本人と精神科医
  *   figures_004     確認用：本人の2つの服装（学生、スーツ）。台本では使わない（Figure-Check の代わりに Scene-Check で見る）
  *
  * 女性（被害者）は描かない。本人と他人が同じ画面にいる絵、車に人を乗せる・連れ去る動きは描かない（F-065）。
@@ -46,6 +47,14 @@ const BUNDY_PLAIN_WALLET: Build = { ...BUNDY_PLAIN, wallet: "#2a1c14" };
 export const WOMAN_74_SUMMER: Build = { shoulder: 0.76, width: 0.84, jacket: "#ece6d8", trousers: "#16110e", shoes: "#cdbfa8", skin: "#16110e", hair: "#5b3f28", skirt: "#506f96", bun: false, longHair: true, female: "blouse" };
 /** 1974年夏の女性、もう1人（公園の人出） */
 export const WOMAN_74_SUMMER_B: Build = { shoulder: 0.76, width: 0.84, jacket: "#d6b14c", trousers: "#16110e", shoes: "#e0d8c8", skin: "#16110e", hair: "#2e2018", skirt: "#e3ddcf", bun: false, longHair: true, female: "blouse" };
+/** 1967〜1973年に本人と付き合っていた女性（大学の中庭。2026-11-30 ユーザー指示）。長い黒髪、薄いばら色のカーディガンと紺のスカート（記録の服装ではない） */
+export const WOMAN_67: Build = { shoulder: 0.76, width: 0.84, jacket: "#a06a68", trousers: "#16110e", shoes: "#2a2420", skin: "#16110e", hair: "#2a1c14", skirt: "#33415a", bun: false, longHair: true, female: "blouse" };
+/** 1980〜1989年、フロリダの刑務所の本人（面会室）。水色の囚人服のシャツと濃いズボン（記章・番号は付けない） */
+export const BUNDY_PRISON89: Build = { shoulder: 0.9, width: 1.0, jacket: "#7f95aa", trousers: "#2f3440", shoes: "#1a1816", skin: "#16110e", hair: "#2c2018", suit: { shirt: "#7f95aa" } };
+/** 1989年、面会室の捜査官（背広とネクタイ。特定の人物に似せない） */
+const INVESTIGATOR_89: Build = { shoulder: 0.94, width: 1.06, jacket: "#3d4148", trousers: "#34373d", shoes: "#141414", skin: "#16110e", hair: "#4a4036", suit: { shirt: "#dcd8ce", tie: "#5a2f2f" } };
+/** 1987年の審理で証言した精神科医（女性。上着とスカート、まとめ髪。顔のないシルエット） */
+const PSYCHIATRIST_87: Build = { shoulder: 0.78, width: 0.86, jacket: "#4e4a5c", trousers: "#2a2526", shoes: "#1c1714", skin: "#16110e", hair: "#6b5a48", skirt: "#2e2e36", bun: true, female: "coat" };
 /** 1974年11月の夜の女性（ユタのモール。F-074）。キャメルのコートと濃い色のスカート、タイツ */
 export const WOMAN_74_NIGHT: Build = { shoulder: 0.76, width: 0.86, jacket: "#8a6646", trousers: "#2a2526", shoes: "#1c1714", skin: "#16110e", hair: "#4a3424", skirt: "#33343f", bun: false, longHair: true, female: "coat" };
 
@@ -193,7 +202,8 @@ const Bench: React.FC<{ x: number; z: number; rotY?: number }> = ({ x, z, rotY =
 /* ---------- 1. 大学の中庭 ---------- */
 
 export const InsertCampus004: React.FC<SceneProps> = ({ variant = "a" }) => {
-  const look: Look = variant === "b" ? "day" : variant === "d" || variant === "h" ? "night" : variant === "e" ? "morning" : variant === "c" ? "day" : "dusk";
+  const look: Look =
+    variant === "b" || variant === "c" || variant === "l" ? "day" : variant === "d" || variant === "h" || variant === "m" || variant === "n" || variant === "o" ? "night" : variant === "e" ? "morning" : "dusk"; // k・p は夕方
   const night = look === "night";
   const cams: Record<string, [CamKey, CamKey]> = {
     a: [{ pos: [-14, 2.2, 22], target: [2, 3.5, -10], fov: 42 }, { pos: [-12.8, 2.2, 21], target: [2, 3.5, -10], fov: 41 }],
@@ -204,10 +214,30 @@ export const InsertCampus004: React.FC<SceneProps> = ({ variant = "a" }) => {
     e: [{ pos: [-6, 0.5, 16], target: [18, 4.0, -10], fov: 40 }, { pos: [-5.4, 0.5, 15.4], target: [18, 4.1, -10], fov: 39 }],
     g: [{ pos: [-5.2, 1.3, 9.8], target: [-7.5, 0.8, 5.2], fov: 38 }, { pos: [-5.0, 1.32, 9.4], target: [-7.5, 0.8, 5.2], fov: 37 }],
     h: [{ pos: [6, 9, 30], target: [0, 1.5, -2], fov: 40 }, { pos: [6.5, 9.6, 32], target: [0, 1.5, -2], fov: 41 }],
+    // 2026-11-30 追加（交際した女性と本人、1974年の事件の場面。人物は遠目に：脚の細い動きが明滅しないように）
+    i: [{ pos: [8, 1.7, 16], target: [1.0, 1.2, 1], fov: 32 }, { pos: [7.4, 1.7, 15.6], target: [-2.6, 1.2, 1], fov: 32 }], // 並んで歩く2人
+    j: [{ pos: [-3.6, 1.5, 11.6], target: [-7.4, 0.9, 4.5], fov: 32 }, { pos: [-3.8, 1.5, 11.2], target: [-7.4, 0.9, 4.5], fov: 31 }], // ベンチの2人
+    k: [{ pos: [4.6, 1.6, 13.5], target: [1.4, 1.3, -6], fov: 34 }, { pos: [4.4, 1.6, 13.0], target: [1.4, 1.3, -6], fov: 33 }], // 道に1人で立つ本人を後ろから
+    l: [{ pos: [11, 1.1, 5], target: [21, 7.5, -11], fov: 40 }, { pos: [11.4, 1.1, 4.6], target: [21, 7.8, -11], fov: 39 }], // 昼の校舎の窓を見上げる
+    m: [{ pos: [-7.5, 1.5, -6.5], target: [0, 4.2, -15.7], fov: 40 }, { pos: [-7.1, 1.5, -6.9], target: [0, 4.3, -15.7], fov: 39 }], // 夜の図書館の柱を横から
+    n: [{ pos: [-13, 0.6, 2.4], target: [10, 1.9, 2.9], fov: 40 }, { pos: [-12.4, 0.6, 2.4], target: [10, 1.9, 2.9], fov: 39 }], // 夜、外灯の並ぶ道を低い所から
+    p: [{ pos: [3.4, 1.5, 7.5], target: [1.6, 1.25, -2], fov: 34 }, { pos: [3.25, 1.5, 7.0], target: [1.6, 1.25, -2], fov: 33 }], // k の本人に少し寄る
+    o: [{ pos: [-8, 1.8, 17], target: [0.5, 1.2, 1.2], fov: 32 }, { pos: [-7.6, 1.8, 16.6], target: [3.5, 1.2, 1.2], fov: 32 }], // 夜の外灯の下を歩く2人
   };
   const [from, to] = cams[variant] ?? cams.a;
   // 歩く学生（b だけ）。毎秒1.15m、カメラの前を横切る（近づかない）
   const walk = useMemo(() => (t: number): [number, number, number] => [4.5 - t * 1.15, 0.02, 1.2], []);
+  // i・o：並んで歩く2人（本人が道の手前、女性が奥）。歩く動きは 0.8倍、進む速さも合わせる
+  const dir = variant === "o" ? 1 : -1;
+  const x0 = variant === "o" ? -4.5 : 5.5;
+  const pairMan = useMemo(() => (t: number): [number, number, number] => [x0 + dir * t * 0.92, 0.02, 1.55], [x0, dir]);
+  // 女性は半歩先（真横からだと2人が重なって見えた）
+  const pairWoman = useMemo(() => (t: number): [number, number, number] => [x0 + dir * (t * 0.92 + 0.55), 0.02, 0.85], [x0, dir]);
+  // j：ベンチ（x -7.5, z 4.2, 向き 0.1）に並んで座る。座る動きは腰が原点より 0.33m 後ろに来るので、その分前に置く（F-080）
+  const benchSeat = (dx: number): [number, number, number] => {
+    const r = 0.1, lx = dx, lz = 0.33;
+    return [-7.5 + lx * Math.cos(r) + lz * Math.sin(r), 0.0, 4.2 - lx * Math.sin(r) + lz * Math.cos(r)];
+  };
   const sun = useMemo(() => {
     const l = new THREE.DirectionalLight(look === "dusk" ? "#f0b48a" : look === "morning" ? "#f2dcc0" : "#e6e8ea", look === "night" ? 0 : look === "dusk" ? 0.9 : 1.3);
     l.position.set(look === "dusk" ? -40 : 30, look === "dusk" ? 12 : 40, look === "dusk" ? 20 : 25);
@@ -293,13 +323,26 @@ export const InsertCampus004: React.FC<SceneProps> = ({ variant = "a" }) => {
       <Bench x={-7.5} z={4.2} rotY={0.1} />
       <Bench x={7.5} z={4.2} rotY={-0.1} />
       {variant === "b" ? <Figure clip="Walk_Loop" path={walk} rotationY={-Math.PI / 2} glasses={false} build={BUNDY_STUDENT} /> : null}
+      {variant === "i" || variant === "o" ? (
+        <>
+          <Figure clip="Walk_Loop" path={pairMan} rotationY={dir * Math.PI / 2} glasses={false} build={BUNDY_STUDENT} rate={0.8} />
+          <Figure clip="Walk_Loop" path={pairWoman} rotationY={dir * Math.PI / 2} glasses={false} build={WOMAN_67} rate={0.8} timeOffset={0.35} />
+        </>
+      ) : null}
+      {variant === "j" ? (
+        <>
+          <Figure clip="Sitting_Talking_Loop" position={benchSeat(0.42)} rotationY={0.1} glasses={false} build={BUNDY_STUDENT} />
+          <Figure clip="Sitting_Idle_Loop" position={benchSeat(-0.42)} rotationY={0.1} glasses={false} build={WOMAN_67} timeOffset={0.8} />
+        </>
+      ) : null}
+      {variant === "k" || variant === "p" ? <Figure clip="Idle_Loop" position={[1.6, 0.02, 1.2]} rotationY={Math.PI} glasses={false} build={BUNDY_STUDENT} /> : null}
     </Stage>
   );
 };
 
 /* ---------- 2. 夜の大学町の通り ---------- */
 
-const House: React.FC<{ x: number; z: number; rotY: number; color: string; porch: boolean }> = ({ x, z, rotY, color, porch }) => {
+const House: React.FC<{ x: number; z: number; rotY: number; color: string; porch: boolean; lit?: boolean }> = ({ x, z, rotY, color, porch, lit = true }) => {
   const roof = useMemo(() => {
     const s = new THREE.Shape();
     s.moveTo(-4.4, 0); s.lineTo(0, 2.6); s.lineTo(4.4, 0); s.closePath();
@@ -308,7 +351,7 @@ const House: React.FC<{ x: number; z: number; rotY: number; color: string; porch
     return g;
   }, []);
   const light = useMemo(() => {
-    const l = new THREE.PointLight("#ffc98a", porch ? 30 : 0, 10, 2);
+    const l = new THREE.PointLight("#ffc98a", porch && lit ? 30 : 0, 10, 2);
     l.position.set(0, 2.6, 5.2);
     return l;
   }, [porch]);
@@ -335,7 +378,16 @@ const House: React.FC<{ x: number; z: number; rotY: number; color: string; porch
       {/* 窓（1つだけ暖かく灯る）と扉 */}
       <mesh position={[-2.2, 2.4, 4.52]}>
         <planeGeometry args={[1.4, 1.6]} />
-        <meshStandardMaterial color="#000" emissive="#e0a46a" emissiveIntensity={porch ? 0.35 : 0.05} />
+        <meshStandardMaterial color="#000" emissive="#e0a46a" emissiveIntensity={!lit ? 0 : porch ? 0.35 : 0.05} />
+      </mesh>
+      {/* 地下の窓（地面すれすれ。2026-11-30 追加）。枠は太く、ガラスは暗い。壁より 4cm 前（F-001） */}
+      <mesh position={[-2.2, 0.36, 4.54]}>
+        <planeGeometry args={[1.25, 0.5]} />
+        <meshStandardMaterial color="#cfc8b8" roughness={0.9} />
+      </mesh>
+      <mesh position={[-2.2, 0.36, 4.56]}>
+        <planeGeometry args={[1.05, 0.34]} />
+        <meshStandardMaterial color="#101216" roughness={0.3} />
       </mesh>
       <mesh position={[2.2, 2.4, 4.52]}>
         <planeGeometry args={[1.4, 1.6]} />
@@ -349,7 +401,7 @@ const House: React.FC<{ x: number; z: number; rotY: number; color: string; porch
         <>
           <mesh position={[0, 2.75, 4.7]}>
             <sphereGeometry args={[0.12, 12, 8]} />
-            <meshStandardMaterial color="#ddd" emissive="#ffc98a" emissiveIntensity={0.9} />
+            <meshStandardMaterial color="#ddd" emissive="#ffc98a" emissiveIntensity={lit ? 0.9 : 0} />
           </mesh>
           <primitive object={light} />
         </>
@@ -362,17 +414,32 @@ export const InsertCollegeStreet004: React.FC<SceneProps> = ({ variant = "a" }) 
   const cams: Record<string, [CamKey, CamKey]> = {
     a: [{ pos: [1.2, 1.6, 10], target: [-0.5, 2.0, -30], fov: 40 }, { pos: [1.2, 1.6, 8.6], target: [-0.5, 2.0, -32], fov: 39 }],
     b: [{ pos: [-2.5, 1.7, -36], target: [1.0, 2.2, 0], fov: 40 }, { pos: [-2.4, 1.7, -34.8], target: [1.0, 2.2, 2], fov: 39 }],
+    // 2026-11-30 追加：c 家を通りの低い所から、f その家の地下の窓に寄る、d 明け方の通り、e 夜のポーチの玄関、g 昼の静かな住宅街（1961年のタコマ）
+    //    c・f はポーチの灯りのない左の家（z -16）。灯りのある家だとまぶしすぎた
+    c: [{ pos: [-1.6, 0.9, -12.6], target: [-11, 1.4, -16.2], fov: 40 }, { pos: [-1.9, 0.88, -12.9], target: [-11, 1.4, -16.2], fov: 39 }],
+    f: [{ pos: [-4.3, 0.62, -12.3], target: [-6.46, 0.36, -13.8], fov: 40 }, { pos: [-4.5, 0.6, -12.45], target: [-6.46, 0.36, -13.8], fov: 39 }],
+    d: [{ pos: [3.0, 1.5, 6], target: [-2.0, 1.9, -40], fov: 40 }, { pos: [3.0, 1.5, 4.8], target: [-2.0, 1.9, -42], fov: 39 }],
+    e: [{ pos: [0.2, 1.6, -14.2], target: [6.4, 2.1, -22.4], fov: 38 }, { pos: [0.4, 1.6, -14.6], target: [6.4, 2.1, -22.4], fov: 37 }],
+    g: [{ pos: [-1.8, 1.6, 7], target: [-8, 2.6, -22], fov: 40 }, { pos: [-1.8, 1.6, 6.0], target: [-8, 2.6, -24], fov: 39 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
+  const look: Look = variant === "d" ? "morning" : variant === "g" ? "day" : "night";
+  const night = look === "night";
   const houses = [-2, -16, -30].flatMap((z, i) => [
-    { x: -11, z, rotY: Math.PI / 2, color: ["#7d7468", "#6a6e72", "#8a7b62"][i], porch: i !== 1 },
-    { x: 11, z: z - 6, rotY: -Math.PI / 2, color: ["#6f6a60", "#86786a", "#5f6670"][i], porch: i === 1 },
+    { x: -11, z, rotY: Math.PI / 2, color: ["#7d7468", "#6a6e72", "#8a7b62"][i], porch: i !== 1, lit: night },
+    { x: 11, z: z - 6, rotY: -Math.PI / 2, color: ["#6f6a60", "#86786a", "#5f6670"][i], porch: i === 1, lit: night },
   ]);
   return (
-    <Stage fog={0.022} exposure={1.25} bloom={0.25} bg="#0b0d14" hemi={["#6a7aa8", "#1c1a16", 1.0]}>
+    <Stage
+      fog={look === "morning" ? 0.03 : night ? 0.022 : 0.008}
+      exposure={night ? 1.25 : 1.05}
+      bloom={variant === "e" ? 0.1 : night ? 0.25 : 0.06}
+      bg={BG[look]}
+      hemi={night ? ["#6a7aa8", "#1c1a16", 1.0] : look === "morning" ? ["#c8ccd2", "#3a3a34", 1.2] : ["#dfe3e6", "#4b4a40", 1.4]}
+    >
       <Camera from={from} to={to} />
-      <SkyDome stops={SKY.night} />
-      <directionalLight position={[-20, 30, 10]} intensity={0.7} color="#9fb2dc" />
+      <SkyDome stops={SKY[look]} />
+      <directionalLight position={[-20, 30, 10]} intensity={night ? 0.7 : look === "morning" ? 0.6 : 1.4} color={night ? "#9fb2dc" : look === "morning" ? "#e8dccc" : "#f2ece0"} castShadow={!night} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[200, 200]} />
         <meshStandardMaterial color="#1a2016" roughness={1} />
@@ -392,11 +459,14 @@ export const InsertCollegeStreet004: React.FC<SceneProps> = ({ variant = "a" }) 
         <House key={i} {...h} />
       ))}
       {[-8, -22, -36].map((z, i) => (
-        <Tree key={z} x={i % 2 ? 6.5 : -6.5} z={z} s={1.25} seed={10 + i} color="#151b10" />
+        <Tree key={z} x={i % 2 ? 6.5 : -6.5} z={z} s={1.25} seed={10 + i} color={night ? "#151b10" : "#33402a"} />
       ))}
-      <StreetLamp x={4.2} z={-11} armDir={-1} intensity={900} shadow cone={false} />
-      <StreetLamp x={-4.2} z={-27} armDir={1} intensity={700} cone={false} />
-      <Car80s position={[2.4, 0, -19]} rotationY={Math.PI / 2} color="#4b5450" />
+      <StreetLamp x={4.2} z={-11} armDir={-1} intensity={night ? 900 : 0} shadow={night} cone={false} />
+      <StreetLamp x={-4.2} z={-27} armDir={1} intensity={night ? 700 : 0} cone={false} />
+      {/* 1961年の昼の住宅街（g）には80年代の車を置かない。e は玄関の手前に車が入るので置かない */}
+      {variant === "g" || variant === "e" ? null : <Car80s position={[2.4, 0, -19]} rotationY={Math.PI / 2} color="#4b5450" />}
+      {/* c・f：灯りのない家の正面を、通りの側から弱い月明かりの色で照らす（そのままだと真っ黒だった） */}
+      {variant === "c" || variant === "f" ? <pointLight position={[-3.2, 3.0, -13.6]} intensity={22} distance={11} decay={2} color="#a8b8dc" /> : null}
     </Stage>
   );
 };
@@ -409,9 +479,10 @@ const Phone: React.FC<{ position: [number, number, number]; rotY?: number; color
       <boxGeometry args={[0.22, 0.1, 0.24]} />
       <meshStandardMaterial color={color} roughness={0.45} />
     </mesh>
-    <mesh position={[0, 0.105, 0.03]} rotation={[-Math.PI / 2, 0, 0]}>
+    {/* ダイヤル：上の面に寝かせ、手前へ少し傾ける（縦に立てると半月に見えた） */}
+    <mesh position={[0, 0.104, 0.03]} rotation={[0.18, 0, 0]}>
       <cylinderGeometry args={[0.065, 0.065, 0.01, 20]} />
-      <meshStandardMaterial color="#cfcac0" roughness={0.6} />
+      <meshStandardMaterial color="#9c968c" roughness={0.7} />
     </mesh>
     {/* 受話器（掛けたまま） */}
     <mesh position={[0, 0.14, -0.06]} rotation={[0, 0, Math.PI / 2]} castShadow>
@@ -480,6 +551,9 @@ export const InsertHotline004: React.FC<SceneProps> = ({ variant = "a" }) => {
   const cams: Record<string, [CamKey, CamKey]> = {
     a: [{ pos: [1.3, 1.35, 0.6], target: [-0.6, 0.8, -1.3], fov: 40 }, { pos: [1.2, 1.32, 0.45], target: [-0.6, 0.8, -1.3], fov: 39 }],
     b: [{ pos: [-2.4, 1.3, 2.4], target: [0.6, 0.8, -1.4], fov: 40 }, { pos: [-2.2, 1.28, 2.2], target: [0.6, 0.8, -1.4], fov: 39 }],
+    // 2026-11-30 追加（電話を切った場面）：c 卓上の灯りの下の電話1台に寄る、d 同じ電話を上から
+    c: [{ pos: [1.5, 1.2, -0.2], target: [0.62, 0.84, -1.35], fov: 36 }, { pos: [1.42, 1.18, -0.32], target: [0.62, 0.84, -1.35], fov: 35 }],
+    d: [{ pos: [0.78, 1.6, -1.02], target: [0.66, 0.78, -1.36], fov: 34 }, { pos: [0.76, 1.55, -1.06], target: [0.66, 0.78, -1.36], fov: 33 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   const desks = [-1.6, 0.4];
@@ -558,6 +632,8 @@ export const InsertCampaign004: React.FC<SceneProps> = ({ variant = "a" }) => {
   const cams: Record<string, [CamKey, CamKey]> = {
     a: [{ pos: [2.8, 1.6, 3.0], target: [-0.4, 0.9, -1.0], fov: 42 }, { pos: [2.6, 1.55, 2.75], target: [-0.4, 0.9, -1.0], fov: 41 }],
     b: [{ pos: [-2.6, 1.45, 1.8], target: [0.4, 0.85, -0.8], fov: 40 }, { pos: [-2.45, 1.42, 1.62], target: [0.4, 0.85, -0.8], fov: 39 }],
+    // 2026-11-30 追加：長机の端から、右の壁の窓の光の方へ
+    c: [{ pos: [-3.3, 1.7, -0.1], target: [2.4, 1.1, -1.5], fov: 40 }, { pos: [-3.1, 1.68, -0.25], target: [2.4, 1.1, -1.5], fov: 39 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   const stacks = useMemo(() => Array.from({ length: 7 }, (_, i) => ({ x: -1.6 + (i % 4) * 0.42, z: -1.0 + Math.floor(i / 4) * 0.4, h: 0.06 + ((i * 37) % 5) * 0.03 })), []);
@@ -1135,6 +1211,9 @@ const Court: React.FC<{ variant: string; fed: boolean }> = ({ variant, fed }) =>
         a: [{ pos: [3.5, 1.8, 7.5], target: [-0.5, 1.4, -5], fov: 44 }, { pos: [3.2, 1.8, 7.0], target: [-0.5, 1.4, -5], fov: 43 }],
         b: [{ pos: [-1.2, 1.25, -1.0], target: [-3.6, 1.0, -3.6], fov: 38 }, { pos: [-1.1, 1.24, -1.15], target: [-3.6, 1.0, -3.6], fov: 37 }],
         c: [{ pos: [1.6, 1.4, 1.4], target: [0, 1.6, -5.2], fov: 40 }, { pos: [1.5, 1.38, 1.2], target: [0, 1.6, -5.2], fov: 39 }],
+        // 2026-11-30 追加：d 証言台に立つ精神科医（女性）を傍聴席の側から、e 人のいない証言台を左の壁の側から
+        d: [{ pos: [-2.0, 1.55, -0.6], target: [-3.2, 1.4, -4.3], fov: 34 }, { pos: [-2.05, 1.54, -0.8], target: [-3.2, 1.4, -4.3], fov: 33 }],
+        e: [{ pos: [-5.8, 1.5, -1.2], target: [-3.0, 1.0, -3.9], fov: 38 }, { pos: [-5.7, 1.48, -1.4], target: [-3.0, 1.0, -3.9], fov: 37 }],
       }
     : {
         a: [{ pos: [-2.8, 1.75, 4.6], target: [0.4, 1.25, -3.0], fov: 44 }, { pos: [-2.6, 1.75, 4.2], target: [0.4, 1.25, -3.0], fov: 43 }],
@@ -1217,7 +1296,11 @@ const Court: React.FC<{ variant: string; fed: boolean }> = ({ variant, fed }) =>
         <cylinderGeometry args={[0.012, 0.012, 0.35, 8]} />
         <meshStandardMaterial color="#222" />
       </mesh>
-      <Chair position={[-3.2, 0, -3.95]} />
+      {fed && variant === "d" ? (
+        <Figure clip="Idle_Talking_Loop" position={[-3.2, 0, -4.4]} rotationY={0} glasses={false} build={PSYCHIATRIST_87} />
+      ) : (
+        <Chair position={[-3.2, 0, -3.95]} />
+      )}
       {/* 陪審席（右。2列の椅子と手すり） */}
       <mesh position={[4.6, 0.5, -1.2]}>
         <boxGeometry args={[0.15, 1.0, 5.0]} />
@@ -1310,6 +1393,166 @@ export const InsertCourtroomFed004: React.FC<SceneProps> = ({ variant = "a" }) =
     <Court variant={variant} fed />
   </Stage>
 );
+
+/* ---------- 刑務所の面会室（1980〜1989年。2026-11-30 ユーザー指摘：事務所の絵では何か分からない） ----------
+ * コンクリートブロックの薄緑の壁、灰色の金属の机と椅子、天井の蛍光灯、机の上のカセットテープの録音機と法律用箋。
+ * a 本人と捜査官が机をはさむ（引き）、b 録音機に寄る（人物なし）、c 捜査官の肩越しに話す本人、d 1980年ごろ、録音機に向かって話す本人を横から、
+ * e 本人と精神科医（女性）が向き合う。顔のないシルエット。記章・番号・文字は付けない。窓の格子は太く3本だけ（チラつき対策） */
+
+/** 座る人物の置き場所：椅子の座面の中心（seat）から、向いている方へ 0.33m ずらす（座る動きは腰が原点より後ろに来る。F-080） */
+const seatFigure = (seat: [number, number], rotY: number): [number, number, number] => [seat[0] + 0.33 * Math.sin(rotY), -0.03, seat[1] + 0.33 * Math.cos(rotY)];
+
+const MetalChair: React.FC<{ x: number; z: number; rotY: number }> = ({ x, z, rotY }) => (
+  <group position={[x, 0, z]} rotation={[0, rotY, 0]}>
+    <mesh position={[0, 0.44, 0]} castShadow>
+      <boxGeometry args={[0.46, 0.05, 0.44]} />
+      <meshStandardMaterial color="#5c6064" roughness={0.5} metalness={0.3} />
+    </mesh>
+    <mesh position={[0, 0.78, -0.21]} castShadow>
+      <boxGeometry args={[0.44, 0.36, 0.04]} />
+      <meshStandardMaterial color="#5c6064" roughness={0.5} metalness={0.3} />
+    </mesh>
+    {[[-0.2, -0.19], [0.2, -0.19], [-0.2, 0.19], [0.2, 0.19]].map(([dx, dz], i) => (
+      <mesh key={i} position={[dx, 0.21, dz]}>
+        <boxGeometry args={[0.035, 0.42, 0.035]} />
+        <meshStandardMaterial color="#3e4246" roughness={0.5} metalness={0.4} />
+      </mesh>
+    ))}
+  </group>
+);
+
+const TapeRecorder: React.FC<{ position: [number, number, number]; rotY?: number }> = ({ position, rotY = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const spin = (frame / fps) * 2.2; // 録音中のリールがゆっくり回る
+  return (
+    <group position={position} rotation={[0, rotY, 0]}>
+      <mesh position={[0, 0.04, 0]} castShadow>
+        <boxGeometry args={[0.32, 0.08, 0.2]} />
+        <meshStandardMaterial color="#2a2b2e" roughness={0.45} />
+      </mesh>
+      {/* カセットの窓と、2つのリール（太い十字の羽根で回っているのが分かるように） */}
+      <mesh position={[0, 0.081, -0.01]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.2, 0.09]} />
+        <meshStandardMaterial color="#5a5450" roughness={0.6} />
+      </mesh>
+      {[-0.05, 0.05].map((dx) => (
+        <group key={dx} position={[dx, 0.083, -0.01]} rotation={[0, spin, 0]}>
+          <mesh>
+            <cylinderGeometry args={[0.026, 0.026, 0.004, 20]} />
+            <meshStandardMaterial color="#e8e2d6" roughness={0.6} />
+          </mesh>
+          {[0, Math.PI / 2].map((r) => (
+            <mesh key={r} position={[0, 0.003, 0]} rotation={[0, r, 0]}>
+              <boxGeometry args={[0.04, 0.003, 0.008]} />
+              <meshStandardMaterial color="#2a2624" roughness={0.6} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+      {/* 押しボタン（手前に4つ） */}
+      {[-0.09, -0.03, 0.03, 0.09].map((dx) => (
+        <mesh key={dx} position={[dx, 0.085, 0.075]}>
+          <boxGeometry args={[0.045, 0.012, 0.03]} />
+          <meshStandardMaterial color="#9a9690" roughness={0.5} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+export const InsertInterview004: React.FC<SceneProps> = ({ variant = "a" }) => {
+  const cams: Record<string, [CamKey, CamKey]> = {
+    a: [{ pos: [2.5, 1.75, 2.1], target: [0, 0.95, -0.2], fov: 44 }, { pos: [2.35, 1.73, 1.9], target: [0, 0.95, -0.2], fov: 43 }],
+    b: [{ pos: [0.62, 1.12, 0.5], target: [0.22, 0.8, 0.05], fov: 34 }, { pos: [0.56, 1.08, 0.44], target: [0.22, 0.8, 0.05], fov: 33 }],
+    c: [{ pos: [0.5, 1.4, 1.75], target: [-0.05, 1.05, -0.9], fov: 40 }, { pos: [0.46, 1.38, 1.6], target: [-0.05, 1.05, -0.9], fov: 39 }],
+    d: [{ pos: [2.3, 1.25, -0.8], target: [0, 1.0, -0.55], fov: 38 }, { pos: [2.15, 1.24, -0.75], target: [0, 1.0, -0.55], fov: 37 }],
+    e: [{ pos: [-2.4, 1.6, -1.9], target: [0, 0.95, 0.3], fov: 44 }, { pos: [-2.25, 1.58, -1.75], target: [0, 0.95, 0.3], fov: 43 }],
+  };
+  const [from, to] = cams[variant] ?? cams.a;
+  const other = variant === "a" || variant === "c" ? INVESTIGATOR_89 : variant === "e" ? PSYCHIATRIST_87 : null;
+  const people = variant !== "b";
+  return (
+    <Stage fog={0.004} exposure={1.05} bloom={0.06} bg="#1a1c1a" hemi={["#e4ece4", "#3a3c36", 1.35]} grade="saturate(0.8) contrast(1.04)">
+      <Camera from={from} to={to} />
+      {/* 床・壁（コンクリートブロックの薄緑）・天井 */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[5, 5]} />
+        <meshStandardMaterial color="#56585a" roughness={0.85} />
+      </mesh>
+      {[
+        { p: [0, 1.4, -2.5], r: 0 },
+        { p: [0, 1.4, 2.5], r: Math.PI },
+        { p: [-2.5, 1.4, 0], r: Math.PI / 2 },
+        { p: [2.5, 1.4, 0], r: -Math.PI / 2 },
+      ].map((w, i) => (
+        <mesh key={i} position={w.p as [number, number, number]} rotation={[0, w.r, 0]} receiveShadow>
+          <planeGeometry args={[5, 2.8]} />
+          <meshStandardMaterial color="#8c9886" roughness={0.95} />
+        </mesh>
+      ))}
+      {/* ブロックの横の目地（太く、少ない本数） */}
+      {[0.6, 1.2, 1.8, 2.4].map((y) => (
+        <mesh key={y} position={[0, y, -2.49]}>
+          <planeGeometry args={[5, 0.025]} />
+          <meshStandardMaterial color="#7a8576" roughness={1} />
+        </mesh>
+      ))}
+      <mesh position={[0, 2.8, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[5, 5]} />
+        <meshStandardMaterial color="#c8ccc4" roughness={1} />
+      </mesh>
+      {/* 天井の蛍光灯 */}
+      <mesh position={[0, 2.77, 0]}>
+        <boxGeometry args={[0.4, 0.05, 1.3]} />
+        <meshStandardMaterial color="#eee" emissive="#f4f8f0" emissiveIntensity={0.8} />
+      </mesh>
+      <pointLight position={[0, 2.5, 0]} intensity={14} distance={7} decay={2} color="#f0f6ec" castShadow />
+      {/* 扉（小さな窓つき）と、高い所の小さな窓（太い格子3本） */}
+      <mesh position={[1.4, 1.05, 2.48]} rotation={[0, Math.PI, 0]}>
+        <planeGeometry args={[0.95, 2.1]} />
+        <meshStandardMaterial color="#4a5a5e" roughness={0.6} metalness={0.2} />
+      </mesh>
+      <mesh position={[1.4, 1.55, 2.47]} rotation={[0, Math.PI, 0]}>
+        <planeGeometry args={[0.3, 0.3]} />
+        <meshStandardMaterial color="#111" roughness={0.3} />
+      </mesh>
+      <mesh position={[-1.0, 2.2, -2.48]}>
+        <planeGeometry args={[0.9, 0.4]} />
+        <meshStandardMaterial color="#000" emissive="#c8d4dc" emissiveIntensity={0.55} />
+      </mesh>
+      {[-1.25, -1.0, -0.75].map((x) => (
+        <mesh key={x} position={[x, 2.2, -2.46]}>
+          <boxGeometry args={[0.05, 0.42, 0.03]} />
+          <meshStandardMaterial color="#3a3c3e" roughness={0.5} metalness={0.4} />
+        </mesh>
+      ))}
+      {/* 金属の机 */}
+      <mesh position={[0, 0.74, 0]} castShadow receiveShadow>
+        <boxGeometry args={[1.5, 0.04, 0.85]} />
+        <meshStandardMaterial color="#6e7275" roughness={0.45} metalness={0.3} />
+      </mesh>
+      {[[-0.7, -0.38], [0.7, -0.38], [-0.7, 0.38], [0.7, 0.38]].map(([x, z], i) => (
+        <mesh key={i} position={[x, 0.36, z]}>
+          <boxGeometry args={[0.05, 0.72, 0.05]} />
+          <meshStandardMaterial color="#4a4e52" roughness={0.5} metalness={0.4} />
+        </mesh>
+      ))}
+      <TapeRecorder position={[0.22, 0.76, 0.05]} rotY={-0.25} />
+      <Paper position={[-0.3, 0.765, 0.2]} rotY={0.15} w={0.22} d={0.3} color="#e6dca8" />
+      <Paper position={[-0.28, 0.768, 0.22]} rotY={0.12} w={0.21} d={0.29} color="#efe6b6" />
+      {/* 本人の椅子（奥、z -0.85）と、向かいの椅子（手前、z 0.85） */}
+      <MetalChair x={0} z={-0.85} rotY={0} />
+      <MetalChair x={0} z={0.85} rotY={Math.PI} />
+      {people ? (
+        <Figure clip="Sitting_Talking_Loop" position={seatFigure([0, -0.85], 0)} rotationY={0} glasses={false} build={BUNDY_PRISON89} />
+      ) : null}
+      {people && other ? (
+        <Figure clip="Sitting_Idle_Loop" position={seatFigure([0, 0.85], Math.PI)} rotationY={Math.PI} glasses={false} build={other} timeOffset={0.9} />
+      ) : null}
+    </Stage>
+  );
+};
 
 /* ---------- 確認用：本人の2つの服装（Scene-Check で figures_004 を見る。台本では使わない） ---------- */
 

@@ -12,6 +12,15 @@ places:
   tallahassee: {lat: 30.4383, lon: -84.2807, label: "タラハシー"}
   lake_city: {lat: 30.1897, lon: -82.6393, label: "レイクシティ"}
   pensacola: {lat: 30.4213, lon: -87.2169, label: "ペンサコーラ"}
+  # 2026-11-30 追加（交際した女性を訪ねたスタンフォード、1961年のタコマ、1974年9月の遺骨、1974年10月のユタ）
+  stanford: {lat: 37.4275, lon: -122.1697, label: "スタンフォード大学"}
+  tacoma: {lat: 47.2529, lon: -122.4443, label: "タコマ"}
+  # 遺骨が見つかった山：公園の東、イサクアの近くの山の斜面。市の中心の目安
+  issaquah: {lat: 47.5301, lon: -122.0326, label: "イサクア"}
+  # 1974年2月に姿を消した学生の遺骨の一部が見つかった山（1975年）
+  taylor_mt: {lat: 47.43, lon: -121.95, label: "テイラー山"}
+  midvale: {lat: 40.6111, lon: -111.8999, label: "ミッドベール"}
+  lehi: {lat: 40.3916, lon: -111.8508, label: "リーハイ"}
 
 views:
   nw:         # 1974年、ワシントン州とオレゴン州（州を塗り、シアトルだけ点）
@@ -63,3 +72,32 @@ views:
     points: [pensacola, tallahassee, lake_city]
     labels:
       - {lat: 29.0, lon: -86.0, text: "メキシコ湾", kind: water}
+  pacific:    # シアトルとスタンフォード大学（1968年の夏。線なし）
+    fit: contain
+    lon: [-126.5, -113.5]
+    lat: [35.8, 49.6]
+    states: true
+    highlight: [Washington, California]
+    points: [seattle, stanford]
+    labels:
+      - {lat: 42.0, lon: -125.6, text: "太平洋", kind: water}
+  puget:      # シアトルとタコマ（1961年）
+    lon: [-123.0, -121.7]
+    lat: [46.95, 47.85]
+    states: true
+    lake_rank: 12
+    points: [seattle, tacoma]
+    labels:
+      - {lat: 47.42, lon: -122.62, text: "ピュージェット湾", kind: water}
+  issaquah:   # 湖畔の州立公園と、遺骨が見つかった山（1974年9月）
+    lon: [-122.30, -121.80]
+    lat: [47.42, 47.68]
+    states: true
+    lake_rank: 12
+    points: [sammamish, issaquah]
+  wasatch:    # ソルトレイクシティの近くの町（1974年10月）
+    lon: [-112.55, -111.25]
+    lat: [40.15, 41.0]
+    states: true
+    lake_rank: 12
+    points: [slc, midvale, lehi]
