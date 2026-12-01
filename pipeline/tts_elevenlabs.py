@@ -383,7 +383,8 @@ def build_chunked(segs, t, fps, key, cache, seg_dir, only, max_new=None):
     audios = level_segments(audios)
     for k, (x, (ch, spans, s_keep)) in enumerate(zip(audios, metas)):
         if k > 0:
-            g = t["chapter_gap"] if ch[0].get("chapter") else t["gap"]
+            # まとまりのつなぎ目の間：速さの設定（tts.tempo）に gap があればそちら（F-117。文と文の間と同じ0.2秒）
+            g = t["chapter_gap"] if ch[0].get("chapter") else float((tempo or {}).get("gap", t["gap"]))
             pieces.append(np.zeros(int(g * SR), np.float32))
             pos += g
         for s, (s0, s1) in zip(ch, spans):
