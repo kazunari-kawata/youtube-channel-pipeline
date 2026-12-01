@@ -35,8 +35,9 @@ stages:
       と materials.yaml に足した。cuts.yaml に16枚（範囲は画像で確かめた）。911 の録音（fbi_911_call）は fair_use にして CALL911（False。原本は records_request.md の 4）。config/sfx.yaml に新しい場面の環境音。visuals への申し送り：plan.md の「第2稿で足す場面と角度」（home_2016・ambulance_2016・story_closet・video_wall・airport_2016
       と既存の場面の角度）、地図 usa、cuts の16枚。第1稿の場面（Scenes010a〜c）はそのまま使う
   visuals:
-    status: todo
-    note: 2026-11-30 の第2稿で台本を書き直したので、やり直し。第1稿の49角度はそのまま使い、新しい場面と角度だけ作る（plan.md）
+    status: doing
+    note: 2026-12-01 会話で作業中（ユーザーの依頼：新しい CLAUDE.md に合わせて画面と動画全体を作り直す）。台本を F-101〜F-104・F-094 で直した（冒頭は問いから、第1稿の第1章を外す、資料 27%→20%、声1.1倍で見積もり15.1分）。新しい場面 home_2016・ambulance_2016・story_closet・video_wall と、既存の場面の角度を作っている。定期実行は触らないでください
+    updated: '2026-12-01T02:57:23Z'
   checks:
     status: todo
   review:
