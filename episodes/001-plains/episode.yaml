@@ -12,3 +12,5 @@ tts:
   tempo: null
 shots:
   pacing: false
+subtitles:
+  burn: false     # 本編の日本語字幕の焼き付け（F-105）をしない（公開済み・保留の回）

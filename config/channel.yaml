@@ -76,6 +76,12 @@ sfx:
   same_in_row_max: 1            # 同じファイルを続けて鳴らさない（同じ音は慣れて効かなくなる）
   db_below_voice: {bed: 24, light: 16, mid: 12, hit: 11}  # 声より何dB小さく置くか（短時間ラウドネス）。耳で確かめて直す。hit は 8 だと声の山と重なって音割れした（2026-11-25）
 
+# 本編のナレーションの日本語字幕（F-105。2026-12-01 ユーザー決定で、F-004 の「字幕を入れない」を本編でも改めた）。
+# 作りは remotion/src/lib/subtitles.tsx（回の定義を <SubsOn> で包み、最後に <NarrationSubs />）。1行22字・2行まで、白の太字に黒いフチ、画面の下。
+# QA（qa/check_video.py）が、burn の回の定義に字幕があるかを確かめる。公開済みの 001〜006 は episode.yaml で burn: false
+subtitles:
+  burn: true
+
 # 香盤表の画面の決まり（pipeline/shotlist.py が注意を出す）
 shots:
   material_max: 2          # 同じ写真・資料・航空写真・地図（同じ見せ方と点）は1本で2回まで（F-021。使い回しはくどく、テンポも落ちる）
