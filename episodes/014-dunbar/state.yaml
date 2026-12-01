@@ -46,7 +46,9 @@ stages:
       に014の21場面の環境音を足した。visuals へ：①人物 PACE_97 の2案（白いワイシャツと紺のスラックス＋クリップボード／紺のポロシャツとベージュのチノパン、ほかに濃い色のスーツ）・HILL_97・AGENT_97（013 のを使ってよい）・パーティーの客・研究所の検査官を Figure-Check（PACE_97 の服は ask で残す）②場面21・角度57（plan.md
       の「新しく作るイメージ映像」の表。数が多いので冒頭と第1〜2章の場面から）③地図2枚（la_basin：点と dist_lb と line、southwest）④ep014 の定義と registry・index の登録⑤画面の資料が約8%と少ないので、photo_la_1990s（1990年代のロサンゼルス）を Commons でもう一度探し、見つかれば la_industrial の区間に
   visuals:
-    status: todo
+    status: doing
+    run: 20261201T0836Z
+    started: '2026-12-01T08:36:50Z'
   checks:
     status: todo
   review:
