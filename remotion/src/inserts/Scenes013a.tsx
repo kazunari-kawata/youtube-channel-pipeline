@@ -275,7 +275,7 @@ const Warehouse: React.FC<{ x0: number; x1: number; z: number; d: number; h: num
 };
 
 /** 金網のフェンス（x0〜x1、z。高さ 2.4m。柱は太め、上の横棒つき）。gap は門の開いた所 [x0, x1] */
-const ChainFence: React.FC<{ x0: number; x1: number; z: number; gap?: [number, number] }> = ({ x0, x1, z, gap }) => {
+export const ChainFence: React.FC<{ x0: number; x1: number; z: number; gap?: [number, number] }> = ({ x0, x1, z, gap }) => {
   const mat = useMemo(() => {
     const t = fenceTex().clone();
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true;

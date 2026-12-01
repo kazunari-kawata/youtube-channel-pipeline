@@ -12,6 +12,9 @@
  *   depot_lot     a 夕方の駐車場で車へ歩くペースの後ろ姿  b 夕方の塀の外の歩道を歩き去るペースを通りの向かいから（冒頭。F-022 の代わり）
  *   depot_dock    a 強盗の朝の荷積み場の床に落ちたかけら（冒頭。ゆっくり寄る）  b 夜に後ろを付けた無地の白い箱型トラックを遠くから（人なし）
  *                 c 朝の荷積み場で床を見下ろす捜査官2人  d かけらのそばにかがむ捜査官と透明の袋（低い位置から）  e 夕方の空のコンクリート（結び）
+ *   la_industrial（基地とは別の通り。1990年代の工場街）
+ *                 a 昼の通り（倉庫・電柱と電線・金網・止めた小型トラック。遠くに中心街とヤシ）  b 夜の金網の駐車場、セダンのそばに立つ男たち3人の遠いシルエット
+ *                 e 1998年の昼のふだんの通り（遠くを歩く作業員）  f 夜の空き地のドラム缶（ふちに灰。炎は描かない）  g 昼の工場街を高い所から（締め）
  *
  * テールランプのかけら：角の割れた、透ける赤とだいだいのプラスチック（表に細かい筋）。光らせない。血だまりに見えないよう、形が分かる大きさと昼の光で見せる。
  * 赤い光は使わない（地面に赤を落とさない）。押し入る・縛る・銃の場面は作らない。車名・ナンバー・文字は入れない。
@@ -23,8 +26,9 @@ import { interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import { Figure } from "../lib/Figure";
 import { CamKey, SceneProps, Stage, useInsertDur } from "./Inserts";
-import { AGENT_97, AGENT_97B } from "./People013";
-import { PACE_97 } from "./People014";
+import { AGENT_97, AGENT_97B, WORKERS_97 } from "./People013";
+import { GUESTS_97, PACE_97 } from "./People014";
+import { ChainFence, Pickup97 } from "./Scenes013a";
 import { Cam006 } from "./Scenes006a";
 import { canvasTex } from "./Scenes009";
 import { Sky010, Stops } from "./Scenes010b";
@@ -613,6 +617,195 @@ export const InsertDepotDock014: React.FC<SceneProps> = ({ variant = "a" }) => {
           <EvidenceBag014 position={[13.98, 0.02, 8.86]} rotY={0.5} />
         </>
       ) : null}
+    </Stage>
+  );
+};
+
+/* ---------- la_industrial：1990年代の工場街（基地とは別の通り） ---------- */
+
+/**
+ * 通りは x の向き（z -6〜6）。北（-z）と南（+z）に平らな屋根の倉庫と工場（看板・文字なし）。
+ * 南の x -14〜18 は金網で囲んだ駐車場（b）、x 24〜46 は空き地（f。ドラム缶）。北の歩道に木の電柱と電線。遠く +x の向こうに中心街の影とヤシ。
+ */
+const dirt014 = () =>
+  canvasTex("dirt014", 256, 256, (c) => {
+    c.fillStyle = "#7c705e"; c.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 3500; i++) { const v = random(`dt${i}`); c.fillStyle = v < 0.5 ? "rgba(50,42,32,0.12)" : "rgba(200,190,170,0.08)"; c.fillRect(random(`dx${i}`) * 256, random(`dy${i}`) * 256, 2, 2); }
+    for (let i = 0; i < 10; i++) { c.fillStyle = "rgba(60,52,40,0.10)"; c.beginPath(); c.ellipse(random(`dpx${i}`) * 256, random(`dpy${i}`) * 256, 24 + random(`dpr${i}`) * 30, 14 + random(`dpq${i}`) * 18, 0, 0, Math.PI * 2); c.fill(); }
+  });
+
+/** 鉄のドラム缶（さびた暗い色。輪の帯2本、上のふち）。ash で中に灰と、ふちに少しの灰（炎・光は描かない） */
+const Drum014: React.FC<{ position: V3; ash?: boolean }> = ({ position, ash = false }) => {
+  const rust = useMemo(() => new THREE.MeshStandardMaterial({ color: "#6e5644", roughness: 0.85, metalness: 0.2 }), []);
+  const scorch = useMemo(() => new THREE.MeshStandardMaterial({ color: "#3c322b", roughness: 0.95, metalness: 0.1 }), []);
+  const ashM = useMemo(() => new THREE.MeshStandardMaterial({ color: "#8a8680", roughness: 1 }), []);
+  const R = 0.29, H = 0.88;
+  return (
+    <group position={position}>
+      <mesh position={[0, H * 0.33, 0]} material={rust} castShadow receiveShadow><cylinderGeometry args={[R, R, H * 0.66, 24, 1, true]} /></mesh>
+      {/* 上の3分の1は、焼けて黒ずんだ色 */}
+      <mesh position={[0, H * 0.83, 0]} material={scorch} castShadow><cylinderGeometry args={[R, R, H * 0.34, 24, 1, true]} /></mesh>
+      <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]} material={rust}><circleGeometry args={[R, 24]} /></mesh>
+      {/* 内側（暗い） */}
+      <mesh position={[0, H / 2, 0]}><cylinderGeometry args={[R - 0.012, R - 0.012, H - 0.02, 24, 1, true]} /><meshStandardMaterial color="#141210" roughness={1} side={THREE.BackSide} /></mesh>
+      {[H * 0.33, H * 0.66].map((y) => <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]} material={rust}><torusGeometry args={[R + 0.008, 0.012, 6, 28]} /></mesh>)}
+      <mesh position={[0, H, 0]} rotation={[Math.PI / 2, 0, 0]} material={scorch}><torusGeometry args={[R, 0.014, 6, 28]} /></mesh>
+      {ash ? (
+        <>
+          {/* 中の灰（ふちの少し下の平らな面と、ふちから少しのぞく山） */}
+          <mesh position={[0, H - 0.06, 0]} rotation={[-Math.PI / 2, 0, 0]} material={ashM}><circleGeometry args={[R - 0.015, 24]} /></mesh>
+          <mesh position={[0.03, H - 0.06, -0.02]} scale={[1, 0.3, 1]} material={ashM}><sphereGeometry args={[0.22, 16, 8]} /></mesh>
+          {/* ふちと、足もとに落ちた灰（なめらかな薄い塊） */}
+          {[[0.2, H + 0.01, 0.17, 0.05], [-0.24, H + 0.008, 0.12, 0.04], [0.42, 0.01, -0.12, 0.09], [0.36, 0.008, 0.24, 0.06]].map(([x, y, z, r], k) => (
+            <mesh key={k} position={[x, y, z]} scale={[1, 0.25, 1]} material={ashM}><sphereGeometry args={[r, 12, 6]} /></mesh>
+          ))}
+        </>
+      ) : null}
+    </group>
+  );
+};
+
+/** 遠くの街区（高い所から見たとき、通りの外が空き地に見えないように）。無地の箱だけ（細かい模様なし） */
+const Filler014: React.FC<{ tone: string }> = ({ tone }) => {
+  const boxes = useMemo(() => {
+    const out: [number, number, number, number, number, string][] = [];
+    const tones = ["#a39c90", "#b0a898", "#958e82", "#aaa395"];
+    for (let x = -260; x <= 320; x += 46) {
+      for (const z of [-72, -116, 70, 112]) {
+        if (random(`fb${x}${z}`) < 0.18) continue;
+        const w = 26 + random(`fw${x}${z}`) * 16, d = 22 + random(`fd${x}${z}`) * 14, h = 5 + random(`fh${x}${z}`) * 6;
+        out.push([x + (random(`fo${x}${z}`) - 0.5) * 8, z, w, d, h, tones[Math.floor(random(`ft${x}${z}`) * 4)]]);
+      }
+    }
+    return out;
+  }, []);
+  return (
+    <group>
+      {boxes.map(([x, z, w, d, h, c], k) => (
+        <mesh key={k} position={[x, h / 2, z]} castShadow receiveShadow><boxGeometry args={[w, h, d]} /><meshStandardMaterial color={tone === "#4a4744" ? "#4a4744" : c} roughness={0.92} /></mesh>
+      ))}
+    </group>
+  );
+};
+
+const Industrial014: React.FC<{ look: Look014; lamps: number }> = ({ look, lamps }) => {
+  const ground = useMemo(() => {
+    const t = asphalt014().clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(80, 80); t.needsUpdate = true;
+    return new THREE.MeshStandardMaterial({ map: t, color: look.ground, roughness: 0.92 });
+  }, [look.ground]);
+  const road = useMemo(() => {
+    const t = asphalt014().clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(70, 3); t.needsUpdate = true;
+    return new THREE.MeshStandardMaterial({ map: t, color: "#6a6a6e", roughness: 0.9 });
+  }, []);
+  const dirt = useMemo(() => {
+    const t = dirt014().clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(22 / 6, 22 / 6); t.needsUpdate = true;
+    return new THREE.MeshStandardMaterial({ map: t, roughness: 1 });
+  }, []);
+  const walk = useMemo(() => new THREE.MeshStandardMaterial({ color: "#a29e96", roughness: 0.92 }), []);
+  const roofBox = useMemo(() => new THREE.MeshStandardMaterial({ color: "#9a968e", roughness: 0.7, metalness: 0.2 }), []);
+  const poles = [-90, -60, -30, 0, 30, 60, 90];
+  return (
+    <group>
+      <Sky010 stops={look.sky} r={900} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={ground}><planeGeometry args={[1400, 1400]} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]} receiveShadow material={road}><planeGeometry args={[700, 12]} /></mesh>
+      {[-0.12, 0.12].map((o) => <mesh key={o} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, o]}><planeGeometry args={[700, 0.12]} /><meshStandardMaterial color="#a8883a" roughness={0.8} /></mesh>)}
+      <mesh position={[0, 0.06, -7.9]} receiveShadow material={walk}><boxGeometry args={[700, 0.12, 3.8]} /></mesh>
+      <mesh position={[0, 0.06, 7.9]} receiveShadow material={walk}><boxGeometry args={[700, 0.12, 3.8]} /></mesh>
+      {/* 北の倉庫と工場 */}
+      <Block014 x0={-96} x1={-52} z={-10} d={30} h={7} tone="#aaa293" docks={[-80, -66]} glow={lamps * 0.8} key0="i1" />
+      <Block014 x0={-48} x1={-6} z={-10} d={34} h={9} tone="#b4ad9f" docks={[-36, -26, -16]} glow={lamps * 0.8} key0="i2" />
+      <Block014 x0={-2} x1={40} z={-10} d={26} h={6.5} tone="#9e9686" docks={[10, 22]} glow={lamps * 0.8} key0="i3" />
+      <Block014 x0={44} x1={92} z={-10} d={32} h={8} tone="#a8a092" docks={[58, 70]} glow={lamps * 0.8} key0="i4" />
+      <Block014 x0={96} x1={160} z={-10} d={30} h={10} tone="#b0a898" key0="i5" />
+      {/* 南の倉庫（向きを反対に。x は鏡になる：world x = -local x） */}
+      <group rotation={[0, Math.PI, 0]}>
+        <Block014 x0={18} x1={84} z={-10} d={28} h={8} tone="#a39a8a" docks={[30, 44]} glow={lamps * 0.8} key0="i6" />
+        <Block014 x0={-100} x1={-50} z={-10} d={30} h={7.5} tone="#aca494" docks={[-80]} glow={lamps * 0.8} key0="i7" />
+        <Block014 x0={-160} x1={-104} z={-10} d={26} h={9} tone="#b4ad9f" key0="i8" />
+        {/* 駐車場と空き地の奥の建物（z=33 に正面。world の x -16〜48） */}
+        <Block014 x0={-48} x1={16} z={-33} d={24} h={7} tone="#a8a092" docks={[-40]} glow={lamps * 0.8} key0="i9" />
+      </group>
+      {/* 駐車場と空き地の間の低い建物（x 18〜24） */}
+      <group rotation={[0, Math.PI, 0]}><Block014 x0={-24} x1={-18} z={-10} d={22} h={5} tone="#9e978a" key0="i10" /></group>
+      {/* 屋根の上の機械（高い所から見る g） */}
+      {[[-30, -22], [-70, -20], [16, -18], [66, -22], [120, -24], [-60, 22], [60, 20], [0, 40], [30, 40]].map(([x, z], k) => (
+        <mesh key={k} position={[x, 9.8, z]} castShadow material={roofBox}><boxGeometry args={[3.2, 1.4, 2.4]} /></mesh>
+      ))}
+      {/* 南の駐車場（x -14〜18）：金網と門、白い線、柱の灯り */}
+      <ChainFence x0={-14} x1={18} z={9.9} gap={[-2, 4]} />
+      <group rotation={[0, Math.PI / 2, 0]}><ChainFence x0={-33} x1={-9.9} z={-14} /></group>
+      {[-8, -4, 0, 4, 8, 12].map((x) => <mesh key={x} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.015, 27]}><planeGeometry args={[0.12, 5]} /><meshStandardMaterial color="#c8c4b6" roughness={0.9} /></mesh>)}
+      <YardLamp014 x={8} z={23.5} on={lamps} armDir={-1} h={8} />
+      {/* 南の空き地（x 24〜46）：土、雑草、奥の壁の灯り */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[35, 0.03, 21.5]} receiveShadow material={dirt}><planeGeometry args={[22, 23]} /></mesh>
+      <ChainFence x0={24} x1={46} z={9.9} gap={[29, 33]} />
+      <mesh position={[38, 4.0, 32.8]}><boxGeometry args={[0.36, 0.24, 0.24]} /><meshStandardMaterial color="#2c2c2c" emissive={SODIUM014} emissiveIntensity={1.5 * lamps} /></mesh>
+      {lamps > 0.02 ? <pointLight position={[38, 3.7, 31.4]} intensity={50 * lamps} distance={18} decay={1.5} color={SODIUM014} /> : null}
+      {/* 空き地の手前（金網のそば）の柱の灯り。ドラム缶の前の面を照らす（真上には置かない） */}
+      <YardLamp014 x={29.4} z={11.2} on={lamps} armDir={1} h={7} light={false} />
+      {lamps > 0.02 ? <pointLight position={[30.8, 6.4, 11.6]} intensity={75 * lamps} distance={22} decay={1.5} color={SODIUM014} /> : null}
+      {/* 北の歩道の電柱と街灯、電線 */}
+      {poles.map((x, k) => <UtilityPole014 key={x} x={x} z={-8.6} on={lamps} armDir={1} light={Math.abs(k - 3) <= 2} />)}
+      <Wires014 xs={poles} z={-8.6} />
+      {/* 遠くのヤシと中心街の影 */}
+      {[[170, 0, 40, 19], [196, 0, -30, 17], [240, 0, 70, 21], [-150, 0, 50, 18], [-170, 0, -70, 20], [280, 0, 10, 18], [320, 0, -60, 22], [60, 0, 70, 18], [-40, 0, 80, 20]].map(([x, y, z, h], i) => (
+        <Palm014 key={i} position={[x, y, z]} h={h} seed={20 + i} color={look.lamp > 0.5 ? "#1a2016" : "#3a4a30"} />
+      ))}
+      <Skyline014 glow={look.lamp} />
+      <Filler014 tone={look.lamp > 0.5 ? "#4a4744" : "#a39c90"} />
+    </group>
+  );
+};
+
+export const InsertLaIndustrial014: React.FC<SceneProps> = ({ variant = "a" }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const cams: Record<string, [CamKey, CamKey]> = {
+    // 昼の通りを、南の歩道から東へ（右に金網の駐車場、奥に中心街の影）
+    a: [{ pos: [-38, 1.7, 7.2], target: [0, 3.2, -3.5], fov: 44 }, { pos: [-38, 1.7, 7.2], target: [0, 3.2, -3.5], fov: 44 }],
+    // 夜の金網の中の駐車場：灯りの下から少し離れたセダンと男たち3人を、駐車場の西の端から
+    b: [{ pos: [-11, 1.75, 14.5], target: [3.0, 1.2, 21.5], fov: 40 }, { pos: [-11, 1.75, 14.5], target: [3.0, 1.2, 21.5], fov: 40 }],
+    // 1998年の昼のふだんの通り：北の歩道から西へ（止めた小型トラック、遠くを歩く作業員）
+    e: [{ pos: [36, 1.6, -7.4], target: [-8, 2.2, 1.8], fov: 42 }, { pos: [36, 1.6, -7.4], target: [-8, 2.2, 1.8], fov: 42 }],
+    // 夜の空き地のドラム缶（低めの目の高さから斜めに）
+    f: [{ pos: [32.6, 1.6, 18.0], target: [34.25, 0.5, 20.45], fov: 42 }, { pos: [32.6, 1.6, 18.0], target: [34.25, 0.5, 20.45], fov: 42 }],
+    // 昼の工場街を高い所から（南西から。dunbar_depot f・g とは別の通り）
+    g: [{ pos: [-72, 44, 64], target: [12, 0, -4], fov: 44 }, { pos: [-72, 44, 64], target: [12, 0, -4], fov: 44 }],
+  };
+  const [from, to] = cams[variant] ?? cams.a;
+  const night = variant === "b" || variant === "f";
+  const look = night ? LOOK014.night : LOOK014.day;
+  // e：遠くの南の歩道を西へ歩く作業員（毎秒0.98m、rate 0.85）
+  const walkE = (s: number): V3 => [-2 - s * 0.98, 0.12, 7.7];
+  return (
+    <Stage fog={look.fog} exposure={look.exp} bg={look.bg} hemi={look.hemi} bloom={night ? 0.45 : 0}>
+      <Cam006 from={from} to={to} near={variant === "g" ? 1 : 0.1} far={1800} />
+      <directionalLight position={look.sun[2]} intensity={look.sun[1]} color={look.sun[0]} castShadow={!night} {...SUN_SHADOW} />
+      <Industrial014 look={look} lamps={look.lamp} />
+      {/* 止めた車（車名・ナンバーなし） */}
+      <Pickup97 position={[6, 0, -4.7]} rotationY={0} color="#5d6a76" />
+      <Sedan06 position={[-20, 0, -4.8]} rotationY={Math.PI / 2} color="#8a7a62" />
+      <Pickup97 position={[52, 0, 4.7]} rotationY={Math.PI} color="#8c8272" />
+      {/* b：駐車場のセダンと、そのそばに立つ男たち3人（顔なし。手に物を持たない） */}
+      {variant === "b" ? (
+        <>
+          <Sedan06 position={[3.2, 0, 22.4]} rotationY={0.25} color="#4a4e58" />
+          <Figure clip="Idle_Loop" position={[1.0, 0, 20.3]} rotationY={0.9} build={PACE_97} glasses={false} />
+          <Figure clip="Idle_Talking_Loop" position={[2.6, 0, 19.6]} rotationY={-0.4} build={GUESTS_97[0]} glasses={false} timeOffset={0.5} />
+          <Figure clip="Idle_Loop" position={[2.2, 0, 21.0]} rotationY={-2.4} build={GUESTS_97[2]} glasses={false} timeOffset={1.1} />
+        </>
+      ) : null}
+      {/* b：奥の倉庫の壁の灯り（壁を薄く照らして、何の場所か分かるように。F-052） */}
+      {variant === "b" ? (
+        <>
+          <mesh position={[-7, 4.4, 32.9]}><boxGeometry args={[0.36, 0.24, 0.24]} /><meshStandardMaterial color="#2c2c2c" emissive={SODIUM014} emissiveIntensity={1.5} /></mesh>
+          <pointLight position={[-7, 4.1, 31.6]} intensity={45} distance={16} decay={1.5} color={SODIUM014} />
+        </>
+      ) : null}
+      {variant === "f" ? <Drum014 position={[34.2, 0.03, 20.4]} ash /> : null}
+      {variant === "e" ? <Figure clip="Walk_Loop" rate={0.85} path={() => walkE(t)} rotationY={-Math.PI / 2} build={WORKERS_97[0]} glasses={false} /> : null}
     </Stage>
   );
 };
