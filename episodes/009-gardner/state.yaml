@@ -27,27 +27,26 @@ stages:
     finished: '2026-11-28T00:00:00Z'
     note: 構成案の第1稿（2026-11-28、人の会話。Claude Docs と plan.md）。fetch で原文を確かめたら、章立てと「要確認」を見直す
   script:
-    status: done
+    status: doing
     run: 20261129T0637Z
     started: '2026-11-29T06:37:20Z'
     finished: '2026-11-29T06:56:46Z'
-    note: 台本の第1稿（make_narration.py → narration.json、61区間・見積もり9.4分、香盤表の注意0件。shotlist_009.py で見積もり・香盤表・script.md を作る）。問いは plan.md の第1案。冒頭は前夜の監視映像（clips.yaml の car_arrive・car_parked。机のカメラのコマは全体をぼかし）、F-022
-      は前夜の男の静止画（質問 f022）。報道だけの所は plan.md の「公開前に確かめること」に区間の番号つきで並べた。visuals への申し送り：新しい場面8つ（museum_side・guard_desk・basement_hall・museum_hall・dutch_room・fenway_night・case_room、一覧は plan.md）、人物2種（警官の服装の2人・1990年の警備員。Figure-Check
-      でユーザーの OK が要る）、地図2つ（boston、region＝コネチカット州とフィラデルフィアを面で）、資料の赤い枠3つ、ep009.tsx。連邦検事局の発表文2本（usao_2015_release・usao_fbi_2013_release）は未保存で、冒頭と第4・5章で使う（manual_pr。取れなければ case_room に替える）。sfx のファイルはクラウドにないので香盤表の『足りないもの』に出る
+    note: 2026-12-01 ユーザー決定（F-101〜F-103。CLAUDE.md の「視聴を保つ作り」）で台本に戻した：冒頭を直す（1文目をこの回の問いそのものに。日付・時刻・地名で文を始めず、画面の文字で見せる。15秒までに何が分かるかを問いの答えの形で。最初の30秒の前置き・断り・出典の説明を外す。30秒以内に最初の出来事へ）。出来事のない説明が30秒を超える所を、次の出来事の直前の1〜2文に縮める。資料の画面を全体の2割までに（実写の映像
+      → イメージ映像の順で替える）。香盤表の F-101・F-103 の注意を0件に。声は1.1倍・文の間0.5秒の見積もりになったので、尺が約12分を下回るなら出来事を足す
+    updated: '2026-12-01T02:34:58Z'
   visuals:
-    status: done
+    status: doing
     run: conv-20261129T0710Z
     started: '2026-11-29T07:10:41Z'
     finished: '2026-11-29T07:37:23Z'
-    note: 会話で作った（2026-11-29）。地図2枚（make_maps_009.py：ボストン、コネチカット州とフィラデルフィアを面で）、平面図の部屋の印と ep009-assets.json（assets_009.py）、ep009-gardner.tsx と index.ts（tsc 通過）、場面7つ・25角度（Scenes009.tsx・Scenes009b.tsx、registry
-      登録済み）、人物（警官の服装の2人、警備員はユーザーが2案からブレザーとネクタイを選んだ：F-078）。build_assets.py 009-gardner が通り、香盤表の注意0件。残り：連邦検事局の発表文2本（manual_pr。いまは「素材待ち」の画面）。checks への申し送り：新しい25角度のチラつき検査がまだ（とくに museum_side b・c の人物、museum_hall
-      a の柱、guard_desk の座った人物、basement_hall の配管）。暗さは静止画で上位10%の明るさ18以上を確かめた。guard_desk の side は確認用の角度（台本では使わない）
+    note: 2026-12-01：script の直し（F-101〜F-103）で変わった区間の絵を作り直す（新しい冒頭の最初のカット、資料から替えた所）。変えていない区間はそのまま
+    updated: '2026-12-01T02:34:58Z'
   checks:
-    status: done
+    status: doing
     run: conv-20261129T0710Z
     started: '2026-11-29T07:47:20Z'
-    note: 会話（2026-11-29）。80カットの真ん中の静止画をすべて見た（直したもの：表紙の切り出しを題の行だけに、開館の段落の下の欠けた行、守衛室のモニターが切れる角度、暖炉の石が白く飛ぶ）。新しい25角度のチラつき検査0件。確認してほしいことは plan.md の「確認してほしいこと（自動の回）」
-    updated: '2026-11-29T08:09:20Z'
+    note: 2026-12-01：checks の 4b（F-101〜F-103）を確かめ、新しいカットの静止画を見てから review へ。前の仮編集（draft.mp4）は古いので、Windows の draft_review.ps1 で作り直してもらう
+    updated: '2026-12-01T02:34:58Z'
     finished: '2026-11-29T08:13:09Z'
   review:
     status: todo

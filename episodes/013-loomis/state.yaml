@@ -36,32 +36,26 @@ stages:
       の案A。person_photos は mugshots_1998 のまま、香盤表に F-022 の注意が1件残る見込み）。script へ：①章立ての表の芯と主な素材の順に make_narration.py を組む（012 の形）②言い方の決まり（出どころの付け方、殺害の企みは FBI と宣誓供述書まで、手順を言わない、使わない話、金額は判決の1,704万4200ドル、人数は6人と17人だけ）③文字カードは冒頭の金額と時給、第6章の法廷の言葉だけ④地図は
       southeast・charlotte_area・yucatan の3枚⑤新しい3D は人物 GHANTT_97（2案）ほか、場面の角度は台本の visual.note に書く
   script:
-    status: done
+    status: doing
     run: 20261130T1037Z
     started: '2026-11-30T10:37:34Z'
     finished: '2026-11-30T10:53:25Z'
-    note: 台本の第1稿：make_narration.py → narration.json・script.md・shotlist.md。79区間・87カット、見積もり11分50秒（plan の12分50秒から、各カットを10秒以内に収めるために文を削った。本番の声は12分台の見込み）。香盤表の注意は F-022 の1件だけ（person_photos が mugshots_1998 のまま。f022
-      が決まるまで残す）。冒頭は名前の資料 ca4_ghantt_caption が約0:21、顔のないシルエットの3D（vault_97 f）が約0:28。決めたことは plan.md の「台本の工程で決めたこと」（等分の約束を第1章の終わりへ、ca4_ghantt_name は使わない、「銀行のお金の窃盗」「殺害を企んでいた」の言い方など）。config/sfx.yaml に013の17場面の環境音を足した。visuals
-      へ：①人物 GHANTT_97 の2案（紺のワークシャツ／白い T シャツ）・CAMPBELL_97・CHAMBERS_97・MICHELLE_97・AGENT_97 を Figure-Check（GHANTT_97 の服は ask で残す）②場面17・角度55（plan.md の「新しく作るイメージ映像」の表。数が多いので、冒頭と第1〜2章の場面から）③地図3枚（southeast・charlotte_area・yucatan。面
-      gaston と arrest_area）④ep013 の定義と registry・index の登録⑤VAULT_STILL は False のまま
+    note: 2026-12-01 ユーザー決定（F-101〜F-103。CLAUDE.md の「視聴を保つ作り」）で台本に戻した：冒頭を直す（1文目をこの回の問いそのものに。日付・時刻・地名で文を始めず、画面の文字で見せる。15秒までに何が分かるかを問いの答えの形で。最初の30秒の前置き・断り・出典の説明を外す。30秒以内に最初の出来事へ）。出来事のない説明が30秒を超える所を、次の出来事の直前の1〜2文に縮める。資料の画面を全体の2割までに（実写の映像
+      → イメージ映像の順で替える）。香盤表の F-101・F-103 の注意を0件に。声は1.1倍・文の間0.5秒の見積もりになったので、尺が約12分を下回るなら出来事を足す
+    updated: '2026-12-01T02:34:58Z'
   visuals:
-    status: done
+    status: doing
     run: 20261130T1436Z
     started: '2026-11-30T12:37:09Z'
-    note: 2回目（20261130T1436Z）：残りの場面15（44角度）を Scenes013b.tsx（fbi_office_97 a〜i・case_boxes a〜c・bank_97 a〜f・loomis_office a〜e・vault_diagram）、Scenes013c.tsx（home_97 a〜c・trailer_97 a b・warehouse_97・airport_closed_97・bus_night_97・van_woods）、Scenes013d.tsx（stone_house
-      a〜d・cancun_97 a〜d・morning_street_98・courtroom_99 a b）に作り registry に登録。全角度を Scene-Check の静止画で、5カットを Main の静止画で確かめた。tsc 通過、build_assets.py 013-loomis 通過、香盤表の「作る」0件・足りないもの0件（効果音のファイル19本はクラウドに無いだけ）、注意は
-      F-022 の1件（f022 待ち）。決めたことは plan.md の「画面づくりの工程で決めたこと」の2回目。checks へ：①動きのある角度をチラつきの動画の検査に（fbi_office_97 c・h、bank_97 c・f、home_97 b、vault_diagram、bus_night_97、cancun_97 a、loomis_office d、木が影を落とす trailer・stone_house・van_woods、1回目の
-      loomis_lot a・vault_97 f）②夜の場面の明るさ（真ん中の1コマの上位10%：bus_night_97 は 42、ほかは 100 以上）③仮編集（声なし）の書き出しと見積もりの尺の確認
-    updated: '2026-11-30T13:00:23Z'
+    note: 2026-12-01：script の直し（F-101〜F-103）で変わった区間の絵を作り直す（新しい冒頭の最初のカット、資料から替えた所）。変えていない区間はそのまま
+    updated: '2026-12-01T02:34:58Z'
     finished: '2026-11-30T15:17:13Z'
   checks:
-    status: done
+    status: doing
     run: 20261130T1637Z
     started: '2026-11-30T16:37:22Z'
-    note: 定期実行 20261130T1637Z：87カットの真ん中の静止画をすべて見た。直したもの：手元の寄り3角度（home_97 b は壁の電話の前に立つガントの姿に、bank_97 c・cancun_97 b は物だけ。手が丸い塊・腕の切り口に見えた）、紙袋の形、冬の夜の家（stone_house c）の明るさ、資料 ca4_ghantt_theft の説明。使っている57角度すべてを本編のカットの長さで書き出してチラつきを検査し、出た2角度（loomis_lot
-      g：タイヤと車体の面の重なり → Pickup97 のタイヤを2cm 外へ・カメラを止める、vault_97 b：手の折り返し → 動きを0.65倍）を直して57角度すべて0件・真っ黒0・暗すぎ0（最も暗いのは stone_house c の 21）。香盤表の注意は F-022 の1件（f022 待ち）。review への申し送り：Windows の draft_review.ps1 で仮編集を見てもらう。確認してほしいことは
-      plan.md の「確認してほしいこと」（question・title・f022・figure_ghantt・manual_fbi、手元の寄りを替えた3か所、BGM）
-    updated: '2026-11-30T17:05:37Z'
+    note: 2026-12-01：checks の 4b（F-101〜F-103）を確かめ、新しいカットの静止画を見てから review へ。前の仮編集（draft.mp4）は古いので、Windows の draft_review.ps1 で作り直してもらう
+    updated: '2026-12-01T02:34:58Z'
     finished: '2026-11-30T18:12:05Z'
   review:
     status: todo
