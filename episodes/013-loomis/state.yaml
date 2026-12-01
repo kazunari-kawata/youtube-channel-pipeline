@@ -56,7 +56,7 @@ stages:
     finished: '2026-12-01T05:27:17Z'
   checks:
     status: doing
-    run: 20261130T1637Z
+    run: 20261201T0636Z
     started: '2026-11-30T16:37:22Z'
     note: 2026-12-01：checks の 4b（F-101〜F-103）を確かめ、新しいカットの静止画を見てから review へ。前の仮編集（draft.mp4）は古いので、Windows の draft_review.ps1 で作り直してもらう
     updated: '2026-12-01T02:34:58Z'

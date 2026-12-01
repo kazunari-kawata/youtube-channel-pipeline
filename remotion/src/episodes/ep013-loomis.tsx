@@ -19,6 +19,7 @@ import { FONT } from "../lib/font";
 import { H, W } from "../lib/geo";
 import { C, CardShot, CardV, DocMeta, FilmFrame, Label, PaperShot, Reveal, Source } from "../lib/shots";
 import { NarrationSubs, SUB_BAND, SubsOn } from "../lib/subtitles";
+import { CtaShot } from "../lib/cta";
 import { bgmVolume } from "../lib/video";
 import { Map006 } from "./ep006-map";
 import { segs, TL } from "../lib/timeline";
@@ -145,6 +146,9 @@ const ShotView: React.FC<{ v: Visual; reveal?: Reveal }> = ({ v, reveal }) => {
       const meta = v.kind === "photo" && v.label ? { ...m, title: v.label } : m;
       return <PaperShot src={`${DIR}/${name}.jpg`} meta={meta} photo={v.kind === "photo"} aspect={size[0] / size[1]} ja={v.ja} />;
     }
+    case "cta":
+      // 登録のお願い（F-116。lib/cta.tsx）。背にこの回の本物の記録、button で赤いボタン
+      return <CtaShot dir={DIR} docs={v.docs ?? []} button={!!v.button} />;
     case "map":
       return <Map006 file={`${DIR}/map_${v.view}.json`} points={v.points ?? []} route={v.route} line={v.line} reveal={reveal} hl={v.hl} labels={v.labels} />;
     case "aerial":
