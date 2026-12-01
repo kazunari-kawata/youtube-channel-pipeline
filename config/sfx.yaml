@@ -61,6 +61,8 @@ rules:
   card/recount:     [{key: paper, at: 0.3}]
   card/quote:       []                              # 遺族・関係者の言葉には音を付けない
   footage:          []                              # 実写の映像は、映像の音のまま（F-076）
+  cta/docs:         [{key: paper, at: 0.15}]        # 登録のお願い（F-116）：この回の本物の記録が出る所
+  cta/button:       []                              # 赤いボタンの所は音を足さない（声で頼む）
   card/title:       [{key: low_hit, at: 0.0}]
   insert/night_walk:   [{key: amb_street, at: 0.0}]
   insert/bus_stop:     [{key: amb_street, at: 0.0}]

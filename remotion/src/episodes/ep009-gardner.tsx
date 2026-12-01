@@ -18,6 +18,7 @@ import { FONT } from "../lib/font";
 import { C, CardShot, CardV, DocMeta, FilmFrame, PaperShot, Reveal } from "../lib/shots";
 import { bgmVolume, ClipMeta, clipSoundRanges, VideoShot, VideoV } from "../lib/video";
 import { QuoteStill } from "../lib/quote";
+import { CtaShot } from "../lib/cta";
 import { NarrationSubs, SubsOn } from "../lib/subtitles";
 import { Map006 } from "./ep006-map";
 import { segs, TL } from "../lib/timeline";
@@ -73,7 +74,7 @@ const META: Record<string, DocMeta> = {
   habs_west: { title: "美術館の西側（2008年撮影）", source: LOC },
   habs_nw: { title: "美術館の北西の角（2008年撮影）", source: LOC },
   // ガードナー本人の写真（1888年。ガードナー美術館 ARC.008034、Wikimedia Commons。F-096）。左上の題は台本の label
-  gardner_1888: { title: "イザベラ・スチュワート・ガードナー（1888年）", source: "出典：ガードナー美術館（Wikimedia Commons）" },
+  gardner_1888: { title: "イザベラ・スチュワート・ガードナー", source: "出典：本人の肖像写真（1924年より前の撮影、パブリックドメイン）" },
   loc_1904_fens: { title: "1904年の美術館", source: `${LOC_PHOTO}（Detroit Publishing Company）` },
   loc_1904_street: { title: "1904年の美術館", source: `${LOC_PHOTO}（Detroit Publishing Company）` },
 };
@@ -150,6 +151,9 @@ const ShotView: React.FC<{ v: Visual; reveal?: Reveal }> = ({ v, reveal }) => {
       if (!size) return <Pending what="引用の静止画" id={v.src} note={v.note} />;
       return <QuoteStill file={`${DIR}/${v.src}.jpg`} aspect={size[0] / size[1]} title={v.title} credit={v.credit} />;
     }
+    case "cta":
+      // 登録のお願い（F-116。lib/cta.tsx）。背にこの回の本物の記録、button で赤いボタン
+      return <CtaShot dir={DIR} docs={v.docs ?? []} button={!!v.button} />;
     case "map":
       return <Map006 file={`${DIR}/map_${v.view}.json`} points={v.points ?? []} route={v.route} reveal={reveal} hl={v.hl} labels={v.labels} />;
     case "video": {

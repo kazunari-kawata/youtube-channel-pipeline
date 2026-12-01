@@ -30,3 +30,9 @@ OKが出た動画は、`episodes/<id>/metadata.yaml` の内容で YouTube Data A
 2. `python pipeline/upload_youtube.py <id>`：動画・サムネイル・メタデータを送り、プレイリストに追加
 3. 概要欄の末尾に `config/attributions.yaml` の出典を自動で付ける
 4. アップロード結果（動画ID・URL）を `episodes/<id>/build/upload.json` に残す
+
+## 終了画面（Studio で手で設定。API では設定できない）
+
+- 本編の最後（締めの一言のあとの余韻。いまは `config/channel.yaml` の `tts.tail` 6秒。終了画面は5〜20秒）に、終了画面の要素を置く：**チャンネル登録**の要素と、次に見てほしい本編1本（同じシリーズか、最新の動画）
+- 本編の登録のお願いは声で1回だけ（最初の章の終わり。CLAUDE.md の F-116）。締めの一言では言わないので、最後まで見た人には終了画面の登録の要素で頼む
+- 締めの一言の字幕（F-105）が出ている間にかからないよう、声が終わってから出す（余韻の6秒だけにする）

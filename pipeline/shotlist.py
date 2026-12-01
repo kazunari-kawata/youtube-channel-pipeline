@@ -42,7 +42,7 @@ import yaml  # noqa: E402
 from common import ROOT, build_dir, episode_dir, load_config, load_narration, write_json  # noqa: E402
 
 KIND_JA = {"card": "文字カード", "doc": "資料", "photo": "写真", "aerial": "航空写真", "map": "地図", "insert": "イメージ映像", "footage": "実写の映像", "video": "映像",
-           "quote": "引用の静止画"}
+           "quote": "引用の静止画", "cta": "登録のお願い"}
 INSERT_MAX = 10.0
 STILL_MAX = 16.0
 
@@ -114,6 +114,8 @@ def rule_key(v: dict) -> str:
         return f"card/{v.get('style', '')}"
     if v["kind"] == "insert":
         return f"insert/{v['scene']}"
+    if v["kind"] == "cta":  # 登録のお願い（F-116）：記録が出る所は紙の音、ボタンの所は音なし
+        return "cta/button" if v.get("button") else "cta/docs"
     return v["kind"]
 
 
@@ -531,6 +533,43 @@ def pacing_warnings(tl: dict, shots: list[dict], cfg: dict) -> list[str]:
     return out
 
 
+def cta_warnings(episode: str, tl: dict, cfg: dict) -> list[str]:
+    """本編の登録のお願い（F-116。2026-12-01 ユーザー指示「最適なタイミングで毎回入れたい」）。
+    1本に1回、声で。冒頭の大きな離脱（002・003 は最初の30〜45秒で約半分）を越え、物語の最初の山を見せたあとの、最初の章の終わり（次の章の扉の直前）。
+    公開済みの 001〜006（shots.pacing: false）と、config に cta がないときは数えない"""
+    cc = cfg.get("cta")
+    if not cc or not cfg.get("shots", {}).get("pacing", True):
+        return []
+    a, b = float(cc.get("after_sec", 60)), float(cc.get("before_sec", 240))
+    narr = {s["id"]: s for s in load_narration(episode)}
+    segs = tl["segments"]
+    marked = [s for s in segs if narr.get(s["id"], {}).get("cta")]
+    out = []
+    if not marked:
+        return [f"登録のお願い（声）がない。最初の章の終わり（{a:g}〜{b:g}秒の、次の章の扉の直前）に、config/channel.yaml の cta.lines を1区間で入れ、"
+                f"区間に \"cta\": true（F-116）"]
+    if len(marked) > 1:
+        out.append(f"登録のお願いの区間が{len(marked)}つ（{'、'.join(s['id'] for s in marked)}）。1本に1回（くどい。F-111・F-116）")
+    for s in segs:
+        if s not in marked and "チャンネル登録" in s["caption"]:
+            out.append(f"{s['id']}：cta の区間のほかでも「チャンネル登録」と言っている（登録のお願いは1本に1回。締めの一言はコメントのお願いだけ。F-116）")
+    s = marked[0]
+    m, sec = divmod(s["start"], 60)
+    if not a <= s["start"] <= b:
+        out.append(f"{s['id']}：登録のお願いが {int(m)}:{sec:04.1f}（{a:g}〜{b:g}秒に置く。前は冒頭の離脱の中、後ろは見ている人が減っている。F-116）")
+    want = "".join(cc.get("lines", []))
+    if want and s["caption"] != want:
+        out.append(f"{s['id']}：登録のお願いの文が config/channel.yaml の cta.lines と違う（全部の回で同じ文にする。変えるなら cta.lines を直す。F-116）")
+    i = segs.index(s)
+    nxt = segs[i + 1] if i + 1 < len(segs) else None
+    if nxt is None or not narr.get(nxt["id"], {}).get("chapter"):
+        out.append(f"{s['id']}：登録のお願いのすぐあとが章の扉になっていない（話の場面の途中で頼まない。章の終わりに置く。F-116）")
+    v = narr[s["id"]].get("visual")
+    if not (isinstance(v, dict) and v.get("kind") == "cta"):
+        out.append(f"{s['id']}：登録のお願いの画面が kind: cta でない（この回の本物の記録と、赤いボタン。lib/cta.tsx。F-116）")
+    return out
+
+
 def load_shots(episode: str) -> tuple[dict, list[dict]]:
     """timeline.json の時刻に台本の画面指定を重ねて、カットの列にする（qa/check_video.py からも使う）"""
     tl = json.loads((build_dir(episode) / "timeline.json").read_text(encoding="utf-8"))
@@ -614,6 +653,7 @@ def main():
     warn += subs_note_warnings(a.episode, shots, cfg)
     warn += repeat_warnings(tl, cfg)
     warn += pacing_warnings(tl, shots, cfg)
+    warn += cta_warnings(a.episode, tl, cfg)
     lib = load_sfx()
     cues, dropped, gaps = plan_sfx(shots, lib, scfg, shots[-1]["segs"][-1]["end"])
     for sh in shots:
