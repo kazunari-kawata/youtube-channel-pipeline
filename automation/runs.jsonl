@@ -24,3 +24,4 @@
 {"run": "20261130T2236Z", "at": "2026-11-30T22:44:20Z", "episode": "014-dunbar", "stage": "plan", "credits": 0, "connectors": [], "summary": "014-dunbar の構成案（問い案A・章立て7つ・約12分）を書き、question・title を ask に残した"}
 {"run": "20261201T0036Z", "at": "2026-12-01T00:49:53Z", "episode": "014-dunbar", "stage": "script", "credits": 0, "connectors": [], "summary": "014-dunbar の台本の第1稿（78区間・87カット・約10分05秒、香盤表の注意は F-022 の1件）"}
 {"run": "20261201T0236Z", "at": "2026-12-01T02:52:12Z", "episode": "013-loomis", "stage": "script", "credits": 0, "connectors": [], "summary": "013 の台本を F-101〜F-104 で直した（1文目を問い、出典の前置きを外す、出来事14区間を足して見積もり11分48秒、注意は F-022 の1件）。次は visuals（14角度と日付の文字）"}
+{"run": "20261201T0436Z", "at": "2026-12-01T05:27:21Z", "episode": "013-loomis", "stage": "visuals", "credits": 0, "connectors": [], "summary": "013 visuals 完了：新しい14角度（チラつき0件）、冒頭の日付と場所の文字、F-105 の字幕、地図2枚と資料の説明2つを字幕に合わせた。F-108 の冒頭の文の長さ2件は checks の 4b へ"}

@@ -45,14 +45,15 @@ stages:
       に振り直した
     updated: '2026-12-01T02:34:58Z'
   visuals:
-    status: doing
+    status: done
     run: 20261201T0436Z
     started: '2026-11-30T12:37:09Z'
-    note: 2026-12-01：script の直し（F-101〜F-104）で足した14角度を作る：vault_97 g、loomis_office f・g、bank_97 g、stone_house e・f、fbi_office_97 j・k、cancun_97 e・f、morning_street_98 b・c、airport_closed_97 b、courtroom_99 c（中身は
-      narration.json の visual.note と plan.md の「新しく作るイメージ映像」の冒頭）。s003 の最初のカットの visual.where（日付と場所の文字）を ep013-loomis.tsx で左上に出す（航空写真の地名の札と同じ見た目、動かさない。F-105 の焼き付け字幕が下の真ん中に出るので下に置かない）。F-105 の字幕（SubsOn・NarrationSubs）も
-      ep013-loomis.tsx に入れ、航空写真の左下の地名・地図の地名と重ならないか静止画で確かめる。変えていない区間の角度はそのまま。作ったら香盤表と build_assets.py、Scene-Check の静止画
+    note: 2026-12-01（20261201T0436Z）：script の直しで足した14角度を作った（vault_97 g、loomis_office f・g、bank_97 g、fbi_office_97 j・k、stone_house e・f、cancun_97 e・f、morning_street_98 b・c、courtroom_99 c、airport_closed_97
+      b。airport の b は Scenes013d、registry は InsertAirport013 で振り分け）。Scene-Check の静止画で確かめ、本編のカットの長さでチラつき検査14角度すべて0件。s003 の日付と場所の文字（visual.where）を左上に、F-105 の字幕（SubsOn・NarrationSubs）を ep013-loomis.tsx に入れ、航空写真の地名の札を字幕の帯より上へ。字幕と重なった地図2枚（southeast
+      のカンクン、carolinas の州名）を maps.yaml で直し、資料の説明2つ（ca4_ghantt_caption・fbi_charloot）を短くした（F-107）。本編の静止画（字幕・地図・資料・航空写真）を確かめた。香盤表の注意は F-022（f022 待ち）と F-108（s001 が56字・s003 が42字）の3件 → checks の 4b で台本の冒頭を直す。前の仮編集（draft.mp4）は古いので
+      Windows の draft_review.ps1 で作り直してもらう。クラウドで同時に2つ描くと2つ目のタブのコマが崩れるので、チラつきの検査は1つずつ（checks.md）
     updated: '2026-12-01T02:52:42Z'
-    finished: '2026-11-30T15:17:13Z'
+    finished: '2026-12-01T05:27:17Z'
   checks:
     status: doing
     run: 20261130T1637Z
