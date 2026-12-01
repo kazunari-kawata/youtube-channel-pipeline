@@ -34,7 +34,7 @@ const LOC = "出典：米議会図書館（HABS）";
 const LOC_PHOTO = "出典：米議会図書館";
 
 /** 画面に出す素材の見出しと出典（cuts.yaml の name ごと）。写真は台本の label が見出しになる */
-const META: Record<string, DocMeta> = {
+export const META: Record<string, DocMeta> = {
   // 連邦検事局（盗まれた作品のまとめ、発表文、前夜の映像の静止画）
   usao_summary_p1: { title: "連邦検事局「盗まれた作品のまとめ」1ページ目", source: USAO },
   usao_summary_p2: { title: "連邦検事局「盗まれた作品のまとめ」2ページ目", source: USAO },

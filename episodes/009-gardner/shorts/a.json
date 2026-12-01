@@ -28,80 +28,367 @@
  "segments": [
   {
    "id": "s001",
-   "visual": {"kind": "insert", "scene": "dutch_room", "var": "b", "zoom": 0.7},
-   "sfx": [{"file": "low_hit_1.wav", "level": "mid", "at": 0.0}, {"file": "amb_room_1.wav", "level": "bed"}],
+   "visual": {
+    "kind": "insert",
+    "scene": "dutch_room",
+    "var": "b",
+    "zoom": 0.7,
+    "aim": [
+     0,
+     -7
+    ]
+   },
+   "sfx": [
+    {
+     "file": "low_hit_1.wav",
+     "level": "mid",
+     "at": 0.0
+    },
+    {
+     "file": "amb_room_1.wav",
+     "level": "bed"
+    }
+   ],
    "captions_off": true,
-   "captions": ["なぜ盗まれた美術品13点は", "36年たっても", "戻らないのか", "FBIは", "犯人が分かっていると", "言うのに"],
-   "hl": ["13点", "36年"],
+   "captions": [
+    "なぜ盗まれた美術品13点は",
+    "36年たっても",
+    "戻らないのか",
+    "FBIは",
+    "犯人が分かっていると",
+    "言うのに"
+   ],
+   "hl": [
+    "13点",
+    "36年"
+   ],
    "cut": [
-    {"at": 0.36, "visual": {"kind": "insert", "scene": "dutch_room", "var": "h", "zoom": 0.7}},
-    {"at": 0.63, "visual": {"kind": "doc", "src": "usao_fbi_2013_release"}, "sfx": [{"file": "paper_1.wav", "level": "light", "at": 0.0}]}
+    {
+     "at": 0.36,
+     "visual": {
+      "kind": "insert",
+      "scene": "dutch_room",
+      "var": "h",
+      "zoom": 0.7
+     }
+    },
+    {
+     "at": 0.63,
+     "visual": {
+      "kind": "insert",
+      "scene": "dutch_room",
+      "var": "a",
+      "zoom": 0.7
+     }
+    }
    ]
   },
   {
    "id": "s002a",
-   "visual": {"kind": "insert", "scene": "museum_side", "var": "b", "zoom": 0.6},
-   "sfx": [{"file": "amb_street_1.wav", "level": "bed"}],
-   "captions": ["盗みに入ったのは", "警官の服装をした", "2人の男", "館にいたのは", "わずか81分"],
-   "hl": ["警官の服装", "81分"],
-   "cut": {"at": 0.48, "visual": {"kind": "insert", "scene": "museum_side", "var": "c", "zoom": 0.7}}
+   "visual": {
+    "kind": "insert",
+    "scene": "museum_side",
+    "var": "b",
+    "zoom": 0.6
+   },
+   "sfx": [
+    {
+     "file": "amb_street_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "盗みに入ったのは",
+    "警官の服装をした",
+    "2人の男",
+    "館にいたのは",
+    "わずか81分"
+   ],
+   "hl": [
+    "警官の服装",
+    "81分"
+   ],
+   "cut": {
+    "at": 0.48,
+    "visual": {
+     "kind": "insert",
+     "scene": "museum_side",
+     "var": "c",
+     "zoom": 0.7
+    }
+   }
   },
   {
    "id": "s015",
-   "visual": {"kind": "insert", "scene": "guard_desk", "var": "a", "zoom": 0.7},
-   "sfx": [{"file": "amb_room_1.wav", "level": "bed"}],
-   "captions": ["夜のあいだは", "外から来た人を", "館に入れない", "決まりでした", "それでも机の警備員は", "2人を中へ", "入れてしまいます"],
-   "hl": ["入れない"],
+   "visual": {
+    "kind": "insert",
+    "scene": "guard_desk",
+    "var": "a",
+    "zoom": 0.7
+   },
+   "sfx": [
+    {
+     "file": "amb_room_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "夜のあいだは",
+    "外から来た人を",
+    "館に入れない",
+    "決まりでした",
+    "それでも机の警備員は",
+    "2人を中へ",
+    "入れてしまいます"
+   ],
+   "hl": [
+    "入れない"
+   ],
    "cut": [
-    {"at": 0.36, "visual": {"kind": "insert", "scene": "guard_desk", "var": "b", "zoom": 0.7}},
-    {"at": 0.62, "visual": {"kind": "insert", "scene": "guard_desk", "var": "e", "zoom": 0.7}}
+    {
+     "at": 0.36,
+     "visual": {
+      "kind": "insert",
+      "scene": "guard_desk",
+      "var": "b",
+      "zoom": 0.7
+     }
+    },
+    {
+     "at": 0.62,
+     "visual": {
+      "kind": "insert",
+      "scene": "guard_desk",
+      "var": "e",
+      "zoom": 0.7
+     }
+    }
    ]
   },
   {
    "id": "s017",
    "skip": "さらに、館を見回っていたもう1人の警備員も、無線で呼び出させました。",
-   "visual": {"kind": "insert", "scene": "museum_hall", "var": "b", "zoom": 0.7},
-   "captions": ["そして2人の男は", "こう告げます", "これは強盗だ"],
-   "hl": ["強盗"]
+   "visual": {
+    "kind": "insert",
+    "scene": "museum_hall",
+    "var": "b",
+    "zoom": 0.7
+   },
+   "captions": [
+    "そして2人の男は",
+    "こう告げます",
+    "これは強盗だ"
+   ],
+   "hl": [
+    "強盗"
+   ],
+   "cut": {
+    "at": 0.55,
+    "visual": {
+     "kind": "insert",
+     "scene": "museum_hall",
+     "var": "d",
+     "zoom": 0.7
+    }
+   }
   },
   {
    "id": "s037",
-   "visual": {"kind": "photo", "src": "art_vermeer_concert", "push": 0.08},
-   "sfx": [{"file": "photo_1.wav", "level": "light", "at": 0.0}],
-   "captions": ["盗まれたのは", "絵や素描、器や飾りを", "合わせて13点", "美術館は、その価値を", "5億ドルを超えるとし", "FBIは", "アメリカで最も大きな", "財産の犯罪と", "呼んでいます"],
-   "hl": ["13点", "5億ドル"],
-   "notes": {"5億ドルを超えるとし": "今の為替で 約800億円"},
+   "visual": {
+    "kind": "photo",
+    "src": "art_vermeer_concert",
+    "push": 0.08,
+    "label": "フェルメール『合奏』1665年ごろ（連邦検事局が公開した画像）"
+   },
+   "sfx": [
+    {
+     "file": "photo_1.wav",
+     "level": "light",
+     "at": 0.0
+    }
+   ],
+   "captions": [
+    "盗まれたのは",
+    "絵や素描、器や飾りを",
+    "合わせて13点",
+    "美術館は、その価値を",
+    "5億ドルを超えるとし",
+    "FBIは",
+    "アメリカで最も大きな",
+    "財産の犯罪と",
+    "呼んでいます"
+   ],
+   "hl": [
+    "13点",
+    "5億ドル"
+   ],
+   "notes": {
+    "5億ドルを超えるとし": "今の為替で 約800億円"
+   },
    "cut": [
-    {"at": 0.25, "visual": {"kind": "photo", "src": "art_rembrandt_storm", "push": 0.08}},
-    {"at": 0.5, "visual": {"kind": "photo", "src": "art_manet", "push": 0.08}},
-    {"at": 0.75, "visual": {"kind": "photo", "src": "art_rembrandt_couple", "push": 0.08}}
+    {
+     "at": 0.25,
+     "visual": {
+      "kind": "photo",
+      "src": "art_rembrandt_storm",
+      "push": 0.08,
+      "label": "レンブラント『ガリラヤの海の嵐』1633年（連邦検事局が公開した画像）"
+     }
+    },
+    {
+     "at": 0.5,
+     "visual": {
+      "kind": "photo",
+      "src": "art_manet",
+      "push": 0.08,
+      "label": "マネ『トルトーニにて』1875年ごろ（連邦検事局が公開した画像）"
+     }
+    },
+    {
+     "at": 0.75,
+     "visual": {
+      "kind": "photo",
+      "src": "art_rembrandt_couple",
+      "push": 0.08,
+      "label": "レンブラント『黒い服の婦人と紳士』1633年（連邦検事局が公開した画像）"
+     }
+    }
    ]
   },
   {
    "id": "s002b",
-   "visual": {"kind": "doc", "src": "usao_fbi_2013_release__id"},
-   "sfx": [{"file": "paper_1.wav", "level": "light", "at": 0.0}],
-   "captions": ["FBIは", "犯人を特定したと発表", "担当者によれば", "犯人は2人とも死亡"],
-   "hl": ["2人とも死亡"],
-   "cut": {"at": 0.5, "visual": {"kind": "insert", "scene": "case_room", "var": "a", "zoom": 0.7}}
+   "visual": {
+    "kind": "doc",
+    "src": "usao_fbi_2013_release",
+    "ja": [
+     "FBIと連邦検事局の発表（2013年3月18日）",
+     "1990年の盗難について、新しい情報を出した。",
+     "続きでは、盗んだ者たちを特定したとしている。"
+    ]
+   },
+   "sfx": [
+    {
+     "file": "paper_1.wav",
+     "level": "light",
+     "at": 0.0
+    }
+   ],
+   "captions": [
+    "FBIは",
+    "犯人を特定したと発表",
+    "担当者によれば",
+    "犯人は2人とも死亡"
+   ],
+   "hl": [
+    "2人とも死亡"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "doc",
+     "src": "usao_fbi_2013_release__id",
+     "ja": [
+      "FBIの特別捜査官の言葉（2013年）",
+      "盗んだ者たちは、東部の犯罪組織の者だと特定した。"
+     ]
+    },
+    "sfx": [
+     {
+      "file": "paper_2.wav",
+      "level": "light",
+      "at": 0.0
+     }
+    ]
+   }
   },
   {
    "id": "s059",
    "skip": "2026年の春、オランダの間は修復を終えました。",
-   "visual": {"kind": "insert", "scene": "dutch_room", "var": "c", "zoom": 0.7},
-   "captions": ["その壁には今も", "空の額が", "掛けられたままです"],
-   "hl": ["空の額"]
+   "visual": {
+    "kind": "insert",
+    "scene": "dutch_room",
+    "var": "c",
+    "zoom": 0.7
+   },
+   "captions": [
+    "その壁には今も",
+    "空の額が",
+    "掛けられたままです"
+   ],
+   "hl": [
+    "空の額"
+   ],
+   "cut": {
+    "at": 0.55,
+    "visual": {
+     "kind": "insert",
+     "scene": "dutch_room",
+     "var": "d",
+     "zoom": 0.7
+    }
+   }
   },
   {
    "id": "x_cta_a",
    "text": "美術品が戻らない理由は、本編で。このチャンネルでは、世界の犯罪の記録やミステリーを紹介しています。チャンネル登録をして、次の事件もご覧ください。",
    "visual": "same",
-   "captions": ["美術品が戻らない理由は", "本編で", "このチャンネルでは", "世界の犯罪の記録や", "ミステリーを", "紹介しています", "チャンネル登録をして", "次の事件も", "ご覧ください"],
-   "hl": ["チャンネル登録"],
+   "captions": [
+    "美術品が戻らない理由は",
+    "本編で",
+    "このチャンネルでは",
+    "世界の犯罪の記録や",
+    "ミステリーを",
+    "紹介しています",
+    "チャンネル登録をして",
+    "次の事件も",
+    "ご覧ください"
+   ],
+   "hl": [
+    "チャンネル登録"
+   ],
    "cut": [
-    {"at": 0.16, "visual": {"kind": "cta", "style": "value", "lines": ["FBIの発表", "監視カメラの映像", "当時の図面"], "docs": ["usao_fbi_2013_release"]}},
-    {"at": 0.42, "visual": {"kind": "cta", "style": "value", "lines": ["FBIの発表", "監視カメラの映像", "当時の図面"], "docs": ["usao_fbi_2013_release", "usao_summary_p1", "habs_floor2"]}},
-    {"at": 0.66, "visual": {"kind": "cta", "style": "subscribe", "lines": ["見逃さないように"]}}
+    {
+     "at": 0.12,
+     "visual": {
+      "kind": "cta",
+      "style": "value",
+      "lines": [
+       "FBIの発表",
+       "監視カメラの映像",
+       "当時の図面"
+      ],
+      "docs": [
+       "usao_fbi_2013_release"
+      ]
+     }
+    },
+    {
+     "at": 0.4,
+     "visual": {
+      "kind": "cta",
+      "style": "value",
+      "lines": [
+       "FBIの発表",
+       "監視カメラの映像",
+       "当時の図面"
+      ],
+      "docs": [
+       "usao_fbi_2013_release",
+       "usao_summary_p1",
+       "habs_floor2"
+      ]
+     }
+    },
+    {
+     "at": 0.69,
+     "visual": {
+      "kind": "cta",
+      "style": "subscribe",
+      "lines": [
+       "見逃さないように"
+      ]
+     }
+    }
    ]
   }
  ]
