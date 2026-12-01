@@ -49,12 +49,13 @@ stages:
     status: doing
     run: 20261201T1037Z
     started: '2026-12-01T08:36:50Z'
-    note: 2026-12-01（20261201T0836Z）：地図2枚（la_basin・southwest。make_maps_014.py、episode.yaml の assets_steps に入れ build_assets.py で作り直せる）、ep014-dunbar.tsx（META・航空写真・字幕 F-105）を index.ts に登録、資料の説明2つ（s004・s062）を字幕に合わせて短く（F-107。make_narration.py）。人物
-      People014.tsx（PACE_97 案A／PACE_97B 案B・正装・ヒル・黒い服・客。ask figure_pace）。場面 Scenes014a.tsx：dunbar_depot a・b・e・f・g、depot_lot a・b、depot_dock a〜e の12角度（静止画で確かめ、チラつき検査すべて0コマ）。残り18場面：depot_inside a〜f・depot_garage
-      a〜c（基地の中。013 の vault_97 の CashPile・Cart・BoxCam は export されていないので、Scenes014b に作るか 013a に export を足す）、la_industrial a・b・e・f・g（Scenes014a の Depot014・Block014・UtilityPole014 を使える）、party_house_97 a〜d、fbi_office_la
-      a・c・d・e・f・g、fbi_lab_97 a・b、truck_lot_97 a〜c、truck_counter_97 a、suburb_house_97 a〜c、vegas_night_97 a、office_tower_97 a・b、law_office_97 a〜e、keys_papers a・b、cash_bands a・b、arrest_street_00 a、courtroom_la01
-      a〜f、court_ext_01 a・b、case_files_03 a。香盤表の注意10件は台本の F-101/F-108/F-111/F-116・F-022・F-034・効果音の間隔（checks の 4b で台本を直す）
-    updated: '2026-12-01T09:13:15Z'
+    note: 2026-12-01（20261201T1037Z）：場面を32角度足した（合計44角度。どれも静止画で確かめ、仮の尺のカットの長さでチラつき検査0コマ）。Scenes014b：depot_inside a〜f・depot_garage a〜c（装甲車 ArmoredTruck014、金庫の扉は蝶番と取っ手だけ）。Scenes014a：la_industrial a・b・e・f・g（Filler014・Drum014）、BoxTruck014
+      に tailDetail。Scenes014c：party_house_97 a〜d（House014、居間の窓越し）・truck_lot_97 a〜c。Scenes014d：cash_bands a・b（Straps014：無地の緑と紫の帯）・truck_counter_97 a（KeyBoard014・TruckKey014）。Scenes014e：suburb_house_97 a〜c・keys_papers
+      a・b・office_tower_97 a・b・vegas_night_97 a。013a の CashPile・BoxCam・ChainFence と 014a の Palm014 などを export（足しただけ）。registry.ts に登録済み、tsc 通る。決めたことは plan.md の「画面の工程で決めたこと」。残り7場面23角度：fbi_office_la a・c・d・e・f・g（013
+      の fbi_office_97 と同じ角度にしない）、fbi_lab_97 a・b（003 の fbi_lab が土台）、law_office_97 a〜e（keys_papers の Office014・Folder014 が使える）、arrest_street_00 a（F-030 の形、013 の morning_street_98 と別の作り。Suburb014 の通りが使える）、courtroom_la01
+      a〜f（004 の courtroom_fed・013 の courtroom_99 と同じ角度にしない）、court_ext_01 a・b、case_files_03 a（013 の case_boxes と別の作り）。そのあと build_assets.py（資料の切り出し）と香盤表。香盤表の注意10件は台本の F-101/F-108/F-111/F-116・F-022・F-034・効果音の間隔（checks
+      の 4b で直す）
+    updated: '2026-12-01T11:56:02Z'
   checks:
     status: todo
   review:

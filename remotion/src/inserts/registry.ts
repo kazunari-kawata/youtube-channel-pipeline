@@ -34,6 +34,7 @@ import { InsertDepotDock014, InsertDepotLot014, InsertDunbarDepot014, InsertLaIn
 import { InsertDepotGarage014, InsertDepotInside014 } from "./Scenes014b";
 import { InsertPartyHouse014, InsertTruckLot014 } from "./Scenes014c";
 import { InsertCashBands014, InsertTruckCounter014 } from "./Scenes014d";
+import { InsertKeysPapers014, InsertOfficeTower014, InsertSuburbHouse014, InsertVegasNight014 } from "./Scenes014e";
 import { InsertExitDiagram003, InsertForestFloor003, InsertPlaneClouds003, InsertRainForest003, InsertRainWindow003, InsertRiverBank003 } from "./Scenes003b";
 
 export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
@@ -168,4 +169,8 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   truck_lot_97: InsertTruckLot014,
   truck_counter_97: InsertTruckCounter014,
   cash_bands: InsertCashBands014,
+  suburb_house_97: InsertSuburbHouse014,
+  keys_papers: InsertKeysPapers014,
+  office_tower_97: InsertOfficeTower014,
+  vegas_night_97: InsertVegasNight014,
 };

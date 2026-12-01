@@ -61,7 +61,7 @@ const LitPane014: React.FC<{ position: V3; w: number; h: number; lit: number; ro
  * 平屋の漆喰の家（正面は +z。x -7〜7、z -9〜0、壁の高さ 3.0m、寄棟の屋根）。
  * interior：正面の大きな窓（x 1.0〜4.6、y 0.85〜2.3）を本当の穴にして、奥に居間（x 0.4〜6.8、z -5.5〜0）を作る。ほかの窓は明かりの面だけ
  */
-const House014: React.FC<{ position: V3; rotY?: number; tone: string; roof: string; lit: number; interior?: boolean; seed: string; back?: boolean }> = ({
+export const House014: React.FC<{ position: V3; rotY?: number; tone: string; roof: string; lit: number; interior?: boolean; seed: string; back?: boolean }> = ({
   position, rotY = 0, tone, roof, lit, interior = false, seed, back = false,
 }) => {
   const wall = useMemo(() => stuccoMat(seed, tone, 0.5), [seed, tone]);

@@ -155,9 +155,10 @@ const Ledger014: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY =
 };
 
 /** トラックの鍵（頭・刃・輪と、無地のタグ）。寝かせて置くか、吊るす（hang） */
-const TruckKey014: React.FC<{ position: V3; rotY?: number; hang?: boolean; seed?: number }> = ({ position, rotY = 0, hang = false, seed = 0 }) => {
-  const metal = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b8b4a4", roughness: 0.3, metalness: 0.8 }), []);
-  const head = useMemo(() => new THREE.MeshStandardMaterial({ color: "#1e1e20", roughness: 0.5 }), []);
+/** brass：家の鍵（頭も刃も真ちゅうの色。keys_papers b） */
+export const TruckKey014: React.FC<{ position: V3; rotY?: number; hang?: boolean; seed?: number; brass?: boolean }> = ({ position, rotY = 0, hang = false, seed = 0, brass = false }) => {
+  const metal = useMemo(() => new THREE.MeshStandardMaterial({ color: brass ? "#b8964e" : "#b8b4a4", roughness: 0.3, metalness: 0.8 }), [brass]);
+  const head = useMemo(() => new THREE.MeshStandardMaterial(brass ? { color: "#b8964e", roughness: 0.3, metalness: 0.8 } : { color: "#1e1e20", roughness: 0.5 }), [brass]);
   const tagColor = ["#e6e0cc", "#d8d0b4", "#e2dcc6"][seed % 3];
   const key = (
     <group>
@@ -175,11 +176,13 @@ const TruckKey014: React.FC<{ position: V3; rotY?: number; hang?: boolean; seed?
 };
 
 /** 壁の鍵の板（穴あきの板に、5列×4段の掛け金。いくつかに鍵が吊るしてある）。壁は -z の側、板の表は +z */
-const KeyBoard014: React.FC<{ position: V3 }> = ({ position }) => {
-  const board = useMemo(() => new THREE.MeshStandardMaterial({ color: "#c2b28e", roughness: 0.85 }), []);
+/** cols・rows・fill・brass で、別の板（keys_papers b の家の鍵）にも使う。既定は truck_counter_97 の板 */
+export const KeyBoard014: React.FC<{ position: V3; cols?: number; rows?: number; fill?: number; brass?: boolean; tone?: string }> = ({ position, cols = 5, rows = 4, fill = 0.62, brass = false, tone = "#c2b28e" }) => {
+  const board = useMemo(() => new THREE.MeshStandardMaterial({ color: tone, roughness: 0.85 }), [tone]);
   const hook = useMemo(() => new THREE.MeshStandardMaterial({ color: "#8a8c8e", roughness: 0.35, metalness: 0.7 }), []);
   const slots: [number, number][] = [];
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) slots.push([-0.48 + c * 0.24, 0.27 - r * 0.18]);
+  const dx = 0.96 / Math.max(1, cols - 1), dy = 0.54 / Math.max(1, rows - 1);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) slots.push([-0.48 + c * dx, 0.27 - r * dy]);
   return (
     <group position={position}>
       <mesh castShadow receiveShadow><boxGeometry args={[1.25, 0.82, 0.02]} /></mesh>
@@ -190,7 +193,7 @@ const KeyBoard014: React.FC<{ position: V3 }> = ({ position }) => {
       {slots.map(([x, y], k) => (
         <group key={k} position={[x, y, 0.012]}>
           <mesh position={[0, 0, 0.025]} rotation={[Math.PI / 2, 0, 0]} material={hook}><cylinderGeometry args={[0.004, 0.004, 0.05, 6]} /></mesh>
-          {random(`kb${k}`) < 0.62 ? <TruckKey014 position={[0, -0.035, 0.03]} rotY={(random(`kr${k}`) - 0.5) * 0.3} hang seed={k} /> : null}
+          {random(`kb${k}`) < fill ? <TruckKey014 position={[0, -0.035, 0.03]} rotY={(random(`kr${k}`) - 0.5) * 0.3} hang seed={k} brass={brass} /> : null}
         </group>
       ))}
     </group>
