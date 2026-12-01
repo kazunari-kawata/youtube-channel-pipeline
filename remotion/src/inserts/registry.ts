@@ -30,6 +30,7 @@ import { InsertBank013, InsertCaseBoxes013, InsertFbiOffice013, InsertLoomisOffi
 import { InsertBusNight013, InsertHome013, InsertTrailer013, InsertVanWoods013, InsertWarehouse013 } from "./Scenes013c";
 import { InsertAirport013, InsertCancun013, InsertCourtroom013, InsertMorningStreet013, InsertStoneHouse013 } from "./Scenes013d";
 import { InsertFigures014 } from "./People014";
+import { InsertDepotDock014, InsertDepotLot014, InsertDunbarDepot014 } from "./Scenes014a";
 import { InsertExitDiagram003, InsertForestFloor003, InsertPlaneClouds003, InsertRainForest003, InsertRainWindow003, InsertRiverBank003 } from "./Scenes003b";
 
 export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
@@ -154,4 +155,7 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   courtroom_99: InsertCourtroom013,
   // 014 ダンバーの基地の強盗（1997年、ロサンゼルス）
   figures_014: InsertFigures014, // 確認用（ペースの2案、ほかの人物）。台本では使わない
+  dunbar_depot: InsertDunbarDepot014,
+  depot_lot: InsertDepotLot014,
+  depot_dock: InsertDepotDock014,
 };
