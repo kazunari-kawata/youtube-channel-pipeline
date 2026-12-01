@@ -27,8 +27,8 @@ import { InsertAmbulance016, InsertCostaWindow010d, InsertHome016, InsertStoryCl
 import { InsertFigures013 } from "./People013";
 import { InsertLoomisLot013, InsertVault013 } from "./Scenes013a";
 import { InsertBank013, InsertCaseBoxes013, InsertFbiOffice013, InsertLoomisOffice013, InsertVaultDiagram013 } from "./Scenes013b";
-import { InsertAirportClosed013, InsertBusNight013, InsertHome013, InsertTrailer013, InsertVanWoods013, InsertWarehouse013 } from "./Scenes013c";
-import { InsertCancun013, InsertCourtroom013, InsertMorningStreet013, InsertStoneHouse013 } from "./Scenes013d";
+import { InsertBusNight013, InsertHome013, InsertTrailer013, InsertVanWoods013, InsertWarehouse013 } from "./Scenes013c";
+import { InsertAirport013, InsertCancun013, InsertCourtroom013, InsertMorningStreet013, InsertStoneHouse013 } from "./Scenes013d";
 import { InsertExitDiagram003, InsertForestFloor003, InsertPlaneClouds003, InsertRainForest003, InsertRainWindow003, InsertRiverBank003 } from "./Scenes003b";
 
 export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
@@ -144,7 +144,7 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   home_97: InsertHome013,
   trailer_97: InsertTrailer013,
   warehouse_97: InsertWarehouse013,
-  airport_closed_97: InsertAirportClosed013,
+  airport_closed_97: InsertAirport013, // a は Scenes013c、b（メキシコの夜の駐機場）は Scenes013d
   bus_night_97: InsertBusNight013,
   van_woods: InsertVanWoods013,
   stone_house: InsertStoneHouse013,

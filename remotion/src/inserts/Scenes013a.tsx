@@ -8,6 +8,7 @@
  *   vault_97（窓のない金庫の部屋。塗ったコンクリートの壁、鉄の棚、色と帯だけの現金の束、台車、天井の小さな防犯カメラ）
  *     a 朝の空の棚（床に束が少し。カメラはゆっくり奥へ）  b 夜、棚の束を台車に載せる後ろ姿  d 台車に積み上がった束に寄る
  *     e 夜の空の棚と置き去りの台車（引き）  f 夜、台車を押して棚の間を奥へ歩く後ろ姿を遠目に（冒頭。F-022 の代わり）
+ *     g 夜、右の壁の天井近くに付いた箱型の防犯カメラを下から見上げる（奥に棚と札束。2026-12-01 script で足した角度。カメラは止める）
  * 会社のロゴ・制服・装甲車の塗り分け、実在の車名・ナンバー、読める文字は入れない。紙幣は本物の図柄を写さない（色と帯だけ）。
  * 金庫の鍵・時計・警報は描かない（運び出しの手順を描かない）。赤い光は使わない（赤い車体の色はよい。光は地面に赤を落とさない）。
  * チラつき対策：カメラは止めるか、ゆっくり（a の横移動は約2m）。走る車は置かない。金網は太めの目で、遠くはぼける（ミップマップ）。
@@ -555,6 +556,34 @@ const DomeCam: React.FC<{ position: V3 }> = ({ position }) => (
   </group>
 );
 
+/**
+ * 壁の腕木に付けた箱型の防犯カメラ（1990年代の形：日よけの付いた横長の箱と、前の丸いレンズ）。前は +x の向き。
+ * 文字・赤い灯は付けない（g の角度だけで使う。ほかの角度の天井のドーム型はそのまま）
+ */
+const BoxCam: React.FC<{ position: V3; rotY?: number; tilt?: number }> = ({ position, rotY = 0, tilt = -0.32 }) => {
+  const body = useMemo(() => new THREE.MeshStandardMaterial({ color: "#c9c7c0", roughness: 0.5, metalness: 0.2 }), []);
+  const dark = useMemo(() => new THREE.MeshStandardMaterial({ color: "#26282c", roughness: 0.45, metalness: 0.4 }), []);
+  return (
+    <group position={position} rotation={[0, rotY, 0]}>
+      {/* 壁の板と腕木（壁は -x の側） */}
+      <mesh position={[-0.02, 0, 0]} material={dark}><boxGeometry args={[0.03, 0.16, 0.12]} /></mesh>
+      <mesh position={[0.1, -0.02, 0]} rotation={[0, 0, -0.35]} material={dark}><cylinderGeometry args={[0.018, 0.018, 0.24, 10]} /></mesh>
+      {/* 首（上下に傾ける所） */}
+      <group position={[0.2, -0.06, 0]} rotation={[0, 0, tilt]}>
+        <mesh position={[0.0, 0.03, 0]} material={dark}><boxGeometry args={[0.05, 0.05, 0.05]} /></mesh>
+        {/* 箱（長さ 0.36、幅 0.13、高さ 0.12）と、少し前へ出た日よけ */}
+        <mesh position={[0.16, 0.1, 0]} material={body} castShadow><boxGeometry args={[0.36, 0.12, 0.13]} /></mesh>
+        <mesh position={[0.2, 0.17, 0]} material={body}><boxGeometry args={[0.44, 0.015, 0.16]} /></mesh>
+        {/* 前の面（暗い枠）とレンズ */}
+        <mesh position={[0.342, 0.1, 0]} material={dark}><boxGeometry args={[0.006, 0.1, 0.11]} /></mesh>
+        <mesh position={[0.35, 0.1, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.032, 0.032, 0.02, 20]} /><meshStandardMaterial color="#0c0e12" roughness={0.1} metalness={0.6} /></mesh>
+        {/* 後ろのコード */}
+        <mesh position={[-0.04, 0.08, 0]} rotation={[0, 0, Math.PI / 2]} material={dark}><cylinderGeometry args={[0.008, 0.008, 0.08, 6]} /></mesh>
+      </group>
+    </group>
+  );
+};
+
 /** 金庫の部屋（x -4.5〜4.5、z -11〜1、高さ 3m）。棚は左右の壁と真ん中の列。full は棚の束の量（0 なら空） */
 const VaultRoom: React.FC<{ full: number; night: boolean }> = ({ full, night }) => {
   const wall = useMemo(() => new THREE.MeshStandardMaterial({ color: "#a6a59e", roughness: 0.9 }), []);
@@ -600,6 +629,8 @@ export const InsertVault013: React.FC<SceneProps> = ({ variant = "a" }) => {
     e: [{ pos: [-0.4, 2.2, 0.6], target: [0.4, 0.8, -9], fov: 52 }, { pos: [-0.4, 2.2, 0.6], target: [0.4, 0.8, -9], fov: 52 }],
     // 夜、台車を押して奥へ歩く後ろ姿を、ふつうの目の高さから遠目に
     f: [{ pos: [-0.2, 1.6, 0.5], target: [0.2, 1.0, -9], fov: 44 }, { pos: [-0.2, 1.6, 0.5], target: [0.2, 1.0, -9], fov: 44 }],
+    // 夜、右の壁の天井近くの防犯カメラを、棚の間の床に近い所から見上げる（奥に右の壁の棚と札束。止める。カメラの側から見た画にしない）
+    g: [{ pos: [1.5, 1.6, -3.4], target: [4.0, 2.4, -6.4], fov: 38 }, { pos: [1.5, 1.6, -3.4], target: [4.0, 2.4, -6.4], fov: 38 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   const night = variant !== "a";
@@ -619,6 +650,13 @@ export const InsertVault013: React.FC<SceneProps> = ({ variant = "a" }) => {
       {variant === "b" ? <Figure clip="Interact" position={[3.15, 0, -4.3]} rotationY={Math.PI / 2 + 0.3} build={GHANTT_97} glasses={false} rate={0.65} /> : null}
       {/* e：置き去りの空の台車 */}
       {variant === "e" ? <Cart position={[0.5, 0, -4.2]} rotY={0.5} load={0} /> : null}
+      {/* g：右の壁（x=4.5）の天井近く、棚と棚の間に箱型の防犯カメラ。部屋の奥の方を向き、少し下を見る。近くを弱い灯りで照らす（形が分かるように） */}
+      {variant === "g" ? (
+        <>
+          <group scale={1.3}><BoxCam position={[4.47 / 1.3, 2.78 / 1.3, -6.3 / 1.3]} rotY={Math.PI + 0.4} /></group>
+          <pointLight position={[3.0, 2.6, -5.0]} intensity={2.2} distance={4} decay={1.6} color="#eef4e6" />
+        </>
+      ) : null}
       {/* f：台車を押して奥へ */}
       {variant === "f" ? (
         <>
