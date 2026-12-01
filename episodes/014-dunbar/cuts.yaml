@@ -11,10 +11,16 @@
 - {name: ca9_pace_caption, file: court/ca9_01-50415_pace_2003.pdf, page: 1, dpi: 300, crop: [0.035, 0.605, 0.475, 0.828]}   # 表紙の当事者の段：UNITED STATES of America v. Allen PACE III、No. 01-50415、控訴裁判所、2003年5月7日の弁論・5月16日の判断。名前が初めて出る所の候補（F-039）
 - {name: ca9_pace_memo, file: court/ca9_01-50415_pace_2003.pdf, page: 2, dpi: 300, crop: [0.520, 0.448, 0.960, 0.6255]}   # MEMORANDUM の1〜8行目：陪審の評決、290か月、州をまたぐ商業に影響する強盗・共謀・銃・資金洗浄、本人が証言した。8行目（defense. He argues…）の後半から主張の説明
 - {name: ca9_pace_affirmed, file: court/ca9_01-50415_pace_2003.pdf, page: 4, dpi: 300, crop: [0.090, 0.340, 0.530, 0.446]}   # CONCLUSION と AFFIRMED（控訴を退けた）。上の段落（けがの話・女性の名前）は入れない
+- {name: ca9_pace_codef, file: court/ca9_01-50415_pace_2003.pdf, page: 3, dpi: 300, crop: [0.470, 0.601, 0.910, 0.7425]}   # 2026-12-01 checks：右の段の「Pace asks…」の段落の2〜9行目（罪を認めて協力した4人 Brown・McCrary・Johnson・Hill の名前と、判決前の報告書）。1行目の頭の黒い四角（West の印）は入れない。証人の名前（Wade・Shelby・Anderson）の段落は入れない
+- {name: cta_pace_p2, file: court/ca9_01-50415_pace_2003.pdf, page: 2, dpi: 150, crop: [0.52, 0.392, 0.96, 0.866]}   # 登録のお願い（s018c、F-116）の背の記録：右の段の Before から MEMORANDUM の本文の終わり（we affirm）まで。上の黒い四角は入れない
 
 # ---------- 第9巡回区控訴裁判所の判決（ボイド、No. 01-50290、2003年1月30日。PDF 2ページ） ----------
 - {name: ca9_boyd_caption, file: court/ca9_01-50290_boyd_2003.pdf, page: 1, dpi: 300, crop: [0.535, 0.135, 0.890, 0.395]}   # 表紙：UNITED STATES of America v. Erik Damon BOYD、No. 01-50290、第1審の事件番号 CR-99-01007-LGB-06、2003年1月30日。ペースの表紙と続けて出さない（似た見た目）
 - {name: ca9_boyd_guns, file: court/ca9_01-50290_boyd_2003.pdf, page: 2, dpi: 300, crop: [0.075, 0.170, 0.495, 0.434]}   # II.：McCrary と Hill は全員が銃を持っていたと述べた。Brown は、ペースが全員に銃が使えるか確かめろと言った場にボイドもいたと証言。陪審は銃の罪では無罪にした
+- {name: cta_boyd_p2, file: court/ca9_01-50290_boyd_2003.pdf, page: 2, dpi: 150, crop: [0.07, 0.07, 0.50, 0.68]}   # 登録のお願いの背の記録：2ページ目の左の段（I. の終わり、II.、III.、AFFIRMED）。右の段は別の事件（Tatarian）なので入れない。III. の被害者の名前は判決に書かれていない
+
+# ---------- 第9巡回区控訴裁判所の判決（ジョンソン、No. 01-50423、2002年6月19日。PDF 2ページ） ----------
+- {name: ca9_johnson_plea, file: court/ca9_01-50423_johnson_2002.pdf, page: 2, dpi: 300, crop: [0.050, 0.300, 0.490, 0.482]}   # 2026-12-01 checks：左の段の MEMORANDUM と1段落目（有罪の答弁による、強盗の共謀・銃・資金洗浄の罪の控訴）。右の段の別の事件（Landfair）は入れない
 
 # ---------- 連邦刑務所局の受刑者検索の記録。prepare_materials.py が JSON の値をそのまま組んだ画像（1600x560） ----------
 - {name: bop_pace_release, file: bop/pace_release.png}   # 名前 ALLEN PACE III と出所の日 10/01/2020。画面の左上は「連邦刑務所局の記録（受刑者検索）」

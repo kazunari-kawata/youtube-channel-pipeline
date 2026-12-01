@@ -31,6 +31,7 @@ const LEAD = 8; // ナレーションより少し先に画面を変える
 
 const CA9_P = "出典：第9巡回区連邦控訴裁判所（United States v. Pace, No. 01-50415）";
 const CA9_B = "出典：第9巡回区連邦控訴裁判所（United States v. Boyd, No. 01-50290）";
+const CA9_J = "出典：第9巡回区連邦控訴裁判所（United States v. Johnson, No. 01-50423）";
 const BOP = "出典：連邦刑務所局 受刑者検索（Inmate Locator）。名前と出所の日だけを組んだもの";
 
 /** 画面に出す素材の見出しと出典（cuts.yaml の name ごと）。写真は台本の label が見出しになる。
@@ -39,6 +40,8 @@ const META: Record<string, DocMeta> = {
   ca9_pace_caption: { title: "連邦控訴裁判所の判決（ペース、2003年5月16日）", source: CA9_P },
   ca9_pace_memo: { title: "連邦控訴裁判所の判決（ペース、2003年5月16日）", source: CA9_P },
   ca9_pace_affirmed: { title: "連邦控訴裁判所の判決（ペース、2003年5月16日）", source: CA9_P },
+  ca9_pace_codef: { title: "連邦控訴裁判所の判決（ペース、2003年5月16日）", source: CA9_P }, // 2026-12-01 checks：協力した4人の段落
+  ca9_johnson_plea: { title: "連邦控訴裁判所の判決（ジョンソン、2002年6月19日）", source: CA9_J }, // 2026-12-01 checks：罪を認めた1人の控訴
   ca9_boyd_caption: { title: "連邦控訴裁判所の判決（ボイド、2003年1月30日）", source: CA9_B },
   ca9_boyd_guns: { title: "連邦控訴裁判所の判決（ボイド、2003年1月30日）", source: CA9_B },
   bop_pace_release: { title: "連邦刑務所局の記録（受刑者検索）", source: BOP },
