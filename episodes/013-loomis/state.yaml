@@ -55,12 +55,14 @@ stages:
     updated: '2026-12-01T02:52:42Z'
     finished: '2026-12-01T05:27:17Z'
   checks:
-    status: doing
+    status: done
     run: 20261201T0636Z
     started: '2026-11-30T16:37:22Z'
-    note: 2026-12-01：checks の 4b（F-101〜F-103）を確かめ、新しいカットの静止画を見てから review へ。前の仮編集（draft.mp4）は古いので、Windows の draft_review.ps1 で作り直してもらう
+    note: 2026-12-01（20261201T0636Z）：冒頭を F-108 の長さに（s001 を問い＋事実の2文、s003 を37字）、同じ事実のくり返しを外した（F-111：旧 s007〜s009・s088、s025・s070 の言い直し）、主語の抜けを17区間で直した（F-112）、登録のお願い s020c を第1章の終わり（約2:13）に足し、回の定義に case cta。3D
+      の67カットを字幕つきの静止画で見て、主役が字幕に隠れた4角度（home_97 c・loomis_office g・bank_97 g・fbi_office_97 g）を直し、チラつき0件。86区間・97カット、見積もり11分43秒、香盤表の注意は F-022 の1件（f022 待ち）、字幕の折れ0件。review へ：前の仮編集は古いので、Windows の draft_review.ps1
+      で作り直して見てもらう。確認してほしいことは plan.md の「確認してほしいこと」（題とサムネイルの F-100 も足した）
     updated: '2026-12-01T02:34:58Z'
-    finished: '2026-11-30T18:12:05Z'
+    finished: '2026-12-01T07:00:39Z'
   review:
     status: todo
 gates:
