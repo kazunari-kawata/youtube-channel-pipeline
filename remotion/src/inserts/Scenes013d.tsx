@@ -3,25 +3,33 @@
  * 一覧と角度は episodes/013-loomis/plan.md の「新しく作るイメージ映像」、何を映すかは narration.json の visual.note。
  *   stone_house（丘の上の大きな石造りの家。実在の家に似せない。門と通りは出さない。人物なし）
  *     a 秋の昼（カメラはゆっくり寄る）  b 車寄せの新しい車2台と玄関の一部（止める）  c 冬の夜を遠くから（窓の明かり。止める）  d 夕暮れを遠くから（止める）
+ *     e 秋の昼、玄関の木の扉と石の階段に寄る（番地・表札・門・通りなし。止める）  f 地下の広い部屋：ビリヤード台、革のソファ、壁の額（中身は描かない。止める）
  *   cancun_97（メキシコのカリブ海の町。ホテル・店の名前なし）
  *     a 昼の海辺とガントの遠い後ろ姿  b 昼のホテルの部屋の机の、口を折った紙袋と手元  c 夕暮れの通り：両手を後ろに回したガントと私服の男2人（F-030 の形。止める）
- *     d 昼の海辺のホテルの外観を遠くから（止める）
+ *     d 昼の海辺のホテルの外観を遠くから（止める）  e 昼の小さな港：桟橋のヨットとダイビングの船、桟橋に立つガントの遠い後ろ姿（近くの水面は入れない。止める）
+ *     f 夕方のホテルの部屋：窓辺に立つガントの後ろ姿と、机のコード付きの電話（窓の外は暮れていく海。止める）
  *   morning_street_98 a（1998年3月の朝の住宅地の通り。止まった無地のセダンの列、警光灯なし。家は木の影の中で遠く。人物は遠いシルエット）
+ *     b 昼の駐車場：無地のセダンの開いた荷室に、ふたを閉じた段ボールの箱（遠くに捜査官の後ろ姿。止める）
+ *     c 1990年代の昼、店の外の壁の公衆電話（押しボタン・受話器・金属のコード・小さな屋根。文字・しるしなし。人物なし。止める）
  *   courtroom_99（1999年の連邦の法廷。木の壁、判事の席、星条旗。判事は描かない。人は遠い後ろ姿だけ）  a 後ろの傍聴席から  b 横から
+ *     c 裁判所の廊下：木の長椅子、高い窓、磨いた床（人物なし。止める）
+ *   airport_closed_97 b（メキシコの夜の小さな空港の駐機場：小型の旅客機のタラップへ歩く3人の遠い後ろ姿、照らされた管制塔、ヤシ。止める）
+ *     a は Scenes013c の InsertAirportClosed013。registry は InsertAirport013（ここ）で角度を振り分ける
  * チラつき対策：水のある場面はカメラを止め、波の模様は淡く、ゆっくり流す。旗の縞は止めたカメラで遠くから。
  */
 import React, { useMemo } from "react";
 import { interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import { Build, Figure } from "../lib/Figure";
-import { CamKey, SceneProps, Stage, useInsertDur } from "./Inserts";
+import { BrickMaterial, CamKey, SceneProps, Stage, useInsertDur } from "./Inserts";
 import { AGENT_97, AGENT_97B, GHANTT_MX } from "./People013";
-import { Forest } from "./Props003";
+import { Forest, Jet727 } from "./Props003";
 import { Cam006 } from "./Scenes006a";
 import { canvasTex } from "./Scenes009";
 import { Ranch010, Sky010, Stops } from "./Scenes010b";
 import { Sedan06 } from "./Scenes011b";
-import { LeafWood } from "./Scenes013c";
+import { Phone97 } from "./Scenes013b";
+import { concreteTex, Handset, InsertAirportClosed013, LeafWood, PoleLamp } from "./Scenes013c";
 import { HANDS_BEHIND } from "./ScenesArrest";
 
 type V3 = [number, number, number];
@@ -201,6 +209,97 @@ const StoneHouse: React.FC<{ lit: number }> = ({ lit }) => {
   );
 };
 
+/** 玄関の木の扉（e の寄りだけ。羽目板6枚、真ちゅうの取っ手、上の半円の明かり取り。番地・表札は付けない）。前が +z、下の端が y=0 */
+const FrontDoor: React.FC = () => {
+  const wood = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(woodPanelTex("#5a3a24"), 1, 2), roughness: 0.55 }), []);
+  const panel = useMemo(() => new THREE.MeshStandardMaterial({ color: "#4e321f", roughness: 0.5 }), []);
+  const trim = useMemo(() => new THREE.MeshStandardMaterial({ color: "#e6e2d8", roughness: 0.6 }), []);
+  const brass = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b8964e", roughness: 0.3, metalness: 0.7 }), []);
+  return (
+    <group>
+      <mesh position={[0, 1.05, 0.04]} material={wood} castShadow receiveShadow><boxGeometry args={[1.1, 2.1, 0.06]} /></mesh>
+      {/* 羽目板（2列×3段。少し前に出した板） */}
+      {[-0.25, 0.25].flatMap((x) => [[0.4, 0.56], [1.1, 0.56], [1.7, 0.42]].map(([y, h]) => (
+        <mesh key={`${x}${y}`} position={[x, y, 0.078]} material={panel} castShadow><boxGeometry args={[0.38, h, 0.025]} /></mesh>
+      )))}
+      {/* 取っ手と鍵穴の板 */}
+      <mesh position={[0.42, 0.95, 0.095]} material={brass}><boxGeometry args={[0.05, 0.22, 0.012]} /></mesh>
+      <mesh position={[0.42, 0.97, 0.13]} material={brass}><sphereGeometry args={[0.032, 16, 12]} /></mesh>
+      {/* 白い枠と、上の半円の明かり取り（暗いガラス） */}
+      {[-1, 1].map((sx) => <mesh key={sx} position={[sx * 0.62, 1.1, 0.06]} material={trim} castShadow><boxGeometry args={[0.14, 2.2, 0.12]} /></mesh>)}
+      <mesh position={[0, 2.18, 0.06]} material={trim}><boxGeometry args={[1.38, 0.12, 0.12]} /></mesh>
+      <mesh position={[0, 2.24, 0.03]}><circleGeometry args={[0.5, 32, 0, Math.PI]} /><meshStandardMaterial color="#1e242c" roughness={0.15} metalness={0.4} /></mesh>
+      <mesh position={[0, 2.24, 0.05]}><torusGeometry args={[0.55, 0.05, 8, 32, Math.PI]} /><meshStandardMaterial color="#e6e2d8" roughness={0.6} /></mesh>
+      {[-0.28, 0, 0.28].map((x, k) => <mesh key={k} position={[x * 0.85, 2.24 + 0.18, 0.05]} rotation={[0, 0, -x * 1.6]}><boxGeometry args={[0.025, 0.38, 0.02]} /><meshStandardMaterial color="#e6e2d8" roughness={0.6} /></mesh>)}
+    </group>
+  );
+};
+
+/** 地下の広い部屋（x -4〜4、z -3.5〜3.5、高さ 2.45）：下は木の腰板、上は淡い壁。ビリヤード台、革のソファ、壁の額、小さな高窓。人物なし */
+const Basement: React.FC = () => {
+  const felt = useMemo(() => new THREE.MeshStandardMaterial({ color: "#2f6a46", roughness: 0.95 }), []);
+  const rail = useMemo(() => new THREE.MeshStandardMaterial({ color: "#5a3620", roughness: 0.4 }), []);
+  const leather = useMemo(() => new THREE.MeshStandardMaterial({ color: "#8a5432", roughness: 0.45 }), []);
+  const panel = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(woodPanelTex("#7a5232"), 8 / 1.2, 1), roughness: 0.6 }), []);
+  const panelSide = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(woodPanelTex("#7a5232"), 7 / 1.2, 1), roughness: 0.6 }), []);
+  const plaster = useMemo(() => new THREE.MeshStandardMaterial({ color: "#d8cdb4", roughness: 0.9 }), []);
+  const balls: [number, number, string][] = [[0.5, 0.12, "#e8e4d8"], [-0.4, -0.2, "#c8a23a"], [-0.62, 0.25, "#8a2a2a"], [0.2, 0.36, "#2a3a7a"], [-0.1, -0.38, "#1a1a1a"]];
+  return (
+    <group>
+      {/* 床（じゅうたん）・天井 */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[8, 7]} /><meshStandardMaterial color="#5a2e2e" roughness={1} /></mesh>
+      <mesh position={[0, 2.45, 0]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[8, 7]} /><meshStandardMaterial color="#e2dccc" roughness={1} /></mesh>
+      {/* 壁：奥（z=-3.5）・左（x=-4）・右（x=4）。下 1.0m は腰板 */}
+      <mesh position={[0, 0.5, -3.5]} material={panel} receiveShadow><planeGeometry args={[8, 1.0]} /></mesh>
+      <mesh position={[0, 1.725, -3.5]} material={plaster} receiveShadow><planeGeometry args={[8, 1.45]} /></mesh>
+      {[-4, 4].map((x) => (
+        <group key={x} rotation={[0, x < 0 ? Math.PI / 2 : -Math.PI / 2, 0]} position={[x, 0, 0]}>
+          <mesh position={[0, 0.5, 0]} material={panelSide} receiveShadow><planeGeometry args={[7, 1.0]} /></mesh>
+          <mesh position={[0, 1.725, 0]} material={plaster} receiveShadow><planeGeometry args={[7, 1.45]} /></mesh>
+        </group>
+      ))}
+      {[0, 1].map((k) => <mesh key={k} position={[0, 1.0, -3.49 + k * 0.001]}><boxGeometry args={[8, 0.05, 0.03]} /><meshStandardMaterial color="#4a2e1a" roughness={0.6} /></mesh>)}
+      {/* 奥の壁の高窓（地面の高さの小さな窓。昼の光） */}
+      <group position={[1.9, 2.05, -3.48]}>
+        <mesh><planeGeometry args={[1.0, 0.42]} /><meshStandardMaterial color="#000" emissive="#e8ecdc" emissiveIntensity={1.0} /></mesh>
+        {[-1, 1].map((sy) => <mesh key={sy} position={[0, sy * 0.24, 0.02]}><boxGeometry args={[1.1, 0.06, 0.05]} /><meshStandardMaterial color="#efece4" /></mesh>)}
+        {[-1, 0, 1].map((sx) => <mesh key={sx} position={[sx * 0.52, 0, 0.02]}><boxGeometry args={[0.06, 0.48, 0.05]} /><meshStandardMaterial color="#efece4" /></mesh>)}
+      </group>
+      {/* 壁の額（金の枠と、中は無地の淡い色。中身は描かない） */}
+      {[[-1.6, 1.62, 0.9, 0.66, "#6a7a68"], [-0.3, 1.66, 0.6, 0.8, "#8a7a62"]].map(([x, y, w, h, c], k) => (
+        <group key={k} position={[x as number, y as number, -3.47]}>
+          <mesh castShadow><boxGeometry args={[(w as number) + 0.1, (h as number) + 0.1, 0.04]} /><meshStandardMaterial color="#a88a48" roughness={0.35} metalness={0.5} /></mesh>
+          <mesh position={[0, 0, 0.022]}><planeGeometry args={[w as number, h as number]} /><meshStandardMaterial color={c as string} roughness={0.8} /></mesh>
+        </group>
+      ))}
+      {/* 革のソファ（奥の壁ぎわ。前は +z） */}
+      <group position={[-1.0, 0, -2.95]}>
+        <mesh position={[0, 0.24, 0.05]} material={leather} castShadow receiveShadow><boxGeometry args={[2.2, 0.32, 0.8]} /></mesh>
+        <mesh position={[0, 0.45, 0.08]} material={leather} castShadow><boxGeometry args={[1.96, 0.14, 0.72]} /></mesh>
+        <mesh position={[0, 0.66, -0.3]} material={leather} castShadow><boxGeometry args={[2.2, 0.62, 0.22]} /></mesh>
+        {[-1, 1].map((sx) => <mesh key={sx} position={[sx * 1.04, 0.42, 0.05]} material={leather} castShadow><boxGeometry args={[0.2, 0.5, 0.82]} /></mesh>)}
+      </group>
+      {/* ビリヤード台（真ん中。木の枠と脚、緑の布、隅のポケット） */}
+      <group position={[0.3, 0, 0.2]}>
+        <mesh position={[0, 0.66, 0]} material={rail} castShadow receiveShadow><boxGeometry args={[2.5, 0.24, 1.42]} /></mesh>
+        <mesh position={[0, 0.781, 0]} rotation={[-Math.PI / 2, 0, 0]} material={felt} receiveShadow><planeGeometry args={[2.26, 1.18]} /></mesh>
+        {[-1, 1].map((sz) => <mesh key={`r${sz}`} position={[0, 0.8, sz * 0.65]} material={rail} castShadow><boxGeometry args={[2.5, 0.06, 0.12]} /></mesh>)}
+        {[-1, 1].map((sx) => <mesh key={`e${sx}`} position={[sx * 1.19, 0.8, 0]} material={rail} castShadow><boxGeometry args={[0.12, 0.06, 1.42]} /></mesh>)}
+        {[-1, 0, 1].flatMap((px) => [-1, 1].map((pz) => <mesh key={`p${px}${pz}`} position={[px * 1.11, 0.784, pz * 0.57]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.05, 16]} /><meshStandardMaterial color="#0e0e0e" roughness={0.9} /></mesh>))}
+        {[-1, 1].flatMap((sx) => [-1, 1].map((sz) => <mesh key={`l${sx}${sz}`} position={[sx * 1.0, 0.27, sz * 0.52]} material={rail} castShadow><boxGeometry args={[0.16, 0.54, 0.16]} /></mesh>))}
+        {balls.map(([x, z, c], k) => <mesh key={k} position={[x, 0.81, z]} castShadow><sphereGeometry args={[0.028, 16, 12]} /><meshStandardMaterial color={c} roughness={0.25} /></mesh>)}
+        {/* キュー（台の上に1本） */}
+        <mesh position={[0.1, 0.795, -0.42]} rotation={[0, 0.12, Math.PI / 2]} castShadow><cylinderGeometry args={[0.007, 0.014, 1.45, 10]} /><meshStandardMaterial color="#c8a878" roughness={0.4} /></mesh>
+        {/* 台の上の吊り下げの灯り（長い笠。中だけ光る） */}
+        <mesh position={[0, 1.78, 0]} castShadow><boxGeometry args={[1.3, 0.16, 0.36]} /><meshStandardMaterial color="#2e4a36" roughness={0.5} /></mesh>
+        <mesh position={[0, 1.699, 0]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[1.22, 0.3]} /><meshStandardMaterial color="#000" emissive="#ffe0b0" emissiveIntensity={1.4} side={THREE.DoubleSide} /></mesh>
+        {[-0.45, 0.45].map((x) => <mesh key={x} position={[x, 2.12, 0]}><cylinderGeometry args={[0.012, 0.012, 0.52, 6]} /><meshStandardMaterial color="#2a2a2a" /></mesh>)}
+        <pointLight position={[0, 1.55, 0]} intensity={9} distance={5} decay={1.6} color="#ffdcae" castShadow />
+      </group>
+    </group>
+  );
+};
+
 type HouseLook = { sky: Stops; bg: string; hemi: [string, string, number]; sun: [string, number, V3]; exp: number; lit: number; grass: string; leaves: string[] };
 const HOUSE: Record<string, HouseLook> = {
   autumn: { sky: [[0, "#e2dccc"], [0.15, "#b4c6d6"], [1, "#6a8cb4"]], bg: "#c8ccc8", hemi: ["#f0ece2", "#5a5038", 1.0], sun: ["#fff0d6", 2.3, [-30, 40, 40]], exp: 1.0, lit: 0, grass: "#5f6a3a", leaves: ["#b8742e", "#a85e28", "#c8963e", "#7a6a30"] },
@@ -218,7 +317,22 @@ export const InsertStoneHouse013: React.FC<SceneProps> = ({ variant = "a" }) => 
     c: [{ pos: [16, 3.4, 58], target: [2, 7, 0], fov: 34 }, { pos: [16, 3.4, 58], target: [2, 7, 0], fov: 34 }],
     // 夕暮れを遠くから（左の斜めから。止める）
     d: [{ pos: [-34, 2.6, 50], target: [2, 7, 0], fov: 34 }, { pos: [-34, 2.6, 50], target: [2, 7, 0], fov: 34 }],
+    // 玄関の扉と石の階段に寄る（左前の斜めから。止める）
+    e: [{ pos: [-0.9, HILL + 1.45, 11.6], target: [0.15, HILL + 1.3, 5.4], fov: 40 }, { pos: [-0.9, HILL + 1.45, 11.6], target: [0.15, HILL + 1.3, 5.4], fov: 40 }],
   };
+  if (variant === "f") {
+    // 地下の部屋：手前の隅から、ビリヤード台と奥のソファ・額へ（止める）
+    const cf: CamKey = { pos: [3.3, 1.62, 2.9], target: [-0.6, 0.75, -1.6], fov: 46 };
+    return (
+      <Stage fog={0.01} exposure={1.2} bloom={0} bg="#3a2e26" hemi={["#f2e6d2", "#4a3a2a", 0.95]}>
+        <Cam006 from={cf} to={cf} near={0.03} far={40} />
+        <directionalLight position={[3, 6, -10]} intensity={0.5} color="#eef0e4" />
+        <pointLight position={[-2.5, 2.2, 2.0]} intensity={4} distance={7} decay={1.6} color="#ffe6c4" />
+        <pointLight position={[-1.0, 2.1, -2.0]} intensity={3} distance={4} decay={1.6} color="#ffe6c4" />
+        <Basement />
+      </Stage>
+    );
+  }
   const [from, to] = cams[variant] ?? cams.a;
   const look = variant === "c" ? HOUSE.winterNight : variant === "d" ? HOUSE.dusk : HOUSE.autumn;
   const near = (x: number, z: number) => Math.abs(x) < 16 && z > -8 && z < 16;
@@ -231,6 +345,12 @@ export const InsertStoneHouse013: React.FC<SceneProps> = ({ variant = "a" }) => 
       <Hill tone={look.grass} />
       <group position={[0, HILL, 0]}>
         <StoneHouse lit={look.lit} />
+        {/* e：寄りの角度だけ、扉を細かく作り、鉢植えを置く（遠い角度の見た目は変えない） */}
+        {variant === "e" ? (
+          <>
+            <group position={[0, 0, 5.02]}><FrontDoor /></group>
+          </>
+        ) : null}
         {/* 車寄せ（家の前の左。玄関の前で終わる。門と通りは出さない） */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-3.6, 0.02, 10.0]} receiveShadow><planeGeometry args={[9, 5]} /><meshStandardMaterial color="#8a857a" roughness={0.9} /></mesh>
         {variant === "b" ? (
@@ -330,6 +450,75 @@ const PaperBag: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 
   );
 };
 
+/** 板張りの桟橋の床（横の板目。明暗の差は小さく、板は太め） */
+const deckTex = () =>
+  canvasTex("deck013", 128, 128, (c) => {
+    c.fillStyle = "#9a8466"; c.fillRect(0, 0, 128, 128);
+    for (let y = 0; y < 128; y += 16) { c.fillStyle = `rgba(60,45,30,${0.18})`; c.fillRect(0, y, 128, 2); c.fillStyle = `rgba(${random(`dk${y}`) < 0.5 ? "120,100,80" : "170,150,120"},0.18)`; c.fillRect(0, y + 2, 128, 14); }
+  });
+
+/** 小さな船（前は +x。白い船体、細い青の帯、操舵室。mast で帆柱。船名は書かない） */
+const SmallBoat: React.FC<{ position: V3; rotY?: number; len?: number; mast?: boolean; cabin?: string; stripe?: string }> = ({ position, rotY = 0, len = 8, mast = false, cabin = "#f2efe8", stripe = "#2e5a8a" }) => {
+  const hull = useMemo(() => {
+    const w = len * 0.32;
+    const sh = new THREE.Shape();
+    sh.moveTo(-len / 2, -w / 2); sh.lineTo(len * 0.22, -w / 2); sh.quadraticCurveTo(len * 0.45, -w * 0.3, len / 2, 0); sh.quadraticCurveTo(len * 0.45, w * 0.3, len * 0.22, w / 2); sh.lineTo(-len / 2, w / 2); sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, { depth: 0.9, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 2 });
+    g.rotateX(-Math.PI / 2);
+    return { g, w };
+  }, [len]);
+  return (
+    <group position={position} rotation={[0, rotY, 0]}>
+      <mesh geometry={hull.g} position={[0, -0.35, 0]} castShadow receiveShadow><meshStandardMaterial color="#f0ede6" roughness={0.45} /></mesh>
+      <mesh position={[-len * 0.02, 0.42, hull.w / 2 + 0.035]}><boxGeometry args={[len * 0.68, 0.1, 0.02]} /><meshStandardMaterial color={stripe} roughness={0.5} /></mesh>
+      <mesh position={[-len * 0.02, 0.42, -hull.w / 2 - 0.035]}><boxGeometry args={[len * 0.68, 0.1, 0.02]} /><meshStandardMaterial color={stripe} roughness={0.5} /></mesh>
+      {/* 甲板と操舵室（窓は暗い帯） */}
+      <mesh position={[-len * 0.05, 0.61, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[len * 0.8, hull.w * 0.86]} /><meshStandardMaterial color="#d8cfbc" roughness={0.8} /></mesh>
+      <mesh position={[-len * 0.08, 1.05, 0]} castShadow><boxGeometry args={[len * 0.3, 0.85, hull.w * 0.62]} /><meshStandardMaterial color={cabin} roughness={0.5} /></mesh>
+      {[-1, 1].map((sd) => <mesh key={sd} position={[-len * 0.08, 1.18, sd * (hull.w * 0.31 + 0.005)]}><planeGeometry args={[len * 0.26, 0.26]} /><meshStandardMaterial color="#26323c" roughness={0.2} metalness={0.4} side={THREE.DoubleSide} /></mesh>)}
+      {/* 帆柱（太め。帆はたたんだ形の筒） */}
+      {mast ? (
+        <group position={[len * 0.08, 0.6, 0]}>
+          <mesh position={[0, 3.6, 0]} castShadow><cylinderGeometry args={[0.07, 0.09, 7.2, 10]} /><meshStandardMaterial color="#d8d6d0" roughness={0.4} metalness={0.3} /></mesh>
+          <mesh position={[-len * 0.2, 1.1, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.12, 0.12, len * 0.4, 10]} /><meshStandardMaterial color="#e8e0cc" roughness={0.8} /></mesh>
+        </group>
+      ) : null}
+    </group>
+  );
+};
+
+/** 小さな港（桟橋は z に沿って、x=0 から沖の -z へ。陸は z > -2。陸と桟橋の床は高さ 0.6） */
+const Harbor: React.FC<{ sea: THREE.Texture }> = ({ sea }) => {
+  const deck = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(deckTex(), 1, 26), roughness: 0.85 }), []);
+  const quay = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(sandTex(), 40, 8), color: "#e8e2d6", roughness: 0.9 }), []);
+  return (
+    <group>
+      {/* 海（遠く）と陸（手前のコンクリートの岸） */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, -300]}><planeGeometry args={[1600, 620]} /><meshStandardMaterial map={sea} roughness={0.35} metalness={0.1} /></mesh>
+      <mesh position={[0, 0.3, 30]} material={quay} receiveShadow><boxGeometry args={[400, 0.7, 64]} /></mesh>
+      {/* 岸のふちの低い縁石 */}
+      <mesh position={[0, 0.7, -1.9]}><boxGeometry args={[400, 0.12, 0.25]} /><meshStandardMaterial color="#e2dccc" roughness={0.8} /></mesh>
+      {/* 桟橋（幅3m、長さ 40m）と杭 */}
+      <mesh position={[0, 0.55, -22]} material={deck} castShadow receiveShadow><boxGeometry args={[3, 0.14, 40]} /></mesh>
+      {Array.from({ length: 11 }, (_, k) => -4 - k * 3.8).flatMap((z) => [-1.5, 1.5].map((x) => (
+        <mesh key={`${x}${z}`} position={[x, 0.3, z]} castShadow><cylinderGeometry args={[0.13, 0.13, 1.3, 10]} /><meshStandardMaterial color="#6a5a46" roughness={0.9} /></mesh>
+      )))}
+      {/* 桟橋の両側の船（止めて置く。揺らさない） */}
+      <SmallBoat position={[-3.6, 0.0, -9]} rotY={Math.PI / 2 + 0.03} len={9} mast />
+      <SmallBoat position={[3.4, 0.0, -11]} rotY={Math.PI / 2 - 0.02} len={7.5} cabin="#e8e2d4" stripe="#2a6a6a" />
+      <SmallBoat position={[-3.8, 0.0, -20]} rotY={Math.PI / 2 - 0.04} len={8} stripe="#8a3a2a" />
+      <SmallBoat position={[3.7, 0.0, -24]} rotY={Math.PI / 2 + 0.05} len={10} mast />
+      <SmallBoat position={[-3.6, 0.0, -31]} rotY={Math.PI / 2} len={8.5} mast stripe="#2a4a6a" />
+      <SmallBoat position={[3.5, 0.0, -36]} rotY={Math.PI / 2 - 0.03} len={7} stripe="#2a6a6a" />
+      {/* 湾の向こうの岸（遠い砂浜の帯と、白いホテル。名前なし） */}
+      <mesh position={[-120, 0.3, -160]} rotation={[0, 0.35, 0]}><boxGeometry args={[260, 0.8, 30]} /><meshStandardMaterial color="#e6dcc4" roughness={1} /></mesh>
+      <WhiteBlock position={[-110, 0.6, -170]} w={40} h={22} d={14} rotY={0.35} />
+      <WhiteBlock position={[-60, 0.6, -190]} w={30} h={15} d={12} rotY={0.3} tone="#efe8d8" />
+      <WhiteBlock position={[-160, 0.6, -150]} w={26} h={12} d={12} rotY={0.4} />
+    </group>
+  );
+};
+
 export const InsertCancun013: React.FC<SceneProps> = ({ variant = "a" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -346,6 +535,48 @@ export const InsertCancun013: React.FC<SceneProps> = ({ variant = "a" }) => {
   const sand = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(sandTex(), 60, 30), roughness: 1 }), []);
   const dusk = variant === "c";
   const sky: Stops = dusk ? [[0, "#f0b07a"], [0.1, "#c08a98"], [0.45, "#5a6aa0"], [1, "#2a3a6a"]] : [[0, "#e8f0f0"], [0.12, "#9fd0e6"], [1, "#3f86c4"]];
+  if (variant === "f") {
+    // 夕方のホテルの部屋：窓辺に立つガントの後ろ姿、手前の机のコード付きの電話（受話器は置いたまま）。窓の外は暮れていく海
+    const cf: CamKey = { pos: [1.55, 1.42, 2.05], target: [-0.35, 1.08, -1.2], fov: 44 };
+    const k = interpolate(p, [0, 1], [0, 1], clamp);
+    const dusk = canvasTex("duskwin013", 16, 128, (c) => {
+      const g = c.createLinearGradient(0, 0, 0, 128);
+      g.addColorStop(0, "#4a4e86"); g.addColorStop(0.35, "#b0809a"); g.addColorStop(0.55, "#f0b27e"); g.addColorStop(0.6, "#3a6a7a"); g.addColorStop(1, "#1e3a4a");
+      c.fillStyle = g; c.fillRect(0, 0, 16, 128);
+    });
+    return (
+      <Stage fog={0.01} exposure={1.1} bloom={0} bg="#2a2630" hemi={["#e8d8d0", "#4a3a30", 0.75]}>
+        <Cam006 from={cf} to={cf} near={0.02} far={30} />
+        {/* 部屋（白い壁、タイルの床）と大きな窓（奥の壁） */}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[6, 7]} /><meshStandardMaterial color="#c8bca6" roughness={0.5} /></mesh>
+        <mesh position={[0, 1.4, -1.9]} receiveShadow><planeGeometry args={[6, 2.8]} /><meshStandardMaterial color="#e6dfd2" roughness={0.9} /></mesh>
+        <mesh position={[-2.6, 1.4, 0.5]} rotation={[0, Math.PI / 2, 0]} receiveShadow><planeGeometry args={[6, 2.8]} /><meshStandardMaterial color="#e2dbcc" roughness={0.9} /></mesh>
+        <mesh position={[0, 2.8, 0.5]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[6, 6]} /><meshStandardMaterial color="#eee8dc" roughness={1} /></mesh>
+        <group position={[-0.5, 1.45, -1.88]}>
+          <mesh><planeGeometry args={[2.0, 1.6]} /><meshStandardMaterial color="#000" emissive="#ffffff" emissiveMap={dusk} emissiveIntensity={1.0 - 0.25 * k} /></mesh>
+          {[-1, 0, 1].map((sx) => <mesh key={sx} position={[sx * 1.02, 0, 0.03]}><boxGeometry args={[0.07, 1.7, 0.06]} /><meshStandardMaterial color="#f2eee4" /></mesh>)}
+          {[-1, 1].map((sy) => <mesh key={`h${sy}`} position={[0, sy * 0.82, 0.03]}><boxGeometry args={[2.12, 0.07, 0.06]} /><meshStandardMaterial color="#f2eee4" /></mesh>)}
+          {/* 両わきのカーテン（無地） */}
+          {[-1, 1].map((sx) => <mesh key={`c${sx}`} position={[sx * 1.2, -0.08, 0.1]}><boxGeometry args={[0.34, 1.9, 0.05]} /><meshStandardMaterial color="#c89a68" roughness={0.9} /></mesh>)}
+        </group>
+        {/* 窓の外の光（夕方の暖かい色）と部屋の灯り */}
+        <directionalLight position={[-1, 2.5, -8]} intensity={1.0} color="#ffc08e" />
+        <pointLight position={[1.4, 1.3, 0.3]} intensity={3.5} distance={4} decay={1.6} color="#ffd9a8" />
+        {/* 手前の机（右）と、コード付きの電話、卓上灯 */}
+        <group position={[1.1, 0, 0.45]}>
+          <mesh position={[0, 0.74, 0]} castShadow receiveShadow><boxGeometry args={[1.1, 0.04, 0.55]} /><meshStandardMaterial color="#7a5a3e" roughness={0.6} /></mesh>
+          {[[-0.5, -0.22], [0.5, -0.22], [-0.5, 0.22], [0.5, 0.22]].map(([x, z], i) => <mesh key={i} position={[x, 0.36, z]}><boxGeometry args={[0.05, 0.72, 0.05]} /><meshStandardMaterial color="#5e4430" /></mesh>)}
+          <Phone97 position={[-0.18, 0.76, 0.02]} rotY={0.55} />
+          <group position={[0.32, 0.76, -0.12]}>
+            <mesh position={[0, 0.16, 0]}><cylinderGeometry args={[0.025, 0.06, 0.32, 14]} /><meshStandardMaterial color="#c8b088" roughness={0.5} /></mesh>
+            <mesh position={[0, 0.4, 0]}><cylinderGeometry args={[0.09, 0.14, 0.18, 18, 1, true]} /><meshStandardMaterial color="#f2e6cc" emissive="#ffdcae" emissiveIntensity={0.6} side={THREE.DoubleSide} /></mesh>
+          </group>
+        </group>
+        {/* 窓辺に立つガント（後ろ姿。顔なし） */}
+        <Figure clip="Idle_Loop" position={[-0.45, 0, -1.05]} rotationY={Math.PI + 0.12} build={GHANTT_MX} glasses={false} />
+      </Stage>
+    );
+  }
   if (variant === "b") {
     // ホテルの部屋の机：紙袋。窓の外は海の光
     // 2026-11-30 checks：手は丸い塊に見えたので描かない。袋だけをゆっくり寄って見せる
@@ -382,8 +613,29 @@ export const InsertCancun013: React.FC<SceneProps> = ({ variant = "a" }) => {
     c: [{ pos: [1.8, 1.9, 12], target: [-0.2, 1.2, -4], fov: 38 }, { pos: [1.8, 1.9, 12], target: [-0.2, 1.2, -4], fov: 38 }],
     // 海辺のホテルを遠くから（砂浜の端から。止める）
     d: [{ pos: [-60, 2.0, 30], target: [20, 14, -20], fov: 40 }, { pos: [-60, 2.0, 30], target: [20, 14, -20], fov: 40 }],
+    // 昼の小さな港：岸から桟橋の先へ（近くの水面が画面の下に入らないよう、岸の上の高めから。止める）
+    e: [{ pos: [-1.0, 2.3, 5.0], target: [0.6, 0.9, -24], fov: 40 }, { pos: [-1.0, 2.3, 5.0], target: [0.6, 0.9, -24], fov: 40 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
+  if (variant === "e") {
+    return (
+      <Stage fog={0.003} exposure={0.95} bloom={0} bg="#bcd6e2" hemi={["#f4f8f8", "#a89a7a", 1.1]}>
+        <Cam006 from={from} to={to} near={0.1} far={1400} />
+        <Sky010 stops={sky} r={1200} />
+        <directionalLight position={[-40, 70, 30]} intensity={2.6} color="#fff6e4" castShadow
+          shadow-mapSize={[2048, 2048]} shadow-camera-left={-40} shadow-camera-right={40} shadow-camera-top={40} shadow-camera-bottom={-40} />
+        <Harbor sea={sea} />
+        {/* 岸のヤシと白い低い建物（名前なし） */}
+        {/* 湾の向こうの岸のヤシ（遠く） */}
+        {[[-96, -150, 13], [-80, -158, 12], [-130, -138, 14], [-48, -176, 12]].map(([x, z, h], k) => <Palm key={k} position={[x, 0.7, z]} h={h} rotY={k * 1.7} leafColor="#3a5a30" />)}
+        {/* 桟橋の先の方に立つガント（後ろ姿）。岸に遠い観光客 */}
+        <Figure clip="Idle_Loop" position={[0.35, 0.62, -12.5]} rotationY={Math.PI + 0.2} build={GHANTT_MX} glasses={false} />
+        <Figure clip="Idle_Talking_Loop" position={[-8.2, 0.65, -1.1]} rotationY={2.2} build={TOURISTS[0]} glasses={false} timeOffset={0.4} />
+        <Figure clip="Idle_Loop" position={[-9.0, 0.65, -0.7]} rotationY={-2.4} build={TOURISTS[1]} glasses={false} />
+        <Figure clip="Idle_Loop" position={[1.0, 0.62, -27]} rotationY={-2.8} build={TOURISTS[2]} glasses={false} timeOffset={1.1} />
+      </Stage>
+    );
+  }
   return (
     <Stage fog={dusk ? 0.006 : 0.003} exposure={dusk ? 1.15 : 0.95} bloom={0} bg={dusk ? "#8a7a8a" : "#bcd6e2"} hemi={dusk ? ["#d8b8b0", "#3a3030", 0.9] : ["#f4f8f8", "#a89a7a", 1.1]}>
       <Cam006 from={from} to={to} near={0.1} far={1400} />
@@ -441,7 +693,132 @@ export const InsertCancun013: React.FC<SceneProps> = ({ variant = "a" }) => {
 
 /* ---------- morning_street_98：1998年3月の朝の住宅地の通り ---------- */
 
-export const InsertMorningStreet013: React.FC<SceneProps> = () => {
+/** 段ボールの箱（ふたを閉じ、上に茶色のテープ。中身は描かない） */
+const CardBox: React.FC<{ position: V3; rotY?: number; size?: V3 }> = ({ position, rotY = 0, size = [0.46, 0.34, 0.36] }) => (
+  <group position={position} rotation={[0, rotY, 0]}>
+    <mesh position={[0, size[1] / 2, 0]} castShadow receiveShadow><boxGeometry args={size} /><meshStandardMaterial color="#b48c5a" roughness={0.9} /></mesh>
+    <mesh position={[0, size[1] + 0.0015, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[size[0] + 0.002, 0.05]} /><meshStandardMaterial color="#8a6a40" roughness={0.6} /></mesh>
+    <mesh position={[0, size[1] + 0.001, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.004, size[2]]} /><meshStandardMaterial color="#7a5a34" roughness={0.9} /></mesh>
+  </group>
+);
+
+/** セダン（Sedan06。前は +x）の荷室を開けた形：暗い荷室の口、上へ開いた荷室のふた、荷室に並べた段ボールの箱 */
+const OpenTrunk: React.FC<{ color: string }> = ({ color }) => {
+  const paint = useMemo(() => new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.3 }), [color]);
+  return (
+    <group>
+      {/* 荷室の口（車体の上の面より少し上に、暗い面） */}
+      <mesh position={[-1.84, 1.0, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.86, 1.5]} /><meshStandardMaterial color="#151517" roughness={0.9} /></mesh>
+      {/* 箱（底は車体の中。上の部分だけが口から出る） */}
+      {[[-1.62, -0.42, 0.05], [-1.62, 0.1, -0.04], [-2.02, -0.3, 0.08], [-2.0, 0.28, -0.06], [-1.66, 0.55, 0.1]].map(([x, z, r], k) => (
+        <CardBox key={k} position={[x, 0.74 + (k % 2) * 0.03, z]} rotY={r} size={[0.38, 0.4, 0.42]} />
+      ))}
+      {/* 開いた荷室のふた（後ろの窓の下の付け根から、上へ） */}
+      <group position={[-1.38, 1.0, 0]} rotation={[0, 0, -1.25]}>
+        <mesh position={[-0.47, 0.02, 0]} material={paint} castShadow><boxGeometry args={[0.94, 0.04, 1.62]} /></mesh>
+        <mesh position={[-0.47, -0.005, 0]}><boxGeometry args={[0.88, 0.01, 1.5]} /><meshStandardMaterial color="#2a2a2c" roughness={0.8} /></mesh>
+      </group>
+    </group>
+  );
+};
+
+/** 店の外の壁の公衆電話（金属の箱、押しボタン、受話器、金属の外装のコード、小さな屋根。文字・会社のしるしなし）。壁は -z の側、前は +z */
+const Payphone: React.FC<{ position: V3 }> = ({ position }) => {
+  const steel = useMemo(() => new THREE.MeshStandardMaterial({ color: "#a9adb1", roughness: 0.35, metalness: 0.7 }), []);
+  const dark = useMemo(() => new THREE.MeshStandardMaterial({ color: "#2c2f33", roughness: 0.5, metalness: 0.4 }), []);
+  const hood = useMemo(() => new THREE.MeshStandardMaterial({ color: "#8e9296", roughness: 0.45, metalness: 0.5 }), []);
+  const cord = useMemo(() => {
+    const pts = [new THREE.Vector3(-0.07, -0.22, 0.11), new THREE.Vector3(-0.1, -0.36, 0.14), new THREE.Vector3(-0.17, -0.38, 0.15), new THREE.Vector3(-0.2, -0.2, 0.14), new THREE.Vector3(-0.19, -0.1, 0.13)];
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.009, 8, false);
+  }, []);
+  return (
+    <group position={position}>
+      {/* 小さな屋根（両わきの板と上の板。前は開いている） */}
+      <mesh position={[0, 0.44, 0.17]} material={hood} castShadow><boxGeometry args={[0.66, 0.03, 0.36]} /></mesh>
+      {[-1, 1].map((sx) => <mesh key={sx} position={[sx * 0.33, 0.04, 0.17]} material={hood} castShadow><boxGeometry args={[0.02, 0.82, 0.36]} /></mesh>)}
+      <mesh position={[0, 0.04, 0.005]} material={hood}><boxGeometry args={[0.66, 0.82, 0.01]} /></mesh>
+      {/* 本体（金属の箱） */}
+      <mesh position={[0.03, 0, 0.07]} material={steel} castShadow><boxGeometry args={[0.22, 0.5, 0.12]} /></mesh>
+      {/* 上の札の枠（無地）と、硬貨の口 */}
+      <mesh position={[0.03, 0.2, 0.131]}><planeGeometry args={[0.17, 0.05]} /><meshStandardMaterial color="#d8dadc" roughness={0.5} /></mesh>
+      <mesh position={[0.1, 0.13, 0.133]} material={dark}><boxGeometry args={[0.03, 0.01, 0.004]} /></mesh>
+      {/* 押しボタン（4段×3列。大きめの四角） */}
+      {Array.from({ length: 12 }, (_, k) => (
+        <mesh key={k} position={[-0.0 + (k % 3) * 0.04, 0.07 - Math.floor(k / 3) * 0.04, 0.134]}><boxGeometry args={[0.028, 0.028, 0.008]} /><meshStandardMaterial color="#d6d6d2" roughness={0.4} metalness={0.3} /></mesh>
+      ))}
+      {/* 硬貨の戻り口（下） */}
+      <mesh position={[0.06, -0.17, 0.13]} material={dark}><boxGeometry args={[0.07, 0.05, 0.01]} /></mesh>
+      {/* 受話器を掛ける台（左の側面）と、黒い受話器 */}
+      <mesh position={[-0.095, 0.06, 0.1]} material={dark}><boxGeometry args={[0.03, 0.08, 0.05]} /></mesh>
+      <group position={[-0.13, 0.0, 0.11]} rotation={[0, Math.PI / 2, 0]} scale={1.1}>
+        <Handset />
+      </group>
+      {/* 金属の外装のコード（受話器の下から本体の下へ） */}
+      <mesh geometry={cord} material={steel} castShadow />
+    </group>
+  );
+};
+
+/** 1990年代の店の外の壁（れんが。大きなガラスの窓と扉。看板・文字なし）。前は +z、壁の面は z=0 */
+const Storefront: React.FC = () => (
+  <group>
+    <mesh position={[0, 2.0, -0.15]} castShadow receiveShadow><boxGeometry args={[14, 4.0, 0.3]} /><meshStandardMaterial color="#8a6a58" roughness={0.9} /></mesh>
+    <mesh position={[0, 2.0, 0.005]} receiveShadow><planeGeometry args={[14, 4.0]} /><BrickMaterial w={14} h={4.0} tint="#c8a08a" /></mesh>
+    {/* 大きな窓（暗いガラスに空の映り込み）と扉 */}
+    <mesh position={[-2.6, 1.5, 0.02]}><planeGeometry args={[3.2, 1.9]} /><meshStandardMaterial color="#2c3640" roughness={0.12} metalness={0.5} /></mesh>
+    <mesh position={[-2.6, 1.5, 0.03]}><boxGeometry args={[3.36, 2.06, 0.02]} /><meshStandardMaterial color="#5a5e62" roughness={0.5} metalness={0.4} transparent opacity={0.0} /></mesh>
+    {[[-2.6, 2.48, 3.36, 0.08], [-2.6, 0.52, 3.36, 0.08]].map(([x, y, w, h], k) => <mesh key={k} position={[x, y, 0.04]}><boxGeometry args={[w, h, 0.05]} /><meshStandardMaterial color="#6a6e72" roughness={0.5} metalness={0.4} /></mesh>)}
+    {[-4.24, -0.96, -2.6].map((x) => <mesh key={x} position={[x, 1.5, 0.04]}><boxGeometry args={[0.08, 2.0, 0.05]} /><meshStandardMaterial color="#6a6e72" roughness={0.5} metalness={0.4} /></mesh>)}
+    <mesh position={[-0.1, 1.08, 0.02]}><planeGeometry args={[0.95, 2.1]} /><meshStandardMaterial color="#2a323a" roughness={0.12} metalness={0.5} /></mesh>
+    <mesh position={[-0.1, 1.08, 0.035]}><boxGeometry args={[1.05, 2.18, 0.03]} /><meshStandardMaterial color="#6a6e72" roughness={0.5} metalness={0.4} transparent opacity={0.0} /></mesh>
+    {/* 歩道（コンクリート）と縁石 */}
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 2.0]} receiveShadow><planeGeometry args={[14, 4]} /><meshStandardMaterial map={rep(concreteTex(), 6, 2)} color="#d8d2c6" roughness={0.9} /></mesh>
+    <mesh position={[0, 0.07, 4.05]}><boxGeometry args={[14, 0.14, 0.2]} /><meshStandardMaterial color="#b8b4aa" roughness={0.9} /></mesh>
+    {/* 店の上の、文字のない日よけ（布の色だけ） */}
+    <mesh position={[-1.6, 2.95, 0.55]} rotation={[0.55, 0, 0]} castShadow><boxGeometry args={[5.4, 0.04, 1.2]} /><meshStandardMaterial color="#3e5a4a" roughness={0.8} /></mesh>
+  </group>
+);
+
+export const InsertMorningStreet013: React.FC<SceneProps> = ({ variant = "a" }) => {
+  if (variant === "b") {
+    // 昼の駐車場：開いた荷室の段ボールの箱（車の斜め後ろから。遠くに捜査官の後ろ姿。止める）
+    const cb: CamKey = { pos: [-5.6, 1.85, 2.6], target: [-1.6, 0.95, -0.2], fov: 40 };
+    return (
+      <Stage fog={0.006} exposure={1.15} bloom={0} bg="#c8ccd0" hemi={["#eef0f2", "#5a5244", 1.0]}>
+        <Cam006 from={cb} to={cb} near={0.1} far={700} />
+        <Sky010 stops={[[0, "#e8e6de"], [0.15, "#bccad8"], [1, "#6e8cb2"]]} />
+        <directionalLight position={[-30, 50, 25]} intensity={2.2} color="#fff2dc" castShadow shadow-mapSize={[2048, 2048]}
+          shadow-camera-left={-25} shadow-camera-right={25} shadow-camera-top={25} shadow-camera-bottom={-25} />
+        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[400, 400]} /><meshStandardMaterial map={rep(asphaltTex(), 80, 80)} color="#9a9a9c" roughness={0.9} /></mesh>
+        {[-3.0, 3.0, 6.0].map((z) => <mesh key={z} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, z - 1.5]}><planeGeometry args={[5.2, 0.12]} /><meshStandardMaterial color="#d8d4c8" roughness={0.9} /></mesh>)}
+        <Sedan06 position={[0, 0, 0]} rotationY={0} color="#5a5e66" />
+        <group><OpenTrunk color="#5a5e66" /></group>
+        <Sedan06 position={[0.3, 0, -3.1]} rotationY={0.02} color="#8e9196" />
+        <Sedan06 position={[-0.2, 0, 6.2]} rotationY={-0.03} color="#5a4e44" />
+        {/* 遠くの低い事務所の建物（れんが。名前なし）と木立 */}
+        <mesh position={[30, 4, -6]} castShadow receiveShadow><boxGeometry args={[12, 8, 40]} /><meshStandardMaterial color="#8a6a58" roughness={0.9} /></mesh>
+        {[-12, -4, 4, 12].map((z) => <mesh key={z} position={[23.98, 4.2, z - 6]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[5, 1.2]} /><meshStandardMaterial color="#2c3640" roughness={0.15} metalness={0.4} /></mesh>)}
+        <LeafWood seed={64} n={30} x={[10, 60]} z={[-60, -20]} h={[9, 13]} colors={["#6a7a44", "#58663a", "#4a5a34"]} />
+        <Forest seed={65} n={60} x={[-150, 150]} z={[-160, -70]} h={[12, 18]} color="#2a3622" />
+        <Figure clip="Idle_Loop" position={[11.5, 0, -1.2]} rotationY={Math.PI / 2 + 0.2} build={AGENT_97} glasses={false} />
+      </Stage>
+    );
+  }
+  if (variant === "c") {
+    // 店の外の壁の公衆電話（斜め前から。止める）
+    const cc: CamKey = { pos: [2.65, 1.45, 1.85], target: [1.42, 1.18, 0.0], fov: 40 };
+    return (
+      <Stage fog={0.004} exposure={1.15} bloom={0} bg="#c8ccd0" hemi={["#eef0f2", "#6a6050", 1.25]}>
+        <Cam006 from={cc} to={cc} near={0.05} far={400} />
+        <Sky010 stops={[[0, "#e8e6de"], [0.15, "#bccad8"], [1, "#6e8cb2"]]} />
+        <directionalLight position={[10, 22, 30]} intensity={2.2} color="#fff2dc" castShadow shadow-mapSize={[2048, 2048]}
+          shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} />
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 10]} receiveShadow><planeGeometry args={[200, 200]} /><meshStandardMaterial map={rep(asphaltTex(), 40, 40)} roughness={0.9} /></mesh>
+        <Storefront />
+        <Payphone position={[1.55, 1.3, 0.0]} />
+      </Stage>
+    );
+  }
   const cam: CamKey = { pos: [-7.5, 1.7, 9], target: [6, 1.0, -2.5], fov: 40 };
   const sky: Stops = [[0, "#f2dcc4"], [0.15, "#c4ccd6"], [1, "#7c98b8"]];
   const lawnClear = (x: number, z: number) => z > -8 && z < 6;
@@ -504,7 +881,86 @@ const Pew: React.FC<{ position: V3; w: number; wood: THREE.Material }> = ({ posi
   </group>
 );
 
+/** 磨いた石の床（淡い地に小さな粒。目地は淡く太め） */
+const terrazzoTex = () =>
+  canvasTex("terrazzo013", 256, 256, (c) => {
+    c.fillStyle = "#cfc6b4"; c.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 2500; i++) { c.fillStyle = ["rgba(120,100,80,0.25)", "rgba(240,236,226,0.3)", "rgba(90,90,90,0.18)"][i % 3]; c.fillRect(random(`tz${i}`) * 256, random(`ty${i}`) * 256, 2, 2); }
+    c.fillStyle = "rgba(110,96,76,0.3)"; c.fillRect(0, 0, 256, 4); c.fillRect(0, 0, 4, 256);
+  });
+
+/** 裁判所の廊下（z に沿う。幅 4.4m、高さ 4.6m）：左の壁に木の長椅子と法廷の両開きの扉、右の壁に高い窓。人物なし */
+const CourtCorridor: React.FC = () => {
+  const floor = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(terrazzoTex(), 2.2, 10), roughness: 0.18, metalness: 0.15 }), []);
+  const wainscot = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(woodPanelTex("#7a5434"), 24 / 1.2, 1), roughness: 0.55 }), []);
+  const plaster = useMemo(() => new THREE.MeshStandardMaterial({ color: "#e0d6c2", roughness: 0.9 }), []);
+  const wood = useMemo(() => new THREE.MeshStandardMaterial({ color: "#6a4628", roughness: 0.45 }), []);
+  const winGlow = useMemo(() => canvasTex("corrwin013", 16, 128, (c) => { const g = c.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, "#cfe0ee"); g.addColorStop(1, "#f2efe6"); c.fillStyle = g; c.fillRect(0, 0, 16, 128); }), []);
+  const L = 24;
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -L / 2 + 4]} material={floor} receiveShadow><planeGeometry args={[4.4, L]} /></mesh>
+      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 4.6, -L / 2 + 4]}><planeGeometry args={[4.4, L]} /><meshStandardMaterial color="#e8e2d4" roughness={1} /></mesh>
+      {/* 左の壁（x=-2.2）：下は木の腰板、上は漆喰 */}
+      <group position={[-2.2, 0, -L / 2 + 4]} rotation={[0, Math.PI / 2, 0]}>
+        <mesh position={[0, 0.6, 0]} material={wainscot} receiveShadow><planeGeometry args={[L, 1.2]} /></mesh>
+        <mesh position={[0, 2.9, 0]} material={plaster} receiveShadow><planeGeometry args={[L, 3.4]} /></mesh>
+      </group>
+      {/* 右の壁（x=2.2）：腰板の上に高い窓が並ぶ（光る面。桟は太く少なく） */}
+      <group position={[2.2, 0, -L / 2 + 4]} rotation={[0, -Math.PI / 2, 0]}>
+        <mesh position={[0, 0.6, 0]} material={wainscot} receiveShadow><planeGeometry args={[L, 1.2]} /></mesh>
+        <mesh position={[0, 2.9, -0.002]} material={plaster}><planeGeometry args={[L, 3.4]} /></mesh>
+        {[-8, -4, 0, 4, 8].map((z) => (
+          <group key={z} position={[z, 2.75, 0.01]}>
+            <mesh><planeGeometry args={[1.5, 2.7]} /><meshStandardMaterial color="#000" emissive="#ffffff" emissiveMap={winGlow} emissiveIntensity={1.05} /></mesh>
+            {[-1, 1].map((sx) => <mesh key={sx} position={[sx * 0.78, 0, 0.04]}><boxGeometry args={[0.1, 2.85, 0.08]} /><meshStandardMaterial color="#5a3c24" roughness={0.5} /></mesh>)}
+            {[-1, 1].map((sy) => <mesh key={`h${sy}`} position={[0, sy * 1.4, 0.04]}><boxGeometry args={[1.66, 0.1, 0.08]} /><meshStandardMaterial color="#5a3c24" roughness={0.5} /></mesh>)}
+            <mesh position={[0, 0.45, 0.04]}><boxGeometry args={[1.5, 0.07, 0.06]} /><meshStandardMaterial color="#5a3c24" roughness={0.5} /></mesh>
+            <mesh position={[0, -1.47, 0.12]}><boxGeometry args={[1.7, 0.06, 0.24]} /><meshStandardMaterial color="#6a4628" roughness={0.5} /></mesh>
+          </group>
+        ))}
+      </group>
+      {/* 突き当たりの壁 */}
+      <mesh position={[0, 2.3, -L + 4]}><planeGeometry args={[4.4, 4.6]} /><meshStandardMaterial color="#d8cebc" roughness={0.9} /></mesh>
+      {/* 左の壁の法廷の両開きの扉（木、真ちゅうの取っ手。文字なし） */}
+      <group position={[-2.17, 0, -9.0]} rotation={[0, Math.PI / 2, 0]}>
+        <mesh position={[0, 1.4, 0.02]} material={wood} castShadow><boxGeometry args={[1.9, 2.8, 0.06]} /></mesh>
+        <mesh position={[0, 1.4, 0.055]}><boxGeometry args={[0.02, 2.8, 0.01]} /><meshStandardMaterial color="#2a1a10" /></mesh>
+        {[-1, 1].map((sx) => <mesh key={sx} position={[sx * 0.12, 1.25, 0.08]}><boxGeometry args={[0.04, 0.3, 0.03]} /><meshStandardMaterial color="#b8964e" roughness={0.3} metalness={0.7} /></mesh>)}
+        <mesh position={[0, 2.95, 0.04]} material={wood}><boxGeometry args={[2.2, 0.2, 0.1]} /></mesh>
+      </group>
+      {/* 左の壁ぎわの木の長椅子2つ（背もたれつき。前は +x） */}
+      {[-2.2, -5.4].map((z) => (
+        <group key={z} position={[-1.78, 0, z]} rotation={[0, Math.PI / 2, 0]}>
+          <mesh position={[0, 0.45, 0]} material={wood} castShadow receiveShadow><boxGeometry args={[2.4, 0.07, 0.46]} /></mesh>
+          <mesh position={[0, 0.84, -0.22]} rotation={[-0.12, 0, 0]} material={wood} castShadow><boxGeometry args={[2.4, 0.62, 0.05]} /></mesh>
+          {[-1, 1].map((sx) => <mesh key={sx} position={[sx * 1.18, 0.4, 0]} material={wood} castShadow><boxGeometry args={[0.07, 0.8, 0.5]} /></mesh>)}
+        </group>
+      ))}
+      {/* 天井の吊り下げの灯り（白い球） */}
+      {[-1, -6, -11, -16].map((z) => (
+        <group key={z} position={[0, 0, z]}>
+          <mesh position={[0, 4.25, 0]}><cylinderGeometry args={[0.012, 0.012, 0.7, 6]} /><meshStandardMaterial color="#3a3a3a" /></mesh>
+          <mesh position={[0, 3.82, 0]}><sphereGeometry args={[0.2, 18, 14]} /><meshStandardMaterial color="#000" emissive="#fff2dc" emissiveIntensity={1.0} /></mesh>
+          <pointLight position={[0, 3.5, 0]} intensity={6} distance={7} decay={1.6} color="#fff2dc" />
+        </group>
+      ))}
+    </group>
+  );
+};
+
 export const InsertCourtroom013: React.FC<SceneProps> = ({ variant = "a" }) => {
+  if (variant === "c") {
+    // 廊下：手前から奥へ（右の窓の光、左の長椅子と法廷の扉。止める）
+    const cc: CamKey = { pos: [0.9, 1.6, 3.2], target: [-0.7, 1.15, -9], fov: 48 };
+    return (
+      <Stage fog={0.012} exposure={1.0} bloom={0} bg="#cfc6b4" hemi={["#f2ece0", "#6a5a46", 1.0]}>
+        <Cam006 from={cc} to={cc} near={0.05} far={60} />
+        <directionalLight position={[12, 9, -2]} intensity={0.9} color="#fff4e2" />
+        <CourtCorridor />
+      </Stage>
+    );
+  }
   const cams: Record<string, [CamKey, CamKey]> = {
     // 後ろの傍聴席から引いて（止める）
     a: [{ pos: [1.4, 1.95, 9.4], target: [-0.2, 1.45, -5], fov: 46 }, { pos: [1.4, 1.95, 9.4], target: [-0.2, 1.45, -5], fov: 46 }],
@@ -587,3 +1043,99 @@ export const InsertCourtroom013: React.FC<SceneProps> = ({ variant = "a" }) => {
     </Stage>
   );
 };
+
+/* ---------- airport_closed_97 b：メキシコの夜の小さな空港の駐機場 ---------- */
+
+/** 移動式のタラップ（車輪の付いた台と、両側の手すり）。上の端は +x・高い方 */
+const StairTruck: React.FC<{ position: V3; rotY?: number; rise: number; run: number }> = ({ position, rotY = 0, rise, run }) => {
+  const steel = useMemo(() => new THREE.MeshStandardMaterial({ color: "#d8d6d0", roughness: 0.5, metalness: 0.3 }), []);
+  const dark = useMemo(() => new THREE.MeshStandardMaterial({ color: "#3a3c40", roughness: 0.6 }), []);
+  const len = Math.hypot(rise, run), ang = Math.atan2(rise, run);
+  const n = Math.round(rise / 0.2);
+  return (
+    <group position={position} rotation={[0, rotY, 0]}>
+      {/* 台車（下の箱と車輪） */}
+      <mesh position={[run / 2, 0.35, 0]} material={steel} castShadow><boxGeometry args={[run + 0.4, 0.3, 1.3]} /></mesh>
+      {[0.2, run - 0.2].flatMap((x) => [-0.6, 0.6].map((z) => <mesh key={`${x}${z}`} position={[x, 0.2, z]} rotation={[Math.PI / 2, 0, 0]} material={dark}><cylinderGeometry args={[0.2, 0.2, 0.14, 14]} /></mesh>))}
+      {/* 段（斜めの板に段の箱を並べる） */}
+      <group position={[0, 0.5, 0]}>
+        <mesh position={[run / 2, rise / 2, 0]} rotation={[0, 0, ang]} material={dark} castShadow><boxGeometry args={[len, 0.06, 1.0]} /></mesh>
+        {Array.from({ length: n }, (_, k) => <mesh key={k} position={[(k + 0.5) * (run / n), (k + 0.5) * (rise / n) + 0.04, 0]} material={steel}><boxGeometry args={[run / n, 0.04, 0.96]} /></mesh>)}
+        {/* 上の踊り場 */}
+        <mesh position={[run + 0.35, rise, 0]} material={steel} castShadow><boxGeometry args={[0.7, 0.06, 1.0]} /></mesh>
+        {/* 手すり（太め）と柱 */}
+        {[-1, 1].map((sz) => (
+          <group key={sz}>
+            <mesh position={[run / 2, rise / 2 + 0.85, sz * 0.5]} rotation={[0, 0, ang]} material={steel}><boxGeometry args={[len, 0.06, 0.06]} /></mesh>
+            {[0.1, 0.5, 0.9].map((u) => <mesh key={u} position={[u * run, u * rise + 0.43, sz * 0.5]} material={steel}><boxGeometry args={[0.05, 0.86, 0.05]} /></mesh>)}
+            <mesh position={[run + 0.35, rise + 0.5, sz * 0.5]} material={steel}><boxGeometry args={[0.7, 0.05, 0.05]} /></mesh>
+          </group>
+        ))}
+      </group>
+    </group>
+  );
+};
+
+const AirportNight013: React.FC = () => {
+  const asphalt = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(concreteTex(), 60, 60), color: "#6a6a6c", roughness: 0.9 }), []);
+  const concrete = useMemo(() => new THREE.MeshStandardMaterial({ color: "#d6d0c2", roughness: 0.85 }), []);
+  const sky: Stops = [[0, "#2e3450"], [0.15, "#161c34"], [1, "#05070f"]];
+  // 旅客機（003 の 727 の形。塗装・文字なし）。人がそばを歩くので、a の 0.55 倍より大きい 0.85 倍（小型の旅客機の胴の太さ）。
+  // 機首は -x、左の側面（扉のある側）が +z（カメラ）を向く。前の扉は x=-6
+  const S = 0.85, R = 1.9 * S, CY = 2.95 * S;
+  const jet: V3 = [-6 + 13 * S, CY, -6];
+  const doorX = -6, doorZ = jet[2] + R;
+  const doorBottom = CY - 0.55, doorH = 1.6;
+  const rise = doorBottom - 0.5, run = 2.6;
+  // 3人：タラップの下へ、ゆっくり歩く（後ろ姿。動きは0.7倍、進む速さも同じ割合）。真ん中がガント
+  const v = 1.15 * 0.7;
+  const walk = (x: number, z0: number) => (t: number): V3 => [x, 0, z0 - t * v];
+  return (
+    <Stage fog={0.005} exposure={1.3} bloom={0.3} bg="#0a0c14" hemi={["#5a6684", "#14110e", 0.6]}>
+      <Cam006 from={{ pos: [1.5, 1.9, 19], target: [-4.6, 2.4, -3], fov: 46 }} to={{ pos: [1.5, 1.9, 19], target: [-4.6, 2.4, -3], fov: 46 }} near={0.1} far={900} />
+      <Sky010 stops={sky} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} material={asphalt} receiveShadow><planeGeometry args={[600, 600]} /></mesh>
+      {/* 駐機場の黄色い線 */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-4, 0.01, 2.5]}><planeGeometry args={[40, 0.16]} /><meshStandardMaterial color="#b89a3a" roughness={0.9} /></mesh>
+      <Jet727 position={jet} rotation={[0, Math.PI, 0]} scale={S} lights={0.4} cabin={0.5} gear />
+      {/* 開いた前の扉（中の明かり） */}
+      <mesh position={[doorX, doorBottom + doorH / 2, doorZ + 0.03]}><planeGeometry args={[0.8, doorH]} /><meshStandardMaterial color="#000" emissive="#ffdcae" emissiveIntensity={1.1} /></mesh>
+      <pointLight position={[doorX, doorBottom + 1.0, doorZ + 1.2]} intensity={6} distance={5} decay={1.6} color="#ffdcae" />
+      <StairTruck position={[doorX, 0, doorZ + 0.4 + run]} rotY={Math.PI / 2} rise={rise} run={run} />
+      {/* 低いターミナル（白い壁、窓に明かり。名前なし）と照明塔 */}
+      <group position={[-26, 0, -22]}>
+        <mesh position={[0, 2.6, 0]} material={concrete} castShadow receiveShadow><boxGeometry args={[30, 5.2, 12]} /></mesh>
+        {[-12, -8, -4, 0, 4, 8, 12].map((x) => <mesh key={x} position={[x, 2.4, 6.02]}><planeGeometry args={[2.6, 1.6]} /><meshStandardMaterial color="#1a1a1a" emissive="#ffd6a0" emissiveIntensity={x % 8 === 0 ? 0.25 : 0.9} /></mesh>)}
+        <mesh position={[0, 5.4, 6.6]}><boxGeometry args={[30, 0.3, 1.6]} /><meshStandardMaterial color="#b8b0a0" roughness={0.8} /></mesh>
+        {[-10, 0, 10].map((x) => <pointLight key={x} position={[x, 4.8, 8]} intensity={20} distance={12} decay={1.6} color="#ffd6a0" />)}
+      </group>
+      {/* 管制塔（照らされた柱と、外へ傾いた窓の部屋） */}
+      <group position={[12, 0, -78]}>
+        <mesh position={[0, 3, 0]} material={concrete} castShadow><boxGeometry args={[7, 6, 7]} /></mesh>
+        <mesh position={[0, 12, 0]} material={concrete} castShadow><cylinderGeometry args={[1.1, 1.3, 24, 12]} /></mesh>
+        <mesh position={[0, 24.3, 0]}><cylinderGeometry args={[2.4, 2.0, 0.6, 8]} /><meshStandardMaterial color="#8a8780" roughness={0.7} /></mesh>
+        <mesh position={[0, 25.8, 0]}><cylinderGeometry args={[2.9, 2.3, 2.4, 8]} /><meshStandardMaterial color="#16201e" emissive="#7fb0a0" emissiveIntensity={0.45} roughness={0.15} metalness={0.4} /></mesh>
+        {Array.from({ length: 8 }, (_, k) => (
+          <mesh key={k} position={[Math.cos((k + 0.5) * Math.PI / 4) * 2.62, 25.8, Math.sin((k + 0.5) * Math.PI / 4) * 2.62]} rotation={[0, -(k + 0.5) * Math.PI / 4, 0]}><boxGeometry args={[0.12, 2.4, 0.12]} /><meshStandardMaterial color="#3a3c3c" roughness={0.6} /></mesh>
+        ))}
+        <mesh position={[0, 27.25, 0]}><cylinderGeometry args={[3.2, 3.0, 0.5, 8]} /><meshStandardMaterial color="#6a6a66" roughness={0.6} /></mesh>
+        <pointLight position={[0, 16, 9]} intensity={220} distance={40} decay={1.6} color="#ffd9a8" />
+      </group>
+      {/* ヤシ（ターミナルの前と駐機場のふち） */}
+      {[[-34, -14, 8], [-28, -15, 9], [-20, -14, 7.5], [6, -18, 8.5], [12, -20, 9]].map(([x, z, h], k) => <Palm key={k} position={[x, 0, z]} h={h} rotY={k * 1.3} leafColor="#2a4228" />)}
+      {/* 照明塔（駐機場を照らす） */}
+      <PoleLamp position={[-12, 0, 4]} h={12} intensity={2600} color="#ffdcb0" armDir={1} />
+      {/* 機体のそばは、灯りの柱を画面に入れず光だけ（灯具のにじみが機体にかからないように） */}
+      <spotLight position={[2, 14, 6]} target-position={[-4, 0, -3]} angle={0.7} penumbra={0.6} intensity={900} decay={2} distance={0} color="#ffdcb0" />
+      {/* カメラの後ろの照明塔（画面の外）：歩く3人の背中を照らす */}
+      <PoleLamp position={[-6, 0, 23]} h={12} intensity={2200} color="#ffdcb0" armDir={1} />
+      {/* タラップへ歩く3人（後ろ姿。手錠・制服・記章なし） */}
+      <Figure clip="Walk_Loop" rate={0.7} path={walk(doorX - 0.75, 9.6)} rotationY={Math.PI} build={AGENT_97} glasses={false} />
+      <Figure clip="Walk_Loop" rate={0.7} path={walk(doorX + 0.05, 9.9)} rotationY={Math.PI} build={GHANTT_MX} glasses={false} timeOffset={0.35} />
+      <Figure clip="Walk_Loop" rate={0.7} path={walk(doorX + 0.85, 9.7)} rotationY={Math.PI} build={AGENT_97B} glasses={false} timeOffset={0.7} />
+    </Stage>
+  );
+};
+
+/** airport_closed_97 の角度の振り分け（a は Scenes013c、b はここ） */
+export const InsertAirport013: React.FC<SceneProps> = ({ variant = "a" }) => (variant === "b" ? <AirportNight013 /> : <InsertAirportClosed013 variant={variant} />);

@@ -338,7 +338,7 @@ const Computer97: React.FC<{ position: V3; rotY?: number; glow?: number; keyboar
 };
 
 /** 事務用の電話（ベージュ、ボタンの多い箱。受話器は左）。handset=false で受話器を外した形 */
-const Phone97: React.FC<{ position: V3; rotY?: number; handset?: boolean }> = ({ position, rotY = 0, handset = true }) => {
+export const Phone97: React.FC<{ position: V3; rotY?: number; handset?: boolean }> = ({ position, rotY = 0, handset = true }) => {
   const shell = useMemo(() => new THREE.MeshStandardMaterial({ color: BEIGE, roughness: 0.5 }), []);
   return (
     <group position={position} rotation={[0, rotY, 0]}>

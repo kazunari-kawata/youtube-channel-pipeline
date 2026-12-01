@@ -94,7 +94,7 @@ const ribTex = () =>
       c.fillStyle = g; c.fillRect(k * 32, 0, 32, 64);
     }
   });
-const concreteTex = () =>
+export const concreteTex = () =>
   canvasTex("concrete013", 256, 256, (c) => {
     c.fillStyle = "#7c7a74"; c.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 30; i++) { c.fillStyle = `rgba(50,45,40,${0.05 + random(`cs${i}`) * 0.08})`; c.beginPath(); c.ellipse(random(`cx${i}`) * 256, random(`cy${i}`) * 256, 14 + random(`cr${i}`) * 30, 8 + random(`cq${i}`) * 20, random(`ca${i}`) * 3, 0, Math.PI * 2); c.fill(); }
@@ -140,7 +140,7 @@ export const LeafWood: React.FC<{ seed: number; n: number; x: [number, number]; 
 };
 
 /** 柱の上の灯り（ナトリウム灯）。前は +x へ腕を出す */
-const PoleLamp: React.FC<{ position: V3; h?: number; intensity?: number; color?: string; armDir?: number }> = ({ position, h = 7, intensity = 700, color = "#ffad5a", armDir = 1 }) => {
+export const PoleLamp: React.FC<{ position: V3; h?: number; intensity?: number; color?: string; armDir?: number }> = ({ position, h = 7, intensity = 700, color = "#ffad5a", armDir = 1 }) => {
   const spot = useMemo(() => {
     const l = new THREE.SpotLight(color, intensity, 0, 0.9, 0.6, 2);
     l.position.set(armDir * 1.0, h - 0.2, 0);
@@ -161,7 +161,7 @@ const PoleLamp: React.FC<{ position: V3; h?: number; intensity?: number; color?:
 /* ---------- home_97：1997年の家の台所 ---------- */
 
 /** 受話器（持ち手は y の向き。耳当てと送話口は +z の側へ出る） */
-const Handset: React.FC = () => {
+export const Handset: React.FC = () => {
   const shell = useMemo(() => new THREE.MeshStandardMaterial({ color: "#d2c9b0", roughness: 0.5 }), []);
   return (
     <group>
