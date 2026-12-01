@@ -326,6 +326,35 @@ def subs_note_warnings(episode: str, shots: list[dict], cfg: dict) -> list[str]:
     return out
 
 
+def repeat_warnings(tl: dict, cfg: dict) -> list[str]:
+    """同じ言い回しのくり返し（F-111。2026-12-01 ユーザー：「くどいのはやめてください」）。
+    010 で、冒頭の切り口で言った「携帯電話は置かれたようだった、という夫の言葉」を、第1章でもう一度言っていた。
+    ここで見つけられるのは、ほぼ同じ言い回しが2つの区間に出る所だけ（repeat_min 字以上の同じ並び）。言い方を替えた同じ事実のくり返しは、台本を読んで探す。
+    人名・地名だけの並び（カタカナが半分以上）は数えない。わざと同じ言葉を返す所（結びで冒頭の問いに答えるなど）は、後の区間に "repeat": 理由 を書く"""
+    from difflib import SequenceMatcher
+    sc = cfg.get("shots", {})
+    if not sc.get("pacing", True):
+        return []
+    n = int(sc.get("repeat_min", 13))
+    norm = lambda t: re.sub(r"[、。「」『』（）？！\s・]", "", t)
+    segs = [(s["id"], norm(s.get("caption", "")), s) for s in tl["segments"]]
+    out = []
+    for i in range(len(segs)):
+        for j in range(i + 1, len(segs)):
+            a, b, sj = segs[i][1], segs[j][1], segs[j][2]
+            if str(sj.get("repeat", "")).strip():
+                continue
+            m = SequenceMatcher(None, a, b, autojunk=False).find_longest_match(0, len(a), 0, len(b))
+            if m.size < n:
+                continue
+            common = a[m.a:m.a + m.size]
+            kata = sum(1 for ch in common if "ァ" <= ch <= "ヺ" or ch == "ー")
+            if kata * 2 >= len(common):
+                continue
+            out.append(f"{segs[i][0]} と {segs[j][0]}：同じ言い回しのくり返し「{common}」（くどい。後の区間は新しい事実だけにするか言い方を替える。わざと返すなら後の区間に repeat と理由。F-111）")
+    return out
+
+
 def photo_label_warnings(shots: list[dict]) -> list[str]:
     """写真の左上（visual.label）が、出典や撮った年だけになっていないか（F-073。006 で「FBI提供　1962年」だけを出し、何の写真か分からなかった）。
     label は左上の題名を置き換えるので、何が写っているか（「手作りの櫂」など）を先に書き、出典は括弧で添える"""
@@ -541,6 +570,7 @@ def main():
     warn += name_warnings(shots, cfg)
     warn += photo_label_warnings(shots)
     warn += subs_note_warnings(a.episode, shots, cfg)
+    warn += repeat_warnings(tl, cfg)
     warn += pacing_warnings(tl, shots, cfg)
     lib = load_sfx()
     cues, dropped, gaps = plan_sfx(shots, lib, scfg, shots[-1]["segs"][-1]["end"])
