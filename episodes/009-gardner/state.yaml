@@ -1,6 +1,6 @@
 # 自動化の状態（pipeline/auto.py が書く。人が直してもよい。説明は automation/README.md）
 # mode: auto＝定期実行が進める / manual＝人の会話で進める（定期実行は触らない）
-mode: auto
+mode: manual
 priority: 6
 title: 【未解決事件】「犯人は分かっている」のに36年戻らない13点｜81分で5億ドル、ガードナー美術館の盗難
 series: profile
@@ -48,7 +48,9 @@ stages:
     updated: '2026-12-01T06:26:50Z'
     finished: '2026-11-29T08:13:09Z'
   review:
-    status: todo
+    status: done
+    finished: '2026-12-01T06:57:56Z'
+    note: 2026-12-01 15:56 会話：ユーザーが「抜けてる素材がなければナレーションを入れていい」。声から先は会話で進める
 gates:
 - id: question
   q: 問いと結論は plan.md の案から決めてほしい（いまは第1案で進める）
