@@ -5,13 +5,16 @@
  *     a 朝、受話器を耳に当てる捜査官の後ろ姿  b 日曜の朝の事務所を引いて（何人もの後ろ姿）  c 冬、電卓と銀行の一覧の紙の手元
  *     d 夜の机のカセットの録音機とヘッドホン（リールだけが回る）  e ファイル棚と机のファイルの束  f 机の起訴の書類の束と電話
  *     g 夜の窓辺、受話器を置いた電話と書きかけのメモ  h 1998年の冬の終わり、厚いファイルを閉じる手元  i 壁の掲示板の紙と道路地図（捜査官の肩越し）
+ *     j 夕方の机：受話器を置いた電話と、走り書きの伝言の紙が何枚も重なったメモ（人物なし）  k 冬の朝の窓辺の机：銀行の書式の紙を入れた茶封筒（人物なし）
  *   case_boxes（判決の紙と段ボールの箱。人物なし）  a 夕方、ふたを閉めた箱と紙の束  b 昼、机の判決の紙の束と眼鏡（冒頭）  c 箱の上の紙の束に寄る
  *   bank_97（1990年代の銀行。銀行の名前・しるしなし。窓口の人は描かない）
  *     a 窓口の前に立つ女性の後ろ姿  b 貸金庫の部屋（真ちゅうの扉の列を斜めから）  c カウンターの布のバッグと札の束の手元
  *     d 貸金庫の部屋の別の角度（机の上の細長い箱）  e 別の銀行の貸金庫の部屋の入口と捜査官2人  f 机に並べた細長い箱と捜査官の手元
+ *     g 窓口の奥の事務机：書式の紙の束とスタンプ台・ゴム印（向こうに窓口のガラスの仕切り。人物なし）
  *   loomis_office（会社の施設の中。会社のしるし・制服なし。金庫の扉の鍵・時計・警報は描かない）
  *     a 金庫の扉の前の机に向かうガントの後ろ姿  b 休憩室の2人（遠目）  c 夜のだれもいない机と閉まった金庫の扉
  *     d 土曜の夕方の事務所（窓の外が暮れていく）  e 日曜、モニターの前に立つ捜査官2人
+ *     f 事務所の机：コード付きの電話と、懸賞の告知のタイプ打ちの紙（人物なし）  g 夏の朝の休憩室のテーブル：たたんだ新聞と紙コップ（人物なし。窓の外は夏の光）
  *   vault_diagram a（模式図：金庫の部屋と防犯カメラ、金庫からバンまでの点線。右上に「模式図」、下に「報道による」。文字とカメラは動かさない）
  * チラつき対策：細かい並び（貸金庫の扉、格子、ファイル棚）の前ではカメラを止める。ブラインドは上げた形で板を描かない。壁は塗った平らな面（ブロックの目地を描かない）。
  * 表紙を回すときは、表と裏を同じ色にして、ゆっくり回す（010 の写真を裏返す場面のチラつき）。ブルームは使わない（室内の小さな光がにじまないように）。
@@ -213,6 +216,75 @@ const skyTex = (key: string, top: string, mid: string, low: string, sil: string)
     c.fillRect(0, 150, 256, 42);
     c.fillRect(20, 132, 110, 20); c.fillRect(150, 138, 90, 14);
     for (let i = 0; i < 14; i++) { c.beginPath(); c.arc(i * 20 + random(`ts${i}`) * 10, 150, 10 + random(`tr${i}`) * 9, Math.PI, 0); c.fill(); }
+  });
+
+/** 告知の紙（タイプ打ち。上に太い題の行を中央に、本文の線、下に連絡先の短い行。文字・金額・しるしは描かない） */
+const noticeTex = () =>
+  canvasTex("notice013", 256, 330, (c) => {
+    c.fillStyle = "#f2eee2"; c.fillRect(0, 0, 256, 330);
+    c.fillStyle = "rgba(25,25,25,0.82)";
+    c.fillRect(58, 30, 140, 9); c.fillRect(78, 48, 100, 6);
+    c.fillStyle = "rgba(25,25,25,0.4)"; c.fillRect(30, 66, 196, 2);
+    c.fillStyle = "rgba(35,35,35,0.6)";
+    for (let y = 82; y < 236; y += 10) { if (random(`nt${y}`) < 0.08) continue; c.fillRect(30, y, y > 226 || random(`ne${y}`) < 0.12 ? 70 + random(`nl${y}`) * 80 : 196, 3); }
+    c.fillStyle = "rgba(25,25,25,0.75)"; c.fillRect(88, 258, 80, 5); c.fillRect(70, 272, 116, 4); c.fillRect(96, 286, 64, 4);
+  });
+/** たたんだ新聞（上半分。太い見出しの帯は黒い線の塊、写真は灰色の四角、段組みの細い線。題字・読める文字は描かない） */
+const newsTex = () =>
+  canvasTex("news013", 320, 400, (c) => {
+    c.fillStyle = "#dedad0"; c.fillRect(0, 0, 320, 400);
+    c.fillStyle = "rgba(30,30,30,0.18)"; c.fillRect(14, 34, 292, 2);
+    // 見出し（太い線を2段。字には見えない長さの塊）
+    c.fillStyle = "rgba(20,20,20,0.78)"; c.fillRect(18, 46, 230, 16); c.fillRect(18, 68, 170, 16);
+    // 写真（灰色の四角と、ぼんやりした明暗）
+    const g = c.createLinearGradient(170, 100, 300, 210);
+    g.addColorStop(0, "#8a8884"); g.addColorStop(1, "#5c5a56");
+    c.fillStyle = g; c.fillRect(176, 100, 126, 104);
+    // 段組み（細い線）
+    c.fillStyle = "rgba(40,40,40,0.42)";
+    for (const [x0, x1, y0, y1] of [[18, 92, 100, 392], [100, 166, 100, 392], [176, 302, 214, 392]]) {
+      for (let y = y0; y < y1; y += 6) { if (random(`nw${x0}${y}`) < 0.06) continue; c.fillRect(x0, y, (x1 - x0) * (random(`nv${x0}${y}`) < 0.1 ? 0.55 : 1), 2); }
+    }
+    c.fillStyle = "rgba(40,40,40,0.3)"; c.fillRect(95, 100, 1, 292); c.fillRect(170, 100, 1, 292);
+  });
+/** 銀行の書式（升目の欄と、読めない短い線。上に太い題の行） */
+const formTex = (seed: number) =>
+  canvasTex(`form013-${seed}`, 256, 330, (c) => {
+    c.fillStyle = "#f0ede4"; c.fillRect(0, 0, 256, 330);
+    c.fillStyle = "rgba(30,30,30,0.7)"; c.fillRect(24, 20, 110, 6);
+    c.strokeStyle = "rgba(40,40,60,0.6)"; c.lineWidth = 2;
+    let y = 40;
+    for (let r = 0; r < 10; r++) {
+      const h = r % 4 === 0 ? 34 : 22;
+      c.strokeRect(20, y, 216, h);
+      if (r % 3 !== 2) { c.beginPath(); c.moveTo(20 + 70 + random(`fm${seed}${r}`) * 60, y); c.lineTo(20 + 70 + random(`fm${seed}${r}`) * 60, y + h); c.stroke(); }
+      c.fillStyle = "rgba(60,60,70,0.55)"; c.fillRect(26, y + 5, 30 + random(`fl${seed}${r}`) * 26, 2);
+      if (random(`fk${seed}${r}`) < 0.6) { c.fillStyle = "rgba(30,40,90,0.55)"; c.fillRect(30, y + h - 9, 40 + random(`fw${seed}${r}`) * 90, 3); }
+      y += h + 4;
+    }
+  });
+/** 電話の伝言の紙（淡い桃色の小さな紙。上に太い線、罫線、走り書きの線。読める文字は描かない） */
+const slipTex = (seed: number) =>
+  canvasTex(`slip013-${seed}`, 128, 160, (c) => {
+    c.fillStyle = seed % 2 ? "#f2c8c8" : "#f4d4cc"; c.fillRect(0, 0, 128, 160);
+    c.fillStyle = "rgba(150,40,50,0.7)"; c.fillRect(14, 10, 70, 6);
+    c.strokeStyle = "rgba(150,60,70,0.45)"; c.lineWidth = 1.5;
+    for (let y = 30; y < 150; y += 16) { c.beginPath(); c.moveTo(10, y); c.lineTo(118, y); c.stroke(); }
+    c.strokeStyle = "rgba(25,30,70,0.75)"; c.lineWidth = 2.4;
+    const rows = 3 + Math.floor(random(`sl${seed}`) * 4);
+    for (let r = 0; r < rows; r++) {
+      const y = 27 + r * 16;
+      c.beginPath(); c.moveTo(14, y);
+      for (let x = 14; x < 40 + random(`sw${seed}${r}`) * 70; x += 6) c.lineTo(x, y + (random(`sn${seed}${r}${x}`) - 0.5) * 6);
+      c.stroke();
+    }
+  });
+/** 茶封筒（留め金つき、表は無地） */
+const manilaEnvTex = () =>
+  canvasTex("menv013", 256, 340, (c) => {
+    c.fillStyle = "#c29a62"; c.fillRect(0, 0, 256, 340);
+    for (let i = 0; i < 700; i++) { c.fillStyle = random(`me${i}`) < 0.5 ? "rgba(90,60,30,0.12)" : "rgba(230,200,150,0.12)"; c.fillRect(random(`mx${i}`) * 256, random(`my${i}`) * 340, 3, 1); }
+    c.fillStyle = "rgba(90,62,30,0.4)"; c.fillRect(0, 0, 256, 3);
   });
 
 /* ---------- 部品 ---------- */
@@ -437,6 +509,73 @@ const CashBundle: React.FC<{ position: V3; rotY?: number; h?: number }> = ({ pos
   return <mesh position={[position[0], position[1] + h / 2, position[2]]} rotation={[0, rotY, 0]} castShadow receiveShadow><boxGeometry args={[0.156, h, 0.066]} /><meshStandardMaterial map={tex} roughness={0.75} /></mesh>;
 };
 
+/** スタンプ台（ふたを開けた金属の箱と、濃い紺のインクの面） */
+const StampPad: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => {
+  const tin = useMemo(() => new THREE.MeshStandardMaterial({ color: "#5a5e64", roughness: 0.4, metalness: 0.5 }), []);
+  return (
+    <group position={position} rotation={[0, rotY, 0]}>
+      <mesh position={[0, 0.008, 0]} material={tin} castShadow receiveShadow><boxGeometry args={[0.11, 0.016, 0.075]} /></mesh>
+      <mesh position={[0, 0.0165, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.096, 0.062]} /><meshStandardMaterial color="#1e2436" roughness={0.75} /></mesh>
+      {/* 後ろへ開いたふた */}
+      <mesh position={[0, 0.03, -0.05]} rotation={[-1.3, 0, 0]} material={tin}><boxGeometry args={[0.11, 0.075, 0.006]} /></mesh>
+    </group>
+  );
+};
+/** ゴム印（木の持ち手と、下のゴムの台。立てて置く） */
+const RubberStamp: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => {
+  const wood = useMemo(() => new THREE.MeshStandardMaterial({ color: "#8a5a34", roughness: 0.5 }), []);
+  return (
+    <group position={position} rotation={[0, rotY, 0]}>
+      <mesh position={[0, 0.006, 0]}><boxGeometry args={[0.06, 0.012, 0.024]} /><meshStandardMaterial color="#2a2420" roughness={0.8} /></mesh>
+      <mesh position={[0, 0.02, 0]} material={wood} castShadow><boxGeometry args={[0.064, 0.016, 0.028]} /></mesh>
+      <mesh position={[0, 0.05, 0]} material={wood} castShadow><cylinderGeometry args={[0.009, 0.012, 0.045, 12]} /></mesh>
+      <mesh position={[0, 0.08, 0]} material={wood} castShadow><sphereGeometry args={[0.017, 14, 10]} /></mesh>
+    </group>
+  );
+};
+/** たたんだ新聞（2つ折りの束。上の面に見出しと写真の形） */
+const FoldedPaper: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => (
+  <group position={position} rotation={[0, rotY, 0]}>
+    <mesh position={[0, 0.006, 0]} castShadow receiveShadow><boxGeometry args={[0.3, 0.012, 0.37]} /><meshStandardMaterial color="#d4d0c4" roughness={0.95} /></mesh>
+    <mesh position={[0, 0.0125, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[0.3, 0.37]} /><meshStandardMaterial map={newsTex()} roughness={0.95} /></mesh>
+    {/* 折り目の側（手前）は丸く */}
+    <mesh position={[0, 0.006, 0.185]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.006, 0.006, 0.3, 10]} /><meshStandardMaterial color="#d4d0c4" roughness={0.95} /></mesh>
+  </group>
+);
+/** 紙コップ（白、少し細くなる胴。上のふちは巻いた形） */
+const PaperCup: React.FC<{ position: V3 }> = ({ position }) => (
+  <group position={position}>
+    <mesh position={[0, 0.05, 0]} castShadow><cylinderGeometry args={[0.038, 0.029, 0.1, 22, 1, true]} /><meshStandardMaterial color="#ece8de" roughness={0.6} side={THREE.DoubleSide} /></mesh>
+    <mesh position={[0, 0.1, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.038, 0.0025, 6, 24]} /><meshStandardMaterial color="#f2eee6" roughness={0.6} /></mesh>
+    <mesh position={[0, 0.082, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.035, 22]} /><meshStandardMaterial color="#3a2618" roughness={0.2} /></mesh>
+  </group>
+);
+/** 走り書きの伝言の紙を重ねた山（少しずつずらして何枚も） */
+const SlipPile: React.FC<{ position: V3; rotY?: number; n: number }> = ({ position, rotY = 0, n }) => (
+  <group position={position} rotation={[0, rotY, 0]}>
+    {Array.from({ length: n }, (_, k) => (
+      <mesh key={k} position={[(random(`sp${k}`) - 0.5) * 0.09, 0.0008 + k * 0.0009, (random(`sq${k}`) - 0.5) * 0.07]} rotation={[-Math.PI / 2, 0, (random(`sr${k}`) - 0.5) * 0.7]} receiveShadow>
+        <planeGeometry args={[0.1, 0.125]} />
+        <meshStandardMaterial map={slipTex(k)} roughness={0.95} />
+      </mesh>
+    ))}
+  </group>
+);
+/** 茶封筒（留め金つき。口から書式の紙の束が少し出ている） */
+const ManilaEnvelope: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => (
+  <group position={position} rotation={[0, rotY, 0]}>
+    <mesh position={[0, 0.006, 0]} castShadow receiveShadow><boxGeometry args={[0.25, 0.012, 0.33]} /><meshStandardMaterial color="#b88f58" roughness={0.9} /></mesh>
+    <mesh position={[0, 0.0125, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[0.25, 0.33]} /><meshStandardMaterial map={manilaEnvTex()} roughness={0.9} /></mesh>
+    {/* 口のふた（奥）と留め金 */}
+    <mesh position={[0, 0.0135, -0.15]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.25, 0.03]} /><meshStandardMaterial color="#a57f4c" roughness={0.9} /></mesh>
+    <mesh position={[0, 0.015, -0.13]}><boxGeometry args={[0.026, 0.003, 0.01]} /><meshStandardMaterial color="#b8a060" metalness={0.6} roughness={0.35} /></mesh>
+    {/* 中から出た書式の紙（3枚、少しずらして） */}
+    {[0, 1, 2].map((k) => (
+      <mesh key={k} position={[0.03 + k * 0.012, 0.0145 + k * 0.0009, -0.12 + k * 0.006]} rotation={[-Math.PI / 2, 0, 0.05 - k * 0.04]}><planeGeometry args={[0.216, 0.15]} /><meshStandardMaterial map={formTex(k)} roughness={0.95} /></mesh>
+    ))}
+  </group>
+);
+
 /** 貸金庫の細長い箱（ふたは閉じたまま、手前に取っ手） */
 const DepositBox: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => {
   const steel = useMemo(() => new THREE.MeshStandardMaterial({ color: "#9ea1a4", roughness: 0.4, metalness: 0.45 }), []);
@@ -611,25 +750,30 @@ export const InsertFbiOffice013: React.FC<SceneProps> = ({ variant = "a" }) => {
     h: [{ pos: [4.25, 1.5, -1.55], target: [4.36, 0.8, -2.52], fov: 40 }, { pos: [4.25, 1.5, -1.55], target: [4.36, 0.8, -2.52], fov: 40 }],
     // 掲示板（捜査官の肩越し）
     i: [{ pos: [-0.62, 1.66, -2.05], target: [-1.55, 1.45, -4], fov: 42 }, { pos: [-0.66, 1.66, -2.12], target: [-1.55, 1.45, -4], fov: 42 }],
+    // 夕方の机（0）：電話と、走り書きの伝言の紙の山（斜め上から。止める）
+    j: [{ pos: [1.95, 1.34, -0.82], target: [2.85, 0.8, -1.75], fov: 42 }, { pos: [1.95, 1.34, -0.82], target: [2.85, 0.8, -1.75], fov: 42 }],
+    // 冬の朝の窓辺の机：銀行の書式を入れた茶封筒（窓の白い光。止める）
+    k: [{ pos: [3.55, 1.35, -2.0], target: [4.4, 0.78, -2.62], fov: 40 }, { pos: [3.55, 1.35, -2.0], target: [4.4, 0.78, -2.62], fov: 40 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   const night = variant === "d" || variant === "g";
-  const winter = variant === "c" || variant === "h";
+  const winter = variant === "c" || variant === "h" || variant === "k";
+  const evening = variant === "j";
   const city = bokehTexture("charlotte013", ["#ffd9a0", "#ffe9c8", "#cfe0ff", "#ffc27a"], 46);
   const outside = (w: number, h: number) =>
-    night ? <Outside w={w} h={h} tex={city} k={0.9} /> : <Outside w={w} h={h} color={winter ? "#d3d9de" : "#efe4cf"} k={winter ? 1.0 : 1.1} />;
+    night ? <Outside w={w} h={h} tex={city} k={0.9} /> : evening ? <Outside w={w} h={h} tex={skyTex("sunset", "#7f8cb0", "#f0a46a", "#f8cf98", "#3a302a")} k={1.3} /> : <Outside w={w} h={h} color={winter ? "#d3d9de" : "#efe4cf"} k={winter ? 1.0 : 1.1} />;
   // 電卓のキーを押す動き（約1.6秒ごとに1回、ゆっくり）
   const press = variant === "c" ? Math.max(0, Math.sin((t * Math.PI * 2) / 1.6)) ** 3 : 0;
   // h：表紙を閉じる（2.6 rad の開きから 0 へ。はじめの1割は止め、6割で閉じる）
   const phi = variant === "h" ? 2.6 * (1 - interpolate(p, [0.1, 0.7], [0, 1], { ...clamp, easing: ease })) : 0;
-  const SKIP: Record<string, number[]> = { a: [4], c: [3], d: [5], f: [1] };
+  const SKIP: Record<string, number[]> = { a: [4], c: [3], d: [5], f: [1], j: [2] };
   const deskSkip = SKIP[variant] ?? [];
   return (
     <Stage fog={0.012} exposure={night ? 1.25 : 1.0} bloom={0} bg={night ? "#0a0c11" : "#a9aca8"} hemi={night ? ["#6a7286", "#14110e", 0.8] : ["#eef0ea", "#5a5246", winter ? 0.75 : 0.85]}>
       <Cam006 from={from} to={to} near={0.02} far={60} />
       {/* 窓から差す光（朝は低く暖かく、冬は白く弱く） */}
       {!night ? (
-        <directionalLight position={[14, 6, winter ? -3 : 3]} intensity={winter ? 0.9 : 1.6} color={winter ? "#e4ecf2" : "#ffe6c4"} castShadow
+        <directionalLight position={evening ? [14, 2.4, 1] : [14, 6, winter ? -3 : 3]} intensity={evening ? 1.3 : winter ? 0.9 : 1.6} color={evening ? "#ffb47a" : winter ? "#e4ecf2" : "#ffe6c4"} castShadow
           shadow-mapSize={[2048, 2048]} shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} />
       ) : null}
       <FbiRoom outside={outside} lights={night ? 0 : 1} skip={deskSkip} />
@@ -720,6 +864,29 @@ export const InsertFbiOffice013: React.FC<SceneProps> = ({ variant = "a" }) => {
                 <FolderPile position={[-0.42, DESK_TOP, -0.05]} rotY={0.1} n={3} seed={41} />
               </group>
             )}
+          </group>
+        </group>
+      ) : null}
+      {/* j：夕方の机（2。窓のそば）。受話器を置いた電話と、走り書きの伝言の紙が重なった山、黄色い法律用箋 */}
+      {variant === "j" ? (
+        <group position={[2.6, 0, -1.6]}>
+          <SteelDesk position={[0, 0, 0]} />
+          <Computer97 position={[-0.45, DESK_TOP, -0.12]} rotY={0.15} glow={0.4} keyboard={false} />
+          <Phone97 position={[0.3, DESK_TOP, -0.1]} rotY={-0.35} />
+          <SlipPile position={[0.02, DESK_TOP, 0.1]} rotY={0.1} n={11} />
+          <mesh position={[0.42, DESK_TOP + 0.002, 0.16]} rotation={[-Math.PI / 2, 0, -0.25]}><planeGeometry args={[0.216, 0.356]} /><meshStandardMaterial map={legalTex(12)} roughness={0.95} /></mesh>
+          <Pencil position={[0.2, DESK_TOP + 0.006, 0.25]} rotY={0.4} />
+          <OfficeChair position={[-0.2, 0, 0.7]} rotY={Math.PI + 0.5} color="#2e3036" />
+        </group>
+      ) : null}
+      {/* k：冬の朝の窓辺の机。茶封筒（中に銀行の書式の紙） */}
+      {variant === "k" ? (
+        <group position={WINDOW_DESK}>
+          <SteelDesk position={[0, 0, 0]} rotY={-Math.PI / 2} w={1.4} />
+          <group rotation={[0, -Math.PI / 2, 0]}>
+            <ManilaEnvelope position={[0.02, DESK_TOP, 0.08]} rotY={-0.12} />
+            <FolderPile position={[-0.45, DESK_TOP, -0.05]} rotY={0.1} n={2} seed={45} />
+            <Pencil position={[0.3, DESK_TOP + 0.005, 0.2]} rotY={-0.5} />
           </group>
         </group>
       ) : null}
@@ -928,9 +1095,11 @@ export const InsertBank013: React.FC<SceneProps> = ({ variant = "a" }) => {
     e: [{ pos: [0.35, 1.62, 3.7], target: [0, 1.2, -1.2], fov: 42 }, { pos: [0.35, 1.62, 3.7], target: [0, 1.2, -1.2], fov: 42 }],
     // 机に並べた箱と捜査官の手元（止める）
     f: [{ pos: [0.5, 1.5, 0.35], target: [0.02, 0.88, -0.62], fov: 40 }, { pos: [0.5, 1.5, 0.35], target: [0.02, 0.88, -0.62], fov: 40 }],
+    // 窓口の奥の事務机（係の席の後ろから、机の上の書式とスタンプ台、その向こうの窓口のガラス。止める）
+    g: [{ pos: [4.25, 1.52, -3.25], target: [2.45, 0.92, -2.45], fov: 46 }, { pos: [4.25, 1.52, -3.25], target: [2.45, 0.92, -2.45], fov: 46 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
-  const lobby = variant === "a" || variant === "c";
+  const lobby = variant === "a" || variant === "c" || variant === "g";
   return (
     <Stage fog={0.01} exposure={1.0} bloom={0} bg="#9a958a" hemi={["#f2ece0", "#5a4e40", 0.85]}>
       <Cam006 from={from} to={to} near={0.02} far={60} />
@@ -950,6 +1119,22 @@ export const InsertBank013: React.FC<SceneProps> = ({ variant = "a" }) => {
         </group>
       ) : null}
       {variant === "d" ? <DepositBox position={[0.1, 0.9, -0.6]} rotY={0.25} /> : null}
+      {/* g：窓口の奥の事務机（係は窓口の方を向いて座る。机の上に書式の束、スタンプ台、ゴム印、鉛筆）。人物なし */}
+      {variant === "g" ? (
+        <group>
+          <SteelDesk position={[2.95, 0, -2.78]} rotY={Math.PI} w={1.3} />
+          <group position={[2.95, 0, -2.78]} rotation={[0, Math.PI, 0]}>
+            <DocStack position={[0.12, DESK_TOP, 0.05]} rotY={-0.08} tex={formTex(7)} h={0.022} />
+            <DocStack position={[-0.2, DESK_TOP, 0.12]} rotY={0.14} tex={formTex(8)} h={0.008} />
+            <StampPad position={[0.42, DESK_TOP, -0.02]} rotY={0.2} />
+            <RubberStamp position={[0.4, DESK_TOP, 0.12]} rotY={-0.3} />
+            <RubberStamp position={[0.5, DESK_TOP, 0.1]} rotY={0.4} />
+            <Pencil position={[-0.05, DESK_TOP + 0.005, 0.24]} rotY={0.6} />
+          </group>
+          <OfficeChair position={[3.3, 0, -3.35]} rotY={0.4} color="#3a3a40" />
+          <pointLight position={[2.9, 2.6, -2.9]} intensity={5} distance={4} decay={1.6} color="#fff2dc" />
+        </group>
+      ) : null}
       {variant === "e" ? (
         <group>
           <Figure clip="Idle_Loop" position={[-0.42, 0, 1.25]} rotationY={Math.PI + 0.12} build={AGENT_97} glasses={false} />
@@ -1003,7 +1188,7 @@ const VendingMachine: React.FC<{ position: V3; rotY?: number; body?: string }> =
 );
 
 /** 施設の事務所（x -3.5〜3.5、z -3.2〜3）：奥の壁に金庫の扉、その前に机。右の壁に窓と勤務表、窓辺の机。右奥にモニターの台 */
-const LoomisOfficeRoom: React.FC<{ look: "day" | "night" | "dusk"; dusk?: number; ghantt?: boolean; agents?: boolean }> = ({ look, dusk = 0, ghantt = false, agents = false }) => {
+const LoomisOfficeRoom: React.FC<{ look: "day" | "night" | "dusk"; dusk?: number; ghantt?: boolean; agents?: boolean; notice?: boolean }> = ({ look, dusk = 0, ghantt = false, agents = false, notice = false }) => {
   const floor = useMemo(() => new THREE.MeshStandardMaterial({ color: "#7e7a72", roughness: 0.6 }), []);
   const roster = useMemo(() => rosterTex(), []);
   // d：窓の外が夕焼けから宵へ（2枚の空を重ねて移す。向かいの屋根と木立の影で、外の景色と分かるように）
@@ -1030,11 +1215,13 @@ const LoomisOfficeRoom: React.FC<{ look: "day" | "night" | "dusk"; dusk?: number
       {/* 金庫の前の机（使う人は金庫を向く） */}
       <SteelDesk position={[-0.3, 0, -2.0]} />
       <Computer97 position={[-0.7, DESK_TOP, -2.1]} rotY={0.2} glow={look === "night" ? 0 : 0.4} keyboard={false} />
-      <DocStack position={[-0.05, DESK_TOP, -1.88]} rotY={0.1} tex={typedTex(61)} h={0.01} />
-      <mesh position={[0.22, DESK_TOP + 0.002, -1.84]} rotation={[-Math.PI / 2, 0, -0.2]}><planeGeometry args={[0.23, 0.32]} /><meshStandardMaterial color="#8a6a44" roughness={0.8} /></mesh>
-      <DocStack position={[0.22, DESK_TOP + 0.004, -1.84]} rotY={-0.2} tex={typedTex(62)} h={0.003} w={0.2} d={0.27} />
-      <Phone97 position={[0.2, DESK_TOP, -2.18]} rotY={-0.3} />
-      <OfficeChair position={[-0.5, 0, -1.38]} rotY={Math.PI + (ghantt ? 0 : 0.35)} color="#34363a" />
+      {/* notice（f）：手前に懸賞の告知の紙（タイプ打ち）と、その横の電話。ほかの紙は奥へ寄せ、椅子は横へ引く */}
+      <DocStack position={notice ? [-0.32, DESK_TOP, -2.02] : [-0.05, DESK_TOP, -1.88]} rotY={0.1} tex={typedTex(61)} h={0.01} />
+      {notice ? <DocStack position={[-0.02, DESK_TOP, -1.84]} rotY={0.06} tex={noticeTex()} h={0.004} /> : null}
+      {notice ? null : <mesh position={[0.22, DESK_TOP + 0.002, -1.84]} rotation={[-Math.PI / 2, 0, -0.2]}><planeGeometry args={[0.23, 0.32]} /><meshStandardMaterial color="#8a6a44" roughness={0.8} /></mesh>}
+      {notice ? null : <DocStack position={[0.22, DESK_TOP + 0.004, -1.84]} rotY={-0.2} tex={typedTex(62)} h={0.003} w={0.2} d={0.27} />}
+      <Phone97 position={notice ? [0.26, DESK_TOP, -1.96] : [0.2, DESK_TOP, -2.18]} rotY={-0.3} />
+      <OfficeChair position={notice ? [-1.15, 0, -1.2] : [-0.5, 0, -1.38]} rotY={Math.PI + (ghantt ? 0 : 0.35)} color="#34363a" />
       {ghantt ? <Figure clip="Sitting_Idle_Loop" position={seat(-0.5, -1.38, Math.PI)} rotationY={Math.PI} build={GHANTT_97} glasses={false} /> : null}
       {/* 窓辺の机（使う人は窓に背を向ける） */}
       <SteelDesk position={[2.75, 0, -1.2]} rotY={-Math.PI / 2} />
@@ -1064,11 +1251,14 @@ const LoomisOfficeRoom: React.FC<{ look: "day" | "night" | "dusk"; dusk?: number
 };
 
 /** 休憩室（自販機2台、机と椅子、流しの台）。座って話す2人を遠目に */
-const BreakRoom: React.FC = () => {
+const BreakRoom: React.FC<{ summer?: boolean }> = ({ summer = false }) => {
   const floor = useMemo(() => new THREE.MeshStandardMaterial({ color: "#8c8676", roughness: 0.6 }), []);
+  // summer（g）：夏の朝。人はいない。左の壁の窓から光が入り、テーブルにたたんだ新聞と紙コップ
+  const summerSky = skyTex("summer", "#8fb6d8", "#cfe0ea", "#eef0e6", "#4e5e3e");
   return (
     <group>
       <Room x0={-3} x1={3} z0={-3} z1={3} h={2.7} wall="#cfcbb8" floor={floor} />
+      {summer ? <Window13 position={[-1.9, 1.78, -2.99]} w={1.3} h={1.0} outside={<Outside w={1.3} h={1.0} tex={summerSky} k={1.2} />} /> : null}
       <VendingMachine position={[1.9, 0, -2.58]} />
       <VendingMachine position={[0.9, 0, -2.58]} body="#c4c8cc" />
       {/* 流しの台とコーヒーの機械 */}
@@ -1085,10 +1275,11 @@ const BreakRoom: React.FC = () => {
         <mesh position={[0, 0.02, 0]}><cylinderGeometry args={[0.28, 0.3, 0.04, 20]} /><meshStandardMaterial color="#4a4c50" roughness={0.5} metalness={0.4} /></mesh>
         <mesh position={[0.15, 0.81, 0.1]}><cylinderGeometry args={[0.04, 0.035, 0.1, 16]} /><meshStandardMaterial color="#e6e2d8" roughness={0.5} /></mesh>
       </group>
-      <OfficeChair position={[-1.15, 0, -0.9]} rotY={Math.PI / 2} color="#5a5048" />
-      <OfficeChair position={[0.15, 0, -0.9]} rotY={-Math.PI / 2} color="#5a5048" />
-      <Figure clip="Sitting_Talking_Loop" position={seat(-1.15, -0.9, Math.PI / 2)} rotationY={Math.PI / 2} build={GHANTT_97} glasses={false} />
-      <Figure clip="Sitting_Talking_Loop" position={seat(0.15, -0.9, -Math.PI / 2)} rotationY={-Math.PI / 2} build={CAMPBELL_97} glasses={false} timeOffset={1.3} />
+      <OfficeChair position={[-1.15, 0, -0.9]} rotY={Math.PI / 2 + (summer ? 0.3 : 0)} color="#5a5048" />
+      <OfficeChair position={summer ? [0.3, 0, -1.6] : [0.15, 0, -0.9]} rotY={-Math.PI / 2 - (summer ? 0.7 : 0)} color="#5a5048" />
+      {summer ? null : <Figure clip="Sitting_Talking_Loop" position={seat(-1.15, -0.9, Math.PI / 2)} rotationY={Math.PI / 2} build={GHANTT_97} glasses={false} />}
+      {summer ? null : <Figure clip="Sitting_Talking_Loop" position={seat(0.15, -0.9, -Math.PI / 2)} rotationY={-Math.PI / 2} build={CAMPBELL_97} glasses={false} timeOffset={1.3} />}
+      {summer ? <FoldedPaper position={[-0.62, 0.762, -0.95]} rotY={0.35} /> : null}
       <CeilingLights y={2.69} xs={[-1.2, 1.2]} zs={[-1.0, 1.2]} w={0.3} d={1.2} glow={1.0} />
       {[[-1.2, -1.0], [1.2, -1.0], [0, 1.2]].map(([x, z], k) => <pointLight key={k} position={[x, 2.45, z]} intensity={13} distance={9} decay={1.6} color="#eef4e6" />)}
     </group>
@@ -1110,6 +1301,10 @@ export const InsertLoomisOffice013: React.FC<SceneProps> = ({ variant = "a" }) =
     d: [{ pos: [0.3, 1.45, 0.7], target: [3.4, 1.2, -1.75], fov: 44 }, { pos: [0.3, 1.45, 0.7], target: [3.4, 1.2, -1.75], fov: 44 }],
     // 日曜：モニターの前の捜査官2人（後ろから。少しだけ寄る）
     e: [{ pos: [2.2, 1.62, 1.15], target: [1.5, 1.15, -2.7], fov: 42 }, { pos: [2.17, 1.61, 1.02], target: [1.5, 1.15, -2.7], fov: 42 }],
+    // 事務所の机の、懸賞の告知の紙と電話（右手前の斜め上から。止める）
+    f: [{ pos: [0.42, 1.3, -1.12], target: [0.02, 0.76, -1.98], fov: 38 }, { pos: [0.42, 1.3, -1.12], target: [0.02, 0.76, -1.98], fov: 38 }],
+    // 夏の朝の休憩室：テーブルの新聞と紙コップ、奥に窓（止める）
+    g: [{ pos: [0.18, 1.23, -0.24], target: [-0.78, 0.88, -1.4], fov: 42 }, { pos: [0.18, 1.23, -0.24], target: [-0.78, 0.88, -1.4], fov: 42 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   const night = variant === "c";
@@ -1117,13 +1312,18 @@ export const InsertLoomisOffice013: React.FC<SceneProps> = ({ variant = "a" }) =
   return (
     <Stage fog={0.012} exposure={night ? 1.15 : 1.0} bloom={0} bg={night ? "#0c0d10" : "#a6a8a2"} hemi={night ? ["#7a8292", "#16130f", 0.35] : ["#eef0ea", "#5a5246", 0.8]}>
       <Cam006 from={from} to={to} near={0.02} far={60} />
-      {variant === "b" ? (
-        <BreakRoom />
+      {variant === "b" || variant === "g" ? (
+        <group>
+          {/* g：夏の朝の光（左の窓から低く差す） */}
+          {variant === "g" ? <directionalLight position={[-5, 5, -12]} intensity={1.6} color="#ffeccc" castShadow shadow-mapSize={[2048, 2048]}
+            shadow-camera-left={-4} shadow-camera-right={4} shadow-camera-top={4} shadow-camera-bottom={-4} /> : null}
+          <BreakRoom summer={variant === "g"} />
+        </group>
       ) : (
         <group>
           {variant === "d" ? <directionalLight position={[12, 2.5, -2]} intensity={2.0 * (1 - dusk * 0.85)} color="#ffb47a" /> : null}
-          {variant === "a" || variant === "e" ? <directionalLight position={[12, 7, 2]} intensity={0.8} color="#fff0dc" /> : null}
-          <LoomisOfficeRoom look={night ? "night" : variant === "d" ? "dusk" : "day"} dusk={dusk} ghantt={variant === "a"} agents={variant === "e"} />
+          {variant === "a" || variant === "e" || variant === "f" ? <directionalLight position={[12, 7, 2]} intensity={0.8} color="#fff0dc" /> : null}
+          <LoomisOfficeRoom look={night ? "night" : variant === "d" ? "dusk" : "day"} dusk={dusk} ghantt={variant === "a"} agents={variant === "e"} notice={variant === "f"} />
         </group>
       )}
     </Stage>
