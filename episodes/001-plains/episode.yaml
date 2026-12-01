@@ -6,3 +6,9 @@ status: on-hold    # 2026-11 ジャンル変更で保留。pilot-v1 はフィー
 bgm:
   # assets/bgm/ の曲（assets/bgm/LICENSES.md に記録済みのものだけ）。上から順につなぐ
   tracks: []
+
+# 保留中の回（地理）。2026-12-01 の「視聴を保つ作り」（F-101〜F-104）は、再開するときに当てるか決める
+tts:
+  tempo: null
+shots:
+  pacing: false

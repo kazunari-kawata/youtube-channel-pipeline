@@ -359,6 +359,44 @@ def video_warnings(ep: str, shots: list[dict]) -> list[str]:
     return out
 
 
+# 視聴を保つ作り（2026-12-01 ユーザー決定。根拠は docs/retention-2026-12-01.md）
+QUESTION = re.compile(r"なぜ|どうして|どうやって|どのように|何が|何を|何だった|だれが|誰が|いったい|のか|でしょうか|ですか|か。|？|\?")
+DATE_HEAD = re.compile(r"^\s*((\d|[０-９一二三四五六七八九十百千〇])+\s*(年|月|日|時|世紀)|(午前|午後|未明|深夜)|(19|20)\d\d)")
+OPENING_META = ["この動画では", "この動画で", "たどります", "たどっていきます", "追っていきます", "探します", "見ていきます",
+                "確かめていきます", "扱いません", "使いません", "触れません", "お伝えします", "解説します"]
+
+
+def pacing_warnings(tl: dict, shots: list[dict], cfg: dict) -> list[str]:
+    """冒頭の入り方（F-101）と資料の割合（F-103）。003 では問いが出る 0:40〜0:50 までに半分が離れ、
+    002 では前置き・断り・生い立ちの約3分で、残っていた人の約半分が離れた"""
+    sc = cfg.get("shots", {})
+    if not sc.get("pacing", True):
+        return []
+    out, segs = [], tl["segments"]
+    if segs:
+        sents = [x for s in segs[:3] for x in re.split(r"(?<=[。？])", s["caption"]) if x.strip()]
+        if sents and not QUESTION.search(sents[0]):
+            out.append(f"{segs[0]['id']}：1文目が問いになっていない（その回の問いそのものから始める。F-101）：「{sents[0][:30]}」")
+        for x in sents[:2]:
+            if DATE_HEAD.match(x):
+                out.append(f"冒頭の文が日付・時刻で始まっている（日付・時刻・地名は声で言わず画面の文字で見せる。F-101）：「{x[:30]}」")
+        lim = float(sc.get("opening_story_sec", 30))
+        for s in segs:
+            if s["start"] >= lim:
+                break
+            hit = [m for m in OPENING_META if m in s["caption"]]
+            if hit:
+                out.append(f"{s['id']}（{s['start']:.0f}秒）：最初の{lim:g}秒に前置き・断り（「{hit[0]}」）がある。出典や方針は概要欄へ回し、"
+                           f"「この動画で何が分かるか」は問いの答えの形で言う（F-101）")
+    mx = sc.get("doc_share_max")
+    total = sum(sh["dur"] for sh in shots)
+    if mx and total > 0:
+        doc = sum(sh["dur"] for sh in shots if sh["v"].get("kind") == "doc")
+        if doc / total > float(mx):
+            out.append(f"資料の画面が全体の {doc / total:.0%}（{float(mx):.0%}まで。決め手の場面だけに減らし、実写の映像かイメージ映像に替える。F-103）")
+    return out
+
+
 def load_shots(episode: str) -> tuple[dict, list[dict]]:
     """timeline.json の時刻に台本の画面指定を重ねて、カットの列にする（qa/check_video.py からも使う）"""
     tl = json.loads((build_dir(episode) / "timeline.json").read_text(encoding="utf-8"))
@@ -433,6 +471,7 @@ def main():
     warn += distance_warnings(shots)
     warn += name_warnings(shots, cfg)
     warn += photo_label_warnings(shots)
+    warn += pacing_warnings(tl, shots, cfg)
     lib = load_sfx()
     cues, dropped, gaps = plan_sfx(shots, lib, scfg, shots[-1]["segs"][-1]["end"])
     for sh in shots:

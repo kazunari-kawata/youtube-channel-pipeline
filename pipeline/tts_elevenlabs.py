@@ -11,8 +11,11 @@ narration.json の各区間：
            どちらも台本の文のまま渡す。数字をひらがなに直さない（F-018。ひらがなが続くと抑揚が崩れ、不自然になる）
   read     正しい読み（かな）。ASRチェックで、聞き取り結果と比べる基準
 
+本編の声の速さ（F-104）：config の tts.tempo があれば、生成した声（キャッシュ）の文と文の間を詰めて速くしてからつなぐ（再課金なし）。
+
 出力（episodes/<id>/build/）：
-  segments/<id>.wav   区間ごとの音声（ASRチェック用）
+  segments/<id>.wav   区間ごとの音声（ASRチェック用。narration.wav と同じ速さ）
+  segments_raw/<id>.wav  速さを変える前の区間ごとの音声（tempo があるときだけ。ショートの元）
   narration.wav       全体（48kHz, モノラル, 目標ラウドネスに調整済み）
   timeline.json       区間の開始・終了（秒とフレーム）
 """
@@ -35,6 +38,7 @@ import subprocess  # noqa: E402
 import tempfile  # noqa: E402
 
 from common import apply_holds, build_dir, decode_audio, ffmpeg_bin, load_config, load_narration, require_env, write_json  # noqa: E402
+import tempo as tempo_mod  # noqa: E402
 
 API = "https://api.elevenlabs.io/v1"
 SR = 48000
@@ -334,6 +338,9 @@ def build_chunked(segs, t, fps, key, cache, seg_dir, only, max_new=None):
     pieces = [np.zeros(int(t["lead"] * SR), np.float32)]
     pos = t["lead"]
     timeline, billed, audios, metas = [], 0, [], []
+    tempo, raws = t.get("tempo"), []
+    if tempo:
+        print(f"本編の声の速さ（F-104）：{tempo.get('speed', 1.0)}倍、声の切れ目は {tempo.get('max_pause')}秒まで（素の声は segments_raw/）")
     new = 0
     for k, ch in enumerate(chunks):
         tail = tts_text(chunks[k + 1][0]) if k + 1 < len(chunks) else TAIL_LAST
@@ -356,10 +363,23 @@ def build_chunked(segs, t, fps, key, cache, seg_dir, only, max_new=None):
         fi, fo = int(0.005 * SR), int(0.08 * SR)
         x[:fi] *= np.linspace(0, 1, fi, dtype=np.float32)
         x[-fo:] *= np.linspace(1, 0, fo, dtype=np.float32) ** 2
+        n_raw = len(x) / SR
+        if tempo:
+            # 本編の声の速さ（F-104）：文と文の間を詰めて速くする。素の声は segments_raw/ に残す（ショートの元）
+            raws.append((x, spans, s_keep))
+            x, remap = tempo_mod.apply(x, SR, tempo)
+            spans = [(s_keep + remap(s0 - s_keep), s_keep + remap(s1 - s_keep)) for s0, s1 in spans]
         audios.append(x)
         metas.append((ch, spans, s_keep))
         print(f"まとまり {k + 1}/{len(chunks)}（{ch[0]['id']}〜{ch[-1]['id']}、{sum(len(tts_text(s)) for s in ch)}字）"
-              f" {'生成' if b else 'キャッシュ'} {len(x) / SR:.1f}秒")
+              f" {'生成' if b else 'キャッシュ'} {len(x) / SR:.1f}秒" + (f"（速さの調整の前 {n_raw:.1f}秒）" if tempo else ""))
+    if tempo:
+        raw_dir = seg_dir.parent / "segments_raw"
+        raw_dir.mkdir(exist_ok=True)
+        leveled = level_segments([r[0] for r in raws])
+        for xr, (ch, _, _), (_, spans_r, s_keep_r) in zip(leveled, metas, raws):
+            for s, (s0, s1) in zip(ch, spans_r):
+                sf.write(raw_dir / f"{s['id']}.wav", xr[int((s0 - s_keep_r) * SR): int((s1 - s_keep_r) * SR)], SR)
     audios = level_segments(audios)
     for k, (x, (ch, spans, s_keep)) in enumerate(zip(audios, metas)):
         if k > 0:
