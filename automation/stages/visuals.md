@@ -15,6 +15,7 @@ CLAUDE.md の「イメージ映像のルール」「時代とアメリカらし�
 4. 実写の映像（台本に `video` があれば）：`clips.yaml` → `python pipeline/prep_clips.py <回>`。`build/clips_check/` の静止画で、ぼかしが顔・番号を覆っているか確かめる。
    動画の定義では `remotion/src/lib/video.tsx` の `VideoShot`（`ep<番号>-clips.json` を読み込んで meta に渡す）を使い、Sound の BGM は `bgmVolume`（映像の音の所でも下げる）
 5. 動画の定義：`remotion/src/episodes/ep<回>.tsx`（資料の日本語の説明 `JA` を含む）。本編の日本語字幕（F-105）：いちばん外側を `<SubsOn>` で包み、最後（`<Sound />` の前）に `<NarrationSubs />`（`../lib/subtitles`）。2026-12-01 より前に作った定義（009〜013）にも足す。`remotion/src/episodes/index.ts` への登録は、
+   画面に出す資料・写真は、画像がまだ届いていない素材（ユーザーが保存する写真など）も、META に見出しを先に書く（F-113。無いと Studio と書き出しがその絵で止まる。画像が無いだけなら「素材待ち」の画面になる）。香盤表が META にない素材に注意を出す
    `cd remotion && npx tsc --noEmit` が通ってから（書き間違いがあると、ほかの回の Studio と書き出しも止まる）
 6. 素材から画面用のファイルまでを `python pipeline/build_assets.py <回>` で作り直せるようにする（Windows で同じものを作るため）
 

@@ -235,6 +235,28 @@ def lead_warnings(episode: str, cfg: dict) -> list[str]:
     return out
 
 
+def meta_warnings(episode: str, shots: list[dict]) -> list[str]:
+    """資料・写真の見出し（回の定義 ep<番号>-*.tsx の META / ASSETS）が足りないと、Studio と書き出しがその絵の所で止まる
+    （F-113。009 の gardner_1888：画像はまだ届いていない素材で、香盤表は「足りないもの」に数えていたが、見出しも無く Studio がエラーで止まった）。
+    画像が無いだけなら「素材待ち」の画面になるので、見出しは素材より先に書く"""
+    out = []
+    for f in (ROOT / "remotion" / "src" / "episodes").glob(f"ep{episode.split('-')[0]}-*.tsx"):
+        t = f.read_text(encoding="utf-8")
+        m = re.search(r"const (META|ASSETS)\b[^=]*=\s*\{", t)
+        if not m:
+            continue
+        end = t.find("\n};", m.end())
+        block = t[m.end():end if end > 0 else len(t)]
+        keys = set(re.findall(r"^\s*\"?([A-Za-z0-9_]+)\"?\s*:", block, re.M))
+        seen = set()
+        for sh in shots:
+            v = sh["v"]
+            if v.get("kind") in ("doc", "photo") and v.get("src") and v["src"] not in keys and v["src"] not in seen:
+                seen.add(v["src"])
+                out.append(f"{sh['id']}：素材 {v['src']} の見出しが {f.name} の {m.group(1)} にない（Studio と書き出しがこの絵で止まる。画像が届く前でも見出しは書く。F-113）")
+    return out
+
+
 DIST_RE = re.compile(r"約?\s*[\d.,]+\s*(km|キロ|マイル|メートル|m)(?![a-zA-Z])")
 
 
@@ -566,6 +588,7 @@ def main():
     warn += reuse_warnings(shots, cfg)
     warn += year_warnings(shots)
     warn += lead_warnings(a.episode, cfg)
+    warn += meta_warnings(a.episode, shots)
     warn += distance_warnings(shots)
     warn += name_warnings(shots, cfg)
     warn += photo_label_warnings(shots)

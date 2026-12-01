@@ -72,6 +72,8 @@ const META: Record<string, DocMeta> = {
   habs_north: { title: "美術館の正面（2008年撮影）", source: LOC },
   habs_west: { title: "美術館の西側（2008年撮影）", source: LOC },
   habs_nw: { title: "美術館の北西の角（2008年撮影）", source: LOC },
+  // ガードナー本人の写真（1888年。ガードナー美術館 ARC.008034、Wikimedia Commons。F-096）。左上の題は台本の label
+  gardner_1888: { title: "イザベラ・スチュワート・ガードナー（1888年）", source: "出典：ガードナー美術館（Wikimedia Commons）" },
   loc_1904_fens: { title: "1904年の美術館", source: `${LOC_PHOTO}（Detroit Publishing Company）` },
   loc_1904_street: { title: "1904年の美術館", source: `${LOC_PHOTO}（Detroit Publishing Company）` },
 };
