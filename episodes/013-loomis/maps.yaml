@@ -26,8 +26,9 @@ places:
 
 views:
   southeast:   # 第1章（ジャクソンビル）・第3章（アトランタ → ニューオーリンズ → カンクン）
-    lon: [-103.5, -65.5]
-    lat: [18.6, 38.0]
+    # 2026-12-01 visuals：字幕（F-105）が画面の下に出るので、少し引いて、いちばん南のカンクンも画面の高さの約7割より上に（シャーロットは上の端の近く）
+    lon: [-108.3, -60.7]
+    lat: [13.79, 37.91]
     fit: contain
     land: states_mexico
     points: [charlotte, jacksonville, columbia, atlanta, neworleans, cancun]
@@ -36,14 +37,15 @@ views:
       - {lat: 31.0, lon: -74.0, text: "大西洋", kind: water}
       - {lat: 22.6, lon: -99.6, text: "メキシコ"}
   carolinas:   # 第2章：シャーロットから南のコロンビアへ（southeast の縮尺では2点が近すぎて点線が見えない。2026-11-30 visuals）
+    # 2026-12-01 visuals：字幕（F-105）にサウスカロライナ州の名前がかかったので、南へずらし、州の名前を上へ
     lon: [-84.6, -77.4]
-    lat: [32.4, 36.7]
+    lat: [31.9, 36.2]
     land: states_mexico
     points: [charlotte, columbia]
     labels:
-      - {lat: 35.75, lon: -79.6, text: "ノースカロライナ州"}
-      - {lat: 33.35, lon: -80.25, text: "サウスカロライナ州"}
-      - {lat: 33.55, lon: -77.75, text: "大西洋", kind: water}
+      - {lat: 35.45, lon: -79.0, text: "ノースカロライナ州"}
+      - {lat: 33.6, lon: -80.0, text: "サウスカロライナ州"}
+      - {lat: 33.6, lon: -77.9, text: "大西洋", kind: water}
   charlotte_area:   # 第4章：シャーロットと西どなりのガストン郡（約75km の幅）
     lon: [-81.50, -80.56]
     lat: [35.04, 35.47]

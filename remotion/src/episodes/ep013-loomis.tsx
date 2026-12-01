@@ -7,6 +7,8 @@
  * 地図は 006 の部品（Map006）。episodes/013-loomis/make_maps_013.py が同じ形の JSON を書く（米国勢調査局の境界と Natural Earth）。
  * 航空写真（米農務省 NAIP）は動かさない（拡大・移動はチラつく）。施設の建物は資料で決まっていないので、輪で指さない（一角として見せる）。
  * この回に実写の映像はない（金庫の防犯カメラ・逮捕の写真は要確認：f022）。まだ作っていない場面は「素材待ち」の画面にする（止めずに全体を通して見られるように）。
+ * 本編のナレーションの日本語字幕を焼き付ける（F-105。<SubsOn> で包み、最後に <NarrationSubs />）。字幕は画面の下の真ん中に出るので、
+ * 航空写真の地名の札は字幕の帯（SUB_BAND）より上に置き、冒頭の日付と場所の文字（台本の visual.where。F-101）は左上に出す（動かさない）。
  */
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, Easing, getStaticFiles, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
@@ -16,6 +18,7 @@ import { INSERT_SCENES } from "../inserts/registry";
 import { FONT } from "../lib/font";
 import { H, W } from "../lib/geo";
 import { C, CardShot, CardV, DocMeta, FilmFrame, Label, PaperShot, Reveal, Source } from "../lib/shots";
+import { NarrationSubs, SUB_BAND, SubsOn } from "../lib/subtitles";
 import { bgmVolume } from "../lib/video";
 import { Map006 } from "./ep006-map";
 import { segs, TL } from "../lib/timeline";
@@ -103,6 +106,12 @@ const Pending: React.FC<{ what: string; id: string; note?: string }> = ({ what, 
   </FilmFrame>
 );
 
+/** 地名・日付の札の見た目（航空写真の地名と、冒頭の日付と場所の文字で同じ。動かさない） */
+const PLACE_TAG: React.CSSProperties = { fontFamily: FONT, fontSize: 24, color: C.cream, background: "rgba(13,14,18,0.78)", padding: "6px 14px", borderLeft: `3px solid ${C.amber}`, whiteSpace: "nowrap" };
+
+/** 日付と場所の文字（台本の visual.where。声では言わず画面の文字で見せる：F-101）。左上に置く（下の真ん中は字幕：F-105） */
+const WhereTag: React.FC<{ text: string }> = ({ text }) => <div style={{ position: "absolute", left: 60, top: 46, ...PLACE_TAG }}>{text}</div>;
+
 /**
  * 航空写真（動かさない）。画面いっぱいに出し、左下に何の一角かを書く。施設の建物は資料で決まっていないので、輪で指さない
  */
@@ -114,7 +123,8 @@ const Aerial013: React.FC<{ src: string; label: string }> = ({ src, label }) => 
     <FilmFrame bg="#000">
       <Img src={staticFile(`${DIR}/${src}.jpg`)} style={{ position: "absolute", left: (W - dw) / 2, top: (H - dh) / 2, width: dw, height: dh }} />
       <AbsoluteFill style={{ background: "rgba(10,12,20,0.12)" }} />
-      <div style={{ position: "absolute", left: 60, bottom: 70, fontFamily: FONT, fontSize: 24, color: C.cream, background: "rgba(13,14,18,0.78)", padding: "6px 14px", borderLeft: `3px solid ${C.amber}` }}>{label}</div>
+      {/* 字幕（F-105）の帯より上に置く（字幕と重ねない） */}
+      <div style={{ position: "absolute", left: 60, bottom: SUB_BAND + 12, ...PLACE_TAG }}>{label}</div>
       <Label kind="航空写真" />
       <Source text={`航空写真：米農務省 NAIP（${AERIAL[src] ?? ""}撮影）`} />
     </FilmFrame>
@@ -142,7 +152,14 @@ const ShotView: React.FC<{ v: Visual; reveal?: Reveal }> = ({ v, reveal }) => {
     case "insert": {
       const Scene = INSERT_SCENES[v.scene];
       if (!Scene) return <Pending what="イメージ映像" id={`${v.scene}:${v.var}`} note={v.note} />;
-      return <Scene variant={v.var} />;
+      return v.where ? (
+        <AbsoluteFill>
+          <Scene variant={v.var} />
+          <WhereTag text={v.where} />
+        </AbsoluteFill>
+      ) : (
+        <Scene variant={v.var} />
+      );
     }
     default:
       throw new Error(`知らない画面の種類 ${v.kind}`);
@@ -197,7 +214,9 @@ const Sound: React.FC = () => {
 
 export const Ep013: React.FC = () => {
   const shots = useMemo(buildShots, []);
+  // 本編の日本語字幕を焼き付ける（F-105）。<SubsOn> の中では資料の説明が上に寄って字幕の場所を空ける
   return (
+    <SubsOn>
     <AbsoluteFill style={{ background: "#000" }}>
       {shots.map((sh, i) => {
         const dur = sh.to - sh.from + (i + 1 < shots.length ? XF : 0);
@@ -211,7 +230,9 @@ export const Ep013: React.FC = () => {
           </Sequence>
         );
       })}
+      <NarrationSubs />
       <Sound />
     </AbsoluteFill>
+    </SubsOn>
   );
 };
