@@ -37,9 +37,14 @@ stages:
       plan に英語を残す。13の物件の段落は visuals で ca9_pace_2003 の2頁目から切り出す候補（証人の名前を入れない）(4) own_maps は la_basin（downtown・mateo・long_beach・bellflower、ロングビーチの点線は直線で約29キロ）と southwest（LA・ラスベガス・ヒューストン） (5) 本人の写真は f022 待ち。冒頭は判決の表紙とシルエット。香盤表に
       F-022 の注意が1件残る (6) 今の価値は約3,900万ドル（約63億円、2026-11-27 の159.39円）
   script:
-    status: doing
+    status: done
     run: 20261201T0036Z
     started: '2026-12-01T00:36:53Z'
+    finished: '2026-12-01T00:49:52Z'
+    note: 台本の第1稿：make_narration.py → narration.json・script.md・shotlist.md。78区間・87カット、見積もり約10分05秒（plan の12分10秒から、各カットを10秒以内に収めるため文を削った。plan.md の章立ての時間を直した）。香盤表の注意は F-022 の1件だけ（person_photos が pace_photo
+      のまま。f022 待ち）。冒頭は名前の資料 ca9_pace_caption が約0:17、顔のないシルエットの3D（depot_lot b）が約0:25。決めたことは plan.md の「台本の工程で決めたこと」（13の物件の段落は全行に証人の名前が入るので切り出さず3D、判事の言葉と13の物件の原文、「突き止め」→「分かりました」、逮捕は「2000年3月までに」、締めは「私たちがたどった記録のどこにも」）。config/sfx.yaml
+      に014の21場面の環境音を足した。visuals へ：①人物 PACE_97 の2案（白いワイシャツと紺のスラックス＋クリップボード／紺のポロシャツとベージュのチノパン、ほかに濃い色のスーツ）・HILL_97・AGENT_97（013 のを使ってよい）・パーティーの客・研究所の検査官を Figure-Check（PACE_97 の服は ask で残す）②場面21・角度57（plan.md
+      の「新しく作るイメージ映像」の表。数が多いので冒頭と第1〜2章の場面から）③地図2枚（la_basin：点と dist_lb と line、southwest）④ep014 の定義と registry・index の登録⑤画面の資料が約8%と少ないので、photo_la_1990s（1990年代のロサンゼルス）を Commons でもう一度探し、見つかれば la_industrial の区間に
   visuals:
     status: todo
   checks:

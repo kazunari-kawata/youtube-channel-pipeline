@@ -22,3 +22,4 @@
 {"run": "20261130T1837Z", "at": "2026-11-30T18:47:20Z", "episode": "014-dunbar", "stage": "materials", "credits": 0, "connectors": [], "summary": "014-dunbar materials 完了：台帳23項目・時系列（LA Times 4本・州弁護士会・BOP を原文で確認）、fetch へ"}
 {"run": "20261130T2036Z", "at": "2026-11-30T20:45:06Z", "episode": "014-dunbar", "stage": "fetch", "credits": 0, "connectors": [], "summary": "014-dunbar fetch 完了：控訴審の判決3本（CAP）・航空写真2012・受刑者検索の画像、cuts 7枚、timeline の罪名と刑を ◎、f022 を ask"}
 {"run": "20261130T2236Z", "at": "2026-11-30T22:44:20Z", "episode": "014-dunbar", "stage": "plan", "credits": 0, "connectors": [], "summary": "014-dunbar の構成案（問い案A・章立て7つ・約12分）を書き、question・title を ask に残した"}
+{"run": "20261201T0036Z", "at": "2026-12-01T00:49:53Z", "episode": "014-dunbar", "stage": "script", "credits": 0, "connectors": [], "summary": "014-dunbar の台本の第1稿（78区間・87カット・約10分05秒、香盤表の注意は F-022 の1件）"}
