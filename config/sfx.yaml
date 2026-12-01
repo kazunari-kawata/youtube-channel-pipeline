@@ -182,6 +182,40 @@ rules:
   insert/courtroom_la01:    [{key: amb_room, at: 0.0}]      # 連邦の法廷（静かな室内）
   insert/court_ext_01:      [{key: amb_court, at: 0.0}]     # 裁判所の外
   insert/case_files_03:     [{key: paper, at: 0.3}]         # 判決の紙の束と段ボールの箱（紙を置く音）
+  # 015 ダネモラ（2015年のニューヨーク州の北の端の刑務所と村、6月の森）。いまある環境音を使い回す（人の声・無線・サイレン・警報・銃声・犬の声は入れない）
+  insert/cell_night:        [{key: amb_room, at: 0.0}]      # 夜の房（静かな室内。点検の足音・鍵の音は入れない）
+  insert/cell_dawn:         [{key: amb_room, at: 0.0}]      # 夜明けの房（人形が見つかる所。強い音は付けない）
+  insert/cell_day:          [{key: amb_room, at: 0.0}]      # 昼の房
+  insert/catwalk:           [{key: amb_room, at: 0.0}]      # 房の裏の点検用の通路
+  insert/tunnel:            [{key: amb_room, at: 0.0}]      # 地下道（静かな室内の音。水のしたたりの音は持っていない）
+  insert/honor_block:       [{key: amb_room, at: 0.0}]      # 優良棟（受刑者の話し声・テレビの音は入れない）
+  insert/night_desk:        [{key: paper, at: 0.3}]         # 夜勤の机の点検の紙（紙を置く音）
+  insert/security_office:   [{key: amb_room, at: 0.0}]      # 警備の事務所
+  insert/industry_office:   [{key: amb_room, at: 0.0}]      # 工場の上司の事務所
+  insert/tailor_shop:       [{key: amb_room, at: 0.0}]      # 仕立て工場（ミシンの音は持っていない）
+  insert/escort_walk:       [{key: amb_room, at: 0.0}]      # 工場から監房棟への屋内の通路
+  insert/front_gate:        [{key: amb_room, at: 0.0}]      # 正門の検査の机（金属探知機の音は入れない）
+  insert/staff_lot:         [{key: amb_fence, at: 0.0}]     # 冬の職員の駐車場（風とフェンス）
+  insert/store_tools:       [{key: amb_room, at: 0.0}]      # 大型店の工具の棚（店内の放送・音楽は入れない）
+  insert/escape_diagram:    [{key: pin, at: 1.2}]           # 模式図で赤い部分が出るところに印の音（003 の exit_diagram と同じ）
+  insert/steam_pipe:        [{key: pin, at: 1.2}]           # 蒸気管の模式図（入り口と出口の赤い輪）
+  insert/brick_wall:        [{key: amb_room, at: 0.0}]      # 地下のれんがの壁（ハンマーの音は入れない）
+  insert/wall_base:         [{key: amb_room, at: 0.0}]      # 塀の基礎のコンクリート（削る音は入れない）
+  insert/power_plant:       [{key: amb_court, at: 0.0}]     # 村の発電所の外（風。サイレンの音は入れない）
+  insert/yard:              [{key: amb_fence, at: 0.0}]     # 運動場を引いた画（けんかの声は入れない）
+  insert/doccs_hq:          [{key: amb_court, at: 0.0}]     # 州の役所の外
+  insert/tower:             [{key: amb_fence, at: 0.0}]     # 見張りの塔（風）
+  insert/wall_dusk:         [{key: amb_fence, at: 0.0}]     # 塀と塔を引いた画（風）
+  insert/village_night:     [{key: amb_street, at: 0.0}]    # 夜の村の道（遠くの車、街灯のジー）
+  insert/hospital_ext:      [{key: amb_street, at: 0.0}]    # 夜の病院の救急の入口（サイレンは入れない）
+  insert/checkpoint:        [{key: amb_road, at: 0.0}]      # 田舎の道の検問（無線・サイレンは入れない）
+  insert/court_ext_15:      [{key: amb_court, at: 0.0}]     # 郡の裁判所の外
+  insert/forest:            [{key: amb_road, at: 0.0}]      # 6月の森（虫、風。ヘリ・犬の声は入れない）
+  insert/cabin:             [{key: amb_road, at: 0.0}]      # 狩りの小屋の中（外の虫と風）
+  insert/tree_stand:        [{key: amb_road, at: 0.0}]      # 森の中の木の上の台
+  insert/border_field:      [{key: amb_road, at: 0.0}]      # 国境に近い畑と森の端
+  insert/courtroom_15:      [{key: amb_room, at: 0.0}]      # 郡の法廷（静かな室内）
+  insert/report_desk:       [{key: paper, at: 0.3}]         # 机の上の報告書の束（紙を置く音）
 
 # 使わない音（台帳に足すときも、ファイル名・検索語に入っていたら香盤表が止める）
 forbidden:
