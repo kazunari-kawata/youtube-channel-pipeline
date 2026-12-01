@@ -1,0 +1,108 @@
+{
+ "note": "ショートA（2026-12-01、ユーザー指示「ナレーションが終わったらショート動画とそのサムネイルも」）。0秒は山場の絵（オランダの間の空の額）に「800億円の名画／36年戻らない」。なぜ → 警官の服装の2人と81分 → 決まりに反して中へ → 「これは強盗だ」 → 13点と5億ドル（約800億円） → FBI は犯人を特定・2人とも死亡 → 空の額は今も → 本編への案内とチャンネル登録（声、F-099）。本編の声を1.2倍で使い、本編にない文は x_cta_a だけ（short_lines.py）。円は美術館の見積もり（5億ドル超）を2026年11月30日の為替（1ドル約159.6円）で換算（今の見積もりなので物価の換算はしない）",
+ "title": "800億円の名画は、なぜ36年戻らないのか #ガードナー美術館",
+ "speed": 1.2,
+ "max_pause": 0.12,
+ "gap_sec": 0.14,
+ "lead_sec": 0.12,
+ "max_shot_sec": 3,
+ "hook": {
+  "tag": "1990年 ボストン",
+  "lines": [
+   "800億円の名画",
+   "36年戻らない"
+  ],
+  "hl": [
+   "800億円"
+  ],
+  "sub": "盗まれた13点・5億ドル超",
+  "source": "美術館の見積もり（5億ドル超）を2026年11月30日の為替（1ドル約159.6円）で換算"
+ },
+ "end": {
+  "sec": 1.8,
+  "text": "本編はこの下のリンクから",
+  "subscribe": true
+ },
+ "bgm": "assets/bgm/red_shift.mp3",
+ "yen_note": "円は美術館の見積もり5億ドル超 × 2026年11月30日の為替（1ドル約159.6円）＝約798億円。今の見積もりなので物価指数の換算はしない",
+ "segments": [
+  {
+   "id": "s001",
+   "visual": {"kind": "insert", "scene": "dutch_room", "var": "b", "zoom": 0.7},
+   "sfx": [{"file": "low_hit_1.wav", "level": "mid", "at": 0.0}, {"file": "amb_room_1.wav", "level": "bed"}],
+   "captions_off": true,
+   "captions": ["なぜ盗まれた美術品13点は", "36年たっても", "戻らないのか", "FBIは", "犯人が分かっていると", "言うのに"],
+   "hl": ["13点", "36年"],
+   "cut": [
+    {"at": 0.36, "visual": {"kind": "insert", "scene": "dutch_room", "var": "h", "zoom": 0.7}},
+    {"at": 0.63, "visual": {"kind": "doc", "src": "usao_fbi_2013_release"}, "sfx": [{"file": "paper_1.wav", "level": "light", "at": 0.0}]}
+   ]
+  },
+  {
+   "id": "s002a",
+   "visual": {"kind": "insert", "scene": "museum_side", "var": "b", "zoom": 0.6},
+   "sfx": [{"file": "amb_street_1.wav", "level": "bed"}],
+   "captions": ["盗みに入ったのは", "警官の服装をした", "2人の男", "館にいたのは", "わずか81分"],
+   "hl": ["警官の服装", "81分"],
+   "cut": {"at": 0.48, "visual": {"kind": "insert", "scene": "museum_side", "var": "c", "zoom": 0.7}}
+  },
+  {
+   "id": "s015",
+   "visual": {"kind": "insert", "scene": "guard_desk", "var": "a", "zoom": 0.7},
+   "sfx": [{"file": "amb_room_1.wav", "level": "bed"}],
+   "captions": ["夜のあいだは", "外から来た人を", "館に入れない", "決まりでした", "それでも机の警備員は", "2人を中へ", "入れてしまいます"],
+   "hl": ["入れない"],
+   "cut": [
+    {"at": 0.36, "visual": {"kind": "insert", "scene": "guard_desk", "var": "b", "zoom": 0.7}},
+    {"at": 0.62, "visual": {"kind": "insert", "scene": "guard_desk", "var": "e", "zoom": 0.7}}
+   ]
+  },
+  {
+   "id": "s017",
+   "skip": "さらに、館を見回っていたもう1人の警備員も、無線で呼び出させました。",
+   "visual": {"kind": "insert", "scene": "museum_hall", "var": "b", "zoom": 0.7},
+   "captions": ["そして2人の男は", "こう告げます", "これは強盗だ"],
+   "hl": ["強盗"]
+  },
+  {
+   "id": "s037",
+   "visual": {"kind": "photo", "src": "art_vermeer_concert", "push": 0.08},
+   "sfx": [{"file": "photo_1.wav", "level": "light", "at": 0.0}],
+   "captions": ["盗まれたのは", "絵や素描、器や飾りを", "合わせて13点", "美術館は、その価値を", "5億ドルを超えるとし", "FBIは", "アメリカで最も大きな", "財産の犯罪と", "呼んでいます"],
+   "hl": ["13点", "5億ドル"],
+   "notes": {"5億ドルを超えるとし": "今の為替で 約800億円"},
+   "cut": [
+    {"at": 0.25, "visual": {"kind": "photo", "src": "art_rembrandt_storm", "push": 0.08}},
+    {"at": 0.5, "visual": {"kind": "photo", "src": "art_manet", "push": 0.08}},
+    {"at": 0.75, "visual": {"kind": "photo", "src": "art_rembrandt_couple", "push": 0.08}}
+   ]
+  },
+  {
+   "id": "s002b",
+   "visual": {"kind": "doc", "src": "usao_fbi_2013_release__id"},
+   "sfx": [{"file": "paper_1.wav", "level": "light", "at": 0.0}],
+   "captions": ["FBIは", "犯人を特定したと発表", "担当者によれば", "犯人は2人とも死亡"],
+   "hl": ["2人とも死亡"],
+   "cut": {"at": 0.5, "visual": {"kind": "insert", "scene": "case_room", "var": "a", "zoom": 0.7}}
+  },
+  {
+   "id": "s059",
+   "skip": "2026年の春、オランダの間は修復を終えました。",
+   "visual": {"kind": "insert", "scene": "dutch_room", "var": "c", "zoom": 0.7},
+   "captions": ["その壁には今も", "空の額が", "掛けられたままです"],
+   "hl": ["空の額"]
+  },
+  {
+   "id": "x_cta_a",
+   "text": "美術品が戻らない理由は、本編で。このチャンネルでは、世界の犯罪の記録やミステリーを紹介しています。チャンネル登録をして、次の事件もご覧ください。",
+   "visual": "same",
+   "captions": ["美術品が戻らない理由は", "本編で", "このチャンネルでは", "世界の犯罪の記録や", "ミステリーを", "紹介しています", "チャンネル登録をして", "次の事件も", "ご覧ください"],
+   "hl": ["チャンネル登録"],
+   "cut": [
+    {"at": 0.16, "visual": {"kind": "cta", "style": "value", "lines": ["FBIの発表", "監視カメラの映像", "当時の図面"], "docs": ["usao_fbi_2013_release"]}},
+    {"at": 0.42, "visual": {"kind": "cta", "style": "value", "lines": ["FBIの発表", "監視カメラの映像", "当時の図面"], "docs": ["usao_fbi_2013_release", "usao_summary_p1", "habs_floor2"]}},
+    {"at": 0.66, "visual": {"kind": "cta", "style": "subscribe", "lines": ["見逃さないように"]}}
+   ]
+  }
+ ]
+}
