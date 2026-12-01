@@ -184,6 +184,9 @@
 - 字幕と重なったもの：地図 southeast のカンクンと、carolinas のサウスカロライナ州の名前が字幕にかかった → maps.yaml で southeast を少し引き（カンクンが画面の高さの約7割より上）、carolinas を南へずらして州の名前を上へ。
   資料の説明（F-107）：ca4_ghantt_caption と fbi_charloot の説明を短くした（make_narration.py。fbi_charloot の「警報も入れずに」は手順の話なので外した）
 - 香盤表の注意は3件：F-022（f022 待ち）と、F-108 の冒頭の文の長さ（s001 が56字、s003 が42字）。F-108 は台本の直しなので checks の 4b で直す
+- 新しい14角度は、本編のカットの長さで書き出してチラつきを検査した（`remotion/scene_clips.mjs` → `episodes/006-alcatraz/check_scenes.py`）：14角度すべて0件・真っ黒0。
+  真ん中の1コマの上位10%の明るさは、最も暗いのが公衆電話（morning_street_98 c）の 63、次が駐車場（b）の 90（基準 18）。
+  はじめ空港の b で約45コマが出たが、クラウドで2つ同時に描いたときの2つ目のタブの崩れ（画面が2×2に並ぶ）だった。1つずつ描くと0件（scene_clips.mjs の既定を 1 にし、checks.md に書いた）
 
 ## 確かめの工程で直したこと（2026-11-30 checks、定期実行 20261130T1637Z）
 

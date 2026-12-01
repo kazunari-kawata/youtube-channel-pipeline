@@ -13,10 +13,13 @@
 4. チラつき：新しい場面の角度ごとに、区間の長さ分（最大10秒）を書き出して検査する。CPU で描くので1本に数分かかる。1回の実行で数本ずつでよい
    ```bash
    cd remotion && npx remotion render src/index.ts Scene-Check ../episodes/<回>/build/scene_<場面>_<角度>.mp4 \
-     --props='{"scene":"<場面>","variant":"<角度>"}' --frames=0-<区間の長さ×30−1> --gl=swangle && cd ..
+     --props='{"scene":"<場面>","variant":"<角度>"}' --frames=0-<区間の長さ×30−1> --gl=swangle --concurrency=1 && cd ..
    python qa/check_video.py <回> --partial --video episodes/<回>/build/scene_<場面>_<角度>.mp4
    ```
    本編の区間で確かめるなら `python pipeline/render.py <回> --frames <開始>-<終了>`（build/preview.mp4）→ `python qa/check_video.py <回> --partial`
+   何本もまとめるなら `cd remotion && node scene_clips.mjs <フォルダ> 場面:角度:コマ数,…` → `python episodes/006-alcatraz/check_scenes.py <フォルダ>`（単体の動画の最初と最後のフェードは数えない）。
+   クラウドの swangle で同時に2つ描く（concurrency 2）と、2つ目のタブのコマだけ画面が2×2に崩れて、チラつきと誤って判定される（2026-12-01、013 の visuals で約45コマ）。
+   1つずつ描く（scene_clips.mjs は既定で 1。CLI は `--concurrency=1`）。2コアでは時間はほぼ変わらない
 4b. 冒頭と区間（F-101〜F-103。CLAUDE.md の「視聴を保つ作り」）：`python pipeline/estimate_timeline.py <回>` → `python pipeline/shotlist.py <回>` で、F-101・F-103 の注意が0件か確かめる。
    注意が出たら、台本（make_narration.py）の冒頭を直す（1文目を問いに、日付・地名は画面の文字に、前置き・断りを外す）。資料が2割を超えたら、決め手でない資料を実写の映像かイメージ映像に替える。
    出来事のない説明が30秒より長く続く所（生い立ち、事件を描いた作品の話、資料の説明）も、次の出来事の直前の1〜2文に縮める。
