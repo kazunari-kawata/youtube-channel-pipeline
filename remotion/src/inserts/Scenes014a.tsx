@@ -71,7 +71,7 @@ const panelTex = (key: string, tone: string) =>
   });
 
 /** アスファルト（細かいむらだけ） */
-const asphalt014 = () =>
+export const asphalt014 = () =>
   canvasTex("asphalt014", 256, 256, (c) => {
     c.fillStyle = "#808080"; c.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 4000; i++) { const v = 100 + Math.floor(random(`as4${i}`) * 60); c.fillStyle = `rgba(${v},${v},${v},0.25)`; c.fillRect(random(`ax4${i}`) * 256, random(`ay4${i}`) * 256, 2, 2); }
@@ -95,7 +95,7 @@ const roll014 = () =>
   });
 
 /** テールランプのレンズの表（細かい筋とプリズムの四角）。色は材質の color で付けるので、ここは明暗だけ */
-const lensTex = () =>
+export const lensTex = () =>
   canvasTex("lens014", 128, 128, (c) => {
     c.fillStyle = "#d8d8d8"; c.fillRect(0, 0, 128, 128);
     for (let y = 0; y < 128; y += 6) { c.fillStyle = "rgba(255,255,255,0.55)"; c.fillRect(0, y, 128, 2); c.fillStyle = "rgba(0,0,0,0.25)"; c.fillRect(0, y + 3, 128, 1); }
@@ -175,7 +175,7 @@ export const YardLamp014: React.FC<{ x: number; z: number; on: number; armDir?: 
 };
 
 /** 木の電柱と、通りの側へ腕を出した街灯（コブラの頭の形、ナトリウム灯）。armDir は腕の向き（z） */
-const UtilityPole014: React.FC<{ x: number; z: number; on: number; armDir?: number; light?: boolean }> = ({ x, z, on, armDir = -1, light = true }) => {
+export const UtilityPole014: React.FC<{ x: number; z: number; on: number; armDir?: number; light?: boolean }> = ({ x, z, on, armDir = -1, light = true }) => {
   const headZ = z + armDir * 2.2;
   const spot = useMemo(() => {
     const l = new THREE.SpotLight(SODIUM014, 0, 0, 0.95, 0.6, 2);
@@ -201,7 +201,7 @@ const UtilityPole014: React.FC<{ x: number; z: number; on: number; armDir?: numb
 };
 
 /** 電柱の間の電線（x の並びの柱の頂を結ぶ。細い線は遠くで1画素より細くなるので、太め：チラつき） */
-const Wires014: React.FC<{ xs: number[]; z: number }> = ({ xs, z }) => {
+export const Wires014: React.FC<{ xs: number[]; z: number }> = ({ xs, z }) => {
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#1a1a1c", roughness: 0.8 }), []);
   return (
     <group>
@@ -250,7 +250,7 @@ const Block014: React.FC<{ x0: number; x1: number; z: number; d: number; h: numb
 };
 
 /** ワシントンヤシ（細く高い幹と、上の葉のかたまり）。遠くのシルエットに使う */
-const Palm014: React.FC<{ position: V3; h: number; seed: number; color?: string }> = ({ position, h, seed, color = "#2e3a26" }) => {
+export const Palm014: React.FC<{ position: V3; h: number; seed: number; color?: string }> = ({ position, h, seed, color = "#2e3a26" }) => {
   const lean = (random(`pl${seed}`) - 0.5) * 0.06;
   return (
     <group position={position} rotation={[0, 0, lean]}>
@@ -293,8 +293,27 @@ const Skyline014: React.FC<{ glow: number; x?: number }> = ({ glow, x = 520 }) =
   );
 };
 
+/** 割れていないテールランプ（灰色の枠に、上は赤・下はだいだいのレンズ。表に細かい筋。光らせない）。後ろは -z。position は荷台の後ろの面 */
+const TailLamp014: React.FC<{ position: V3 }> = ({ position }) => {
+  const housing = useMemo(() => new THREE.MeshStandardMaterial({ color: "#3c3c3e", roughness: 0.5, metalness: 0.1 }), []);
+  const mk = (color: string) => {
+    const t = lensTex().clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1.5, 2); t.needsUpdate = true;
+    return new THREE.MeshStandardMaterial({ color, map: t, roughness: 0.18, metalness: 0.08 });
+  };
+  const red = useMemo(() => mk("#a8261e"), []);
+  const amber = useMemo(() => mk("#cf7a26"), []);
+  return (
+    <group position={position}>
+      <mesh position={[0, 0, -0.025]} material={housing} castShadow><boxGeometry args={[0.2, 0.36, 0.05]} /></mesh>
+      <mesh position={[0, 0.055, -0.053]} rotation={[0, Math.PI, 0]} material={red}><planeGeometry args={[0.16, 0.2]} /></mesh>
+      <mesh position={[0, -0.11, -0.053]} rotation={[0, Math.PI, 0]} material={amber}><planeGeometry args={[0.16, 0.1]} /></mesh>
+    </group>
+  );
+};
+
 /** 1990年代の白い箱型の貸しトラック（長さ約4.3m の荷台。ロゴ・文字なし）。前は +z。後ろの端が z=0 */
-export const BoxTruck014: React.FC<{ position: V3; rotationY?: number; doorOpen?: boolean }> = ({ position, rotationY = 0, doorOpen = false }) => {
+/** tailDetail：寄って映す角度用に、テールランプを枠つきの赤とだいだいのレンズ（表の筋）にする（光らせない。truck_lot_97 b） */
+export const BoxTruck014: React.FC<{ position: V3; rotationY?: number; doorOpen?: boolean; tailDetail?: boolean }> = ({ position, rotationY = 0, doorOpen = false, tailDetail = false }) => {
   const white = useMemo(() => new THREE.MeshStandardMaterial({ color: "#dedcd4", roughness: 0.55, metalness: 0.1 }), []);
   const cabPaint = useMemo(() => new THREE.MeshStandardMaterial({ color: "#e2e0d8", roughness: 0.45, metalness: 0.2 }), []);
   const glass = useMemo(() => new THREE.MeshStandardMaterial({ color: "#36404a", roughness: 0.15, metalness: 0.55, emissive: "#0c1016", emissiveIntensity: 1 }), []);
@@ -315,7 +334,8 @@ export const BoxTruck014: React.FC<{ position: V3; rotationY?: number; doorOpen?
       )}
       {/* 後ろのバンパーと、角のテールランプ（点けない） */}
       <mesh position={[0, FLOOR - 0.25, 0.05]} material={trim}><boxGeometry args={[BOX_W, 0.16, 0.14]} /></mesh>
-      {[-1, 1].map((s) => <mesh key={s} position={[s * (BOX_W / 2 - 0.1), FLOOR + 0.35, -0.015]} material={tail}><boxGeometry args={[0.14, 0.24, 0.03]} /></mesh>)}
+      {tailDetail ? [-1, 1].map((s) => <TailLamp014 key={s} position={[s * (BOX_W / 2 - 0.13), FLOOR + 0.36, -0.01]} />)
+        : [-1, 1].map((s) => <mesh key={s} position={[s * (BOX_W / 2 - 0.1), FLOOR + 0.35, -0.015]} material={tail}><boxGeometry args={[0.14, 0.24, 0.03]} /></mesh>)}
       {/* 荷台の下の台枠 */}
       <mesh position={[0, FLOOR - 0.15, BOX_L / 2 + 0.6]} material={trim}><boxGeometry args={[1.0, 0.2, BOX_L + 1.4]} /></mesh>
       {/* 運転席（前は +z） */}
