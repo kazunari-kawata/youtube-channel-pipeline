@@ -10,12 +10,16 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { FONT } from "./font";
+import { SUB_BAND, useSubsOn } from "./subtitles";
 
 export type QuoteV = { kind: "quote"; src: string; title: string; credit: string };
 
 export const QuoteStill: React.FC<{ file: string; aspect: number; title: string; credit: string }> = ({ file, aspect, title, credit }) => {
-  // 1280x720 の画面で、上の札と下の出典の間に収める（最大 1000x540）
-  const maxW = 1000, maxH = 540;
+  // 1280x720 の画面で、上の札と下の出典の間に収める（最大 1000x540）。
+  // 本編の字幕を焼き付ける回（F-105。<SubsOn> の中）は、出典の行が字幕に隠れないよう、画像を小さくして字幕の場所（SUB_BAND）の上に収める
+  // （2026-12-01：009 で出典の行が字幕の下に隠れた。出所の明示は引用の要件）
+  const subs = useSubsOn();
+  const maxW = 1000, maxH = subs ? 720 - SUB_BAND - 78 - 18 - 30 : 540;
   const w = Math.min(maxW, maxH * aspect);
   const h = w / aspect;
   return (
