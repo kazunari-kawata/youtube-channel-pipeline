@@ -31,10 +31,10 @@
 
 # ---------- 返事待ち（ask ig_photos・f022）：ニューヨーク州監察総監の報告書（2016年6月）。州の著作物 ----------
 # 使えるようになったら行頭の「# 」を外す。写真は埋め込み画像の枠そのもの（影の枠は外した）。出どころ（州警察・知事室・OGS・監察総監）を画面の左上に添える（F-073）
-# - {name: ig_doccs_photo, file: nyig/ig_clinton_report_2016.pdf, page: 20, dpi: 200, crop: [0.186, 0.178, 0.860, 0.482]}   # サウェット（左）とマット（右）の服役中の写真（DOCCS）。受刑者の番号は写っていない（2026-12-01 に確かめた）
+# - {name: ig_doccs_photo, file: nyig/ig_clinton_report_2016.pdf, page: 20, dpi: 200, crop: [0.186, 0.178, 0.860, 0.482]}   # スウェット（左）とマット（右）の服役中の写真（DOCCS）。受刑者の番号は写っていない（2026-12-01 に確かめた）
 # - {name: ig_honor_block, file: nyig/ig_clinton_report_2016.pdf, page: 23, dpi: 200, crop: [0.250, 0.083, 0.739, 0.367]}   # ふつうの3層の監房棟の片側（監察総監）。人は写っていない
 # - {name: ig_cell_hole, file: nyig/ig_clinton_report_2016.pdf, page: 45, dpi: 200, crop: [0.186, 0.113, 0.794, 0.392]}   # マットの房の裏の壁の穴（手前はベッドの枠。知事室）
-# - {name: ig_dummy, file: nyig/ig_clinton_report_2016.pdf, page: 47, dpi: 200, crop: [0.264, 0.489, 0.766, 0.747]}   # 脱獄の朝、サウェットのベッドの人形（州警察）
+# - {name: ig_dummy, file: nyig/ig_clinton_report_2016.pdf, page: 47, dpi: 200, crop: [0.264, 0.489, 0.766, 0.747]}   # 脱獄の朝、スウェットのベッドの人形（州警察）
 # - {name: ig_catwalk, file: nyig/ig_clinton_report_2016.pdf, page: 49, dpi: 200, crop: [0.270, 0.573, 0.728, 0.850]}   # 房の裏の点検用の通路（2つの穴。知事室）
 # - {name: ig_pipe_chase, file: nyig/ig_clinton_report_2016.pdf, page: 51, dpi: 200, crop: [0.319, 0.083, 0.668, 0.445]}   # 地下の最初の難所：B 棟と C 棟の間の配管の通り穴（OGS。縦長）
 # - {name: ig_brick_wall, file: nyig/ig_clinton_report_2016.pdf, page: 54, dpi: 200, crop: [0.207, 0.543, 0.760, 0.853]}   # C 棟と工場棟の間のれんがの壁の穴と、外したれんが（州警察）
