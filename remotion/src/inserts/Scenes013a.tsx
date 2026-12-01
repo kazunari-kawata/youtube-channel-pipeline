@@ -482,7 +482,7 @@ const brickTex = (band: string) =>
 const BRICK: V3 = [0.34, 0.16, 0.2];
 
 /** 束を積んだ山（n 段、cols×rows）。instanced で数を抑える */
-const CashPile: React.FC<{ position: V3; cols: number; rows: number; layers: number; rotY?: number; seed?: number; band?: string }> = ({ position, cols, rows, layers, rotY = 0, seed = 0, band = "#b59a52" }) => {
+export const CashPile: React.FC<{ position: V3; cols: number; rows: number; layers: number; rotY?: number; seed?: number; band?: string }> = ({ position, cols, rows, layers, rotY = 0, seed = 0, band = "#b59a52" }) => {
   const mesh = useMemo(() => {
     const g = new THREE.BoxGeometry(...BRICK);
     const m = new THREE.MeshStandardMaterial({ map: brickTex(band), roughness: 0.45, metalness: 0.05 });
@@ -560,7 +560,7 @@ const DomeCam: React.FC<{ position: V3 }> = ({ position }) => (
  * 壁の腕木に付けた箱型の防犯カメラ（1990年代の形：日よけの付いた横長の箱と、前の丸いレンズ）。前は +x の向き。
  * 文字・赤い灯は付けない（g の角度だけで使う。ほかの角度の天井のドーム型はそのまま）
  */
-const BoxCam: React.FC<{ position: V3; rotY?: number; tilt?: number }> = ({ position, rotY = 0, tilt = -0.32 }) => {
+export const BoxCam: React.FC<{ position: V3; rotY?: number; tilt?: number }> = ({ position, rotY = 0, tilt = -0.32 }) => {
   const body = useMemo(() => new THREE.MeshStandardMaterial({ color: "#c9c7c0", roughness: 0.5, metalness: 0.2 }), []);
   const dark = useMemo(() => new THREE.MeshStandardMaterial({ color: "#26282c", roughness: 0.45, metalness: 0.4 }), []);
   return (

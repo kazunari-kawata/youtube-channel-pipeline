@@ -47,7 +47,7 @@ stages:
       の「新しく作るイメージ映像」の表。数が多いので冒頭と第1〜2章の場面から）③地図2枚（la_basin：点と dist_lb と line、southwest）④ep014 の定義と registry・index の登録⑤画面の資料が約8%と少ないので、photo_la_1990s（1990年代のロサンゼルス）を Commons でもう一度探し、見つかれば la_industrial の区間に
   visuals:
     status: doing
-    run: 20261201T0836Z
+    run: 20261201T1037Z
     started: '2026-12-01T08:36:50Z'
     note: 2026-12-01（20261201T0836Z）：地図2枚（la_basin・southwest。make_maps_014.py、episode.yaml の assets_steps に入れ build_assets.py で作り直せる）、ep014-dunbar.tsx（META・航空写真・字幕 F-105）を index.ts に登録、資料の説明2つ（s004・s062）を字幕に合わせて短く（F-107。make_narration.py）。人物
       People014.tsx（PACE_97 案A／PACE_97B 案B・正装・ヒル・黒い服・客。ask figure_pace）。場面 Scenes014a.tsx：dunbar_depot a・b・e・f・g、depot_lot a・b、depot_dock a〜e の12角度（静止画で確かめ、チラつき検査すべて0コマ）。残り18場面：depot_inside a〜f・depot_garage
