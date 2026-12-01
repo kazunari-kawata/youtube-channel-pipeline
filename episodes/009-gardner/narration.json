@@ -108,7 +108,7 @@
   },
   "sfx": "tv_click",
   "cut": {
-   "at": 0.6,
+   "at": 0.645,
    "visual": {
     "kind": "insert",
     "scene": "museum_side",
@@ -632,7 +632,7 @@
    ]
   },
   "cut": {
-   "at": 0.7,
+   "at": 0.74,
    "visual": {
     "kind": "photo",
     "src": "art_manet",
@@ -1039,7 +1039,7 @@
    "source": "ガードナー美術館の発表（2018年）"
   },
   "cut": {
-   "at": 0.4,
+   "at": 0.37,
    "visual": {
     "kind": "insert",
     "scene": "case_room",
@@ -1386,7 +1386,7 @@
     }
    },
    {
-    "at": 0.66,
+    "at": 0.69,
     "visual": {
      "kind": "card",
      "style": "question",
