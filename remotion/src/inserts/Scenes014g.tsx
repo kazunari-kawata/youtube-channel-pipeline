@@ -73,9 +73,9 @@ export const InsertArrestStreet00014: React.FC<SceneProps> = () => {
   const cam: CamKey = { pos: [4.2, 1.7, 19.2], target: [-2.6, 1.15, 9.4], fov: 34 };
   const road = useMemo(() => {
     const t = asphalt014().clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(60, 2); t.needsUpdate = true;
-    return new THREE.MeshStandardMaterial({ map: t, color: "#6a6a6e", roughness: 0.9 });
+    return new THREE.MeshStandardMaterial({ map: t, color: "#a2a2a6", roughness: 0.9 });
   }, []);
-  const walk = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b0aca2", roughness: 0.92 }), []);
+  const walk = useMemo(() => new THREE.MeshStandardMaterial({ color: "#c0bcb2", roughness: 0.92 }), []);
   const lawn = useMemo(() => new THREE.MeshStandardMaterial({ color: "#5e6a40", roughness: 1 }), []);
   const concrete = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b4b0a6", roughness: 0.9 }), []);
   // 男：歩道の上で、前に止めたセダン（-x）のほうを向く。捜査官は男の右うしろ（家の側）に立ち、左手を男の右腕に添える（002 の arrest と同じ形）
@@ -133,7 +133,7 @@ const CourtChair014: React.FC<{ position: V3; rotY?: number; color?: string }> =
 
 /** 2001年の連邦の法廷（x -7〜7、z -7.5〜9、高さ 5）。判事の席は奥（z=-6）、証言台は判事の右手前（x=+3.3）、陪審席は左の壁ぎわ、右の壁に高い窓3つ。
  *  people：傍聴席・弁護人の机の人。evening：窓の外を夕方の色に */
-const Courtroom014: React.FC<{ people: boolean; judge: boolean; witness: boolean; jurors: boolean; evening: boolean; defendant: boolean }> = ({ people, judge, witness, jurors, evening, defendant }) => {
+const Courtroom014: React.FC<{ people: boolean; gallery: boolean; judge: boolean; witness: boolean; jurors: boolean; evening: boolean; defendant: boolean }> = ({ people, gallery, judge, witness, jurors, evening, defendant }) => {
   const woodTone = "#a27c50";
   const wood = useMemo(() => new THREE.MeshStandardMaterial({ color: woodTone, roughness: 0.5 }), []);
   const woodDark = useMemo(() => new THREE.MeshStandardMaterial({ color: "#7e5c3a", roughness: 0.5 }), []);
@@ -258,20 +258,18 @@ const Courtroom014: React.FC<{ people: boolean; judge: boolean; witness: boolean
       {[2.4, 3.7, 5.0, 6.3, 7.6].map((z, r) => [-3.6, 3.6].map((x, c) => (
         <group key={`${z}${x}`}>
           <Pew position={[x, 0, z]} w={4.6} wood={wood} />
-          {people ? [[-1.4, 0], [0.2, 1], [1.5, 2]].filter((_, k) => random(`gl${r}${c}${k}`) < 0.42).map(([dx, b], k) => (
+          {gallery ? [[-1.4, 0], [0.2, 1], [1.5, 2]].filter((_, k) => random(`gl${r}${c}${k}`) < 0.42).map(([dx, b], k) => (
             <Figure key={k} clip="Sitting_Idle_Loop" position={[x + dx, -0.09, z - 0.3]} rotationY={Math.PI} build={COURT_01[(b + r + c * 2) % COURT_01.length]} glasses={false} timeOffset={k * 0.7 + r} />
           )) : null}
         </group>
       )))}
       {/* 判事（d・e。席に座る遠い姿） */}
       {judge ? <Figure clip="Sitting_Idle_Loop" position={[0, 1.08, -6.3]} rotationY={0} build={JUDGE_01} glasses={false} /> : null}
-      {/* 天井の四角い照明（埋め込み） */}
+      {/* 天井の四角い照明（埋め込み）。光の数はクラウドの CPU で描ける数に抑える（12灯では1コマ30秒を超えた） */}
       {[-3.8, 0, 3.8].flatMap((x) => [-4.5, -0.5, 3.5, 7.0].map((z) => (
-        <group key={`${x}_${z}`}>
-          <mesh position={[x, 4.98, z]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[0.8, 0.8]} /><meshStandardMaterial color="#000" emissive="#fff6e8" emissiveIntensity={evening ? 0.35 : 0.8} side={THREE.DoubleSide} /></mesh>
-          <pointLight position={[x, 4.4, z]} intensity={evening ? 3.5 : 8} distance={9} decay={1.6} color="#f6efe4" />
-        </group>
+        <mesh key={`${x}_${z}`} position={[x, 4.98, z]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[0.8, 0.8]} /><meshStandardMaterial color="#000" emissive="#fff6e8" emissiveIntensity={evening ? 0.35 : 0.8} side={THREE.DoubleSide} /></mesh>
       )))}
+      {[[-3.2, -3.0], [3.2, -3.0], [-3.2, 4.5], [3.2, 4.5]].map(([x, z], k) => <pointLight key={k} position={[x, 4.3, z]} intensity={evening ? 7 : 15} distance={12} decay={1.6} color="#f6efe4" />)}
     </group>
   );
 };
@@ -294,12 +292,12 @@ export const InsertCourtroomLa01014: React.FC<SceneProps> = ({ variant = "a" }) 
   const cam = cams[variant] ?? cams.a;
   const evening = variant === "f";
   return (
-    <Stage fog={0.006} exposure={evening ? 1.1 : 1.05} bloom={0} bg="#2a2622" hemi={evening ? ["#f0d8bc", "#4a3a2a", 1.0] : ["#f0ece2", "#4a4238", 1.2]}>
+    <Stage fog={0.006} exposure={evening ? 1.1 : 1.05} bloom={0} bg="#2a2622" hemi={evening ? ["#f0d8bc", "#4a3a2a", 1.1] : ["#f0ece2", "#4a4238", 1.35]}>
       <Cam006 from={cam} to={cam} near={0.05} far={60} />
       {/* 窓（右）からの光：昼は白く高く、夕方は低くだいだい */}
       <directionalLight position={evening ? [16, 3.2, 2] : [14, 10, 1]} intensity={evening ? 2.2 : 1.0} color={evening ? "#ffb87a" : "#fff4e2"} castShadow
         shadow-mapSize={[2048, 2048]} shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={12} shadow-camera-bottom={-12} />
-      <Courtroom014 people={variant !== "f"} judge={variant === "d" || variant === "e"} witness={variant === "b"} jurors={variant === "c" || variant === "b"} evening={evening} defendant={variant === "e"} />
+      <Courtroom014 people={variant !== "f"} gallery={variant === "a" || variant === "d" || variant === "e"} judge={variant === "d" || variant === "e"} witness={variant === "b"} jurors={variant === "c" || variant === "b"} evening={evening} defendant={variant === "e"} />
     </Stage>
   );
 };
@@ -398,7 +396,7 @@ export const InsertCourtExt01014: React.FC<SceneProps> = ({ variant = "a" }) => 
     // a：2月の昼、前の広場の左寄りから見上げる
     a: { pos: [-15, 1.7, 36], target: [1, 10, -2], fov: 46 },
     // b：6月の夕方、東の斜め前から（西日で柱の長い影が正面に落ちる）
-    b: { pos: [42, 2.0, 12], target: [-4, 8, -3], fov: 44 },
+    b: { pos: [34, 2.2, 30], target: [-2, 9, -3], fov: 44 },
   };
   const cam = cams[variant] ?? cams.a;
   const plaza = useMemo(() => new THREE.MeshStandardMaterial({ color: "#c4bcaa", roughness: 0.9 }), []);
@@ -424,7 +422,8 @@ export const InsertCourtExt01014: React.FC<SceneProps> = ({ variant = "a" }) => 
           <mesh position={[0, 0.85, 0]}><boxGeometry args={[4.6, 0.12, 2.6]} /><meshStandardMaterial color="#4a5a34" roughness={1} /></mesh>
         </group>
       ))}
-      {[[-30, 0, 18, 15], [30, 0, 18, 16], [-40, 0, 8, 17], [40, 0, 9, 14]].map(([x, y, z, h], i) => <Palm014 key={i} position={[x, y, z]} h={h} seed={160 + i} color="#3a4a30" />)}
+      {/* ヤシ（b はカメラの近くの1本を外す：幹が画面の真ん中を縦に切った） */}
+      {[[-30, 0, 18, 15], [30, 0, 18, 16], [-40, 0, 8, 17], [40, 0, 9, 14]].map(([x, y, z, h], i) => (evening && i === 1 ? null : <Palm014 key={i} position={[x, y, z]} h={h} seed={160 + i} color="#3a4a30" />))}
       {/* 旗竿（広場の真ん中の右寄り） */}
       <FlagPole014 position={[7, 0, 16]} h={14} rotY={evening ? -0.6 : 0.2} />
       {/* 遠い人影（階段と広場。歩かせない） */}
