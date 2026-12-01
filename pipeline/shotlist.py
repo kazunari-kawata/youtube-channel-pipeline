@@ -257,6 +257,24 @@ def meta_warnings(episode: str, shots: list[dict]) -> list[str]:
     return out
 
 
+def sub_break_warnings(episode: str, cfg: dict) -> list[str]:
+    """本編の字幕（F-105）が名前・数字の途中で折れていないか（F-114。009 の「イザベラ・スチュワート・ガード／ナー美術館です」）。
+    区切りは画面と同じ remotion/src/lib/subcues.ts を remotion/sub_check.mjs で動かして確かめる（node が無い PC では確かめない）"""
+    if not (cfg.get("subtitles") or {}).get("burn"):
+        return []
+    import shutil
+    import subprocess
+    node = shutil.which("node")
+    script = ROOT / "remotion" / "sub_check.mjs"
+    if not node or not script.exists():
+        return []
+    try:
+        r = subprocess.run([node, str(script), episode], cwd=ROOT / "remotion", capture_output=True, text=True, encoding="utf-8", timeout=120)
+    except Exception:
+        return []
+    return [l[len("注意: "):] + "（F-114。台本の言い方を替えるか、subcues.ts の折り方を直す）" for l in r.stdout.splitlines() if l.startswith("注意: ")]
+
+
 DIST_RE = re.compile(r"約?\s*[\d.,]+\s*(km|キロ|マイル|メートル|m)(?![a-zA-Z])")
 
 
@@ -589,6 +607,7 @@ def main():
     warn += year_warnings(shots)
     warn += lead_warnings(a.episode, cfg)
     warn += meta_warnings(a.episode, shots)
+    warn += sub_break_warnings(a.episode, cfg)
     warn += distance_warnings(shots)
     warn += name_warnings(shots, cfg)
     warn += photo_label_warnings(shots)

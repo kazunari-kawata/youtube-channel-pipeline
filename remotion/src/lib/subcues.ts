@@ -9,71 +9,83 @@ const GAP_HOLD = 20; // 区間の間がこのフレーム数までなら、前�
 
 export type Cue = { from: number; to: number; lines: string[]; seg: string };
 type Page = string[] & { open?: boolean };
-const SHORT_TAIL = 6; // 文の最後の行がこの字数より短ければ、前の行と折り直す
 const SHORT_SENTENCE = 8; // この字数までの1行の文は、次の1行の文と同じ画面に並べる
 
 const HIRA = /[ぁ-ゟ]/;
 const NO_HEAD = /[ー〜、。，．・」』）)！？!?]/; // 行の頭に置かない字
-/** text の i 文字目の前で折ってよいか（ひらがな → ひらがな以外 の境目。かぎかっこの中は折らない） */
-const canBreak = (text: string, i: number): boolean => {
-  if (i <= 0 || i >= text.length) return false;
-  if (NO_HEAD.test(text[i])) return false;
+/** 1語として折らない字（カタカナ・長音・中黒・英数字）。名前（イザベラ・スチュワート・ガードナー）や数字の途中で折らない（F-114） */
+const WORD = /[ァ-ヺー・A-Za-z0-9０-９,.％%]/;
+const KANJI = /[一-龯々〆ヵヶ]/;
+/** 読めないほど長い語だけは、1行の字数を超えてよい（名前を途中で折るよりよい。F-114） */
+export const SUB_MAX_OVER = 6;
+
+/** 「その前で折る」ときの重み（小さいほど折りたい）。text の i 文字目の前で折る */
+const breakCost = (text: string, i: number): number => {
+  const a = text[i - 1];
+  const b = text[i];
+  if (a === "、") return 0; // 読点の後ろ（句の切れ目）
+  if (NO_HEAD.test(b)) return 100;
   const open = (text.slice(0, i).match(/[「『（(]/g) ?? []).length;
   const close = (text.slice(0, i).match(/[」』）)]/g) ?? []).length;
-  if (open > close) return false;
-  return HIRA.test(text[i - 1]) && !HIRA.test(text[i]);
+  if (open > close) return 30; // かぎかっこの中
+  if (WORD.test(a) && WORD.test(b)) return a === "・" ? 12 : 60; // 名前・数字の途中（中黒の後ろだけ、どうしても要るとき）
+  if (/(この|その|あの|どの)$/.test(text.slice(0, i))) return 9; // 「この／館」と折らない
+  if (a === "の" && !HIRA.test(b)) return 6; // 「2人の／狙い」のような、の でつながる名詞の間
+  if (HIRA.test(b) && !HIRA.test(a) && a !== "、") return 7; // 行の頭を「も」「を」などの助詞・送りがなにしない（『…』／も）
+  if (/[たるな]/.test(a) && !HIRA.test(b)) return 3; // 「盗まれた／13点」「大きな／絵」のような、名詞にかかる言い方の間
+  if (HIRA.test(a) && !HIRA.test(b)) return 1; // ひらがな → 漢字・カタカナ・数字（たいてい文節の切れ目）
+  if (/[」』）)]/.test(a)) return 1;
+  if (WORD.test(a) !== WORD.test(b) && !HIRA.test(b)) return /[0-9０-９]/.test(a) ? 6 : 3; // カタカナ ↔ 漢字
+  if (KANJI.test(a) && HIRA.test(b)) return 7; // 送りがなの前
+  if (HIRA.test(a) && HIRA.test(b)) return 8;
+  if (KANJI.test(a) && KANJI.test(b)) return 8;
+  return 5;
 };
 
-/** 長い句を max 字以下に分ける（折れる所がなければ max 字で切る） */
-const wrap = (text: string, max: number): string[] => {
-  const out: string[] = [];
-  let rest = text;
-  while (rest.length > max) {
-    let k = -1;
-    for (let i = max; i >= Math.ceil(max * 0.4); i--) {
-      if (canBreak(rest, i)) {
-        k = i;
-        break;
+/** 1行の重み（行の数を少なく、字数は SUB_MAX_LINE まで。名前が折れないときだけ SUB_MAX_OVER 字まで超えてよい） */
+const lineCost = (line: string, max: number, single: boolean): number => {
+  const len = line.length;
+  if (len > max + SUB_MAX_OVER) return 1000;
+  let c = 2;
+  if (len > max) c += 2 + (len - max); // 少し超えるのは、名前や「の」でつながる語を折るよりよい
+  if (!single && len < 6 && !line.endsWith("、")) c += 3; // 「起きます」だけの短い行を作らない（「名前は、」のような句はよい）
+  return c;
+};
+
+/** 1文を行に分ける（読点・文節の切れ目で、名前の途中では折らずに、行の数が少なくなるように） */
+export const linesOf = (sentence: string, max = SUB_MAX_LINE): string[] => {
+  const text = sentence.replace(/。$/, "");
+  const n = text.length;
+  if (n <= max) return [text];
+  const best: number[] = new Array(n + 1).fill(Infinity);
+  const prev: number[] = new Array(n + 1).fill(-1);
+  best[0] = 0;
+  for (let i = 1; i <= n; i++) {
+    const bc = i < n ? breakCost(text, i) : 0;
+    for (let j = Math.max(0, i - max - SUB_MAX_OVER); j < i; j++) {
+      if (best[j] === Infinity) continue;
+      const c = best[j] + lineCost(text.slice(j, i), max, j === 0 && i === n) + bc;
+      if (c < best[i]) {
+        best[i] = c;
+        prev[i] = j;
       }
     }
-    if (k < 0) k = max;
-    out.push(rest.slice(0, k));
-    rest = rest.slice(k);
   }
-  if (rest) out.push(rest);
-  return out;
+  const lines: string[] = [];
+  for (let i = n; i > 0; i = prev[i]) lines.unshift(text.slice(prev[i], i));
+  // 行末の読点は残す（区切りが分かる）
+  return lines;
 };
 
-/** 1文を行に分ける（読点で句に分け、行に詰める） */
-export const linesOf = (sentence: string, max = SUB_MAX_LINE): string[] => {
-  const clauses = sentence.split(/(?<=、)/).filter((c) => c.length);
-  const lines: string[] = [];
-  let cur = "";
-  for (const c of clauses) {
-    if ((cur + c).length <= max) {
-      cur += c;
-      continue;
-    }
-    if (cur) lines.push(cur);
-    cur = "";
-    const parts = wrap(c, max);
-    lines.push(...parts.slice(0, -1));
-    cur = parts[parts.length - 1];
-  }
-  if (cur) lines.push(cur);
-  // 最後の行が短すぎる（「起きます」だけ、など）ときは、前の行と合わせて長さが近くなる所で折り直す
-  if (lines.length >= 2 && lines[lines.length - 1].replace(/[。、]/g, "").length < SHORT_TAIL) {
-    const both = lines[lines.length - 2] + lines[lines.length - 1];
-    let best = -1;
-    for (let i = 1; i < both.length; i++) {
-      const ok = both[i - 1] === "、" || canBreak(both, i);
-      if (!ok || i > max || both.length - i > max) continue;
-      if (best < 0 || Math.abs(i - both.length / 2) < Math.abs(best - both.length / 2)) best = i;
-    }
-    if (best > 0) lines.splice(lines.length - 2, 2, both.slice(0, best), both.slice(best));
-  }
-  // 行末の読点は残す（区切りが分かる）。句点は消す
-  return lines.map((l) => l.replace(/。$/, ""));
+/** 字幕の行が語の途中で折れていないか（確かめ用。sub_check.mjs が使う） */
+export const badBreaks = (lines: string[], max = SUB_MAX_LINE): string[] => {
+  const out: string[] = [];
+  lines.forEach((l, k) => {
+    if (l.length > max + SUB_MAX_OVER) out.push(`1行が${l.length}字：「${l}」`);
+    const nx = lines[k + 1];
+    if (nx && WORD.test(l[l.length - 1]) && WORD.test(nx[0]) && l[l.length - 1] !== "・") out.push(`語の途中で折れている：「${l}／${nx}」`);
+  });
+  return out;
 };
 
 /** 1区間の字幕（文ごとに、SUB_LINES 行ずつの画面に分け、字数で時刻を割り振る。短い文は次の文と同じ画面に並べる） */
