@@ -3,7 +3,7 @@
 tts_elevenlabs.py が、生成した声（まとまりごと）にかける。ElevenLabs のクレジットは増えない（キャッシュの声を後から加工する）。
 設定は config/channel.yaml の tts.tempo（{speed: 1.1, max_pause: 0.5}）。回の episode.yaml で `tts: {tempo: null}` にすると、今までどおり（002〜006）。
 
-  speed      声の速さ（1.1 なら1.1倍。ffmpeg の atempo）
+  speed      声の速さ（1.2 なら1.2倍。ffmpeg の atempo）
   max_pause  速くしたあとの、声の切れ目（文と文の間、読点の間）の長さの上限（秒）。これより短い切れ目はそのまま
 
 ショート（short_build.py）の tighten・stretch と同じ考え方。ショートは本編の素の声（build/segments_raw/）から作るので、二重に速くならない。

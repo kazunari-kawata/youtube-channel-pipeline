@@ -262,7 +262,7 @@ a(seg("s031", "ch2", "もう1つ盗まれたのは、ナポレオンの近衛連
 a(seg("s032", "ch2", "そして1階では、正面の入口のそばにある『青の間』から、マネの『トルトーニにて』が消えていました。",
       doc("habs_floor1__front", "議会図書館の実測図（2008年）1階の正面側。青の間（BLUE ROOM）に赤い印（habs_floor1__front__hl.jpg）",
           ["議会図書館の実測図（HABS、2008年）：1階の正面側", "左から、黄の間、青の間、マックナイトの間。", "図の下が正面（北）の側。"], focus="hl"),
-      cut={"at": 0.74, "visual": photo("art_manet", "マネ「トルトーニにて」", "マネ『トルトーニにて』1875年ごろ（" + ART + "）")}))
+      cut={"at": 0.87, "visual": photo("art_manet", "マネ「トルトーニにて」", "マネ『トルトーニにて』1875年ごろ（" + ART + "）")}))
 a(seg("s033", "ch2", "ほかの盗まれた絵の額は、それぞれの部屋に残されていました。ところが、マネの絵の額だけは、警備の責任者の部屋の椅子の上で見つかります。",
       "same",
       cut={"at": 0.45, "visual": ins("guard_desk", "d", "警備の責任者の部屋。事務用の椅子の座面に、小さな空の金の額が1つ置かれている（人物なし。夜、机の灯り）")}))
@@ -454,6 +454,22 @@ for s in S:
         for a_, b_ in READ_FIX[s["id"]]:
             t = t.replace(a_, b_)
         s["tts"] = t
+
+# 効果音を減らす（F-117：声を1.2倍・文の間0.2秒にして尺が約9分半に縮み、効果音の平均の間隔が5.2秒になった。目安は6〜10秒）。
+# 続く写真の厚紙の音、同じ机の場面が続く所の紙の音、短いカットの環境音を落とす。"none" は音なし、リストはその音だけ。(区間, cut の番号) は区間の途中のカット
+BED_ROOM = [{"key": "amb_room", "at": 0.0}]
+SFX_OVERRIDE = {
+    "s011": "none", ("s012", 0): "none", "s018": "none", "s025": "none", ("s027", 0): "none", ("s032", 0): "none",
+    "s034": "none", ("s039", 0): "none", ("s041", 0): "none", ("s052", 0): "none", "s059": "none",
+    "s072": BED_ROOM, "s073": BED_ROOM, ("s073", 0): BED_ROOM, "s074": BED_ROOM,
+}
+for s in S:
+    for key, val in SFX_OVERRIDE.items():
+        if key == s["id"]:
+            s["sfx"] = val
+        elif isinstance(key, tuple) and key[0] == s["id"]:
+            cuts = s["cut"] if isinstance(s["cut"], list) else [s["cut"]]
+            cuts[key[1]]["sfx"] = val
 
 for s in S:
     if s.get("sfx", "x") is None:
