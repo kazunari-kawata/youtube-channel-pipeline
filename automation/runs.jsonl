@@ -28,3 +28,4 @@
 {"run": "20261201T0636Z", "at": "2026-12-01T07:00:43Z", "episode": "013-loomis", "stage": "checks", "credits": 0, "connectors": [], "summary": "013 checks 完了→review：冒頭 F-108、くり返し F-111、主語 F-112、登録のお願い F-116、字幕に隠れた主役4角度を直しチラつき0件"}
 {"run": "20261201T0836Z", "at": "2026-12-01T09:13:21Z", "episode": "014-dunbar", "stage": "visuals", "credits": 0, "connectors": [], "summary": "014 visuals 途中：地図2枚・ep014 定義と登録・人物2案・基地の外と荷積み場の12角度（チラつき0）。残り18場面"}
 {"run": "20261201T1037Z", "at": "2026-12-01T11:56:08Z", "episode": "014-dunbar", "stage": "visuals", "credits": 0, "connectors": [], "summary": "014-dunbar visuals の続き：場面32角度（基地の中・車庫・工場街・パーティーの家・貸しトラック・札束・郊外の家・書類と鍵・事務所ビル・ラスベガス）。チラつき検査すべて0コマ。残り7場面23角度"}
+{"run": "20261201T1237Z", "at": "2026-12-01T13:30:37Z", "episode": "014-dunbar", "stage": "visuals", "credits": 0, "connectors": [], "summary": "014-dunbar visuals 完了：残り7場面23角度（FBI の事務所・研究所・弁護士の事務所・判決の箱・逮捕の通り・法廷・裁判所の外観）、チラつき0コマ、build_assets・香盤表の足りないもの0件。次は checks"}
