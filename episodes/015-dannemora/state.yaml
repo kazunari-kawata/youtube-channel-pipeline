@@ -19,9 +19,13 @@ stages:
       で読んだ。シェルからは 403）、NAIP 2015年5月6日（0.5m、脱獄の1か月前）、TIGER。2人の写真は DOCCS（州）だけ（ask f022）。fetch への申し送り：(1) fetch_materials.py で報告書・州警察・懸賞金・Commons・NAIP を取る、(2) Barker St と Bouck St の交差点を TIGER で求める（家は指さない）、(3)
       捜索の3週間（オウルズヘッドの小屋・2人が別れた日）を当時の報道の原文・州警察の発表で確かめる、(4) 連邦保安官局の15人の発表文・ICE・CBP の声明を WebFetch で、(5) 議会図書館の1912年ごろの写真（2005689951）の画像の有無、(6) Commons の API は 429 が続いたので時間を空けて。州警察のページの「電動工具」は報告書と食い違う（台本は報告書）
   fetch:
-    status: doing
+    status: done
     run: 20261201T1837Z
     started: '2026-12-01T18:37:28Z'
+    finished: '2026-12-01T18:50:13Z'
+    note: 素材を取って切り出した（cuts.yaml。いま使用可は7枚：NAIP 2015年5月の全体と塀の囲い、USGS 1913年の地形図の STATE PENITENTIARY、1912年の州の刑務所の冊子の表紙、連邦議会の記録 2015年7月・2016年1月、Commons の塀 2011年ごろ）。監察総監の報告書の写真11枚と本文6段落は州の著作物で、切り出しの範囲を cuts.yaml
+      の「返事待ち」にコメントで書いて試した（ask ig_photos・f022 のあと「# 」を外す。マンホールは周りの家を落としナンバーを黒塗り）。捜索の3週間を ABC 2本・NBC の原文で確かめ timeline を直した（指名手配は6月18日、小屋の DNA は6月20日、別れたのは6月23日ごろ＝サウェットの供述、国境の1.5マイル南）。マンホールの交差点を TIGER で求めた（北緯44.721187・西経73.720368、NAIP
+      の元画像の 0.4409,0.5062）。plan への申し送り：問いの案は『100年を超えて誰も出られなかった塀を、2人はどうやって抜け、なぜ400回の点検はだれも気づかなかったのか』が報告書だけで答えられる。電動工具は当時の報道の言い方で報告書は手の道具、捜索はサウェットの供述、議会の記録は議員の名前を声で言わない。CBP の要約は manual_cbp（急がない）
   plan:
     status: todo
   script:
@@ -45,3 +49,10 @@ gates:
   blocks: null
   status: open
   asked: '2026-12-01T16:50:23Z'
+- id: manual_cbp
+  q: （急がない）米税関・国境警備局（CBP）の武力行使の事例の要約「June 26, 2015 Use of Force Incident near Malone, New York」https://www.cbp.gov/newsroom/stats/cbp-use-force/case-summaries/june-26-2015-use-force-incident-near-malone-new-york
+    を、Windows の Chrome で「PDF で保存」して episodes/015-dannemora/build/materials/cbp/uof_2015-06-26_malone.pdf に置いてほしい。連邦の記録（著作権なし）で、マットの最期を撃つ場面を描かずに『記録』として見せる資料になる（結びの章）。cbp.gov はクラウドのシェルから 403。届くまでは、議会の記録・地図・3D
+    の森とヘリで組む
+  blocks: null
+  status: open
+  asked: '2026-12-01T18:50:12Z'
