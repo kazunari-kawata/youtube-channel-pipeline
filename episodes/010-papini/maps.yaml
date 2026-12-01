@@ -19,33 +19,38 @@ places:
   michigan: {lat: 43.3, lon: -84.6, label: "ミシガン州"}
 
 views:
-  norcal:       # 第1章：行方不明になった町と、見つかった所（カリフォルニア州北部）
+  # 2026-12-01：本編の字幕（F-105。画面の下 約150px）に点と地名がかからないよう、どの地図も主な点を画面の高さの約7割より上に置く
+  norcal:       # 第1章：行方不明になった町と、見つかった所（カリフォルニア州北部）。ウッドランド・サクラメントを字幕より上に（南を少し広く）
     lon: [-125.6, -117.6]
-    lat: [37.55, 41.75]
+    lat: [37.53, 40.99]
     land: states
     points: [redding, sacramento, woodland, dist_rw]
     labels:
       - {lat: 39.0, lon: -124.6, text: "太平洋", kind: water}
       - {lat: 39.3, lon: -118.6, text: "ネバダ州"}
-      - {lat: 41.55, lon: -121.0, text: "オレゴン州"}
       - {lat: 39.6, lon: -121.0, text: "カリフォルニア州"}
-  california:   # 第3章・結び：レディングと、南のコスタメサ
-    lon: [-129.0, -110.0]
-    lat: [32.9, 42.3]
+  california:   # 第3章・結び：レディングと、南のコスタメサ。コスタメサを字幕より上に置くため南を広げ、メキシコの陸（Natural Earth）も描く
+    lon: [-131.4, -106.6]
+    lat: [30.43, 41.68]
     land: states
+    countries: [MEX]
     points: [redding, costa_mesa, woodland]
     route_note: "矢印は向きを示す模式図（通った道ではない）"
     labels:
       - {lat: 36.0, lon: -124.6, text: "太平洋", kind: water}
-      - {lat: 39.0, lon: -116.8, text: "ネバダ州"}
+      - {lat: 39.9, lon: -116.3, text: "ネバダ州"}
       - {lat: 34.4, lon: -112.0, text: "アリゾナ州"}
       - {lat: 34.6, lon: -116.4, text: "カリフォルニア州"}
+      - {lat: 31.6, lon: -110.4, text: "メキシコ"}
   usa:          # 第3章（2026-11-30、第2稿）：ミシガン州の男性は、10月28日にサンフランシスコへ来て、11月2日にミシガン州へ帰った
     lon: [-126.0, -66.0]
     lat: [24.0, 50.0]
     land: states
+    countries: [MEX, CAN]   # 国境の先も陸に描く（2026-12-01。描かないと海の色に見えた）
     points: [redding, san_francisco, michigan]
     route_note: "矢印は向きを示す模式図（通った道ではない）"
     labels:
       - {lat: 36.0, lon: -123.5, text: "太平洋", kind: water}
       - {lat: 32.0, lon: -71.0, text: "大西洋", kind: water}
+      - {lat: 46.8, lon: -79.5, text: "カナダ"}
+      - {lat: 27.5, lon: -104.5, text: "メキシコ"}

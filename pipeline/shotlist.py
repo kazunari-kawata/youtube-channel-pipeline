@@ -271,6 +271,61 @@ def name_warnings(shots: list[dict], cfg: dict) -> list[str]:
 CREDIT_END = re.compile(r"(提供|撮影|資料|公開|館|局|省|庁|署|FBI|ＦＢＩ)$")
 
 
+def subs_note_warnings(episode: str, shots: list[dict], cfg: dict) -> list[str]:
+    """本編の字幕を焼き付ける回（F-105）で、資料の日本語の説明（visual.ja）の箱が画面の下の字幕にかかりそうなものに注意を出す（F-107）。
+
+    010 で、横長と縦長の間の資料（縦横比 1.2〜4 くらい）は説明の箱が資料の幅に合わせて狭くなり、行が増えて字幕に重なった（7枚）。
+    配置は remotion/src/lib/shots.tsx の PaperShot・DocNote と同じ計算（<SubsOn> の中）。あちらを変えたら、ここの数も合わせる。
+    文字の幅は全角を1字、半角を0.55字として数える（見積もり。最後は静止画で確かめる）
+    """
+    import math
+    import unicodedata
+    if not (cfg.get("subtitles") or {}).get("burn"):
+        return []
+    num = episode.split("-")[0]
+    p = ROOT / "remotion" / "src" / "episodes" / f"ep{num}-assets.json"
+    if not p.exists():
+        return []
+    sizes = json.loads(p.read_text(encoding="utf-8"))
+    W, H = 1280, 720
+    sub_top = H - (50 + math.ceil(34 * 1.3 * 2) + 8) - 6  # subtitles.tsx の SUB_BAND（2行のとき）と少しの余白
+
+    def nlines(text: str, inner: float, fs: float) -> int:
+        w = sum(fs if unicodedata.east_asian_width(ch) in "WF" else fs * 0.55 for ch in text)
+        return max(1, math.ceil(w / inner))
+
+    out = []
+    for sh in shots:
+        v = sh["v"]
+        ja = v.get("ja") or []
+        if v.get("kind") != "doc" or not ja:
+            continue
+        name = v["src"]
+        if v.get("focus") and f"{name}__{v['focus']}" in sizes:
+            name = f"{name}__{v['focus']}"
+        if name not in sizes:
+            continue
+        aw, ah = sizes[name]
+        aspect = aw / ah
+        tall = aspect < 1.2
+        max_w, max_h = (1120, 470) if tall else (1080, 230)
+        w = max_w
+        h = w / aspect
+        if h > max_h:
+            h, w = max_h, max_h * aspect
+        if tall:
+            left = W / 2 - 190 + w / 2 + 44
+            width, top, hf, bf, pad = min(420, W - left - 40), H / 2 - 120, 22, 20, 32
+        else:
+            width, top, hf, bf, pad = min(w, 1000), H / 2 - 125 + h * 1.06 / 2 + 26, 21, 19, 24
+        inner = width - 43
+        bottom = top + pad + 23 + nlines(ja[0], inner, hf) * hf * 1.55 + sum(nlines(b, inner, bf) * bf * 1.55 + 4 for b in ja[1:])
+        if bottom > sub_top:
+            out.append(f"{sh['id']}：資料 {v['src']} の日本語の説明が字幕にかかりそう（説明の箱の下が y={bottom:.0f}、字幕は y={sub_top + 6:.0f} から。"
+                       f"箱の幅 {width:.0f}px。見出しと本文を短くする：F-020 の見出し1行＋本文2〜3行。F-107）")
+    return out
+
+
 def photo_label_warnings(shots: list[dict]) -> list[str]:
     """写真の左上（visual.label）が、出典や撮った年だけになっていないか（F-073。006 で「FBI提供　1962年」だけを出し、何の写真か分からなかった）。
     label は左上の題名を置き換えるので、何が写っているか（「手作りの櫂」など）を先に書き、出典は括弧で添える"""
@@ -471,6 +526,7 @@ def main():
     warn += distance_warnings(shots)
     warn += name_warnings(shots, cfg)
     warn += photo_label_warnings(shots)
+    warn += subs_note_warnings(a.episode, shots, cfg)
     warn += pacing_warnings(tl, shots, cfg)
     lib = load_sfx()
     cues, dropped, gaps = plan_sfx(shots, lib, scfg, shots[-1]["segs"][-1]["end"])

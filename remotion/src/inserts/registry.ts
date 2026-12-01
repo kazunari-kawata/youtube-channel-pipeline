@@ -22,7 +22,8 @@ import { InsertAirport011, InsertColumbusDay011, InsertDetectiveDesk011, InsertH
 import { InsertFigures010 } from "./People010";
 import { InsertDnaLab010, InsertInterviewRoom010, InsertPrepaidPhone010, InsertSketchDesk010 } from "./Scenes010a";
 import { InsertReddingHills010, InsertReddingRoadside010, InsertReddingTown010, InsertSheriffOffice010 } from "./Scenes010b";
-import { InsertCostaStreet010, InsertCostaWindow010, InsertI5Dawn010, InsertI5Truck010, InsertRentalCar010 } from "./Scenes010c";
+import { InsertCostaStreet010, InsertI5Dawn010, InsertI5Truck010, InsertRentalCar010 } from "./Scenes010c";
+import { InsertAmbulance016, InsertCostaWindow010d, InsertHome016, InsertStoryCloset010, InsertVideoWall010 } from "./Scenes010d";
 import { InsertFigures013 } from "./People013";
 import { InsertLoomisLot013, InsertVault013 } from "./Scenes013a";
 import { InsertBank013, InsertCaseBoxes013, InsertFbiOffice013, InsertLoomisOffice013, InsertVaultDiagram013 } from "./Scenes013b";
@@ -125,8 +126,12 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   i5_dawn: InsertI5Dawn010,
   i5_truck: InsertI5Truck010,
   costa_street: InsertCostaStreet010,
-  costa_window: InsertCostaWindow010,
+  costa_window: InsertCostaWindow010d, // d は Scenes010d（板でふさいだ窓）、ほかは Scenes010c
   rental_car: InsertRentalCar010,
+  home_2016: InsertHome016,
+  ambulance_2016: InsertAmbulance016,
+  story_closet: InsertStoryCloset010,
+  video_wall: InsertVideoWall010,
   // 013 ルーミス・ファーゴの金庫の現金（1997年、ノースカロライナ州シャーロット）
   figures_013: InsertFigures013, // 確認用（ガントの2案、ほかの人物）。台本では使わない
   loomis_lot: InsertLoomisLot013,

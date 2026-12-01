@@ -8,6 +8,7 @@
  * 地図は 006 の部品（Map006）をそのまま使う（episodes/010-papini/make_maps_010.py が同じ形の JSON を書く）。
  * 実写の映像（保安官事務所の事情聴取の録画）は、公式の公開先が見つかって切り出したら lib/video.tsx の VideoShot で出す
  * （台本の make_narration.py の INTERVIEW。それまでは宣誓供述書と3Dで組む）。
+ * 本編のナレーションの日本語字幕を焼き付ける（F-105。<SubsOn> で包み、最後に <NarrationSubs />）。
  */
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, Easing, getStaticFiles, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
@@ -16,6 +17,7 @@ import { InsertDuration } from "../inserts/Inserts";
 import { INSERT_SCENES } from "../inserts/registry";
 import { FONT } from "../lib/font";
 import { C, CardShot, CardV, DocMeta, FilmFrame, PaperShot, Reveal } from "../lib/shots";
+import { NarrationSubs, SubsOn } from "../lib/subtitles";
 import { bgmVolume, ClipMeta, clipSoundRanges, VideoShot, VideoV } from "../lib/video";
 import { Map006 } from "./ep006-map";
 import { segs, TL } from "../lib/timeline";
@@ -44,6 +46,23 @@ const META: Record<string, DocMeta> = {
   usao_plea_factual: { title: "答弁の合意書「認めた事実」", source: COURT },
   usao_plea_factual__return: { title: "答弁の合意書「認めた事実」：北へ戻った2日間", source: COURT },
   usao_plea_factual__interview: { title: "答弁の合意書「認めた事実」：2020年8月13日の供述", source: COURT },
+  // 宣誓供述書の別のページの切り出し（cuts.yaml の aff_*）
+  aff_p4_search: { title: "FBI特別捜査官の宣誓供述書：捜索の広がり", source: COURT },
+  aff_p5_marriage: { title: "FBI特別捜査官の宣誓供述書：夫の話", source: COURT },
+  aff_p5_men: { title: "FBI特別捜査官の宣誓供述書：携帯電話の中の2つの番号", source: COURT },
+  aff_p5_person1: { title: "FBI特別捜査官の宣誓供述書：昔を知る人たちの話", source: COURT },
+  aff_p6_man3: { title: "FBI特別捜査官の宣誓供述書：昔を知る人たちの話（続き）", source: COURT },
+  aff_p6_found: { title: "FBI特別捜査官の宣誓供述書：見つかった朝", source: COURT },
+  aff_p7_recorder: { title: "FBI特別捜査官の宣誓供述書：病院と救急車での聞き取り", source: COURT },
+  aff_p8_suv: { title: "FBI特別捜査官の宣誓供述書：彼女の話（2016年11月24日）", source: COURT },
+  aff_p8_women: { title: "FBI特別捜査官の宣誓供述書：彼女の話（続き）", source: COURT },
+  aff_p8_buyer: { title: "FBI特別捜査官の宣誓供述書：彼女の話（続き）", source: COURT },
+  aff_p8_fn2: { title: "FBI特別捜査官の宣誓供述書：脚注2", source: COURT },
+  aff_p12_song: { title: "FBI特別捜査官の宣誓供述書：脚注8", source: COURT },
+  aff_p31_exbf: { title: "FBI特別捜査官の宣誓供述書：元交際相手の話（2020年8月10日）", source: COURT },
+  aff_p31_fn15: { title: "FBI特別捜査官の宣誓供述書：脚注15", source: COURT },
+  aff_p34_closet: { title: "FBI特別捜査官の宣誓供述書：元交際相手の家の部屋", source: COURT },
+  aff_p46_gofundme: { title: "FBI特別捜査官の宣誓供述書：寄付の呼びかけ", source: COURT },
 };
 
 const ASSET_SIZES = SIZES as unknown as Record<string, [number, number]>;
@@ -178,7 +197,9 @@ const Sound: React.FC<{ shots: Shot[] }> = ({ shots }) => {
 
 export const Ep010: React.FC = () => {
   const shots = useMemo(buildShots, []);
+  // 本編の日本語字幕を焼き付ける（F-105）。<SubsOn> の中では資料の説明が上に寄って字幕の場所を空ける
   return (
+    <SubsOn>
     <AbsoluteFill style={{ background: "#000" }}>
       {shots.map((sh, i) => {
         const dur = sh.to - sh.from + (i + 1 < shots.length ? XF : 0);
@@ -192,7 +213,9 @@ export const Ep010: React.FC = () => {
           </Sequence>
         );
       })}
+      <NarrationSubs />
       <Sound shots={shots} />
     </AbsoluteFill>
+    </SubsOn>
   );
 };

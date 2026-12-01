@@ -12,6 +12,7 @@
  *   sketch_desk  a 似顔絵の担当者の机（白い紙と鉛筆、鉛筆を持つ手元だけ。紙に顔は描かない）  b 掲示板の手配書（遠目、顔・文字は読めない）
  *   dna_lab（2020年、州の鑑識の研究所）
  *     a 試験管の列と、手袋をした手元   b 機械の画面の灰色の光   c 閉じた報告書のファイル   d 照合の結果の紙が機械から出てくる
+ *     f 台の上の封をした証拠の紙袋（文字なし。手元は描かない：手袋の形が風船に見えた）   g パソコンの画面に家系図のような灰色の線（文字・名前なし。カメラは止める）
  *   prepaid_phone  a 昼の室内で、手に持った折りたたみの携帯電話の画面が光る（手元だけ）
  *   costa_window（ありふれた部屋。家の中が分かる物は描かない）  a 室内から、閉じたブラインドの窓（昼）  c 家具のない部屋と、閉じたブラインドの窓
  * 文字・数字・紋章・ロゴは描かない。人物は本人のシルエットだけ（interview_room a）。刑事・夫は描かない。
@@ -126,9 +127,14 @@ const GlovedHand: React.FC<{ position: V3; rotation?: V3 }> = ({ position, rotat
   return (
     <group position={position} rotation={rotation}>
       <mesh position={[0, 0, -0.22]} rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.05, 0.055, 0.4, 14]} /><meshStandardMaterial color="#e6e6e2" roughness={0.85} /></mesh>
-      <mesh position={[0, 0, 0.04]} scale={[1, 0.45, 1.15]} material={glove} castShadow><sphereGeometry args={[0.05, 16, 12]} /></mesh>
-      <mesh position={[0, -0.01, 0.1]} scale={[1, 0.5, 0.8]} material={glove}><sphereGeometry args={[0.042, 14, 10]} /></mesh>
-      <mesh position={[-0.046, 0, 0.03]} rotation={[0.3, 0.6, 0]} material={glove}><capsuleGeometry args={[0.013, 0.04, 4, 8]} /></mesh>
+      {/* 手のひら（平たい）と、少し曲げた4本の指、親指（丸い塊だけだと風船に見えた：2026-12-01） */}
+      <mesh position={[0, 0, 0.04]} scale={[1, 0.42, 1.1]} material={glove} castShadow><sphereGeometry args={[0.046, 16, 12]} /></mesh>
+      {[-0.027, -0.009, 0.009, 0.027].map((x, k) => (
+        <mesh key={x} position={[x, -0.008, 0.1 + (k === 1 || k === 2 ? 0.006 : 0)]} rotation={[Math.PI / 2 + 0.35, 0, 0]} material={glove} castShadow>
+          <capsuleGeometry args={[0.0095, 0.045 + (k === 1 || k === 2 ? 0.008 : 0), 4, 8]} />
+        </mesh>
+      ))}
+      <mesh position={[-0.05, -0.004, 0.045]} rotation={[Math.PI / 2, 0, 0.7]} material={glove} castShadow><capsuleGeometry args={[0.011, 0.035, 4, 8]} /></mesh>
     </group>
   );
 };
@@ -505,6 +511,61 @@ const Printer: React.FC<{ position: V3; out: number }> = ({ position, out }) => 
   </group>
 );
 
+/** 紙袋の面（茶色のクラフト紙。大きくやわらかいしわの濃淡。文字なし） */
+const kraftTex = () =>
+  canvasTex("kraft010", 256, 360, (c) => {
+    c.fillStyle = "#a8814e"; c.fillRect(0, 0, 256, 360);
+    for (let k = 0; k < 14; k++) {
+      const x = random(`kx${k}`) * 256, y = random(`ky${k}`) * 360, r = 40 + random(`kr${k}`) * 60;
+      const g = c.createRadialGradient(x, y, 0, x, y, r);
+      const d = random(`kd${k}`) < 0.5;
+      g.addColorStop(0, d ? "rgba(70,48,24,0.16)" : "rgba(255,230,190,0.14)"); g.addColorStop(1, "rgba(0,0,0,0)");
+      c.fillStyle = g; c.fillRect(0, 0, 256, 360);
+    }
+  });
+
+/** 封をした証拠の紙袋（茶色の紙、口を折り返して無地のテープで封。文字・しるしなし）。台の上に平らに寝かせる */
+const EvidenceBag: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => {
+  const kraft = useMemo(() => new THREE.MeshStandardMaterial({ color: "#a8814e", roughness: 0.95 }), []);
+  const face = useMemo(() => new THREE.MeshStandardMaterial({ map: kraftTex(), roughness: 0.95 }), []);
+  return (
+    <group position={position} rotation={[0, rotY, 0]}>
+      {/* 平らな袋（厚さ 2.5cm）。上の面にしわの濃淡 */}
+      <mesh position={[0, 0.0125, 0]} material={kraft} castShadow receiveShadow><boxGeometry args={[0.27, 0.025, 0.38]} /></mesh>
+      <mesh position={[0, 0.0252, 0]} rotation={[-Math.PI / 2, 0, 0]} material={face}><planeGeometry args={[0.27, 0.38]} /></mesh>
+      {/* 折り返した口（-z の端）と、それを留める無地の白いテープ */}
+      <mesh position={[0, 0.029, -0.15]} material={kraft} castShadow><boxGeometry args={[0.27, 0.007, 0.08]} /></mesh>
+      <mesh position={[0, 0.0335, -0.15]}><boxGeometry args={[0.285, 0.002, 0.036]} /><meshStandardMaterial color="#ece8de" roughness={0.5} /></mesh>
+    </group>
+  );
+};
+
+/** 家系図のような線の画面（灰色の四角を線でつなぐ。文字・名前なし） */
+const familyTreeTex = () =>
+  canvasTex("familytree010", 640, 384, (c) => {
+    c.fillStyle = "#1e252e"; c.fillRect(0, 0, 640, 384);
+    c.strokeStyle = "#8a96a4"; c.lineWidth = 5; c.fillStyle = "#c4ccd4";
+    const box = (x: number, y: number, hl = false) => { c.fillStyle = hl ? "#e4e8ec" : "#9aa4ae"; c.beginPath(); c.roundRect(x - 34, y - 18, 68, 36, 6); c.fill(); };
+    const line = (pts: [number, number][]) => { c.beginPath(); c.moveTo(...pts[0]); pts.slice(1).forEach((p) => c.lineTo(...p)); c.stroke(); };
+    // 1代目の夫婦 → 2代目の4人 → 3代目
+    line([[250, 60], [390, 60]]); line([[320, 60], [320, 120], [110, 120], [110, 170]]); line([[320, 120], [530, 120], [530, 170]]); line([[250, 120], [250, 170]]); line([[390, 120], [390, 170]]);
+    line([[250, 190], [250, 260], [190, 260], [190, 300]]); line([[250, 260], [310, 260], [310, 300]]); line([[530, 190], [530, 300]]); line([[110, 190], [110, 300]]);
+    [[250, 60], [390, 60], [110, 180], [250, 180], [390, 180], [530, 180], [110, 310], [190, 310], [530, 310]].forEach(([x, y]) => box(x, y));
+    box(310, 310, true);
+  });
+
+/** 台の上のパソコンの画面（灰色の枠、画面に家系図のような線）。前が +z */
+const LabMonitor: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => (
+  <group position={position} rotation={[0, rotY, 0]}>
+    <mesh position={[0, 0.01, 0]}><boxGeometry args={[0.22, 0.02, 0.16]} /><meshStandardMaterial color="#3a3c40" roughness={0.5} /></mesh>
+    <mesh position={[0, 0.14, -0.03]}><boxGeometry args={[0.05, 0.24, 0.03]} /><meshStandardMaterial color="#3a3c40" roughness={0.5} /></mesh>
+    <mesh position={[0, 0.3, 0]} castShadow><boxGeometry args={[0.6, 0.37, 0.035]} /><meshStandardMaterial color="#26282c" roughness={0.45} /></mesh>
+    <mesh position={[0, 0.305, 0.0185]}><planeGeometry args={[0.56, 0.336]} /><meshStandardMaterial color="#000" emissive="#ffffff" emissiveMap={familyTreeTex()} emissiveIntensity={0.85} /></mesh>
+    {/* キーボード（キーの細かい並びは描かない：無地の板） */}
+    <mesh position={[0, 0.012, 0.26]} rotation={[0.06, 0, 0]}><boxGeometry args={[0.44, 0.018, 0.14]} /><meshStandardMaterial color="#2c2e32" roughness={0.6} /></mesh>
+  </group>
+);
+
 const Lab: React.FC<{ variant: string; frame: number; dur: number }> = ({ variant, frame, dur }) => {
   const t = frame / 30;
   return (
@@ -533,6 +594,10 @@ const Lab: React.FC<{ variant: string; frame: number; dur: number }> = ({ varian
       <Analyzer position={[1.2, 0.93, -0.6]} rotY={-0.2} glow={variant === "b" ? interpolate(frame, [0, dur], [0.45, 0.7], clamp) : 0.5} />
       {variant === "c" ? <Folder position={[-0.9, 0.93, -0.4]} rotY={0.12} color="#9aa4ae" thick={0.02} /> : null}
       <Printer position={[-1.3, 0.93, -0.6]} out={variant === "d" ? interpolate(frame, [dur * 0.1, dur * 0.85], [0, 1], clamp) : 0.4} />
+      {variant === "f" ? (
+        <EvidenceBag position={[-0.62, 0.93, -0.46]} rotY={0.18} />
+      ) : null}
+      {variant === "g" ? <LabMonitor position={[0.62, 0.93, -0.72]} rotY={-0.12} /> : null}
     </group>
   );
 };
@@ -545,6 +610,10 @@ export const InsertDnaLab010: React.FC<SceneProps> = ({ variant = "a" }) => {
     b: [{ pos: [0.3, 1.38, 0.85], target: [1.1, 1.12, -0.45], fov: 40 }, { pos: [0.35, 1.37, 0.76], target: [1.1, 1.12, -0.45], fov: 39.6 }],
     c: [{ pos: [-0.55, 1.4, 0.2], target: [-0.9, 0.93, -0.4], fov: 38 }, { pos: [-0.57, 1.38, 0.15], target: [-0.9, 0.93, -0.4], fov: 37.5 }],
     d: [{ pos: [-0.85, 1.32, 0.25], target: [-1.3, 1.07, -0.45], fov: 38 }, { pos: [-0.87, 1.31, 0.2], target: [-1.3, 1.07, -0.45], fov: 37.5 }],
+    // f：台の上の封をした紙袋に、斜め上から少し寄る
+    f: [{ pos: [-0.35, 1.42, 0.32], target: [-0.6, 0.94, -0.46], fov: 38 }, { pos: [-0.37, 1.39, 0.26], target: [-0.6, 0.94, -0.46], fov: 37.6 }],
+    // g：画面の家系図のような線（細い線が並ぶのでカメラは止める）
+    g: [{ pos: [0.42, 1.27, 0.12], target: [0.6, 1.22, -0.72], fov: 40 }, { pos: [0.42, 1.27, 0.12], target: [0.6, 1.22, -0.72], fov: 40 }],
   };
   const [from, to] = pick(cams, variant, "a");
   return (
