@@ -49,6 +49,12 @@ stages:
     status: doing
     run: 20261201T0836Z
     started: '2026-12-01T08:36:50Z'
+    note: 2026-12-01（20261201T0836Z）：地図2枚（la_basin・southwest。make_maps_014.py、episode.yaml の assets_steps に入れ build_assets.py で作り直せる）、ep014-dunbar.tsx（META・航空写真・字幕 F-105）を index.ts に登録、資料の説明2つ（s004・s062）を字幕に合わせて短く（F-107。make_narration.py）。人物
+      People014.tsx（PACE_97 案A／PACE_97B 案B・正装・ヒル・黒い服・客。ask figure_pace）。場面 Scenes014a.tsx：dunbar_depot a・b・e・f・g、depot_lot a・b、depot_dock a〜e の12角度（静止画で確かめ、チラつき検査すべて0コマ）。残り18場面：depot_inside a〜f・depot_garage
+      a〜c（基地の中。013 の vault_97 の CashPile・Cart・BoxCam は export されていないので、Scenes014b に作るか 013a に export を足す）、la_industrial a・b・e・f・g（Scenes014a の Depot014・Block014・UtilityPole014 を使える）、party_house_97 a〜d、fbi_office_la
+      a・c・d・e・f・g、fbi_lab_97 a・b、truck_lot_97 a〜c、truck_counter_97 a、suburb_house_97 a〜c、vegas_night_97 a、office_tower_97 a・b、law_office_97 a〜e、keys_papers a・b、cash_bands a・b、arrest_street_00 a、courtroom_la01
+      a〜f、court_ext_01 a・b、case_files_03 a。香盤表の注意10件は台本の F-101/F-108/F-111/F-116・F-022・F-034・効果音の間隔（checks の 4b で台本を直す）
+    updated: '2026-12-01T09:13:15Z'
   checks:
     status: todo
   review:
@@ -74,3 +80,10 @@ gates:
   blocks: null
   status: open
   asked: '2026-11-30T22:44:12Z'
+- id: figure_pace
+  q: ペースの服装（F-078。記録に仕事の服がない）：2案を作った。案A 無地の白いワイシャツと紺のスラックス（PACE_97。安全の点検の係らしく）／案B 無地の紺のポロシャツとベージュのチノパン（PACE_97B）。確認の静止画は episodes/014-dunbar/build/figure_check/figures_014_a.png（左の4体が案A、右の4体が案B。build は
+    Git に入らないので、Studio の Scene-Check で scene=figures_014, variant=a でも見られる）。ほかの人物（正装・ヒル・黒い服の男・パーティーの客・研究所の検査官）は figures_014_b.png（variant=b）。返事が来るまで案A で場面に入れた（案B にするなら Scenes014*.tsx の PACE_97 を PACE_97B
+    に替えるだけ）。013 のガント（紺のワークシャツ）と見分けがつくよう、肩幅と服の色を変えた。クリップボードは人形の部品にないので、手に持たせず場面の小物にする
+  blocks: null
+  status: open
+  asked: '2026-12-01T08:56:51Z'
