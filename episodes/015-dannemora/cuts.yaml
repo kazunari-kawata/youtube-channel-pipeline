@@ -1,0 +1,51 @@
+# 015 ダネモラ：画面に出す切り出し（pipeline/cut_materials.py が読む）
+#   name: remotion/public/015/<name>.jpg。台本の visual.src と同じ名前
+#   file: episodes/015-dannemora/build/materials/ の中のファイル（fetch_materials.py が作る）
+#   page: PDF のページ（1始まり）、dpi: PDF を画像にする細かさ、crop: [左, 上, 右, 下]（ページ・画像に対する割合）、redact: 黒塗り（ページに対する割合）
+# 範囲は 2026-12-01（定期実行の fetch）に、ページを画像にして読み、文の行の位置は PyMuPDF の行の枠（ページの高さに対する割合）、
+# 報告書の写真は PDF に埋め込まれた画像の枠（get_image_info）で決めた。行の間は約0.01しかないので、上下を変えるときは前後の行が入らないか画像で確かめる。
+#
+# いま使用可で切り出せるのは、連邦の記録（議会の記録・NAIP）、1912年の冊子、Commons の写真だけ。
+# この回の決め手の資料（監察総監の報告書の写真と本文、2人の写真）は州の著作物で、ユーザーの判断待ち（ask ig_photos・f022）。
+# 範囲は下の「返事待ち」に書いておいた。使用可（fair_use）になったら、materials.yaml の status を直し、行頭の「# 」を外して cut_materials.py を回す。
+
+# ---------- 米農務省の航空写真（NAIP 2015年5月6日、0.5m。脱獄の1か月前。画面に「2015年5月の航空写真（脱獄の1か月前）」と出す） ----------
+# 元の画像は 3661x3649（北緯44.7213度・西経73.7190度を中心に約1,830m 四方。UTM 18N）。
+# マンホール（Barker Street と Bouck Street の交差点、TIGER の道路で 北緯44.721187度・西経73.720368度）は元の画像の (0.4409, 0.5062)。
+# 点を打つなら「塀の1ブロック南の村の道」とし、家を指さない（materials.yaml の注意）。発電所は刑務所の約400m 南（報告書）
+- {name: naip_dannemora_2015, file: naip/dannemora_2015.png, crop: [0.04, 0.13, 0.96, 0.645]}   # 施設の塀と村の全体（約1,680x940m）。マンホールは切り出しの (0.436, 0.731)
+- {name: naip_dannemora_wall, file: naip/dannemora_2015.png, crop: [0.18, 0.235, 0.70, 0.528]}   # 塀の囲いと南の村の道（約950x535m）。マンホールは切り出しの (0.502, 0.926)、下の端に近い。これより寄せない（家が見分けられる）
+
+# ---------- Wikimedia Commons（CC BY-SA 3.0、Bubby1124。2011年2月28日にアップロード：脱獄の4年前より前の外観。画面に「2011年ごろの外観」） ----------
+- {name: commons_clinton_wall, file: commons/clinton_correctional_facility.jpg, crop: [0.0, 0.0, 0.90, 1.0]}   # 国道374号沿いの塀と見張りの塔。右の端の家を落とした。600x330 しかないので画面いっぱいに広げない
+
+# ---------- 連邦議会の記録（Congressional Record。連邦の著作物）。議員の評価はしない：事件の規模（3週間・数百人の警官・捜索の拠点）を示す所だけ ----------
+- {name: crec_2015_manhunt, file: govinfo/CREC-2015-07-10-pt1-PgH5084-3.pdf, page: 1, dpi: 220, crop: [0.352, 0.044, 0.648, 0.408]}   # 2015年7月10日の下院「END OF THE MANHUNT」：3週間を超えて2人の殺人犯が逃げ、何百人もの警官が捜した
+- {name: crec_2016_titus, file: govinfo/CREC-2016-01-07-pt1-PgH114-3.pdf, page: 1, dpi: 220, crop: [0.352, 0.409, 0.648, 0.6845]}   # 2016年1月7日の下院「TITUS MOUNTAIN」：1か月近く、フランクリン郡のスキー場が捜索の主な拠点だった
+
+# ---------- USGS の地形図（1:62,500、1913年。連邦の著作物。600dpi のスキャン。画面に「1913年の地形図（USGS）」） ----------
+- {name: usgs_dannemora_1913, file: usgs/dannemora_1913_62500.pdf, page: 1, dpi: 500, crop: [0.155, 0.122, 0.285, 0.1825]}   # 「STATE PENITENTIARY」と刑務所の建物、「Dannemora」の村（16:9）。100年を超えて脱獄のなかった古い刑務所
+
+# ---------- 1912年の冊子（州の刑務所の結核病院の展示。1912年の出版で米国のパブリックドメイン。米国立医学図書館） ----------
+- {name: nlm_clinton_1912, file: nlm/clinton_tb_hospital_1912.pdf, page: 3, dpi: 200, crop: [0.03, 0.02, 0.97, 0.98]}   # 表紙「State of New York / CLINTON PRISON」。100年を超えて重警備の区画から脱獄がなかった、古い刑務所を示す（中身の結核の話は言わない）
+
+# ---------- 返事待ち（ask ig_photos・f022）：ニューヨーク州監察総監の報告書（2016年6月）。州の著作物 ----------
+# 使えるようになったら行頭の「# 」を外す。写真は埋め込み画像の枠そのもの（影の枠は外した）。出どころ（州警察・知事室・OGS・監察総監）を画面の左上に添える（F-073）
+# - {name: ig_doccs_photo, file: nyig/ig_clinton_report_2016.pdf, page: 20, dpi: 200, crop: [0.186, 0.178, 0.860, 0.482]}   # サウェット（左）とマット（右）の服役中の写真（DOCCS）。受刑者の番号は写っていない（2026-12-01 に確かめた）
+# - {name: ig_honor_block, file: nyig/ig_clinton_report_2016.pdf, page: 23, dpi: 200, crop: [0.250, 0.083, 0.739, 0.367]}   # ふつうの3層の監房棟の片側（監察総監）。人は写っていない
+# - {name: ig_cell_hole, file: nyig/ig_clinton_report_2016.pdf, page: 45, dpi: 200, crop: [0.186, 0.113, 0.794, 0.392]}   # マットの房の裏の壁の穴（手前はベッドの枠。知事室）
+# - {name: ig_dummy, file: nyig/ig_clinton_report_2016.pdf, page: 47, dpi: 200, crop: [0.264, 0.489, 0.766, 0.747]}   # 脱獄の朝、サウェットのベッドの人形（州警察）
+# - {name: ig_catwalk, file: nyig/ig_clinton_report_2016.pdf, page: 49, dpi: 200, crop: [0.270, 0.573, 0.728, 0.850]}   # 房の裏の点検用の通路（2つの穴。知事室）
+# - {name: ig_pipe_chase, file: nyig/ig_clinton_report_2016.pdf, page: 51, dpi: 200, crop: [0.319, 0.083, 0.668, 0.445]}   # 地下の最初の難所：B 棟と C 棟の間の配管の通り穴（OGS。縦長）
+# - {name: ig_brick_wall, file: nyig/ig_clinton_report_2016.pdf, page: 54, dpi: 200, crop: [0.207, 0.543, 0.760, 0.853]}   # C 棟と工場棟の間のれんがの壁の穴と、外したれんが（州警察）
+# - {name: ig_steam_entry, file: nyig/ig_clinton_report_2016.pdf, page: 72, dpi: 200, crop: [0.223, 0.518, 0.778, 0.838]}   # 塀のすぐ内側の蒸気管の入り口の穴（OGS）
+# - {name: ig_steam_exit, file: nyig/ig_clinton_report_2016.pdf, page: 76, dpi: 200, crop: [0.240, 0.417, 0.727, 0.698]}   # 塀の外側の蒸気管の出口の穴と覆い（OGS）
+# - {name: ig_tower2, file: nyig/ig_clinton_report_2016.pdf, page: 78, dpi: 200, crop: [0.196, 0.162, 0.771, 0.458]}   # 昼の第2監視塔からの眺め（村の屋根と木々。監察総監）。家が並ぶ引きの絵：番地は写らない
+# - {name: ig_manhole, file: nyig/ig_clinton_report_2016.pdf, page: 85, dpi: 220, crop: [0.3594, 0.284, 0.596, 0.489], redact: [[0.338, 0.389, 0.365, 0.407]]}   # 2人が出たマンホール（手前）と、坂の上の刑務所の塀（州警察）。ほぼ正方形。写真の左の家2軒（茶色の屋根の家と白い集合住宅）と右の白い家は落とした（交差点が分かる写真なので、住まいを出さない）。左の端に残るパトカーのナンバーは黒塗り（2026-12-01 に試しに切って確かめた）
+# 報告書の本文（文の段落。日本語の説明 F-020 を付けて出す）
+# - {name: ig_p5_escape, file: nyig/ig_clinton_report_2016.pdf, page: 5, dpi: 200, crop: [0.10, 0.140, 0.90, 0.432]}   # 冒頭の要約1段落目：午後11時すぎに房の穴から、3層下へ、真夜中にマンホールから。100年を超えて初めての脱獄
+# - {name: ig_p5_manhunt, file: nyig/ig_clinton_report_2016.pdf, page: 5, dpi: 200, crop: [0.10, 0.437, 0.90, 0.752]}   # 2段落目：5時17分に発覚、1,300人を超える警官、6月26日・28日、約2,300万ドル、57万3,000ドル
+# - {name: ig_p10_counts, file: nyig/ig_clinton_report_2016.pdf, page: 10, dpi: 200, crop: [0.10, 0.165, 0.90, 0.432]}   # 夜の点検：約85夜で400回を超える点検のどれか1回でも
+# - {name: ig_p10_search, file: nyig/ig_clinton_report_2016.pdf, page: 10, dpi: 200, crop: [0.10, 0.447, 0.90, 0.716]}   # 房の検査：3月21日のマットの房の検査が 18½×14½ インチの穴を見落とした
+# - {name: ig_p42_blades, file: nyig/ig_clinton_report_2016.pdf, page: 42, dpi: 200, crop: [0.10, 0.632, 0.90, 0.817]}   # 6ドル足らずで刃6本（2015年2月16日、ウォルマート）、正門で鞄を調べられずに持ち込む
+# - {name: ig_p73_meat, file: nyig/ig_clinton_report_2016.pdf, page: 73, dpi: 200, crop: [0.10, 0.375, 0.90, 0.672]}   # パーマーの証言：袋の中に「1ポンドのひき肉」、問答「肉はグレーだと分かっていた」

@@ -159,12 +159,44 @@ items:
     original: https://www.ice.gov/news/releases/ice-provides-support-new-york-inmate-manhunt
     status: pd_federal
     note: "連邦の機関の文。捜索に連邦の機関も加わったことの出どころ。中身はまだ読んでいない（シェルから 403）。fetch で要れば WebFetch で読む"
+  - id: crec_2015_manhunt
+    title: 連邦議会の記録（Congressional Record、下院、2015年7月10日、H5084）「END OF THE MANHUNT」（地元の選挙区の議員の1分間の演説）
+    file: govinfo/CREC-2015-07-10-pt1-PgH5084-3.pdf
+    url: https://www.govinfo.gov/content/pkg/CREC-2015-07-10/pdf/CREC-2015-07-10-pt1-PgH5084-3.pdf
+    original: https://www.govinfo.gov/content/pkg/CREC-2015-07-10/html/CREC-2015-07-10-pt1-PgH5084-3.htm
+    status: pd_federal
+    note: "2026-12-01（fetch）：govinfo.gov から PDF（1ページ、3段組み）。連邦の記録で著作権なし。「3週間を超えて2人の殺人犯が北部の町に逃げていた」「何百人もの警官が懸命に捜した」「どうして起きたのか答えを見つけねばならない」。
+      事件の規模（3週間・何百人）を連邦の記録で示す資料（cuts.yaml の crec_2015_manhunt。2段目の段だけ）。議員の名前が写るが、政治の話にはしない（議員を評価しない・名前を声で言わない。CLAUDE.md の「政治の時事に触れない」）"
+  - id: crec_2016_titus
+    title: 連邦議会の記録（下院、2016年1月7日、H114）「TITUS MOUNTAIN」（同じ議員の1分間の演説）
+    file: govinfo/CREC-2016-01-07-pt1-PgH114-3.pdf
+    url: https://www.govinfo.gov/content/pkg/CREC-2016-01-07/pdf/CREC-2016-01-07-pt1-PgH114-3.pdf
+    original: https://www.govinfo.gov/content/pkg/CREC-2016-01-07/html/CREC-2016-01-07-pt1-PgH114-3.htm
+    status: pd_federal
+    note: "2026-12-01（fetch）：「1か月近く、地元・州・連邦の捜査員と刑務官がフランクリン郡を拠点に2人を捜した」「アディロンダックの家族向けのスキー場タイタス・マウンテンが、この捜索の主な拠点になった」。
+      捜索の場の資料（cuts.yaml の crec_2016_titus）。スキー場の家族の名前が写る（公の記録の中の、場所を貸した人。声では言わない）。撃った巡査部長の名前の出る2016年5月17日の記録（H2436）は reference の crec_2016_police_week"
+  - id: nlm_clinton_1912
+    title: 冊子「State of New York, Clinton Prison, Tuberculosis Hospital Exhibit」（ニューヨーク州のステート・フェア、1912年9月。米国立医学図書館 NLM 101602588）
+    file: nlm/clinton_tb_hospital_1912.pdf
+    url: https://collections.nlm.nih.gov/pdf/nlm:nlmuid-101602588-bk
+    original: https://collections.nlm.nih.gov/catalog/nlm:nlmuid-101602588-bk
+    status: pd_other
+    note: "2026-12-01（fetch）：1912年の出版物（1929年より前）で米国のパブリックドメイン。NLM も「パブリックドメインと考える」と表示。12ページ、写真はない（文と表だけ）。
+      表紙（PDF の3ページ目）に「State of New York / CLINTON PRISON / Hospital located at Dannemora, in the Adirondacks」。古い刑務所を当時の印刷物で示す（cuts.yaml の nlm_clinton_1912）。結核の病院の中身は台本で言わない（事件と関係がない）"
+  - id: nysa_clinton_photos
+    title: ニューヨーク州公文書館「Photographs of Clinton Prison, [ca. 1900-1969]」（B0095-77。1914年の食堂など）
+    file: ""
+    original: https://digitalcollections.archives.nysed.gov/index.php/Detail/objects/49993
+    status: check
+    note: "2026-12-01（fetch）：WebSearch で見つけた。州の公文書館の写真（州の著作物）。1900〜1920年ごろの建物・食堂の写真がある。出版されていない州の写真なので、古くてもパブリックドメインとは言えない（ユーザーの判断が要る）。
+      いまは使わない（古い刑務所は usgs_topo_1913・nlm_clinton_1912 で見せる）。ページはクラウドのシェルから届く（digitalcollections.archives.nysed.gov）"
   - id: usms_15mw_2015
     title: 連邦保安官局（USMS）が2人を「最重要指名手配15人」に加えた発表・手配書（2015年6月19日）
     file: ""
     original: https://www.usmarshals.gov/
     status: check
-    note: "加えた日は報道の見出し（NPR・CBS・NBC、2015年6月19日）で確かめた。発表文の URL は見つけていない（usmarshals.gov はクラウドから届かない）。文は連邦の作（pd_federal）だが、手配書の写真は DOCCS の写真（州の著作物）。使うなら fetch で発表文を探し、写真の所は ig_photo_doccs と一緒に判断"
+    note: "加えた日は報道の見出し（NPR・CBS・NBC、2015年6月19日）で確かめた。発表文の URL は見つけていない（usmarshals.gov はクラウドから届かない）。文は連邦の作（pd_federal）だが、手配書の写真は DOCCS の写真（州の著作物）。使うなら fetch で発表文を探し、写真の所は ig_photo_doccs と一緒に判断。
+      2026-12-01（fetch）：usmarshals.gov はシェルから 403 のまま。NBC の原文（ref_nbc_most_wanted_2015）で、加えたのは2015年6月18日（木）の夜（東部時間）、連邦保安官局は1人あたり最大2万5,000ドルの懸賞金、局長の声明「最悪の中の最悪のためのリスト」まで確かめた（台本は報道の原文で足りる。発表文は頼まない）"
   - id: naip_dannemora_2015
     title: 米農務省の航空写真（NAIP、2015年5月6日、0.5m）。ダネモラの村とクリントン矯正施設（脱獄の1か月前）
     status: pd_federal
@@ -177,18 +209,37 @@ items:
     file: ""
     original: https://ngmdb.usgs.gov/topoview/
     status: pd_federal
-    note: "連邦の機関の地図で著作権なし。fetch で The National Map の API から版を調べる。施設の塀と発電所、村の道が描かれていれば、蒸気管の地下道の向き（施設から発電所へ）を説明する地図の下地の候補。なくても TIGER と NAIP で組める"
+    note: "連邦の機関の地図で著作権なし。fetch で The National Map の API から版を調べる。施設の塀と発電所、村の道が描かれていれば、蒸気管の地下道の向き（施設から発電所へ）を説明する地図の下地の候補。なくても TIGER と NAIP で組める。
+      2026-12-01（fetch）：tnmaccess.nationalmap.gov の API が届いた。版は US Topo（1:24,000）2010・2013・2016・2019・2023年、歴史的な地形図は 1:62,500 の1913年・1956年、1:24,000 の1966年など（prd-tnm.s3.amazonaws.com から取れる）。
+      いちばん古い1913年の版を下の usgs_topo_1913 に取った。US Topo は要れば visuals で（1本20〜50MB）"
+  - id: usgs_topo_1913
+    title: USGS の地形図「Dannemora, N.Y.」（1:62,500、1913年。歴史的な地形図の収集 137946）
+    file: usgs/dannemora_1913_62500.pdf
+    url: https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/NY/62500/NY_Dannemora_137946_1913_62500_geo.pdf
+    status: pd_federal
+    note: "2026-12-01（fetch）：連邦の機関の地図で著作権なし（7.8MB、600dpi のスキャン）。村の北に「STATE PENITENTIARY」と刑務所の建物、「Dannemora」の村の碁盤の道が描かれている。
+      「100年を超えて重警備の区画から脱獄がなかった」古い刑務所を、当時の連邦の地図で見せる（cuts.yaml の usgs_dannemora_1913）。画面に「1913年の地形図（USGS）」と出す"
   - id: tiger_boundaries
     title: 米国勢調査局 TIGER/Line の境界と道路（ニューヨーク州のクリントン郡・フランクリン郡、町（ダネモラ・マローン・コンスタブル）、ダネモラ村、村の道）
     file: ""
     status: pd_federal
-    note: "連邦の機関のデータで著作権なし。fetch・visuals の地図づくりで取る（make_maps_015.py）。逃げた先（約45マイル北西のマローンの森、カナダとの国境に近いコンスタブル）を州の北の地図で示す"
+    note: "連邦の機関のデータで著作権なし。fetch・visuals の地図づくりで取る（make_maps_015.py）。逃げた先（約45マイル北西のマローンの森、カナダとの国境に近いコンスタブル）を州の北の地図で示す。
+      村の道は下の tiger_roads_dannemora（2026-12-01 の fetch で取った）"
+  - id: tiger_roads_dannemora
+    title: 米国勢調査局 TIGERweb の村の道（Local Roads、ダネモラの村の周り。GeoJSON）
+    file: tiger/dannemora_local_roads.geojson
+    url: "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/8/query?geometry=-73.735%2C44.712%2C-73.700%2C44.732&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&f=geojson"
+    status: pd_federal
+    note: "2026-12-01（fetch）：68本。Barker St と Bouck St は頂点を1つ共有し、交差点は 北緯44.721187度・西経73.720368度（報告書のマンホールの位置。PDF p.77）。NAIP の dannemora_2015.png では元の画像の (0.4409, 0.5062)＝塀の囲いのすぐ南の村の道。
+      Power House Rd（発電所への道）はその南（北緯44.7187〜44.7200度）で、報告書の「発電所は刑務所の約4分の1マイル南」と合う。地図には交差点の点（家を指さない）と、発電所の方向まで"
   - id: photo_clinton_1912
     title: 「Clinton Prison, Dannemora, N.Y., ca. 1912」（議会図書館の版画・写真部、Albertype 社の収集。目録 2005689951）
     file: ""
     original: https://www.loc.gov/pictures/item/2005689951/
     status: check
-    note: "2026-12-01 議会図書館の目録で見つけた。1912年ごろの出版物なら米国でパブリックドメイン（pd_other）。目録の権利の欄は「個々の画像の権利は評価していない」で、デジタル化された画像があるかも未確認（同じ年の食堂の写真 2012649415 はデジタル化されていない）。fetch で画像の有無と出版を確かめる。「100年を超えて重警備の区画から脱獄がなかった」古い刑務所を見せる候補"
+    note: "2026-12-01 議会図書館の目録で見つけた。1912年ごろの出版物なら米国でパブリックドメイン（pd_other）。目録の権利の欄は「個々の画像の権利は評価していない」で、デジタル化された画像があるかも未確認（同じ年の食堂の写真 2012649415 はデジタル化されていない）。
+      2026-12-01（fetch）：www.loc.gov/pictures/item/… はクラウドのシェルから 403 で、画像の有無を確かめられなかった。代わりに、同じ1912年の州の刑務所の冊子（nlm_clinton_1912、米国立医学図書館、出版物でパブリックドメイン）の表紙を「古い刑務所」の資料にした。
+      写真が要るなら visuals で、議会図書館のページを Windows の Chrome で開いてもらう（いまは頼まない。急がない）"
   # ---------- 写真（Wikimedia Commons） ----------
   - id: commons_clinton_cf
     title: Wikimedia Commons「Clinton Correctional Facility.jpg」（施設の外観。撮影者 Bubby1124）
@@ -196,7 +247,9 @@ items:
     url: https://upload.wikimedia.org/wikipedia/commons/0/0b/Clinton_Correctional_Facility.jpg
     original: https://commons.wikimedia.org/wiki/File:Clinton_Correctional_Facility.jpg
     status: cc_by
-    note: "CC BY-SA 3.0（2026-12-01、英語版ウィキペディアの API で確かめた）。概要欄にクレジット（Bubby1124 / CC BY-SA 3.0）。撮影年は fetch でファイルページを見て確かめる（事件より後なら「のちの施設の外観」と出す）。Commons の API は 429 が続いたので、ほかの写真（村の通り、発電所、マローン・コンスタブルの景色）は fetch で探す"
+    note: "CC BY-SA 3.0（2026-12-01、英語版ウィキペディアの API で確かめた）。概要欄にクレジット（Bubby1124 / CC BY-SA 3.0）。
+      2026-12-01（fetch）：ファイルページ（commons.wikimedia.org/wiki/File:…。API ではなくページは届いた）で、撮影者の自作、2011年2月28日にアップロード（600x330 が原本）。脱獄の4年以上前の外観なので、画面には「2011年ごろの外観」。
+      国道374号沿いの塀と見張りの塔。右の端に家が写るので、切り出し（cuts.yaml の commons_clinton_wall）で落とした。Commons の API は fetch でも 429 だったので、ほかの写真（村の通り、発電所、マローン・コンスタブルの景色）は visuals で要れば探す"
   # ---------- 報道など（reference：事実確認だけ。画面には出さない） ----------
   - id: ref_wikipedia
     title: 英語版ウィキペディア「2015 Clinton Correctional Facility escape」（2026-12-01 に読んだ版）
@@ -223,7 +276,38 @@ items:
     file: ""
     original: https://www.npr.org/sections/thetwo-way/2015/06/19/415728841/u-s-marshals-add-new-york-escapees-to-most-wanted-list
     status: reference
-    note: "2026-12-01 WebSearch の見出しと URL の日付で確かめた（本文は読んでいない）。fetch で usms_15mw_2015 の発表文を探す"
+    note: "2026-12-01 WebSearch の見出しと URL の日付で確かめた（本文は読んでいない）。fetch で usms_15mw_2015 の発表文を探す。
+      2026-12-01（fetch）：NBC の原文（下の ref_nbc_most_wanted_2015）を読んだ。加えたのは6月18日（木）。NPR の6月19日は翌日の記事"
+  - id: ref_nbc_most_wanted_2015
+    title: NBC News「Escaped New York Killers Added to Most Wanted List」（2015年6月18日 午後9時49分 東部時間）
+    file: ref/nbc_2015-06-18_most_wanted.html
+    url: https://www.nbcnews.com/storyline/new-york-prison-escape/escaped-new-york-killers-added-most-wanted-list-n378176
+    status: reference
+    note: "2026-12-01（fetch）原文で確認。脱獄から2週間近くたった木曜（6月18日）、2人が連邦保安官局の「最重要指名手配15人」に加えられた。捜索は13日目、確かな目撃はない。局長の声明「最悪の中の最悪のためのリスト」。
+      連邦保安官局は1人あたり最大2万5,000ドルの懸賞金。記事は「電動工具で房を切った」と書く（当時の当局の説明。報告書は手の道具：台本は報告書）"
+  - id: ref_abc_2015_cabin
+    title: "ABC News「NY Prison Escape: Prison-Issue Underwear Recovered at Upstate Cabin」（2015年6月22日）"
+    file: ref/abc_2015-06-22_cabin.html
+    url: https://abcnews.com/US/ny-prison-escape-dna-matches-found-campground-west/story?id=31938273
+    status: reference
+    note: "2026-12-01（fetch）原文で確認（abcnews.com はシェルから届いた）。土曜（6月20日）、オウルズヘッド（フランクリン郡、施設の約30マイル西）の狩りの小屋の持ち主が中に人のいた跡を見つけ、叫ぶと少なくとも1人が走り去った。
+      残った食べ物から2人の DNA（州警察の少佐が22日の会見で「決定的」）。刑務所の下着も。上院議員「11日でいちばん近づいた」。道を封鎖し車を1台ずつ調べ、2,000件を超える情報。
+      懸賞金：州は1人5万ドル・2人で10万ドル、連邦保安官局は2万5,000ドル。同じ土曜、州の南のフレンドシップでの目撃の通報（のちに外れ）"
+  - id: ref_abc_2015_sweat_claims
+    title: ABC News「David Sweat Claims He Practiced Escape and Was Almost Caught Twice During 3-Week Manhunt」（2015年6月30日）
+    file: ref/abc_2015-06-30_sweat_claims.html
+    url: https://abcnews.com/US/david-sweat-claims-caught-week-manhunt/story?id=32134795
+    status: reference
+    note: "2026-12-01（fetch）原文で確認。クリントン郡の地方検事が話した、サウェットの供述：脱獄の前夜に試した、小屋の近くに隠れていて3人が来た（話し声が聞こえる近さ）、マットと別れたあと狩りの木の上の台に隠れていると警官が下を通った。
+      ミッチェルが真夜中に来なかったので歩いて北西のカナダの方へ。捕まる5日前（6月23日）に別れた：マットは集中を欠き、足手まといになったから。
+      サウェットは日曜（28日）にコンスタブル（カナダとの国境の約1.5マイル南）で撃たれて捕まり、オールバニの病院に。マットは金曜（26日）にエレファンツ・ヘッド（サウェットの見つかった所の約16マイル南）で撃たれて死亡。
+      すべて「サウェットによると」（地方検事の伝え）"
+  - id: crec_2016_police_week
+    title: 連邦議会の記録（下院、2016年5月17日、H2436）「NATIONAL POLICE WEEK」
+    file: ""
+    original: https://www.govinfo.gov/content/pkg/CREC-2016-05-17/html/CREC-2016-05-17-pt1-PgH2436-9.htm
+    status: reference
+    note: "2026-12-01（fetch）：連邦の記録だが、捜索を終わらせた州警察の巡査部長の名前を出すので、画面に出さない（materials.yaml の注意：巡査部長の名前は出さない）。事実の確かめだけ"
   # ---------- 自作 ----------
   - id: own_maps
     title: 自作の地図（実データ：Natural Earth、米国勢調査局 TIGER、NAIP、Copernicus DEM）。ニューヨーク州の北、ダネモラ、マローン、コンスタブル、カナダとの国境、シャンプレーン湖

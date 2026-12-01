@@ -19,7 +19,9 @@ stages:
       で読んだ。シェルからは 403）、NAIP 2015年5月6日（0.5m、脱獄の1か月前）、TIGER。2人の写真は DOCCS（州）だけ（ask f022）。fetch への申し送り：(1) fetch_materials.py で報告書・州警察・懸賞金・Commons・NAIP を取る、(2) Barker St と Bouck St の交差点を TIGER で求める（家は指さない）、(3)
       捜索の3週間（オウルズヘッドの小屋・2人が別れた日）を当時の報道の原文・州警察の発表で確かめる、(4) 連邦保安官局の15人の発表文・ICE・CBP の声明を WebFetch で、(5) 議会図書館の1912年ごろの写真（2005689951）の画像の有無、(6) Commons の API は 429 が続いたので時間を空けて。州警察のページの「電動工具」は報告書と食い違う（台本は報告書）
   fetch:
-    status: todo
+    status: doing
+    run: 20261201T1837Z
+    started: '2026-12-01T18:37:28Z'
   plan:
     status: todo
   script:
