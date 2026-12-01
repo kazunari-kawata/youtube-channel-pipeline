@@ -130,7 +130,7 @@ export const Map006: React.FC<{ file: string; points: string[]; route?: string[]
           const h = hl.includes(k);
           const raw = labels[k] ?? p.label;
           const left = raw.startsWith("←") || p.x > W - 360;
-          const text = raw.replace(/^←/, "");
+          const text = raw.replace(/^[←↑]/, "");
           if (p.kind === "text") {
             return (
               <div key={k} style={{ opacity: o, position: "absolute", left: p.x, top: p.y, transform: "translate(-50%,-50%)", fontFamily: FONT, fontSize: 30, fontWeight: 700,
@@ -140,8 +140,10 @@ export const Map006: React.FC<{ file: string; points: string[]; route?: string[]
           if (p.kind === "area") {
             const a = data.areas.find((x) => x.key === k);
             if (!a) return null;
+            // 名前の頭の「↑」：範囲の上に名前を置く（画面の下の字幕 F-105 と重なる所。009 のフィラデルフィア）。指定がなければ今までどおり範囲の右
+            const up = raw.startsWith("↑");
             return (
-              <div key={k} style={{ opacity: o, position: "absolute", left: a.bbox[2] + 14, top: (a.bbox[1] + a.bbox[3]) / 2 - 19, fontFamily: FONT, fontSize: h ? 28 : 26, fontWeight: 700,
+              <div key={k} style={{ opacity: o, position: "absolute", left: up ? a.bbox[0] : a.bbox[2] + 14, top: up ? a.bbox[1] - 44 : (a.bbox[1] + a.bbox[3]) / 2 - 19, fontFamily: FONT, fontSize: h ? 28 : 26, fontWeight: 700,
                 color: h ? "#ff8a80" : C.cream, textShadow: "0 2px 8px rgba(0,0,0,0.9)", whiteSpace: "nowrap" }}>{text}</div>
             );
           }

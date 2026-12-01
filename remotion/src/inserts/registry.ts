@@ -15,7 +15,7 @@ import { InsertSfOffice006 } from "./Scenes006d";
 import { InsertAngelSearch006, InsertBayNight006, InsertBeachDay006, InsertPatrolBoat006, InsertShoreNight006, InsertSwimRescue006 } from "./Scenes006b";
 import { InsertAspenCourt004, InsertSlcHall004, InsertCampaign004, InsertCampus004, InsertCarSeat004, InsertCollegeStreet004, InsertCourtroom004, InsertCourtroomFed004, InsertFigures004, InsertHospital004, InsertHotline004, InsertInterview004, InsertLakePark004, InsertMall004, InsertWinterJail004 } from "./Scenes004";
 import { InsertFenwayNight009, InsertFigures009, InsertMuseumSide009 } from "./Scenes009";
-import { InsertBasementHall009, InsertCaseRoom009, InsertDutchRoom009, InsertGuardDesk009, InsertMuseumHall009 } from "./Scenes009b";
+import { InsertBasementHall009, InsertCaseRoom009, InsertDutchRoom009, InsertGuardDesk009, InsertLetterDesk009, InsertMuseumHall009 } from "./Scenes009b";
 import { InsertFigures011 } from "./People011";
 import { InsertBarInside011, InsertConstruction011, InsertGatewayEscalator011, InsertGatewayLobby011, InsertGatewayModel011 } from "./Scenes011a";
 import { InsertAirport011, InsertColumbusDay011, InsertDetectiveDesk011, InsertHighStreet011, InsertPhone011 } from "./Scenes011b";
@@ -98,6 +98,7 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   museum_hall: InsertMuseumHall009,
   dutch_room: InsertDutchRoom009,
   case_room: InsertCaseRoom009,
+  letter_desk: InsertLetterDesk009,
   figures_009: InsertFigures009, // 確認用（警官の服装の2人、警備員）。台本では使わない
   // 011 オハイオの医学生の失踪（2006年、コロンバス）
   figures_011: InsertFigures011, // 確認用（本人の2案、ほかの客）。台本では使わない

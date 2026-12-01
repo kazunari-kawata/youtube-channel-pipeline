@@ -18,6 +18,7 @@ import { FONT } from "../lib/font";
 import { C, CardShot, CardV, DocMeta, FilmFrame, PaperShot, Reveal } from "../lib/shots";
 import { bgmVolume, ClipMeta, clipSoundRanges, VideoShot, VideoV } from "../lib/video";
 import { QuoteStill } from "../lib/quote";
+import { NarrationSubs, SubsOn } from "../lib/subtitles";
 import { Map006 } from "./ep006-map";
 import { segs, TL } from "../lib/timeline";
 import SIZES from "./ep009-assets.json";
@@ -212,7 +213,9 @@ const Sound: React.FC<{ shots: Shot[] }> = ({ shots }) => {
 
 export const Ep009: React.FC = () => {
   const shots = useMemo(buildShots, []);
+  // 本編の字幕を焼き付ける（F-105）。SubsOn の中では資料の説明が字幕の場所を空けて上に寄る
   return (
+    <SubsOn>
     <AbsoluteFill style={{ background: "#000" }}>
       {shots.map((sh, i) => {
         const dur = sh.to - sh.from + (i + 1 < shots.length ? XF : 0);
@@ -226,7 +229,9 @@ export const Ep009: React.FC = () => {
           </Sequence>
         );
       })}
+      <NarrationSubs />
       <Sound shots={shots} />
     </AbsoluteFill>
+    </SubsOn>
   );
 };

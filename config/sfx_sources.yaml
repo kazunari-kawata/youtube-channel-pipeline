@@ -22,6 +22,11 @@ files:
   stamp_1:      {id: 2182, title: "Wood hard hit", max: 1.0}
   stamp_2:      {id: 1989, title: "Money bag drop", max: 1.0}
   tv_click_1:   {id: 2579, title: "Light switch sound", max: 0.8}
+  # 009（2026-12-01）：画面の動きに付く小さな音。呼び鈴を押す手・通用口の解錠・机を離れる・地下の扉（F-012。強い音にしない）
+  doorbell_1:   {id: 333,  title: "Doorbell single press", max: 1.0}
+  buzzer_1:     {id: 932,  title: "Apartment buzzer bell press", max: 1.0}
+  creak_1:      {id: 337,  title: "Wooden floorboard creak", max: 1.0}
+  door_soft_1:  {id: 192,  title: "Cabinet door closing", max: 1.0}
   low_hit_1:    {id: 2299, title: "Short bass hit", max: 2.0}
   low_hit_2:    {id: 563,  title: "Drum deep impact", max: 2.5}
   amb_street_1: {id: 2678, title: "Urban city ambience at night", start: 16, max: 14, bed: true}   # 前半に車のクラクションらしい長い音があるので後半だけ
