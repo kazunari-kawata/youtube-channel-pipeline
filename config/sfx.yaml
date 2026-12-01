@@ -210,6 +210,7 @@ rules:
   insert/hospital_ext:      [{key: amb_street, at: 0.0}]    # 夜の病院の救急の入口（サイレンは入れない）
   insert/checkpoint:        [{key: amb_road, at: 0.0}]      # 田舎の道の検問（無線・サイレンは入れない）
   insert/court_ext_15:      [{key: amb_court, at: 0.0}]     # 郡の裁判所の外
+  insert/state_police:      [{key: amb_court, at: 0.0}]     # 州警察の詰め所の外（無線・サイレンは入れない）
   insert/forest:            [{key: amb_road, at: 0.0}]      # 6月の森（虫、風。ヘリ・犬の声は入れない）
   insert/cabin:             [{key: amb_road, at: 0.0}]      # 狩りの小屋の中（外の虫と風）
   insert/tree_stand:        [{key: amb_road, at: 0.0}]      # 森の中の木の上の台
