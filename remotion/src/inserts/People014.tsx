@@ -28,6 +28,11 @@ export const PACE_97: Build = { shoulder: 0.95, width: 1.06, jacket: "#c9c7c0", 
 export const PACE_97B: Build = { shoulder: 0.95, width: 1.06, jacket: "#27334c", trousers: "#a99877", shoes: "#3a2a1e", skin: SKIN, hair: "#1d1612", suit: { shirt: SKIN, lapel: "#31405e" } };
 /** ペースの正装（パーティーに戻る夜明け前・法廷）：濃い炭色のスーツ、白いシャツ、暗い赤のネクタイ。捜査官の紺・グレーと見分ける */
 export const PACE_SUIT: Build = { shoulder: 0.95, width: 1.06, jacket: "#232326", trousers: "#202023", shoes: "#0f0f0f", skin: SKIN, hair: "#1d1612", suit: { shirt: "#d3d0c8", tie: "#5a2a2e", lapel: "#2c2c30" } };
+/** ペースの言い渡しの日（2001年6月18日）の服装：記録（LA Times 2001年6月19日「wearing a green jacket and sandals」）の緑の上着。シャツは記録にないので無地の淡い色、ネクタイなし。
+ *  サンダルは遠い後ろ姿では見えないので、靴は暗い色のまま（2026-12-01 checks。F-036：服は記録にある服装に合わせる） */
+export const PACE_GREEN: Build = { shoulder: 0.95, width: 1.06, jacket: "#4a5e3e", trousers: "#2a2c2e", shoes: "#2a2622", skin: SKIN, hair: "#1d1612", suit: { shirt: "#cfccc2", lapel: "#53684a" } };
+/** ボイドの父（証言台の遠い姿だけ。灰色の髪、地味な茶色の上着。2026-12-01 checks。名前・顔は出さない） */
+export const FATHER_01: Build = { shoulder: 0.96, width: 1.12, jacket: "#5a4a3c", trousers: "#3a3632", shoes: "#1c1a18", skin: SKIN, hair: "#8c8a84", suit: { shirt: "#d6d2c6", tie: "#3a3a40", lapel: "#62523f" } };
 /** 正装に着替えて戻るほかの男たち（夜明け前の遠い姿）。スーツの色を少しずつ替える */
 export const SUITS_97: Build[] = [
   { shoulder: 0.98, width: 1.12, jacket: "#2a2e38", trousers: "#262a33", shoes: "#111111", skin: SKIN, hair: "#1a1410", suit: { shirt: "#cfccc4", tie: "#2c3348", lapel: "#323744" } },
@@ -55,15 +60,15 @@ export { AGENT_97, AGENT_97B };
 /** 確認用：灰色の背景で前後左右から（本編には使わない）。a＝ペースの案A（左の4体）と案B（右の4体）、b＝ほかの人物（前と後ろ） */
 export const InsertFigures014: React.FC<SceneProps> = ({ variant = "a" }) => {
   const turns = [0, Math.PI / 2, Math.PI, -Math.PI / 2];
-  const others: Build[] = [PACE_SUIT, HILL_97, BLACK_97[0], GUESTS_97[0], GUESTS_97[1], GUESTS_97[3], LAB_97];
+  const others: Build[] = [PACE_SUIT, HILL_97, BLACK_97[0], GUESTS_97[0], GUESTS_97[1], GUESTS_97[3], LAB_97, PACE_GREEN, FATHER_01];
   return (
     <Stage fog={0} exposure={1.0} bloom={0} bg="#7a7a7a" grade="none" hemi={["#ffffff", "#444444", 2.0]}>
       <Cam006 from={{ pos: [0, 1.2, 11.5], target: [0, 0.95, 0], fov: 34 }} to={{ pos: [0, 1.2, 11.5], target: [0, 0.95, 0], fov: 34 }} near={0.1} far={100} />
       <directionalLight position={[3, 5, 6]} intensity={2.2} />
       {variant === "b"
         ? others.map((b, i) => [0, Math.PI].map((r, k) => (
-            // 左から ペースの正装・ヒル・黒い服の男・客（男）・客（女、ズボン）・客（女、スカート）・検査官。各2体（前・後ろ）
-            <Figure key={`${i}-${k}`} clip="Idle_Loop" position={[-5.6 + i * 1.78 + k * 0.7, 0, -k * 0.5]} rotationY={r} build={b} glasses={false} />
+            // 左から ペースの正装・ヒル・黒い服の男・客（男）・客（女、ズボン）・客（女、スカート）・検査官・ペースの言い渡しの日の緑の上着・ボイドの父。各2体（前・後ろ）
+            <Figure key={`${i}-${k}`} clip="Idle_Loop" position={[-6.4 + i * 1.5 + k * 0.6, 0, -k * 0.5]} rotationY={r} build={b} glasses={false} />
           )))
         : [PACE_97, PACE_97B].map((b, i) => turns.map((r, k) => (
             // 左の4体が案A（白いワイシャツと紺のスラックス）、右の4体が案B（紺のポロシャツとベージュのチノパン）。前・右・後ろ・左

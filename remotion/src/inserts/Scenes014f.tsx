@@ -185,6 +185,39 @@ const checkTex = (seed: number, written = false) =>
     }
   });
 
+/** 給料の税の書類（米国の W-2 に似た格子の書式：左右2列の枠と、上の細い帯。文字・数字・名前は描かない。2026-12-01 checks） */
+const wageFormTex = (seed: number) =>
+  canvasTex(`wage014-${seed}`, 256, 200, (c) => {
+    c.fillStyle = "#f2efe6"; c.fillRect(0, 0, 256, 200);
+    c.strokeStyle = "rgba(40,60,90,0.75)"; c.lineWidth = 1.6;
+    c.strokeRect(6, 6, 244, 188);
+    c.fillStyle = "rgba(40,60,90,0.65)"; c.fillRect(6, 6, 244, 10);
+    // 左の列：大きな枠3つ、右の列：小さな枠の格子（4段×2）
+    for (const [y, h] of [[22, 34], [60, 50], [114, 74]] as [number, number][]) c.strokeRect(10, y, 120, h);
+    for (let r = 0; r < 6; r++) for (let k = 0; k < 2; k++) c.strokeRect(136 + k * 57, 22 + r * 28, 55, 26);
+    // 打ち込まれた読めない線（タイプの文字の代わり）
+    c.fillStyle = "rgba(20,20,20,0.7)";
+    for (let r = 0; r < 6; r++) for (let k = 0; k < 2; k++) if (random(`wf${seed}${r}${k}`) < 0.8) c.fillRect(142 + k * 57, 38 + r * 28, 20 + random(`wl${seed}${r}${k}`) * 22, 3);
+    for (const y of [36, 76, 86, 130, 140, 150]) c.fillRect(16, y, 50 + random(`wy${seed}${y}`) * 50, 3);
+  });
+
+/** 1990年代の事務用の電動タイプライター（明るい灰色の丸みのある本体、黒いローラー、紙を1枚挟む）。前は +z */
+const ElectricTypewriter014: React.FC<{ position: V3; rotY?: number; paper: THREE.Texture }> = ({ position, rotY = 0, paper }) => {
+  const body = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b9b5aa", roughness: 0.5 }), []);
+  return (
+    <group position={position} rotation={[0, rotY, 0]}>
+      <mesh position={[0, 0.06, 0]} material={body} castShadow receiveShadow><boxGeometry args={[0.52, 0.12, 0.4]} /></mesh>
+      <mesh position={[0, 0.13, -0.1]} material={body} castShadow><boxGeometry args={[0.52, 0.06, 0.2]} /></mesh>
+      {/* 鍵盤（前の斜めの面に、暗い色の帯4段） */}
+      <mesh position={[0, 0.125, 0.1]} rotation={[-0.25, 0, 0]} material={body}><boxGeometry args={[0.5, 0.02, 0.2]} /></mesh>
+      {[0, 1, 2, 3].map((k) => <mesh key={k} position={[0, 0.14 - k * 0.012, 0.04 + k * 0.042]} rotation={[-0.25, 0, 0]}><boxGeometry args={[0.38 - k * 0.02, 0.012, 0.03]} /><meshStandardMaterial color="#3a3a3c" roughness={0.5} /></mesh>)}
+      {/* ローラーと、挟んだ紙（後ろへ立てる） */}
+      <mesh position={[0, 0.18, -0.15]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.035, 0.035, 0.5, 18]} /><meshStandardMaterial color="#1a1a1a" roughness={0.6} /></mesh>
+      <mesh position={[0, 0.3, -0.19]} rotation={[-0.32, 0, 0]}><planeGeometry args={[0.216, 0.17]} /><meshStandardMaterial map={paper} roughness={0.92} side={THREE.DoubleSide} /></mesh>
+    </group>
+  );
+};
+
 /** 銀行の明細（表の罫と読めない線。何行かに黄色の蛍光ペンの印） */
 const statementTex = () =>
   canvasTex("stmt014", 256, 330, (c) => {
@@ -408,13 +441,15 @@ export const InsertFbiOfficeLa014: React.FC<SceneProps> = ({ variant = "a" }) =>
     f: [{ pos: [-3.35, 1.42, 1.48], target: [-3.56, 0.68, 0.98], fov: 40 }, { pos: [-3.35, 1.42, 1.48], target: [-3.56, 0.68, 0.98], fov: 40 }],
     // g：夕方の部屋を南西の隅から。窓辺の机のファイルの箱と、東の壁の地図の前に立つ捜査官の遠い後ろ姿（止める）
     g: [{ pos: [-2.6, 1.75, 3.6], target: [3.9, 1.15, -3.2], fov: 46 }, { pos: [-2.6, 1.75, 3.6], target: [3.9, 1.15, -3.2], fov: 46 }],
+    // h（2026-12-01 checks）：2000年の夜。東の壁のコルクの板（明細と小切手の写しを留めて糸で結んだ図）と、手前の机（止める）
+    h: [{ pos: [2.75, 1.62, 0.55], target: [5.9, 1.35, -0.95], fov: 44 }, { pos: [2.75, 1.62, 0.55], target: [5.9, 1.35, -0.95], fov: 44 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
-  const night = variant === "d";
+  const night = variant === "d" || variant === "h";
   const dusk = variant === "g";
   const view = night ? "night" : dusk ? "dusk" : "day";
   // 場面ごとに作る机（PODS の番号）
-  const SKIP: Record<string, number[]> = { a: [1], f: [3], d: [2], g: [2] };
+  const SKIP: Record<string, number[]> = { a: [1], f: [3], d: [2], g: [2], h: [2, 5] };
   const skip = SKIP[variant] ?? [];
   return (
     <Stage fog={0.01} exposure={night ? 1.3 : 1.0} bloom={0} bg={night ? "#0a0c12" : "#b0b0aa"} hemi={night ? ["#5a6680", "#14110e", 0.75] : ["#eef0ea", "#5a5246", dusk ? 0.8 : 0.9]}>
@@ -484,6 +519,33 @@ export const InsertFbiOfficeLa014: React.FC<SceneProps> = ({ variant = "a" }) =>
           <Highlighter014 position={[0.12, DESK_TOP + 0.03, 0.08]} rotation={[0, 0.6, 0]} />
           <mesh position={[0.22, DESK_TOP + 0.0095, 0.17]} rotation={[0, 0.2, Math.PI / 2]}><cylinderGeometry args={[0.009, 0.009, 0.035, 12]} /><meshStandardMaterial color="#2a2a2a" roughness={0.5} /></mesh>
           <Pencil position={[-0.28, DESK_TOP + 0.006, 0.18]} rotY={0.4} />
+        </group>
+      ) : null}
+      {/* h：夜、東の壁のコルクの板に、明細と小切手の写しを留め、色の糸で結んだ図。手前の机に書類の束と点いた卓上灯（人物なし） */}
+      {variant === "h" ? (
+        <group>
+          <group position={[5.96, 1.45, -0.95]} rotation={[0, -Math.PI / 2, 0]}>
+            <mesh position={[0, 0, 0.005]}><boxGeometry args={[2.0, 1.3, 0.03]} /><meshStandardMaterial color="#5a4a3a" roughness={0.7} /></mesh>
+            <mesh position={[0, 0, 0.022]}><planeGeometry args={[1.9, 1.2]} /><meshStandardMaterial color="#b48c5c" roughness={0.95} /></mesh>
+            {([[-0.7, 0.35, 0], [-0.25, 0.4, 1], [0.25, 0.32, 2], [0.7, 0.38, 3], [-0.62, -0.12, 4], [-0.08, -0.05, 5], [0.42, -0.1, 6], [-0.35, -0.42, 7], [0.2, -0.4, 8], [0.72, -0.35, 9]] as [number, number, number][]).map(([x, y, k]) => (
+              <group key={k} position={[x, y, 0.026 + k * 0.0004]} rotation={[0, 0, (random(`cb${k}`) - 0.5) * 0.12]}>
+                <mesh><planeGeometry args={k % 3 === 1 ? [0.3, 0.13] : [0.2, 0.26]} /><meshStandardMaterial map={k % 3 === 1 ? checkTex(30 + k, true) : statementTex()} roughness={0.95} /></mesh>
+                <mesh position={[0, k % 3 === 1 ? 0.05 : 0.11, 0.006]}><sphereGeometry args={[0.012, 8, 6]} /><meshStandardMaterial color={["#2a4a8a", "#2a7a4a", "#c8a020"][k % 3]} roughness={0.5} /></mesh>
+              </group>
+            ))}
+            {/* 色の糸（紙と紙を結ぶ。太めにしてチラつきを抑える） */}
+            {([[[-0.7, 0.46], [-0.25, 0.51], "#2a4a8a"], [[-0.25, 0.51], [0.25, 0.43], "#2a4a8a"], [[0.25, 0.43], [0.7, 0.49], "#2a7a4a"], [[-0.25, 0.51], [-0.08, 0.06], "#c8a020"],
+               [[-0.08, 0.06], [0.42, 0.01], "#2a7a4a"], [[-0.62, -0.01], [-0.35, -0.31], "#2a4a8a"], [[-0.08, 0.06], [0.2, -0.29], "#c8a020"], [[0.42, 0.01], [0.72, -0.24], "#2a4a8a"]] as [[number, number], [number, number], string][]).map(([a, b, col], k) => {
+              const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+              return <mesh key={k} position={[(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0.034]} rotation={[0, 0, Math.atan2(dy, dx)]}><boxGeometry args={[L, 0.008, 0.004]} /><meshStandardMaterial color={col} roughness={0.6} /></mesh>;
+            })}
+          </group>
+          <SteelDesk position={[5.0, 0, -0.95]} rotY={-Math.PI / 2} w={1.4} />
+          <DocStack position={[4.95, DESK_TOP, -1.2]} rotY={0.1} tex={formTex(22)} h={0.05} />
+          <DocStack position={[4.9, DESK_TOP, -0.7]} rotY={-0.2} tex={listTex()} h={0.02} />
+          <DeskLamp position={[5.25, DESK_TOP, -0.35]} rotY={-2.2} on={1} />
+          <pointLight position={[4.6, 2.2, -0.9]} intensity={3.2} distance={5} decay={1.5} color="#e8dcc4" />
+          <pointLight position={[1.5, 2.4, -1.5]} intensity={1.0} distance={8} decay={1.6} color="#c8ccd8" />
         </group>
       ) : null}
       {/* g：夕方の窓辺の机に積んだファイルの箱、東の壁の地図と、その前に立つ捜査官 */}
@@ -787,9 +849,11 @@ export const InsertLawOffice97014: React.FC<SceneProps> = ({ variant = "a" }) =>
     d: [{ pos: [1.75, 1.5, 1.3], target: [0.25, 0.8, -0.45], fov: 44 }, { pos: [1.75, 1.5, 1.3], target: [0.25, 0.8, -0.45], fov: 44 }],
     // e：床の段ボールの箱に詰めたファイルと小切手帳、空になった棚（止める）
     e: [{ pos: [0.35, 1.75, 0.55], target: [-0.85, 0.3, -1.2], fov: 46 }, { pos: [0.35, 1.75, 0.55], target: [-0.85, 0.3, -1.2], fov: 46 }],
+    // f（2026-12-01 checks）：夜の机。タイプライターに挟んだ給料の税の書類と、横に重ねた同じ書式の紙（左の前の斜め上から。止める）
+    f: [{ pos: [-0.62, 1.28, 0.62], target: [0.02, 0.8, -0.26], fov: 38 }, { pos: [-0.62, 1.28, 0.62], target: [0.02, 0.8, -0.26], fov: 38 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
-  const night = variant === "c" || variant === "d";
+  const night = variant === "c" || variant === "d" || variant === "f";
   const D = 0.76;
   return (
     <Stage fog={0.01} exposure={night ? 1.3 : 1.0} bloom={0} bg={night ? "#0e0f14" : "#a8a49a"} hemi={night ? ["#6a7088", "#1a1410", 0.7] : ["#f0ece2", "#5a4e40", 0.85]}>
@@ -813,7 +877,7 @@ export const InsertLawOffice97014: React.FC<SceneProps> = ({ variant = "a" }) =>
       {variant !== "e" ? (
         <group>
           <Computer97 position={[-0.58, D, -0.5]} rotY={0.35} glow={variant === "a" || variant === "b" ? 0.35 : 0} keyboard={false} />
-          <Phone97 position={[0.66, D, -0.55]} rotY={-0.4} />
+          {variant !== "f" ? <Phone97 position={[0.66, D, -0.55]} rotY={-0.4} /> : null}
         </group>
       ) : null}
       {variant === "a" ? (
@@ -847,6 +911,19 @@ export const InsertLawOffice97014: React.FC<SceneProps> = ({ variant = "a" }) =>
           <Checkbook014 position={[0.0, D + 0.001, -0.15]} rotY={0.0} />
           <FileBox position={[1.3, 0, -1.15]} rotY={-0.1} seed={2} />
           <group position={[1.3, 0.31, -1.15]}><DeskLamp position={[-0.1, 0, 0.05]} rotY={-2.6} on={0} /></group>
+        </group>
+      ) : null}
+      {variant === "f" ? (
+        <group>
+          <ElectricTypewriter014 position={[0.05, D, -0.22]} rotY={-0.12} paper={wageFormTex(1)} />
+          {/* 横に重ねた同じ書式の紙（少しずらして） */}
+          {[0, 1, 2].map((k) => (
+            <mesh key={k} position={[0.48 + k * 0.012, D + 0.002 + k * 0.0015, -0.02 + k * 0.01]} rotation={[-Math.PI / 2, 0, -0.25 + k * 0.06]} receiveShadow>
+              <planeGeometry args={[0.216, 0.17]} /><meshStandardMaterial map={wageFormTex(2 + k)} roughness={0.92} />
+            </mesh>
+          ))}
+          <Pen014 position={[-0.32, D + 0.006, 0.08]} rotation={[0, 0.7, Math.PI / 2]} />
+          <DeskLamp position={[-0.55, D, -0.4]} rotY={0.9} on={1} />
         </group>
       ) : null}
       {variant === "e" ? (

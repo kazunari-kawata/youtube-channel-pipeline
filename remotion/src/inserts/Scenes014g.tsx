@@ -8,6 +8,9 @@
  *     a 後ろの傍聴席の左の隅から引いて  b 証言台を右の壁の側から（証言する人の遠い後ろ姿）  c 陪審席を左の壁の後ろから斜めに（陪審員の遠い後ろ姿）
  *     d 判事の席を傍聴席の中ほどから（判事の遠い姿）  e 被告席に立つペースの遠い後ろ姿（濃い色のスーツ）と遠くの判事の席
  *     f だれもいない法廷を判事の席の横から（夕方の窓の光）
+ *     （2026-12-01 checks で足した）g 評決：被告席に座ってうつむくペースの後ろ姿を傍聴席の後ろから  h ボイドの父の証言：証言台の年配の男を陪審席の側から斜めに
+ *     i 言い渡し：判事の席を、被告席に立つペース（緑の上着）の肩越しに  j ペースの証言：証言台の男（濃い色のスーツ）を傍聴席の右の側から
+ *     e と i の言い渡しの日のペースは、記録の服装（緑の上着：PACE_GREEN）
  *   court_ext_01（連邦の裁判所の外観。石の基壇と幅の広い階段、角柱の並ぶ正面、星条旗。実在の建物に似せない、看板・文字・紋章なし）
  *     a 2月の昼、前の広場から見上げる  b 6月の夕方、東の斜め前から（西日の長い影）
  *
@@ -19,7 +22,7 @@ import * as THREE from "three";
 import { Build, Figure } from "../lib/Figure";
 import { CamKey, SceneProps, Stage } from "./Inserts";
 import { AGENT_97, AGENT_97B } from "./People013";
-import { HILL_97, PACE_SUIT } from "./People014";
+import { FATHER_01, HILL_97, PACE_GREEN, PACE_SUIT } from "./People014";
 import { HANDS_BEHIND } from "./ScenesArrest";
 import { Flag, HOLD_ARM, Pew, woodPanelTex } from "./Scenes013d";
 import { LOOK014, Palm014, UtilityPole014, Wires014, asphalt014 } from "./Scenes014a";
@@ -133,7 +136,8 @@ const CourtChair014: React.FC<{ position: V3; rotY?: number; color?: string }> =
 
 /** 2001年の連邦の法廷（x -7〜7、z -7.5〜9、高さ 5）。判事の席は奥（z=-6）、証言台は判事の右手前（x=+3.3）、陪審席は左の壁ぎわ、右の壁に高い窓3つ。
  *  people：傍聴席・弁護人の机の人。evening：窓の外を夕方の色に */
-const Courtroom014: React.FC<{ people: boolean; gallery: boolean; judge: boolean; witness: boolean; jurors: boolean; evening: boolean; defendant: boolean }> = ({ people, gallery, judge, witness, jurors, evening, defendant }) => {
+const Courtroom014: React.FC<{ people: boolean; gallery: boolean; judge: boolean; witness: boolean; jurors: boolean; evening: boolean; defendant: boolean;
+  witnessBuild?: Build; defendantBuild?: Build; headDown?: boolean }> = ({ people, gallery, judge, witness, jurors, evening, defendant, witnessBuild, defendantBuild = PACE_SUIT, headDown = false }) => {
   const woodTone = "#a27c50";
   const wood = useMemo(() => new THREE.MeshStandardMaterial({ color: woodTone, roughness: 0.5 }), []);
   const woodDark = useMemo(() => new THREE.MeshStandardMaterial({ color: "#7e5c3a", roughness: 0.5 }), []);
@@ -205,7 +209,7 @@ const Courtroom014: React.FC<{ people: boolean; gallery: boolean; judge: boolean
         <mesh position={[0, 0.85, 0.68]} material={wood} castShadow><boxGeometry args={[1.6, 0.9, 0.06]} /></mesh>
         <mesh position={[-0.74, 1.32, 0]} material={woodDark}><boxGeometry args={[0.16, 0.05, 1.44]} /></mesh>
         <CourtChair014 position={[0.15, 0.4, -0.1]} rotY={-Math.PI / 2 + 0.25} />
-        {witness ? <Figure clip="Sitting_Idle_Loop" position={[-0.14, 0.38, -0.03]} rotationY={-Math.PI / 2 + 0.25} build={COURT_01[2]} glasses={false} /> : null}
+        {witness ? <Figure clip="Sitting_Idle_Loop" position={[-0.14, 0.38, -0.03]} rotationY={-Math.PI / 2 + 0.25} build={witnessBuild ?? COURT_01[2]} glasses={false} /> : null}
       </group>
       {/* 陪審席（左の壁ぎわ、2列。前の板の手すり。前は +x） */}
       <group position={[-5.6, 0, -2.2]}>
@@ -237,7 +241,8 @@ const Courtroom014: React.FC<{ people: boolean; gallery: boolean; judge: boolean
           {[-0.6, 0.6].map((dx) => <CourtChair014 key={dx} position={[dx, 0, 0.75]} rotY={Math.PI} />)}
           {people ? <Figure clip="Sitting_Idle_Loop" position={[k === 0 ? 0.6 : -0.6, -0.02, 0.45]} rotationY={Math.PI} build={COURT_01[k === 0 ? 0 : 3]} glasses={false} timeOffset={k * 0.9} /> : null}
           {people && k === 1 ? <Figure clip="Sitting_Idle_Loop" position={[0.6, -0.02, 0.45]} rotationY={Math.PI} build={COURT_01[1]} glasses={false} timeOffset={1.4} /> : null}
-          {people && k === 0 && !defendant ? <Figure clip="Sitting_Idle_Loop" position={[-0.6, -0.02, 0.45]} rotationY={Math.PI} build={PACE_SUIT} glasses={false} timeOffset={0.5} /> : null}
+          {people && k === 0 && !defendant ? <Figure clip="Sitting_Idle_Loop" position={[-0.6, -0.02, 0.45]} rotationY={Math.PI} build={PACE_SUIT} glasses={false} timeOffset={0.5}
+            pose={headDown ? HEAD_DOWN : undefined} /> : null}
         </group>
       ))}
       <group position={[0.1, 0, -2.9]}>
@@ -245,7 +250,7 @@ const Courtroom014: React.FC<{ people: boolean; gallery: boolean; judge: boolean
         <mesh position={[0, 1.13, 0.02]} rotation={[0.25, 0, 0]} material={woodDark}><boxGeometry args={[0.66, 0.05, 0.5]} /></mesh>
       </group>
       {/* 被告席に立つペース（e。濃い色のスーツの後ろ姿） */}
-      {defendant ? <Figure clip="Idle_Loop" position={[-2.0, 0, -0.68]} rotationY={Math.PI + 0.05} build={PACE_SUIT} glasses={false} /> : null}
+      {defendant ? <Figure clip="Idle_Loop" position={[-2.0, 0, -0.68]} rotationY={Math.PI + 0.05} build={defendantBuild} glasses={false} /> : null}
       {/* 仕切りの手すり（太く、柱は少なく。真ん中に開き戸の切れ目） */}
       {[[-4.2, 5.6], [4.2, 5.6]].map(([x, w], k) => (
         <group key={k}>
@@ -274,6 +279,9 @@ const Courtroom014: React.FC<{ people: boolean; gallery: boolean; judge: boolean
   );
 };
 
+/** 評決を聞く被告の首と背を少し前へ（うつむく。g だけ） */
+const HEAD_DOWN: Record<string, [number, number, number]> = { "DEF-spine002": [0.12, 0, 0], "DEF-spine003": [0.1, 0, 0], "DEF-neck": [0.45, 0, 0] };
+
 export const InsertCourtroomLa01014: React.FC<SceneProps> = ({ variant = "a" }) => {
   const cams: Record<string, CamKey> = {
     // a：後ろの傍聴席の左の隅から引いて
@@ -288,6 +296,14 @@ export const InsertCourtroomLa01014: React.FC<SceneProps> = ({ variant = "a" }) 
     e: { pos: [-4.6, 1.7, 3.4], target: [-0.4, 1.6, -6.0], fov: 40 },
     // f：だれもいない法廷を、判事の席の右の横から傍聴席へ（夕方の窓の光）
     f: { pos: [-3.4, 2.6, -6.4], target: [3.2, 0.9, 4.5], fov: 50 },
+    // g：評決。被告席（左の机）に座ってうつむくペースの後ろ姿を、傍聴席の後ろから少し高く（奥に判事の席）
+    g: { pos: [-2.9, 2.05, 3.3], target: [-1.6, 0.95, -3.2], fov: 38 },
+    // h：ボイドの父の証言。証言台の年配の男を、陪審席の前の手すりの後ろから斜めに
+    h: { pos: [-4.7, 1.85, -0.6], target: [3.25, 1.2, -4.3], fov: 22 },
+    // i：言い渡し。判事の席を、被告席に立つペース（緑の上着）の右の肩越しに見上げる
+    i: { pos: [-1.6, 1.75, 1.7], target: [-1.0, 1.9, -6.3], fov: 38 },
+    // j：ペースの証言。証言台の男（濃い色のスーツ）を、傍聴席の右の側から（手前に傍聴席の背もたれ）
+    j: { pos: [4.5, 1.6, 3.05], target: [3.15, 1.2, -4.3], fov: 21 },
   };
   const cam = cams[variant] ?? cams.a;
   const evening = variant === "f";
@@ -297,7 +313,11 @@ export const InsertCourtroomLa01014: React.FC<SceneProps> = ({ variant = "a" }) 
       {/* 窓（右）からの光：昼は白く高く、夕方は低くだいだい */}
       <directionalLight position={evening ? [16, 3.2, 2] : [14, 10, 1]} intensity={evening ? 2.2 : 1.0} color={evening ? "#ffb87a" : "#fff4e2"} castShadow
         shadow-mapSize={[2048, 2048]} shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={12} shadow-camera-bottom={-12} />
-      <Courtroom014 people={variant !== "f"} gallery={variant === "a" || variant === "d" || variant === "e"} judge={variant === "d" || variant === "e"} witness={variant === "b"} jurors={variant === "c" || variant === "b"} evening={evening} defendant={variant === "e"} />
+      <Courtroom014 people={variant !== "f" && variant !== "h" && variant !== "i"} gallery={variant === "a" || variant === "d" || variant === "e" || variant === "g" || variant === "j"}
+        judge={variant === "d" || variant === "e" || variant === "g" || variant === "i" || variant === "j"} witness={variant === "b" || variant === "h" || variant === "j"}
+        jurors={variant === "c" || variant === "b" || variant === "g"} evening={evening} defendant={variant === "e" || variant === "i"}
+        witnessBuild={variant === "h" ? FATHER_01 : variant === "j" ? PACE_SUIT : undefined}
+        defendantBuild={variant === "e" || variant === "i" ? PACE_GREEN : PACE_SUIT} headDown={variant === "g"} />
     </Stage>
   );
 };

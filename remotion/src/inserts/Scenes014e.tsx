@@ -6,6 +6,7 @@
  *                    c 夕方、似た形の平屋が並ぶ通りを少し高い所から（窓に明かり）
  *   keys_papers      a 昼の窓の光、机の上の会社の書類の束とスタンプ台（ゆっくり寄る）  b 壁の鍵掛けの板の家の鍵の束と、机の上の名義の書類の束
  *   office_tower_97  a 1997年の昼、大通りの事務所ビルの外観（歩道のヤシ）  b 2000年の昼、入口と前に止まった無地のセダン、遠い人影
+ *                    c 2000年の夕方、通りの向かいの右から引いて（車はない。遠い人影1人。2026-12-01 checks で足した）
  *   vegas_night_97   a 1990年代のラスベガスの夜の通り（店名・文字なし。ネオンは暗めの色の帯。歩道の遠いシルエット）
  *
  * 実在の家・ビル・店・通りに似せない。看板・ロゴ・読める文字・車名・ナンバーは入れない。
@@ -325,9 +326,11 @@ export const InsertOfficeTower014: React.FC<SceneProps> = ({ variant = "a" }) =>
     a: [{ pos: [-26, 1.7, 33.5], target: [2, 14, -2], fov: 46 }, { pos: [-26, 1.7, 33.5], target: [2, 14, -2], fov: 46 }],
     // 2000年の昼、入口の前の歩道から（無地のセダンと、入口の遠い人影）
     b: [{ pos: [16, 1.65, 9.6], target: [-2, 2.3, 2.5], fov: 42 }, { pos: [16, 1.65, 9.6], target: [-2, 2.3, 2.5], fov: 42 }],
+    // c（2026-12-01 checks）：2000年の夕方、通りの向かいの歩道の右から引いて（入口の前に車はない。止める）
+    c: [{ pos: [24, 1.8, 34], target: [-3, 7, 0], fov: 44 }, { pos: [24, 1.8, 34], target: [-3, 7, 0], fov: 44 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
-  const look = LOOK014.day;
+  const look = variant === "c" ? LOOK014.dusk : LOOK014.day;
   return (
     <Stage fog={look.fog} exposure={look.exp} bg={look.bg} hemi={look.hemi} bloom={0}>
       <Cam006 from={from} to={to} near={0.2} far={1800} />
@@ -339,6 +342,8 @@ export const InsertOfficeTower014: React.FC<SceneProps> = ({ variant = "a" }) =>
           <Figure clip="Idle_Loop" position={[-1.2, 0.12, 4.2]} rotationY={0.3} build={AGENT_97} glasses={false} />
           <Figure clip="Idle_Talking_Loop" position={[-2.3, 0.12, 4.6]} rotationY={1.2} build={AGENT_97B} glasses={false} timeOffset={0.6} />
         </>
+      ) : variant === "c" ? (
+        <Figure clip="Idle_Loop" position={[6.5, 0.12, 5.2]} rotationY={0.6} build={AGENT_97B} glasses={false} />
       ) : (
         <Pickup97 position={[30, 0, 9.4]} rotationY={0} color="#6a7480" />
       )}
