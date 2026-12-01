@@ -418,7 +418,9 @@ def video_warnings(ep: str, shots: list[dict]) -> list[str]:
 QUESTION = re.compile(r"なぜ|どうして|どうやって|どのように|何が|何を|何だった|だれが|誰が|いったい|のか|でしょうか|ですか|か。|？|\?")
 DATE_HEAD = re.compile(r"^\s*((\d|[０-９一二三四五六七八九十百千〇])+\s*(年|月|日|時|世紀)|(午前|午後|未明|深夜)|(19|20)\d\d)")
 OPENING_META = ["この動画では", "この動画で", "たどります", "たどっていきます", "追っていきます", "探します", "見ていきます",
-                "確かめていきます", "扱いません", "使いません", "触れません", "お伝えします", "解説します"]
+                "確かめていきます", "扱いません", "使いません", "触れません", "お伝えします", "解説します",
+                # 挨拶・チャンネルの紹介・題名の読み上げ（F-108）
+                "こんにちは", "こんばんは", "チャンネル登録", "今回は", "今回の動画", "紹介します", "ご紹介"]
 
 
 def pacing_warnings(tl: dict, shots: list[dict], cfg: dict) -> list[str]:
@@ -436,6 +438,14 @@ def pacing_warnings(tl: dict, shots: list[dict], cfg: dict) -> list[str]:
             if DATE_HEAD.match(x):
                 out.append(f"冒頭の文が日付・時刻で始まっている（日付・時刻・地名は声で言わず画面の文字で見せる。F-101）：「{x[:30]}」")
         lim = float(sc.get("opening_story_sec", 30))
+        # 冒頭の文は短く（F-108。長い文は ElevenLabs の抑揚が平らになり、AIの読み上げと気づかれて離れる）
+        mx_len = int(sc.get("opening_sentence_max", 40))
+        for s in segs:
+            if s["start"] >= lim:
+                break
+            for x in re.split(r"(?<=[。？])", s["caption"]):
+                if len(x.strip()) > mx_len:
+                    out.append(f"{s['id']}（{s['start']:.0f}秒）：冒頭の文が{len(x.strip())}字（{mx_len}字まで。句点で切るか、体言止めを混ぜる。F-108）：「{x.strip()[:24]}…」")
         for s in segs:
             if s["start"] >= lim:
                 break
@@ -511,8 +521,12 @@ def main():
     # 絵が短い間隔で続けて替わると、せわしない（F-034：文字カードを約4秒で切ったあと、3秒台のイメージ映像とカードを交互に続けた）。
     # 続くカードは1枚にまとめるか、イメージ映像を区間をまたいで長めに出す（次の区間は same）
     run_n, run_sec = cfg.get("shots", {}).get("busy_run", 5), cfg.get("shots", {}).get("busy_sec", 5.0)
+    # 冒頭（最初の opening_fast_sec 秒）は2〜3秒ごとに絵を替えてよい（F-108。冒頭30秒の型。pacing: false の回は今までどおり数える）
+    fast = float(cfg.get("shots", {}).get("opening_fast_sec", 0)) if cfg.get("shots", {}).get("pacing", True) else 0.0
     run: list[dict] = []
     for sh in shots + [{"dur": 1e9, "id": "", "start": 0}]:
+        if sh["start"] < fast and sh["dur"] < run_sec:
+            continue
         if sh["dur"] < run_sec:
             run.append(sh)
             continue
