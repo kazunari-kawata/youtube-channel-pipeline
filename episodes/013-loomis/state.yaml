@@ -96,3 +96,9 @@ gates:
   blocks: null
   status: open
   asked: '2026-11-30T13:00:23Z'
+- id: subtitle_breaks
+  q: （2026-12-01、014 の checks で気づいた）字幕が語の途中で折れる所が2か所ある：s030「サウスカロライナ／州コロンビア」、s079「銀行のお／金の窃盗」。remotion/sub_check.mjs がこの種類の折れにも注意を出すようにした。review のあと声を作る前に、台本（make_narration.py）で折れる所の前に読点を置くか言い方を替えてほしい（例：s030
+    は「サウスカロライナ州の、コロンビア」、s079 は「銀行のお金の、窃盗と」）。仮編集の絵には関係しない
+  blocks: null
+  status: open
+  asked: '2026-12-01T15:25:35Z'

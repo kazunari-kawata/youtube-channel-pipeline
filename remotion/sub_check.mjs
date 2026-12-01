@@ -36,6 +36,17 @@ for (const s of segs) {
       bad += 1;
       console.log(`注意: ${s.id}：${b}`);
     }
+    // 2026-12-01（014 の checks）：badBreaks が見ない折れ。カタカナの地名と「州・市・郡」など（014 の「テキサス／州」）、
+    //   「お・ご」と続く漢字（「残りのお／金」「お／金は」）。字幕の作り（subcues.ts）は変えず、ここで注意だけ出す
+    for (let i = 0; i + 1 < ls.length; i++) {
+      const a = ls[i], b = ls[i + 1];
+      const place = /[ァ-ヶー]$/.test(a) && /^[州市郡町村島湾川港]/.test(b);
+      const honor = /[おご]$/.test(a) && /^[一-鿿]/.test(b);
+      if (place || honor) {
+        bad += 1;
+        console.log(`注意: ${s.id}：語の途中で折れている（「${a.slice(-6)}／${b.slice(0, 6)}」。前に読点を置くか言い方を替える。F-114）`);
+      }
+    }
   }
 }
 console.log(`字幕の行：語の途中の折れ ${bad}件、${SUB_MAX_LINE}字を超えた行 ${over}行（名前を折らないために超えた行。${SUB_MAX_LINE}+6字まで）`);
