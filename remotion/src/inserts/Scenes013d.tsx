@@ -43,7 +43,7 @@ const rep = (t: THREE.Texture, rx: number, ry: number) => {
   return c;
 };
 /** 後ろの男：左手を前へ出し、前に立つ人の腕に添える（002 の逮捕の場面と同じ形） */
-const HOLD_ARM: Record<string, [number, number, number]> = { "DEF-upper_armL": [0.6, 0, -0.15], "DEF-forearmL": [0.45, 0, 0] };
+export const HOLD_ARM: Record<string, [number, number, number]> = { "DEF-upper_armL": [0.6, 0, -0.15], "DEF-forearmL": [0.45, 0, 0] };
 /** メキシコの私服の男2人（制服・記章なし） */
 const MX_MAN_A: Build = { shoulder: 0.94, width: 1.08, jacket: "#d6d0c0", trousers: "#4a4a44", shoes: "#2a2420", skin: "#16110e", hair: "#1a1410", suit: { shirt: "#16110e", lapel: "#ddd8c8" } };
 const MX_MAN_B: Build = { shoulder: 0.92, width: 1.06, jacket: "#3e4a5c", trousers: "#2c2e34", shoes: "#1a1a1a", skin: "#16110e", hair: "#1a1410" };
@@ -117,7 +117,7 @@ const flagTex = () =>
     c.fillStyle = "#e8e6e0";
     for (let r = 0; r < 9; r++) for (let k = 0; k < (r % 2 ? 4 : 5); k++) { c.beginPath(); c.arc(10 + k * 20 + (r % 2 ? 10 : 0), 10 + r * 15.5, 2.6, 0, Math.PI * 2); c.fill(); }
   });
-const woodPanelTex = (tone: string) =>
+export const woodPanelTex = (tone: string) =>
   canvasTex(`panel013-${tone}`, 256, 256, (c) => {
     c.fillStyle = tone; c.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 40; i++) { c.strokeStyle = `rgba(40,25,15,${0.06 + random(`wg${i}`) * 0.06})`; c.lineWidth = 2; c.beginPath(); const x = random(`wx${i}`) * 256; c.moveTo(x, 0); c.bezierCurveTo(x + 10, 80, x - 10, 170, x + 6, 256); c.stroke(); }
@@ -694,7 +694,7 @@ export const InsertCancun013: React.FC<SceneProps> = ({ variant = "a" }) => {
 /* ---------- morning_street_98：1998年3月の朝の住宅地の通り ---------- */
 
 /** 段ボールの箱（ふたを閉じ、上に茶色のテープ。中身は描かない） */
-const CardBox: React.FC<{ position: V3; rotY?: number; size?: V3 }> = ({ position, rotY = 0, size = [0.46, 0.34, 0.36] }) => (
+export const CardBox: React.FC<{ position: V3; rotY?: number; size?: V3 }> = ({ position, rotY = 0, size = [0.46, 0.34, 0.36] }) => (
   <group position={position} rotation={[0, rotY, 0]}>
     <mesh position={[0, size[1] / 2, 0]} castShadow receiveShadow><boxGeometry args={size} /><meshStandardMaterial color="#b48c5a" roughness={0.9} /></mesh>
     <mesh position={[0, size[1] + 0.0015, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[size[0] + 0.002, 0.05]} /><meshStandardMaterial color="#8a6a40" roughness={0.6} /></mesh>
@@ -854,7 +854,7 @@ export const InsertMorningStreet013: React.FC<SceneProps> = ({ variant = "a" }) 
 /* ---------- courtroom_99：1999年の連邦の法廷 ---------- */
 
 /** 吊るした星条旗（ひだのある布）と旗竿 */
-const Flag: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => {
+export const Flag: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => {
   const geo = useMemo(() => {
     const g = new THREE.PlaneGeometry(0.9, 1.5, 24, 6);
     const p = g.attributes.position;
@@ -873,7 +873,7 @@ const Flag: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 })
 };
 
 /** 長いす（傍聴席。前は -z）。座る人は y を下げる（座面 0.45m） */
-const Pew: React.FC<{ position: V3; w: number; wood: THREE.Material }> = ({ position, w, wood }) => (
+export const Pew: React.FC<{ position: V3; w: number; wood: THREE.Material }> = ({ position, w, wood }) => (
   <group position={position}>
     <mesh position={[0, 0.45, 0]} material={wood} castShadow receiveShadow><boxGeometry args={[w, 0.07, 0.48]} /></mesh>
     <mesh position={[0, 0.86, 0.23]} material={wood} castShadow><boxGeometry args={[w, 0.74, 0.06]} /></mesh>
@@ -882,7 +882,7 @@ const Pew: React.FC<{ position: V3; w: number; wood: THREE.Material }> = ({ posi
 );
 
 /** 磨いた石の床（淡い地に小さな粒。目地は淡く太め） */
-const terrazzoTex = () =>
+export const terrazzoTex = () =>
   canvasTex("terrazzo013", 256, 256, (c) => {
     c.fillStyle = "#cfc6b4"; c.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 2500; i++) { c.fillStyle = ["rgba(120,100,80,0.25)", "rgba(240,236,226,0.3)", "rgba(90,90,90,0.18)"][i % 3]; c.fillRect(random(`tz${i}`) * 256, random(`ty${i}`) * 256, 2, 2); }

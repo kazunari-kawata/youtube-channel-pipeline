@@ -35,6 +35,8 @@ import { InsertDepotGarage014, InsertDepotInside014 } from "./Scenes014b";
 import { InsertPartyHouse014, InsertTruckLot014 } from "./Scenes014c";
 import { InsertCashBands014, InsertTruckCounter014 } from "./Scenes014d";
 import { InsertKeysPapers014, InsertOfficeTower014, InsertSuburbHouse014, InsertVegasNight014 } from "./Scenes014e";
+import { InsertCaseFiles03014, InsertFbiLab97014, InsertFbiOfficeLa014, InsertLawOffice97014 } from "./Scenes014f";
+import { InsertArrestStreet00014, InsertCourtExt01014, InsertCourtroomLa01014 } from "./Scenes014g";
 import { InsertExitDiagram003, InsertForestFloor003, InsertPlaneClouds003, InsertRainForest003, InsertRainWindow003, InsertRiverBank003 } from "./Scenes003b";
 
 export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
@@ -173,4 +175,11 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   keys_papers: InsertKeysPapers014,
   office_tower_97: InsertOfficeTower014,
   vegas_night_97: InsertVegasNight014,
+  fbi_office_la: InsertFbiOfficeLa014,
+  fbi_lab_97: InsertFbiLab97014,
+  law_office_97: InsertLawOffice97014,
+  case_files_03: InsertCaseFiles03014,
+  arrest_street_00: InsertArrestStreet00014,
+  courtroom_la01: InsertCourtroomLa01014,
+  court_ext_01: InsertCourtExt01014,
 };

@@ -294,7 +294,7 @@ const Skyline014: React.FC<{ glow: number; x?: number }> = ({ glow, x = 520 }) =
 };
 
 /** 割れていないテールランプ（灰色の枠に、上は赤・下はだいだいのレンズ。表に細かい筋。光らせない）。後ろは -z。position は荷台の後ろの面 */
-const TailLamp014: React.FC<{ position: V3 }> = ({ position }) => {
+export const TailLamp014: React.FC<{ position: V3 }> = ({ position }) => {
   const housing = useMemo(() => new THREE.MeshStandardMaterial({ color: "#3c3c3e", roughness: 0.5, metalness: 0.1 }), []);
   const mk = (color: string) => {
     const t = lensTex().clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1.5, 2); t.needsUpdate = true;
@@ -401,7 +401,7 @@ export const LensShards014: React.FC<{ position: V3; rotY?: number; scale?: numb
 };
 
 /** 透明の証拠の袋（小さなポリ袋。床に寝かせる）。中にかけらが1つ。文字は書かない */
-const EvidenceBag014: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => (
+export const EvidenceBag014: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => (
   <group position={position} rotation={[0, rotY, 0]}>
     <mesh position={[0, 0.006, 0]} rotation={[-Math.PI / 2, 0, 0]}>
       <planeGeometry args={[0.16, 0.22]} />

@@ -37,18 +37,18 @@ type V3 = [number, number, number];
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = (x: number) => x * x * (3 - 2 * x);
 const BEIGE = "#cdc5ae";
-const DESK_TOP = 0.758;
+export const DESK_TOP = 0.758;
 /** 座る人物は、椅子の位置から向いている方へ 0.3m（People010 の SEAT_OFFSET と同じ） */
 const seat = (x: number, z: number, rotY: number): V3 => [x + 0.3 * Math.sin(rotY), 0, z + 0.3 * Math.cos(rotY)];
 /** 電話を耳に当てる右腕（006 の sf_office と同じ形。後ろ姿で肘が上がって見える） */
-const PHONE_ARM: Record<string, [number, number, number]> = { "DEF-upper_armR": [1.15, 0, 0.55], "DEF-forearmR": [1.9, 0, 0] };
+export const PHONE_ARM: Record<string, [number, number, number]> = { "DEF-upper_armR": [1.15, 0, 0.55], "DEF-forearmR": [1.9, 0, 0] };
 
 /** 事務所のほかの捜査官（遠い後ろ姿。上着を脱いだシャツ姿と、グレーのジャケット） */
 const AGENT_SHIRT: Build = { shoulder: 0.92, width: 1.04, jacket: "#cfccc2", trousers: "#2e3240", shoes: "#141414", skin: "#16110e", hair: "#3a2a1e", suit: { shirt: "#cfccc2", tie: "#4a3c3c" } };
 const AGENT_TAN: Build = { shoulder: 0.94, width: 1.1, jacket: "#6a6254", trousers: "#3c3a36", shoes: "#151311", skin: "#16110e", hair: "#20180f", suit: { shirt: "#d2cfc4", tie: "#2e3a4e" } };
 const AGENT_W: Build = { shoulder: 0.76, width: 0.86, jacket: "#555a64", trousers: "#2a2d34", shoes: "#1a1816", skin: "#16110e", hair: "#4a3424", longHair: true, female: "blouse" };
 
-const rep = (t: THREE.Texture, rx: number, ry: number) => {
+export const rep = (t: THREE.Texture, rx: number, ry: number) => {
   const c = t.clone();
   c.wrapS = c.wrapT = THREE.RepeatWrapping;
   c.repeat.set(rx, ry);
@@ -58,7 +58,7 @@ const rep = (t: THREE.Texture, rx: number, ry: number) => {
 
 /* ---------- 質感（文字は描かない。紙の文字は読めない線） ---------- */
 
-const carpetTex = () =>
+export const carpetTex = () =>
   canvasTex("carpet013", 256, 256, (c) => {
     c.fillStyle = "#5c616a"; c.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 5000; i++) { const v = random(`ct${i}`) < 0.5 ? "130,136,146" : "40,44,52"; c.fillStyle = `rgba(${v},0.22)`; c.fillRect(random(`cx${i}`) * 256, random(`cy${i}`) * 256, 2, 2); }
@@ -101,7 +101,7 @@ const roadMapTex = () =>
     c.strokeStyle = "rgba(60,60,60,0.35)"; c.lineWidth = 3; c.strokeRect(4, 4, 504, 376);
   });
 /** タイプ打ちの書類（行の代わりの線） */
-const typedTex = (seed: number, caption = false) =>
+export const typedTex = (seed: number, caption = false) =>
   canvasTex(`typed013-${seed}-${caption ? 1 : 0}`, 256, 330, (c) => {
     c.fillStyle = "#efe9da"; c.fillRect(0, 0, 256, 330);
     c.fillStyle = "rgba(35,35,35,0.6)";
@@ -120,7 +120,7 @@ const typedTex = (seed: number, caption = false) =>
     }
   });
 /** 黄色い法律用箋の走り書き（読めない線） */
-const legalTex = (seed: number) =>
+export const legalTex = (seed: number) =>
   canvasTex(`legal013-${seed}`, 256, 400, (c) => {
     c.fillStyle = "#efe39a"; c.fillRect(0, 0, 256, 400);
     c.strokeStyle = "rgba(110,140,180,0.55)"; c.lineWidth = 2;
@@ -137,7 +137,7 @@ const legalTex = (seed: number) =>
     }
   });
 /** 銀行の一覧の紙：左の列に名前の代わりの線、右の列に数の代わりの短い線、鉛筆の印 */
-const listTex = () =>
+export const listTex = () =>
   canvasTex("banklist013", 256, 330, (c) => {
     c.fillStyle = "#f1ede2"; c.fillRect(0, 0, 256, 330);
     c.fillStyle = "rgba(30,30,30,0.6)"; c.fillRect(30, 24, 120, 4);
@@ -207,7 +207,7 @@ const canvasBagTex = () =>
     for (let i = 0; i < 1500; i++) { c.fillStyle = `rgba(${random(`bg${i}`) < 0.5 ? "60,55,45" : "170,160,140"},0.18)`; c.fillRect(random(`bx${i}`) * 128, random(`by${i}`) * 128, 2, 1); }
   });
 /** 窓の外の夕方の空と、向かいの倉庫の屋根・木立の影（上が濃く、地平線が明るい） */
-const skyTex = (key: string, top: string, mid: string, low: string, sil: string) =>
+export const skyTex = (key: string, top: string, mid: string, low: string, sil: string) =>
   canvasTex(`win013-${key}`, 256, 192, (c) => {
     const g = c.createLinearGradient(0, 0, 0, 192);
     g.addColorStop(0, top); g.addColorStop(0.6, mid); g.addColorStop(0.8, low);
@@ -248,7 +248,7 @@ const newsTex = () =>
     c.fillStyle = "rgba(40,40,40,0.3)"; c.fillRect(95, 100, 1, 292); c.fillRect(170, 100, 1, 292);
   });
 /** 銀行の書式（升目の欄と、読めない短い線。上に太い題の行） */
-const formTex = (seed: number) =>
+export const formTex = (seed: number) =>
   canvasTex(`form013-${seed}`, 256, 330, (c) => {
     c.fillStyle = "#f0ede4"; c.fillRect(0, 0, 256, 330);
     c.fillStyle = "rgba(30,30,30,0.7)"; c.fillRect(24, 20, 110, 6);
@@ -290,7 +290,7 @@ const manilaEnvTex = () =>
 /* ---------- 部品 ---------- */
 
 /** 1990年代の鉄の事務机（天板は明るい化粧板、右に引き出しの袖。使う人の側が +z） */
-const SteelDesk: React.FC<{ position: V3; rotY?: number; w?: number }> = ({ position, rotY = 0, w = 1.5 }) => {
+export const SteelDesk: React.FC<{ position: V3; rotY?: number; w?: number }> = ({ position, rotY = 0, w = 1.5 }) => {
   const body = useMemo(() => new THREE.MeshStandardMaterial({ color: "#7b7f7a", roughness: 0.5, metalness: 0.3 }), []);
   const top = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b8ae98", roughness: 0.6 }), []);
   return (
@@ -307,7 +307,7 @@ const SteelDesk: React.FC<{ position: V3; rotY?: number; w?: number }> = ({ posi
 };
 
 /** ベージュのブラウン管とパソコンの本体（前が +z）。glow 0 で消えた画面 */
-const Computer97: React.FC<{ position: V3; rotY?: number; glow?: number; keyboard?: boolean }> = ({ position, rotY = 0, glow = 0.45, keyboard = true }) => {
+export const Computer97: React.FC<{ position: V3; rotY?: number; glow?: number; keyboard?: boolean }> = ({ position, rotY = 0, glow = 0.45, keyboard = true }) => {
   const shell = useMemo(() => new THREE.MeshStandardMaterial({ color: BEIGE, roughness: 0.55 }), []);
   const tex = screenTex();
   return (
@@ -368,7 +368,7 @@ export const Phone97: React.FC<{ position: V3; rotY?: number; handset?: boolean 
 };
 
 /** 紙の束（厚みの箱と、上の1枚に模様）。w×d は紙の大きさ、h は厚み */
-const DocStack: React.FC<{ position: V3; rotY?: number; tex: THREE.Texture; h?: number; w?: number; d?: number; staple?: boolean }> = ({ position, rotY = 0, tex, h = 0.02, w = 0.216, d = 0.279, staple = false }) => (
+export const DocStack: React.FC<{ position: V3; rotY?: number; tex: THREE.Texture; h?: number; w?: number; d?: number; staple?: boolean }> = ({ position, rotY = 0, tex, h = 0.02, w = 0.216, d = 0.279, staple = false }) => (
   <group position={position} rotation={[0, rotY, 0]}>
     <mesh position={[0, h / 2, 0]} castShadow receiveShadow><boxGeometry args={[w - 0.002, h, d - 0.002]} /><meshStandardMaterial color="#e3dccb" roughness={0.95} /></mesh>
     {/* 少しずれた下の紙 */}
@@ -379,7 +379,7 @@ const DocStack: React.FC<{ position: V3; rotY?: number; tex: THREE.Texture; h?: 
 );
 
 /** 書類ばさみ（マニラの色、閉じたもの）を重ねた束 */
-const FolderPile: React.FC<{ position: V3; rotY?: number; n: number; seed: number }> = ({ position, rotY = 0, n, seed }) => (
+export const FolderPile: React.FC<{ position: V3; rotY?: number; n: number; seed: number }> = ({ position, rotY = 0, n, seed }) => (
   <group position={position} rotation={[0, rotY, 0]}>
     {Array.from({ length: n }, (_, k) => (
       <mesh key={k} position={[(random(`fp${seed}${k}`) - 0.5) * 0.03, 0.012 + k * 0.024, (random(`fq${seed}${k}`) - 0.5) * 0.03]} rotation={[0, (random(`fr${seed}${k}`) - 0.5) * 0.12, 0]} castShadow receiveShadow>
@@ -391,7 +391,7 @@ const FolderPile: React.FC<{ position: V3; rotY?: number; n: number; seed: numbe
 );
 
 /** 鉛筆（黄色い六角の軸） */
-const Pencil: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => (
+export const Pencil: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => (
   <group position={position} rotation={[0, rotY, 0]}>
     <mesh rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.0048, 0.0048, 0.16, 6]} /><meshStandardMaterial color="#d6a73a" roughness={0.5} /></mesh>
     <mesh position={[0.09, 0, 0]} rotation={[0, 0, -Math.PI / 2]}><coneGeometry args={[0.0048, 0.02, 6]} /><meshStandardMaterial color="#d9bf92" roughness={0.8} /></mesh>
@@ -401,7 +401,7 @@ const Pencil: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 
 );
 
 /** 紙のテープが出る卓上の電卓（ベージュ。表示は暗い緑の面だけで、数字は描かない）。press は押しているキーの沈み（0〜1） */
-const PrintCalc: React.FC<{ position: V3; rotY?: number; press?: number }> = ({ position, rotY = 0, press = 0 }) => {
+export const PrintCalc: React.FC<{ position: V3; rotY?: number; press?: number }> = ({ position, rotY = 0, press = 0 }) => {
   const shell = useMemo(() => new THREE.MeshStandardMaterial({ color: "#c9c2ae", roughness: 0.55 }), []);
   const tape = useMemo(() => canvasTex("calctape013", 64, 256, (c) => {
     c.fillStyle = "#f2efe6"; c.fillRect(0, 0, 64, 256);
@@ -432,7 +432,7 @@ const PrintCalc: React.FC<{ position: V3; rotY?: number; press?: number }> = ({ 
 };
 
 /** カセットの録音機（2つのリールがゆっくり回る。004 の面会室と同じ形） */
-const Recorder97: React.FC<{ position: V3; rotY?: number; t: number }> = ({ position, rotY = 0, t }) => (
+export const Recorder97: React.FC<{ position: V3; rotY?: number; t: number }> = ({ position, rotY = 0, t }) => (
   <group position={position} rotation={[0, rotY, 0]}>
     <mesh position={[0, 0.04, 0]} castShadow><boxGeometry args={[0.32, 0.08, 0.2]} /><meshStandardMaterial color="#2a2b2e" roughness={0.45} /></mesh>
     <mesh position={[0, 0.081, -0.01]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.2, 0.09]} /><meshStandardMaterial color="#5a5450" roughness={0.6} /></mesh>
@@ -471,7 +471,7 @@ const Headphones: React.FC<{ position: V3; rotY?: number; cordTo?: V3 }> = ({ po
 };
 
 /** 畳んで置いた眼鏡（レンズは上を向く） */
-const Glasses: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => {
+export const Glasses: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => {
   const rim = useMemo(() => new THREE.MeshStandardMaterial({ color: "#3b332c", roughness: 0.35, metalness: 0.3 }), []);
   return (
     <group position={position} rotation={[0, rotY, 0]}>
@@ -562,7 +562,7 @@ const SlipPile: React.FC<{ position: V3; rotY?: number; n: number }> = ({ positi
   </group>
 );
 /** 茶封筒（留め金つき。口から書式の紙の束が少し出ている） */
-const ManilaEnvelope: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => (
+export const ManilaEnvelope: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => (
   <group position={position} rotation={[0, rotY, 0]}>
     <mesh position={[0, 0.006, 0]} castShadow receiveShadow><boxGeometry args={[0.25, 0.012, 0.33]} /><meshStandardMaterial color="#b88f58" roughness={0.9} /></mesh>
     <mesh position={[0, 0.0125, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[0.25, 0.33]} /><meshStandardMaterial map={manilaEnvTex()} roughness={0.9} /></mesh>
@@ -602,7 +602,7 @@ const DepositWall: React.FC<{ position: V3; rotY?: number; w: number; h: number;
 };
 
 /** 窓（外は光る面。ブラインドは上まで上げて、板は描かない）。前が +z（部屋の内側） */
-const Window13: React.FC<{ position: V3; rotY?: number; w: number; h: number; outside: React.ReactNode }> = ({ position, rotY = 0, w, h, outside }) => {
+export const Window13: React.FC<{ position: V3; rotY?: number; w: number; h: number; outside: React.ReactNode }> = ({ position, rotY = 0, w, h, outside }) => {
   const al = useMemo(() => new THREE.MeshStandardMaterial({ color: "#a7a9a6", roughness: 0.4, metalness: 0.4 }), []);
   return (
     <group position={position} rotation={[0, rotY, 0]}>
@@ -617,7 +617,7 @@ const Window13: React.FC<{ position: V3; rotY?: number; w: number; h: number; ou
   );
 };
 /** 窓の外：光る面（色）か、夜の街の灯り（ぼけた点） */
-const Outside: React.FC<{ w: number; h: number; color?: string; tex?: THREE.Texture; k?: number; opacity?: number; z?: number }> = ({ w, h, color = "#dfe4e6", tex, k = 1, opacity = 1, z = 0.004 }) => (
+export const Outside: React.FC<{ w: number; h: number; color?: string; tex?: THREE.Texture; k?: number; opacity?: number; z?: number }> = ({ w, h, color = "#dfe4e6", tex, k = 1, opacity = 1, z = 0.004 }) => (
   <mesh position={[0, 0, z]}>
     <planeGeometry args={[w, h]} />
     <meshStandardMaterial color="#000" emissive={tex ? "#ffffff" : color} emissiveMap={tex ?? null} emissiveIntensity={k} roughness={1} transparent={opacity < 1} opacity={opacity} />
@@ -625,7 +625,7 @@ const Outside: React.FC<{ w: number; h: number; color?: string; tex?: THREE.Text
 );
 
 /** 部屋の床・天井・壁（x0〜x1、z0〜z1、高さ h）。床の材質を渡す */
-const Room: React.FC<{ x0: number; x1: number; z0: number; z1: number; h: number; wall: string; floor: THREE.Material; tiles?: boolean }> = ({ x0, x1, z0, z1, h, wall, floor, tiles = true }) => {
+export const Room: React.FC<{ x0: number; x1: number; z0: number; z1: number; h: number; wall: string; floor: THREE.Material; tiles?: boolean }> = ({ x0, x1, z0, z1, h, wall, floor, tiles = true }) => {
   const w = x1 - x0, d = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
   const ceil = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(ceilTex(), w / 0.6, d / 0.6), roughness: 0.95 }), [w, d]);
   const wm = useMemo(() => new THREE.MeshStandardMaterial({ color: wall, roughness: 0.92 }), [wall]);
@@ -646,7 +646,7 @@ const Room: React.FC<{ x0: number; x1: number; z0: number; z1: number; h: number
 };
 
 /** 机の上の灯り（首の曲がる卓上灯。笠の中だけ光る） */
-const DeskLamp: React.FC<{ position: V3; rotY?: number; on?: number }> = ({ position, rotY = 0, on = 1 }) => {
+export const DeskLamp: React.FC<{ position: V3; rotY?: number; on?: number }> = ({ position, rotY = 0, on = 1 }) => {
   const dark = useMemo(() => new THREE.MeshStandardMaterial({ color: "#2a2c2a", roughness: 0.5, metalness: 0.3 }), []);
   const spot = useMemo(() => {
     const l = new THREE.SpotLight("#ffd9a8", 0, 2.6, 0.9, 0.7, 1.6);
