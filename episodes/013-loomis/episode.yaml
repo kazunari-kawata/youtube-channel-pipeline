@@ -10,3 +10,6 @@ bgm:
 # 本人の姿（F-022）。使用可の本人の写真はまだない。第1候補は1998年3月の逮捕のときの写真（素材台帳では要確認。
 # 撮った機関と公開先を fetch で探す）。取れない・使えないと決まったら、011 と同じ例外（F-079）にするかを ask で残す（自動の回では例外を自分で決めない）
 person_photos: [mugshots_1998]
+
+# 素材から画面用のファイルまで（python pipeline/build_assets.py 013-loomis）。地図は米国勢調査局の境界と Natural Earth（make_maps_013.py）
+assets_steps: ["fetch", "episodes/013-loomis/prepare_materials.py", "cut", "episodes/013-loomis/make_maps_013.py", "episodes/013-loomis/assets_013.py"]

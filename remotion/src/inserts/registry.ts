@@ -15,14 +15,20 @@ import { InsertSfOffice006 } from "./Scenes006d";
 import { InsertAngelSearch006, InsertBayNight006, InsertBeachDay006, InsertPatrolBoat006, InsertShoreNight006, InsertSwimRescue006 } from "./Scenes006b";
 import { InsertAspenCourt004, InsertSlcHall004, InsertCampaign004, InsertCampus004, InsertCarSeat004, InsertCollegeStreet004, InsertCourtroom004, InsertCourtroomFed004, InsertFigures004, InsertHospital004, InsertHotline004, InsertInterview004, InsertLakePark004, InsertMall004, InsertWinterJail004 } from "./Scenes004";
 import { InsertFenwayNight009, InsertFigures009, InsertMuseumSide009 } from "./Scenes009";
-import { InsertBasementHall009, InsertCaseRoom009, InsertDutchRoom009, InsertGuardDesk009, InsertMuseumHall009 } from "./Scenes009b";
+import { InsertBasementHall009, InsertCaseRoom009, InsertDutchRoom009, InsertGuardDesk009, InsertLetterDesk009, InsertMuseumHall009 } from "./Scenes009b";
 import { InsertFigures011 } from "./People011";
 import { InsertBarInside011, InsertConstruction011, InsertGatewayEscalator011, InsertGatewayLobby011, InsertGatewayModel011 } from "./Scenes011a";
 import { InsertAirport011, InsertColumbusDay011, InsertDetectiveDesk011, InsertHighStreet011, InsertPhone011 } from "./Scenes011b";
 import { InsertFigures010 } from "./People010";
 import { InsertDnaLab010, InsertInterviewRoom010, InsertPrepaidPhone010, InsertSketchDesk010 } from "./Scenes010a";
 import { InsertReddingHills010, InsertReddingRoadside010, InsertReddingTown010, InsertSheriffOffice010 } from "./Scenes010b";
-import { InsertCostaStreet010, InsertCostaWindow010, InsertI5Dawn010, InsertI5Truck010, InsertRentalCar010 } from "./Scenes010c";
+import { InsertCostaStreet010, InsertI5Dawn010, InsertI5Truck010, InsertRentalCar010 } from "./Scenes010c";
+import { InsertAmbulance016, InsertCostaWindow010d, InsertHome016, InsertStoryCloset010, InsertVideoWall010 } from "./Scenes010d";
+import { InsertFigures013 } from "./People013";
+import { InsertLoomisLot013, InsertVault013 } from "./Scenes013a";
+import { InsertBank013, InsertCaseBoxes013, InsertFbiOffice013, InsertLoomisOffice013, InsertVaultDiagram013 } from "./Scenes013b";
+import { InsertAirportClosed013, InsertBusNight013, InsertHome013, InsertTrailer013, InsertVanWoods013, InsertWarehouse013 } from "./Scenes013c";
+import { InsertCancun013, InsertCourtroom013, InsertMorningStreet013, InsertStoneHouse013 } from "./Scenes013d";
 import { InsertExitDiagram003, InsertForestFloor003, InsertPlaneClouds003, InsertRainForest003, InsertRainWindow003, InsertRiverBank003 } from "./Scenes003b";
 
 export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
@@ -93,6 +99,7 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   museum_hall: InsertMuseumHall009,
   dutch_room: InsertDutchRoom009,
   case_room: InsertCaseRoom009,
+  letter_desk: InsertLetterDesk009,
   figures_009: InsertFigures009, // 確認用（警官の服装の2人、警備員）。台本では使わない
   // 011 オハイオの医学生の失踪（2006年、コロンバス）
   figures_011: InsertFigures011, // 確認用（本人の2案、ほかの客）。台本では使わない
@@ -119,6 +126,29 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   i5_dawn: InsertI5Dawn010,
   i5_truck: InsertI5Truck010,
   costa_street: InsertCostaStreet010,
-  costa_window: InsertCostaWindow010,
+  costa_window: InsertCostaWindow010d, // d は Scenes010d（板でふさいだ窓）、ほかは Scenes010c
   rental_car: InsertRentalCar010,
+  home_2016: InsertHome016,
+  ambulance_2016: InsertAmbulance016,
+  story_closet: InsertStoryCloset010,
+  video_wall: InsertVideoWall010,
+  // 013 ルーミス・ファーゴの金庫の現金（1997年、ノースカロライナ州シャーロット）
+  figures_013: InsertFigures013, // 確認用（ガントの2案、ほかの人物）。台本では使わない
+  loomis_lot: InsertLoomisLot013,
+  vault_97: InsertVault013,
+  loomis_office: InsertLoomisOffice013,
+  vault_diagram: InsertVaultDiagram013,
+  fbi_office_97: InsertFbiOffice013,
+  bank_97: InsertBank013,
+  case_boxes: InsertCaseBoxes013,
+  home_97: InsertHome013,
+  trailer_97: InsertTrailer013,
+  warehouse_97: InsertWarehouse013,
+  airport_closed_97: InsertAirportClosed013,
+  bus_night_97: InsertBusNight013,
+  van_woods: InsertVanWoods013,
+  stone_house: InsertStoneHouse013,
+  cancun_97: InsertCancun013,
+  morning_street_98: InsertMorningStreet013,
+  courtroom_99: InsertCourtroom013,
 };

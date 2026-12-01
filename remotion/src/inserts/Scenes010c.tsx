@@ -6,11 +6,11 @@
  *     c 緑の標識（文字なし）と紺色の空        d 白み始めた空と平らな農地、遠くを横切る高速道路（車は止めて置く）
  *     e 離れた所から、止まったトラックの灯りの横に小さな人のシルエットが2つ（警光灯は描かない）
  *     g 夜、高速道路の入口のそば。街灯と街灯の間の、人のいない路肩   f 朝の高速道路の入口と街灯
- *   i5_truck  a 路肩に止まった大型トラック。橙色のハザード、運転台は暗い（走らせない。赤い光を地面に落とさない）
+ *   i5_truck  a 路肩に止まった大型トラック。橙色のハザード、運転台は暗い（走らせない。赤い光を地面に落とさない）  b 荷台の後ろを低い位置から
  *   costa_street（南カリフォルニアの住宅街。特定できる家・番地・ナンバーは描かない）
- *     a 昼の歩道。並んだごみ箱とヤシの木（家は描かない：塀と植え込みで隠す）  c 夜の通り、家々の窓に灯り
+ *     a 昼の歩道。並んだごみ箱とヤシの木（家は描かない：塀と植え込みで隠す）  f 同じ歩道のふたの閉じたごみ箱に寄る  c 夜の通り、家々の窓に灯り
  *     d 昼の通りを遠くから   e 夕方の通りを遠くから
- *   costa_window  b 夜、閉じたブラインドの窓に部屋の明かりがにじむ（外から。カメラは止める）。a・c は Scenes010a
+ *   costa_window  b 夜、閉じたブラインドの窓に部屋の明かりがにじむ（外から。カメラは止める）。a・c は Scenes010a、d（板でふさいだ窓）は Scenes010d
  *   rental_car  a 夕方の駐車場の銀色の2ドアの車   b 朝の駐車場の白いSUV   c 乾いた丘の道ばたの銀色の車（Scenes010b の HillsRoadCar）
  * ハザードの灯りは点滅させない（明滅はチラつきと判定される）。尾灯は点けない（赤い光を地面に落とさない）。
  */
@@ -29,7 +29,7 @@ type V3 = [number, number, number];
 
 /* ---------- 空 ---------- */
 
-const PREDAWN: Stops = [[0, "#b88c7c"], [0.1, "#7a6e84"], [0.42, "#323e62"], [1, "#121a34"]];
+export const PREDAWN: Stops = [[0, "#b88c7c"], [0.1, "#7a6e84"], [0.42, "#323e62"], [1, "#121a34"]];
 const BRIGHTEN: Stops = [[0, "#f2c690"], [0.14, "#d8b2a2"], [0.5, "#8c9cba"], [1, "#4a5e88"]];
 const NIGHT: Stops = [[0, "#2c2a38"], [0.3, "#171b2b"], [1, "#07090f"]];
 const MORNING: Stops = [[0, "#ecdcc4"], [0.28, "#c6ced6"], [1, "#8aa2ba"]];
@@ -67,7 +67,7 @@ const Carriageway: React.FC<{ cx: number; z0: number; z1: number }> = ({ cx, z0,
 };
 
 /** 平らな農地（大きな区画ごとに色を変える。畝の細かい縞は描かない：画素と干渉する） */
-const Farmland: React.FC<{ tint?: number }> = ({ tint = 1 }) => {
+export const Farmland: React.FC<{ tint?: number }> = ({ tint = 1 }) => {
   const obj = useMemo(() => {
     const g = new THREE.PlaneGeometry(1, 1);
     g.rotateX(-Math.PI / 2);
@@ -97,7 +97,7 @@ const Farmland: React.FC<{ tint?: number }> = ({ tint = 1 }) => {
 };
 
 /** 防風の木立（遠くに横に並ぶ、丸いかたまり） */
-const Windbreak: React.FC<{ z: number; x0: number; x1: number; key0: string; alongZ?: boolean }> = ({ z, x0, x1, key0, alongZ = false }) => {
+export const Windbreak: React.FC<{ z: number; x0: number; x1: number; key0: string; alongZ?: boolean }> = ({ z, x0, x1, key0, alongZ = false }) => {
   const obj = useMemo(() => {
     const g = new THREE.SphereGeometry(1, 10, 8);
     const mat = new THREE.MeshStandardMaterial({ color: "#3c4230", roughness: 1 });
@@ -118,7 +118,7 @@ const Windbreak: React.FC<{ z: number; x0: number; x1: number; key0: string; alo
 };
 
 /** 中央分離帯の乾いた草と、本線の両側の草 */
-const Highway: React.FC<{ z0?: number; z1?: number }> = ({ z0 = 80, z1 = -900 }) => (
+export const Highway: React.FC<{ z0?: number; z1?: number }> = ({ z0 = 80, z1 = -900 }) => (
   <group>
     <mesh position={[0, 0.02, (z0 + z1) / 2]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[9.4, Math.abs(z1 - z0)]} /><meshStandardMaterial color="#8a7a52" roughness={1} /></mesh>
     {[17.5, -17.5].map((x) => (
@@ -273,9 +273,13 @@ export const InsertI5Dawn010: React.FC<SceneProps> = ({ variant = "a" }) => {
   );
 };
 
-export const InsertI5Truck010: React.FC<SceneProps> = () => {
-  // 路肩に止まった大型トラックを、斜め後ろから（約14m）。運転台は暗い
-  const cam: [CamKey, CamKey] = [{ pos: [24, 1.5, 30], target: [14.6, 2.0, 2], fov: 44 }, { pos: [23.4, 1.5, 28.6], target: [14.6, 2.0, 2], fov: 43.6 }];
+export const InsertI5Truck010: React.FC<SceneProps> = ({ variant = "a" }) => {
+  // a：路肩に止まった大型トラックを、斜め後ろから（約14m）。運転台は暗い
+  // b：荷台の後ろを低い位置から（約16m。後ろの角の橙のハザードだけ。尾灯は点けない）
+  const cam: [CamKey, CamKey] =
+    variant === "b"
+      ? [{ pos: [12.4, 0.55, 31], target: [14.6, 1.9, 12], fov: 42 }, { pos: [12.5, 0.55, 29.8], target: [14.6, 1.9, 12], fov: 41.6 }]
+      : [{ pos: [24, 1.5, 30], target: [14.6, 2.0, 2], fov: 44 }, { pos: [23.4, 1.5, 28.6], target: [14.6, 2.0, 2], fov: 43.6 }];
   return (
     <Stage fog={0.003} exposure={1.45} bloom={0.35} bg="#4e4a5a" hemi={["#8a8aa8", "#1e1a16", 0.95]}>
       <Cam006 from={cam[0]} to={cam[1]} near={0.3} far={2400} />
@@ -369,12 +373,17 @@ const Street: React.FC<{ lit: number; night?: boolean }> = ({ lit, night = false
 };
 
 export const InsertCostaStreet010: React.FC<SceneProps> = ({ variant = "a" }) => {
-  if (variant === "a") {
-    // 昼の歩道。塀の前にごみ箱が並び、ヤシが立つ（家は塀と植え込みで隠す）
+  if (variant === "a" || variant === "f") {
+    // a：昼の歩道。塀の前にごみ箱が並び、ヤシが立つ（家は塀と植え込みで隠す）
+    // f：同じ歩道の、ふたの閉じたごみ箱の前に寄って（車道の側から、塀を背に）
     const L = SOCAL.day;
+    const cam: [CamKey, CamKey] =
+      variant === "f"
+        ? [{ pos: [-5.2, 1.35, -5.4], target: [-1.6, 0.75, -10.2], fov: 42 }, { pos: [-5.0, 1.33, -5.8], target: [-1.6, 0.75, -10.2], fov: 41.6 }]
+        : [{ pos: [-2.6, 1.55, 6.5], target: [1.6, 1.0, -6], fov: 44 }, { pos: [-2.5, 1.55, 5.6], target: [1.6, 1.0, -6.4], fov: 43.6 }];
     return (
       <Stage fog={L.fog} exposure={L.exp} bloom={0} bg={L.bg} hemi={L.hemi}>
-        <Cam006 from={{ pos: [-2.6, 1.55, 6.5], target: [1.6, 1.0, -6], fov: 44 }} to={{ pos: [-2.5, 1.55, 5.6], target: [1.6, 1.0, -6.4], fov: 43.6 }} near={0.1} far={1200} />
+        <Cam006 from={cam[0]} to={cam[1]} near={0.1} far={1200} />
         <Sky010 stops={L.sky} />
         <directionalLight position={[-40, 60, 30]} intensity={2.4} color="#fff4e0" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} />
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -40]} receiveShadow><planeGeometry args={[300, 300]} /><meshStandardMaterial color="#6e7a4e" roughness={1} /></mesh>

@@ -35,10 +35,16 @@ stages:
       と materials.yaml に足した。cuts.yaml に16枚（範囲は画像で確かめた）。911 の録音（fbi_911_call）は fair_use にして CALL911（False。原本は records_request.md の 4）。config/sfx.yaml に新しい場面の環境音。visuals への申し送り：plan.md の「第2稿で足す場面と角度」（home_2016・ambulance_2016・story_closet・video_wall・airport_2016
       と既存の場面の角度）、地図 usa、cuts の16枚。第1稿の場面（Scenes010a〜c）はそのまま使う
   visuals:
-    status: todo
-    note: 2026-11-30 の第2稿で台本を書き直したので、やり直し。第1稿の49角度はそのまま使い、新しい場面と角度だけ作る（plan.md）
+    status: done
+    note: 2026-12-01 会話（ユーザーの依頼：新しい CLAUDE.md に合わせて画面と動画全体を作り直す）。台本を F-101〜F-104・F-094 で直し（99区間、見積もり15.1分、資料20%）、新しい場面 home_2016（9角度）・ambulance_2016（3）・story_closet（5）・video_wall（2）を Scenes010d.tsx に、既存の場面に
+      redding_hills k・n、redding_roadside b・c（a も夕方に）、costa_street f、costa_window d、dna_lab f・g、i5_truck b を足した。本編の字幕を焼き付け（F-105）、資料の説明が字幕にかかった7枚を短くした（F-107）、地図を字幕より上に組み直した（メキシコ・カナダの陸を描いた）
+    updated: '2026-12-01T02:57:23Z'
+    finished: '2026-12-01T03:57:27Z'
   checks:
-    status: todo
+    status: done
+    finished: '2026-12-01T03:57:27Z'
+    note: 2026-12-01 会話。新しく作った・直した25角度と dna_lab a をカットの長さで書き出してチラつき0（昼のクローゼットの縞 53コマを直した）。104のイメージ映像のカットと39の資料・地図・カードの真ん中の静止画を、字幕つきで見た。香盤表の注意は F-022 の1件だけ（f022 の質問）。声は作っていない。仮編集は Windows の draft_review.ps1
+      で書き出してもらう
   review:
     status: todo
 gates:

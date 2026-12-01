@@ -67,6 +67,8 @@
 - 届く（2026-11-29 に足した）：www.ohioattorneygeneral.gov（ページと公報の PDF）、namus.nij.ojp.gov、報道の原文の一部（www.nbcnews.com、melmagazine.com、www.thelantern.com、www.aetv.com、charleyproject.org、en.wikipedia.org）。
   報道は reference として台帳に `url` と `file`（`ref/…html`）を書けば fetch_materials.py で取れる。Wikimedia Commons は混むと 429 になる：原本の URL ではなく決まった大きさの縮小版
   （`…/thumb/<x>/<xx>/<名前>/1280px-<名前>`）を取る。API も 429 が続くときは次の実行に回す
+- 届く（2026-11-30 に足した）：static.case.law（Harvard の Caselaw Access Project。2018年ごろまでの判例集の頁の PDF と文字。2004年より前の控訴審の判決は、ここの目録 `https://static.case.law/<f-appx か f3d>/<巻>/CasesMetadata.json` を名前で探す。014 で使った。West の見出しは黒い四角で消してあるので、切り出しに入れない）、
+  cdn.ca9.uscourts.gov（第9巡回区の判決）、cases.justia.com（地裁の記録の PDF。law.justia.com・dockets.justia.com は 403）、geocoding.geo.census.gov（住所から緯度経度）、www.supremecourt.gov
 - 届かない：www.fbi.gov（403）、www.courtlistener.com（403）、web.archive.org（つながらない。WebFetch も定期実行では許可が取れない）、
   有料の壁（www.columbusmonthly.com、www.dispatch.com は 402）。Internet Archive の写しが要るものは、URL を書いて ask で手作業を頼む。fbi.gov の素材は `auto.py ask <回> manual_fbi --q "..."`（--blocks なし）で、
   Windows の Chrome での取得をユーザーに頼む。取れるまでは、その素材を使わない区間で組む

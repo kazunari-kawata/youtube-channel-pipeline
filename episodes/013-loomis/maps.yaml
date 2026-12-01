@@ -1,0 +1,61 @@
+# 地図の範囲と地名（episodes/013-loomis/make_maps_013.py）。013 ルーミス・ファーゴの金庫の現金（1997年、ノースカロライナ州シャーロット）
+# note は画面に出る。見方に関わる注記だけを書き、制作上の配慮は書かない（F-016）
+#
+# 決まり
+# - 地図は北を上に固定し、動かさない。点を順に出す（拡大・移動はチラつく）
+# - ナレーションが指す地点は台本の hl で赤く（F-026）。範囲は面で（F-055）
+# - 家（チェンバース夫妻の家・トレーラーハウス）の位置は出さない。町の点まで（クラマートンは町の中心）
+# - 会社の施設は商業の倉庫なので点で出してよい（素材台帳の naip_suttle_2012 と同じ座標。米国勢調査局の住所検索）
+#
+# 位置（一般の地図の値）：都市は市役所・中心街の辺り。コスメル島は島の西岸の町（サン・ミゲル・デ・コスメル）
+places:
+  charlotte: {lat: 35.2271, lon: -80.8431, label: "シャーロット"}
+  jacksonville: {lat: 30.3322, lon: -81.6557, label: "ジャクソンビル"}
+  columbia: {lat: 34.0007, lon: -81.0348, label: "コロンビア"}
+  atlanta: {lat: 33.7490, lon: -84.3880, label: "アトランタ"}
+  neworleans: {lat: 29.9511, lon: -90.0715, label: "ニューオーリンズ"}
+  cancun: {lat: 21.1619, lon: -86.8515, label: "カンクン"}
+  facility: {lat: 35.22662, lon: -80.87141, label: "会社の施設"}
+  cramerton: {lat: 35.2390, lon: -81.0756, label: "クラマートン"}
+  # ガストン郡（ノースカロライナ州、GEOID 37071）の境界を面で（米国勢調査局 地図用の境界 2023）
+  gaston: {kind: area, boundary: county, geoid: "37071", label: "ガストン郡", label_at: inside}
+  playa: {lat: 20.6296, lon: -87.0739, label: "プラヤ・デル・カルメン"}
+  cozumel: {lat: 20.5083, lon: -86.9458, label: "コスメル島"}
+  # 逮捕の場所は資料で島か本土かが分かれる（plan.md の「言い方の決まり」）。どちらかに決めず、海峡を含む丸い範囲（半径約16km）で
+  arrest_area: {kind: area, boundary: circle, lat: 20.57, lon: -87.01, radius_km: 16, label: "逮捕された辺り", label_at: above}
+
+views:
+  southeast:   # 第1章（ジャクソンビル）・第3章（アトランタ → ニューオーリンズ → カンクン）
+    lon: [-103.5, -65.5]
+    lat: [18.6, 38.0]
+    fit: contain
+    land: states_mexico
+    points: [charlotte, jacksonville, columbia, atlanta, neworleans, cancun]
+    labels:
+      - {lat: 25.6, lon: -90.5, text: "メキシコ湾", kind: water}
+      - {lat: 31.0, lon: -74.0, text: "大西洋", kind: water}
+      - {lat: 22.6, lon: -99.6, text: "メキシコ"}
+  carolinas:   # 第2章：シャーロットから南のコロンビアへ（southeast の縮尺では2点が近すぎて点線が見えない。2026-11-30 visuals）
+    lon: [-84.6, -77.4]
+    lat: [32.4, 36.7]
+    land: states_mexico
+    points: [charlotte, columbia]
+    labels:
+      - {lat: 35.75, lon: -79.6, text: "ノースカロライナ州"}
+      - {lat: 33.35, lon: -80.25, text: "サウスカロライナ州"}
+      - {lat: 33.55, lon: -77.75, text: "大西洋", kind: water}
+  charlotte_area:   # 第4章：シャーロットと西どなりのガストン郡（約75km の幅）
+    lon: [-81.50, -80.56]
+    lat: [35.04, 35.47]
+    land: counties
+    points: [charlotte, facility, gaston, cramerton]
+    labels:
+      - {lat: 35.43, lon: -80.70, text: "メクレンバーグ郡"}
+  yucatan:   # 第5章：カンクンからコスメル島（約120km の幅）
+    lon: [-87.75, -86.15]
+    lat: [20.12, 21.38]
+    fit: contain
+    land: natural_earth
+    points: [cancun, playa, cozumel, arrest_area]
+    labels:
+      - {lat: 20.95, lon: -86.45, text: "カリブ海", kind: water}

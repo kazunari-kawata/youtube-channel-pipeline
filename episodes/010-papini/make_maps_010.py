@@ -121,8 +121,16 @@ def main():
             for _, g in read_zip("cb_2023_us_state_500k.zip"):
                 if g.intersects(vis):
                     land_paths.append("".join(to_paths(g.intersection(vis), f, tol=0.8)))
+            # countries: [MEX, CAN] の地図は、国境の先の陸も描く（何も描かないと海の色に見える）。Natural Earth の国の形
+            if view.get("countries"):
+                ne = shapefile.Reader(str(ROOT / "data" / "raw" / "ne" / "ne_10m_admin_0_countries.shp"))
+                for sr in ne.iterShapeRecords():
+                    if sr.record.as_dict().get("ADM0_A3") in view["countries"]:
+                        g = shape(sr.shape.__geo_interface__).buffer(0)
+                        if g.intersects(vis):
+                            land_paths.append("".join(to_paths(g.intersection(vis), f, tol=0.8)))
             land_paths = [d for d in land_paths if d]
-            source = SOURCE_STATES
+            source = SOURCE_STATES + ("、Natural Earth" if view.get("countries") else "")
         pts, areas = {}, []
         for k in view.get("points", []):
             p = places[k]

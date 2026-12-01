@@ -21,6 +21,10 @@ sounds:
   typewriter: {ja: タイプライターの短い打鍵, level: mid, variants: 2, search: "typewriter typing short"}
   stamp:      {ja: 書類に判を押す鈍い音, level: mid, variants: 2, search: "rubber stamp / soft thud"}
   tv_click:   {ja: ブラウン管テレビのスイッチ音, level: light, variants: 1, search: "CRT TV turn on"}
+  doorbell:   {ja: 呼び鈴を押す音（1回。009 の通用口）, level: light, variants: 1, search: "doorbell single press"}
+  buzzer:     {ja: 扉の解錠のブザー（短く。009 の通用口）, level: light, variants: 1, search: "apartment buzzer press"}
+  creak:      {ja: 床のきしみ（立ち上がる・歩き出す動きに）, level: light, variants: 1, search: "wooden floorboard creak"}
+  door_soft:  {ja: 扉が静かに閉まる音（強くしない）, level: light, variants: 1, search: "cabinet door closing"}
   low_hit:    {ja: 低く短い衝撃音（にぶい「ドン」。派手な爆発音にしない）, level: hit, variants: 2, search: "cinematic low boom short / sub hit"}
   amb_street: {ja: 夜の街の環境音（遠くの車、街灯のジー）, level: bed, variants: 1, search: "night city ambience distant traffic"}
   amb_room:   {ja: 静かな室内の環境音（時計、冷蔵庫）, level: bed, variants: 1, search: "quiet apartment room tone clock"}
@@ -91,6 +95,7 @@ rules:
   insert/museum_hall:   [{key: amb_room, at: 0.0}]     # 中庭と回廊
   insert/dutch_room:    [{key: amb_room, at: 0.0}]
   insert/case_room:     [{key: amb_room, at: 0.0}]     # 2010年代の事務所
+  insert/letter_desk:   [{key: amb_room, at: 0.0}, {key: paper, at: 0.3}]   # 1994年の手紙と新聞（紙の音）
   # 011 オハイオの医学生（2006年のコロンバス）。いまある環境音を使い回す（店の音楽・人の声・電話の呼び出し音は入れない）
   insert/gateway_model:     [{key: pin, at: 1.2}]          # 模式図で青の扇形・赤い線が出るところに印の音（003 の exit_diagram と同じ）
   insert/gateway_escalator: [{key: amb_concourse, at: 0.0}] # 夜のビルの中（通りから2階へのエスカレーター）
@@ -135,6 +140,46 @@ rules:
   insert/marshal_office_03: [{key: amb_room, at: 0.0}]      # 2003〜2021年の事務所（タイプライターの音の amb_office は使わない）
   insert/obituary_2021:     [{key: paper, at: 0.3}]         # 新聞の死亡欄（紙をめくる音）
   insert/signatures:        [{key: amb_room, at: 0.0}]      # 2つの書類を並べた机
+  # 013 ルーミス・ファーゴ（1997〜1999年のシャーロットとメキシコ）。いまある環境音を使い回す（人の声・無線・サイレン・電話の呼び出し音・警報の音は入れない）
+  insert/loomis_lot:        [{key: amb_street, at: 0.0}]    # 線路沿いの倉庫の駐車場（遠くの車、街灯のジー）
+  insert/vault_97:          [{key: amb_room, at: 0.0}]      # 金庫の中（静かな室内。警報の音は入れない）
+  insert/loomis_office:     [{key: amb_room, at: 0.0}]      # 施設の事務所と休憩室（タイプライターの音の amb_office は使わない）
+  insert/home_97:           [{key: amb_room, at: 0.0}]      # 1997年の家の台所と電話（呼び出し音・声は入れない）
+  insert/trailer_97:        [{key: amb_road, at: 0.0}]      # 森の中のトレーラーハウス（虫、風）
+  insert/vault_diagram:     [{key: pin, at: 1.2}]           # 模式図で金庫の部屋とカメラ・点線が出るところに印の音（003 の exit_diagram と同じ）
+  insert/warehouse_97:      [{key: amb_room, at: 0.0}]      # 夜の倉庫の中
+  insert/airport_closed_97: [{key: amb_street, at: 0.0}]    # 夜の閉まった空港の外（アナウンスの声は入れない）
+  insert/bus_night_97:      [{key: amb_idle, at: 0.0}]      # 夜の長距離バス（エンジンの低い音の代わり）
+  insert/fbi_office_97:     [{key: amb_room, at: 0.0}]      # 1997年の FBI の事務所（タイプライターの音の amb_office は使わない）
+  insert/van_woods:         [{key: amb_road, at: 0.0}]      # 森の道に止まったバン
+  insert/bank_97:           [{key: amb_room, at: 0.0}]      # 銀行の窓口と貸金庫の部屋（人の声は入れない）
+  insert/stone_house:       [{key: amb_road, at: 0.0}]      # 丘の上の石造りの家（風）
+  insert/cancun_97:         [{key: amb_court, at: 0.0}]     # カリブ海の町（風、遠い人の気配。ホテルの部屋は台本で amb_room に替える）
+  insert/morning_street_98: [{key: amb_street, at: 0.0}]    # 朝の住宅地の通り（サイレン・無線は入れない）
+  insert/courtroom_99:      [{key: amb_room, at: 0.0}]      # 連邦の法廷（静かな室内）
+  insert/case_boxes:        [{key: paper, at: 0.3}]         # 判決の紙の束と段ボールの箱（紙を置く音）
+  # 014 ダンバー（1997〜2001年のロサンゼルス）。いまある環境音を使い回す（人の声・無線・サイレン・電話の呼び出し音・警報の音・パーティーの音楽は入れない）
+  insert/dunbar_depot:      [{key: amb_street, at: 0.0}]    # 工場街の基地の外（遠くの車、街灯のジー）
+  insert/depot_lot:         [{key: amb_street, at: 0.0}]    # 基地の外の駐車場と歩道
+  insert/depot_inside:      [{key: amb_room, at: 0.0}]      # 基地の中の通路・金庫の区画の外（警報の音は入れない）
+  insert/depot_garage:      [{key: amb_room, at: 0.0}]      # 基地の車庫と装甲車（エンジンは掛けない）
+  insert/depot_dock:        [{key: amb_street, at: 0.0}]    # 荷積み場（屋外）
+  insert/la_industrial:     [{key: amb_street, at: 0.0}]    # 1990年代の工場街
+  insert/party_house_97:    [{key: amb_street, at: 0.0}]    # 夜の住宅地の家の外（パーティーの音楽・話し声は入れない）
+  insert/fbi_office_la:     [{key: amb_room, at: 0.0}]      # 1997〜2001年の FBI の事務所（タイプライターの音の amb_office は使わない）
+  insert/fbi_lab_97:        [{key: amb_room, at: 0.0}]      # FBI の研究所の机
+  insert/truck_lot_97:      [{key: amb_street, at: 0.0}]    # 貸しトラックの置き場
+  insert/truck_counter_97:  [{key: amb_room, at: 0.0}]      # 貸しトラックの店のカウンター（人の声は入れない）
+  insert/suburb_house_97:   [{key: amb_road, at: 0.0}]      # 郊外の住宅地（風、虫）
+  insert/vegas_night_97:    [{key: amb_street, at: 0.0}]    # ラスベガスの夜の通り（カジノの音・音楽は入れない）
+  insert/office_tower_97:   [{key: amb_court, at: 0.0}]     # 大通りの事務所ビルの外
+  insert/law_office_97:     [{key: amb_room, at: 0.0}]      # 弁護士事務所の机
+  insert/keys_papers:       [{key: paper, at: 0.3}]         # 机の上の書類と鍵（紙を置く音）
+  insert/cash_bands:        [{key: amb_room, at: 0.0}]      # 帯の付いた札束（静かな室内）
+  insert/arrest_street_00:  [{key: amb_street, at: 0.0}]    # 朝の住宅地の通り（サイレン・無線は入れない）
+  insert/courtroom_la01:    [{key: amb_room, at: 0.0}]      # 連邦の法廷（静かな室内）
+  insert/court_ext_01:      [{key: amb_court, at: 0.0}]     # 裁判所の外
+  insert/case_files_03:     [{key: paper, at: 0.3}]         # 判決の紙の束と段ボールの箱（紙を置く音）
 
 # 使わない音（台帳に足すときも、ファイル名・検索語に入っていたら香盤表が止める）
 forbidden:

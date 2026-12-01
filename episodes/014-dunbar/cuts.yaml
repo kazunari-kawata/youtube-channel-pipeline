@@ -1,0 +1,23 @@
+# 014 ダンバー：画面に出す切り出し（pipeline/cut_materials.py が読む）
+#   name: remotion/public/014/<name>.jpg。台本の visual.src と同じ名前
+#   file: episodes/014-dunbar/build/materials/ の中のファイル（fetch_materials.py と prepare_materials.py が作る）
+#   page: PDF のページ（1始まり）、dpi: PDF を画像にする細かさ、crop: [左, 上, 右, 下]（ページに対する割合）
+# 範囲は 2026-11-30（定期実行の fetch）に、pdftotext -bbox-layout の行の位置（ページに対する割合）で決め、切り出した画像を見て確かめた。
+# 控訴審の判決の写しは判例集（F. App'x）の頁で、West の見出し・要約は黒い四角で消してある（Caselaw Access Project）。切り出しに黒い四角を入れない。
+# 同じ頁にある別の事件（McKinney、Wallace、Tatarian）の文は入れない。
+# 黒塗り（redact）はなし：従業員の女性の名前が出る段落（ペースの判決の4頁目の上）は切り出さない。
+
+# ---------- 第9巡回区控訴裁判所の判決（ペース、No. 01-50415、2003年5月16日。PDF 4ページ＝判例集の615〜618頁） ----------
+- {name: ca9_pace_caption, file: court/ca9_01-50415_pace_2003.pdf, page: 1, dpi: 300, crop: [0.035, 0.605, 0.475, 0.828]}   # 表紙の当事者の段：UNITED STATES of America v. Allen PACE III、No. 01-50415、控訴裁判所、2003年5月7日の弁論・5月16日の判断。名前が初めて出る所の候補（F-039）
+- {name: ca9_pace_memo, file: court/ca9_01-50415_pace_2003.pdf, page: 2, dpi: 300, crop: [0.520, 0.448, 0.960, 0.6255]}   # MEMORANDUM の1〜8行目：陪審の評決、290か月、州をまたぐ商業に影響する強盗・共謀・銃・資金洗浄、本人が証言した。8行目（defense. He argues…）の後半から主張の説明
+- {name: ca9_pace_affirmed, file: court/ca9_01-50415_pace_2003.pdf, page: 4, dpi: 300, crop: [0.090, 0.340, 0.530, 0.446]}   # CONCLUSION と AFFIRMED（控訴を退けた）。上の段落（けがの話・女性の名前）は入れない
+
+# ---------- 第9巡回区控訴裁判所の判決（ボイド、No. 01-50290、2003年1月30日。PDF 2ページ） ----------
+- {name: ca9_boyd_caption, file: court/ca9_01-50290_boyd_2003.pdf, page: 1, dpi: 300, crop: [0.535, 0.135, 0.890, 0.395]}   # 表紙：UNITED STATES of America v. Erik Damon BOYD、No. 01-50290、第1審の事件番号 CR-99-01007-LGB-06、2003年1月30日。ペースの表紙と続けて出さない（似た見た目）
+- {name: ca9_boyd_guns, file: court/ca9_01-50290_boyd_2003.pdf, page: 2, dpi: 300, crop: [0.075, 0.170, 0.495, 0.434]}   # II.：McCrary と Hill は全員が銃を持っていたと述べた。Brown は、ペースが全員に銃が使えるか確かめろと言った場にボイドもいたと証言。陪審は銃の罪では無罪にした
+
+# ---------- 連邦刑務所局の受刑者検索の記録。prepare_materials.py が JSON の値をそのまま組んだ画像（1600x560） ----------
+- {name: bop_pace_release, file: bop/pace_release.png}   # 名前 ALLEN PACE III と出所の日 10/01/2020。画面の左上は「連邦刑務所局の記録（受刑者検索）」
+
+# ---------- 航空写真（米農務省 NAIP 2012年、1m。画面に「2012年の航空写真」と出す。基地の番地が分からないので、建物を指さない） ----------
+- {name: naip_mateo_2012, file: naip/mateo_st_2012.png, crop: [0.0, 0.22, 1.0, 0.78]}   # Mateo Street の通り沿い（画像の真ん中を南北にのびる道）、東にロサンゼルス川と線路、南に高速道路。工場と倉庫の地区

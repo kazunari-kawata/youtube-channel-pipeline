@@ -7,6 +7,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { AbsoluteFill, cancelRender, continueRender, delayRender, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { FILM_GRADE, useInsertDur } from "../inserts/Inserts";
 import { FONT } from "./font";
+import { useSubsOn } from "./subtitles";
 import { H, W } from "./geo";
 
 export const C = { bg: "#0d0e12", amber: "#e6a35a", cream: "#efe4d0", muted: "#9a917f", line: "rgba(230,163,90,0.55)" };
@@ -220,11 +221,13 @@ export const PaperShot: React.FC<{ src: string; meta: DocMeta; photo?: boolean; 
   const a = useIn(0, 12);
   const note = !photo && ja && ja.length > 0;
   const tall = aspect < 1.2;
+  // 本編の字幕を焼き付ける回（F-105。<SubsOn> の中）は、資料と説明を上に寄せて、画面の下の字幕の場所（SUB_BAND）を空ける
+  const subs = useSubsOn();
   // 横長の切り出し（資料の数行）は幅で、縦長（表紙・写真）は高さで合わせる。説明を出すときは資料を小さめにして場所を空ける
   const maxW = photo ? 1000 : note ? (tall ? 1120 : 1080) : 1120;
   // 左上に2行目の説明（meta.sub）を出す写真は、少し小さくして下げ、説明と重ならないようにする（F-073）
   const sub = photo && !!meta.sub;
-  const maxH = photo ? (sub ? 480 : 540) : note ? (tall ? 540 : 300) : 560;
+  const maxH = photo ? (sub ? 480 : 540) : note ? (tall ? (subs ? 470 : 540) : subs ? 230 : 300) : subs ? 500 : 560;
   let w = maxW;
   let h = w / aspect;
   if (h > maxH) {
@@ -233,7 +236,7 @@ export const PaperShot: React.FC<{ src: string; meta: DocMeta; photo?: boolean; 
   }
   // 説明の置き場所：縦長は資料を左へ寄せて右に、横長は資料を上へ寄せて下に
   const dx = note && tall ? -190 : 0;
-  const dy = note && !tall ? -Math.min(110, Math.max(40, (560 - h) / 2 - 20)) : sub ? 24 : 0;
+  const dy = note && !tall ? (subs ? -125 : -Math.min(110, Math.max(40, (560 - h) / 2 - 20))) : sub ? 24 : subs && !photo ? -22 : 0;
   const cy = H / 2 + dy;
   const s = 1 + t * 0.06;
   return (

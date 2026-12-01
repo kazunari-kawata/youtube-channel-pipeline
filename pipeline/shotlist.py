@@ -271,6 +271,61 @@ def name_warnings(shots: list[dict], cfg: dict) -> list[str]:
 CREDIT_END = re.compile(r"(提供|撮影|資料|公開|館|局|省|庁|署|FBI|ＦＢＩ)$")
 
 
+def subs_note_warnings(episode: str, shots: list[dict], cfg: dict) -> list[str]:
+    """本編の字幕を焼き付ける回（F-105）で、資料の日本語の説明（visual.ja）の箱が画面の下の字幕にかかりそうなものに注意を出す（F-107）。
+
+    010 で、横長と縦長の間の資料（縦横比 1.2〜4 くらい）は説明の箱が資料の幅に合わせて狭くなり、行が増えて字幕に重なった（7枚）。
+    配置は remotion/src/lib/shots.tsx の PaperShot・DocNote と同じ計算（<SubsOn> の中）。あちらを変えたら、ここの数も合わせる。
+    文字の幅は全角を1字、半角を0.55字として数える（見積もり。最後は静止画で確かめる）
+    """
+    import math
+    import unicodedata
+    if not (cfg.get("subtitles") or {}).get("burn"):
+        return []
+    num = episode.split("-")[0]
+    p = ROOT / "remotion" / "src" / "episodes" / f"ep{num}-assets.json"
+    if not p.exists():
+        return []
+    sizes = json.loads(p.read_text(encoding="utf-8"))
+    W, H = 1280, 720
+    sub_top = H - (50 + math.ceil(34 * 1.3 * 2) + 8) - 6  # subtitles.tsx の SUB_BAND（2行のとき）と少しの余白
+
+    def nlines(text: str, inner: float, fs: float) -> int:
+        w = sum(fs if unicodedata.east_asian_width(ch) in "WF" else fs * 0.55 for ch in text)
+        return max(1, math.ceil(w / inner))
+
+    out = []
+    for sh in shots:
+        v = sh["v"]
+        ja = v.get("ja") or []
+        if v.get("kind") != "doc" or not ja:
+            continue
+        name = v["src"]
+        if v.get("focus") and f"{name}__{v['focus']}" in sizes:
+            name = f"{name}__{v['focus']}"
+        if name not in sizes:
+            continue
+        aw, ah = sizes[name]
+        aspect = aw / ah
+        tall = aspect < 1.2
+        max_w, max_h = (1120, 470) if tall else (1080, 230)
+        w = max_w
+        h = w / aspect
+        if h > max_h:
+            h, w = max_h, max_h * aspect
+        if tall:
+            left = W / 2 - 190 + w / 2 + 44
+            width, top, hf, bf, pad = min(420, W - left - 40), H / 2 - 120, 22, 20, 32
+        else:
+            width, top, hf, bf, pad = min(w, 1000), H / 2 - 125 + h * 1.06 / 2 + 26, 21, 19, 24
+        inner = width - 43
+        bottom = top + pad + 23 + nlines(ja[0], inner, hf) * hf * 1.55 + sum(nlines(b, inner, bf) * bf * 1.55 + 4 for b in ja[1:])
+        if bottom > sub_top:
+            out.append(f"{sh['id']}：資料 {v['src']} の日本語の説明が字幕にかかりそう（説明の箱の下が y={bottom:.0f}、字幕は y={sub_top + 6:.0f} から。"
+                       f"箱の幅 {width:.0f}px。見出しと本文を短くする：F-020 の見出し1行＋本文2〜3行。F-107）")
+    return out
+
+
 def photo_label_warnings(shots: list[dict]) -> list[str]:
     """写真の左上（visual.label）が、出典や撮った年だけになっていないか（F-073。006 で「FBI提供　1962年」だけを出し、何の写真か分からなかった）。
     label は左上の題名を置き換えるので、何が写っているか（「手作りの櫂」など）を先に書き、出典は括弧で添える"""
@@ -359,6 +414,54 @@ def video_warnings(ep: str, shots: list[dict]) -> list[str]:
     return out
 
 
+# 視聴を保つ作り（2026-12-01 ユーザー決定。根拠は docs/retention-2026-12-01.md）
+QUESTION = re.compile(r"なぜ|どうして|どうやって|どのように|何が|何を|何だった|だれが|誰が|いったい|のか|でしょうか|ですか|か。|？|\?")
+DATE_HEAD = re.compile(r"^\s*((\d|[０-９一二三四五六七八九十百千〇])+\s*(年|月|日|時|世紀)|(午前|午後|未明|深夜)|(19|20)\d\d)")
+OPENING_META = ["この動画では", "この動画で", "たどります", "たどっていきます", "追っていきます", "探します", "見ていきます",
+                "確かめていきます", "扱いません", "使いません", "触れません", "お伝えします", "解説します",
+                # 挨拶・チャンネルの紹介・題名の読み上げ（F-108）
+                "こんにちは", "こんばんは", "チャンネル登録", "今回は", "今回の動画", "紹介します", "ご紹介"]
+
+
+def pacing_warnings(tl: dict, shots: list[dict], cfg: dict) -> list[str]:
+    """冒頭の入り方（F-101）と資料の割合（F-103）。003 では問いが出る 0:40〜0:50 までに半分が離れ、
+    002 では前置き・断り・生い立ちの約3分で、残っていた人の約半分が離れた"""
+    sc = cfg.get("shots", {})
+    if not sc.get("pacing", True):
+        return []
+    out, segs = [], tl["segments"]
+    if segs:
+        sents = [x for s in segs[:3] for x in re.split(r"(?<=[。？])", s["caption"]) if x.strip()]
+        if sents and not QUESTION.search(sents[0]):
+            out.append(f"{segs[0]['id']}：1文目が問いになっていない（その回の問いそのものから始める。F-101）：「{sents[0][:30]}」")
+        for x in sents[:2]:
+            if DATE_HEAD.match(x):
+                out.append(f"冒頭の文が日付・時刻で始まっている（日付・時刻・地名は声で言わず画面の文字で見せる。F-101）：「{x[:30]}」")
+        lim = float(sc.get("opening_story_sec", 30))
+        # 冒頭の文は短く（F-108。長い文は ElevenLabs の抑揚が平らになり、AIの読み上げと気づかれて離れる）
+        mx_len = int(sc.get("opening_sentence_max", 40))
+        for s in segs:
+            if s["start"] >= lim:
+                break
+            for x in re.split(r"(?<=[。？])", s["caption"]):
+                if len(x.strip()) > mx_len:
+                    out.append(f"{s['id']}（{s['start']:.0f}秒）：冒頭の文が{len(x.strip())}字（{mx_len}字まで。句点で切るか、体言止めを混ぜる。F-108）：「{x.strip()[:24]}…」")
+        for s in segs:
+            if s["start"] >= lim:
+                break
+            hit = [m for m in OPENING_META if m in s["caption"]]
+            if hit:
+                out.append(f"{s['id']}（{s['start']:.0f}秒）：最初の{lim:g}秒に前置き・断り（「{hit[0]}」）がある。出典や方針は概要欄へ回し、"
+                           f"「この動画で何が分かるか」は問いの答えの形で言う（F-101）")
+    mx = sc.get("doc_share_max")
+    total = sum(sh["dur"] for sh in shots)
+    if mx and total > 0:
+        doc = sum(sh["dur"] for sh in shots if sh["v"].get("kind") == "doc")
+        if doc / total > float(mx):
+            out.append(f"資料の画面が全体の {doc / total:.0%}（{float(mx):.0%}まで。決め手の場面だけに減らし、実写の映像かイメージ映像に替える。F-103）")
+    return out
+
+
 def load_shots(episode: str) -> tuple[dict, list[dict]]:
     """timeline.json の時刻に台本の画面指定を重ねて、カットの列にする（qa/check_video.py からも使う）"""
     tl = json.loads((build_dir(episode) / "timeline.json").read_text(encoding="utf-8"))
@@ -418,8 +521,12 @@ def main():
     # 絵が短い間隔で続けて替わると、せわしない（F-034：文字カードを約4秒で切ったあと、3秒台のイメージ映像とカードを交互に続けた）。
     # 続くカードは1枚にまとめるか、イメージ映像を区間をまたいで長めに出す（次の区間は same）
     run_n, run_sec = cfg.get("shots", {}).get("busy_run", 5), cfg.get("shots", {}).get("busy_sec", 5.0)
+    # 冒頭（最初の opening_fast_sec 秒）は2〜3秒ごとに絵を替えてよい（F-108。冒頭30秒の型。pacing: false の回は今までどおり数える）
+    fast = float(cfg.get("shots", {}).get("opening_fast_sec", 0)) if cfg.get("shots", {}).get("pacing", True) else 0.0
     run: list[dict] = []
     for sh in shots + [{"dur": 1e9, "id": "", "start": 0}]:
+        if sh["start"] < fast and sh["dur"] < run_sec:
+            continue
         if sh["dur"] < run_sec:
             run.append(sh)
             continue
@@ -433,6 +540,8 @@ def main():
     warn += distance_warnings(shots)
     warn += name_warnings(shots, cfg)
     warn += photo_label_warnings(shots)
+    warn += subs_note_warnings(a.episode, shots, cfg)
+    warn += pacing_warnings(tl, shots, cfg)
     lib = load_sfx()
     cues, dropped, gaps = plan_sfx(shots, lib, scfg, shots[-1]["segs"][-1]["end"])
     for sh in shots:

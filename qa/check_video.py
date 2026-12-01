@@ -8,7 +8,7 @@
   映像  チラつき（F-001）／真っ黒なフレーム／解像度／長さ
   音    ナレーションと動画のずれ／全体の音量（ラウドネス）
         BGMが聞こえるか：声のない区間の音量、声の下でのBGMの大きさ（F-005）
-  コード 字幕・出典カードを入れていないか、チラつき対策が外れていないか（F-002, F-004, F-001）
+  コード 出典まとめの画面を入れていないか、本編の字幕を共通の部品で焼き付けているか、チラつき対策が外れていないか（F-002, F-105, F-001）
   効果音 香盤表で効果音を割り当てたか、間隔と強い音の頻度が基準内か（F-012）
   絵    暗すぎて何の絵か分からないイメージ映像がないか（F-052）
 結果は build/qa_report.json にも保存。不合格が1つでもあれば終了コード1。
@@ -195,13 +195,26 @@ def audio_checks(video: Path, narr_path: Path, tl: dict, q: dict, rep: Report):
     rep.add("声の下のBGM（声との差）", np.isfinite(rel) and lo <= rel <= hi, f"{rel:+.1f} dB", f"{lo}〜{hi} dB")
 
 
-def lint(rep: Report):
+def lint(rep: Report, episode: str | None = None, cfg: dict | None = None):
     """フィードバックで禁止したものがコードに戻っていないか"""
     src = REMOTION / "src"
     text = {p: p.read_text(encoding="utf-8") for p in src.rglob("*.ts*")}
+    # ショート（shorts/）の終わりの画面（本編への案内と登録。F-099）は本編の出典まとめではないので数えない
     bad = [str(p.relative_to(src)) for p, t in text.items()
-           if re.search(r"<Subtitles|\bcaption\}|出典・使用データ|<EndCard", t)]
-    rep.add("字幕・出典カードを入れていない", not bad, bad or "なし", "なし", "F-002, F-004")
+           if re.search(r"出典・使用データ|<EndCard", t) and p.parent.name != "shorts"]
+    rep.add("出典まとめの画面を入れていない", not bad, bad or "なし", "なし", "F-002")
+    # 本編の日本語字幕（F-105。2026-12-01 から焼き付ける。F-004 の「字幕を入れない」を改めた）。
+    # 字幕の部品は lib/subtitles.tsx の NarrationSubs だけ（ほかの作りの字幕を回の定義に足さない）。公開済みの 001〜006 は subtitles.burn: false
+    # 見るのは回の定義（episodes/）と共通の部品（lib/）。イメージ映像の場面の看板の文字（inserts/ の v.caption など）やショートは数えない
+    own = [str(p.relative_to(src)) for p, t in text.items()
+           if p.parent.name in ("episodes", "lib") and p.name != "subtitles.tsx" and re.search(r"<Subtitles|\bcaption\}", t)]
+    rep.add("字幕は共通の部品（NarrationSubs）だけ", not own, own or "なし", "なし", "F-105")
+    if episode and cfg is not None:
+        burn = bool((cfg.get("subtitles") or {}).get("burn"))
+        num = episode.split("-")[0]
+        ep_files = [p for p in (src / "episodes").glob(f"ep{num}-*.tsx") if "map" not in p.name]
+        has = any("<NarrationSubs" in text.get(p, "") and "<SubsOn" in text.get(p, "") for p in ep_files)
+        rep.add("本編の日本語字幕（焼き付け）", has == burn, "あり" if has else "なし", "あり" if burn else "なし（公開済みの回）", "F-105")
     terrain = text.get(src / "lib" / "Terrain.tsx", "")
     ok = re.search(r"depthWrite:\s*false,\s*depthTest:\s*false", terrain) is not None and "dist * 0.05" in terrain
     rep.add("チラつき対策（海の板・近クリップ面）", ok, "あり" if ok else "外れている", "あり", "F-001")
@@ -410,7 +423,7 @@ def main():
         audio_checks(video, out / "narration.wav", tl, q, rep)
     if not args.partial:
         dark_insert_checks(args.episode, video, q, rep)
-    lint(rep)
+    lint(rep, args.episode, cfg)
     sfx_checks(args.episode, cfg, rep)
     narration_cut_checks(args.episode, rep)
     onscreen_text_checks(args.episode, rep)

@@ -329,7 +329,11 @@ def main():
             continue
         own = s.get("text")  # ショートだけの文（short_lines.py で作った声）
         cap = own or narr[s["id"]]["caption"]
-        a = sf.read(build / "segments" / f"{s['id']}.wav", dtype="float32")[0]
+        # 本編の声を速くした回（F-104）は、速さを変える前の素の声（segments_raw/）から作る（文字ごとの時刻と合い、二重に速くならない）
+        seg_wav = build / "segments_raw" / f"{s['id']}.wav"
+        if not seg_wav.exists():
+            seg_wav = build / "segments" / f"{s['id']}.wav"
+        a = sf.read(seg_wav, dtype="float32")[0]
         if a.ndim > 1:
             a = a.mean(axis=1)
         st, en = char_times(cap, a, chunks, None if own else narr[s["id"]].get("tts"))

@@ -36,11 +36,30 @@ stages:
       の案A。person_photos は mugshots_1998 のまま、香盤表に F-022 の注意が1件残る見込み）。script へ：①章立ての表の芯と主な素材の順に make_narration.py を組む（012 の形）②言い方の決まり（出どころの付け方、殺害の企みは FBI と宣誓供述書まで、手順を言わない、使わない話、金額は判決の1,704万4200ドル、人数は6人と17人だけ）③文字カードは冒頭の金額と時給、第6章の法廷の言葉だけ④地図は
       southeast・charlotte_area・yucatan の3枚⑤新しい3D は人物 GHANTT_97（2案）ほか、場面の角度は台本の visual.note に書く
   script:
-    status: todo
+    status: done
+    run: 20261201T0236Z
+    started: '2026-11-30T10:37:34Z'
+    finished: '2026-12-01T02:52:06Z'
+    note: 2026-12-01（20261201T0236Z）F-101〜F-104 で直した：1文目を問い（s001）、約0:10〜0:17 に答えの形（s002 防犯カメラではなく仲間たちの行動）、日付と地名は s003 の最初のカットの visual.where（画面の文字）、出典の前置き（旧 s012）を外した、最初のカットは夜の金庫で台車を押す男（vault_97 f、F-022
+      の顔なしも0秒）。第1章の背景を縮め、資料（AP・MEL・Levine・NCLW・WSOC・判決）にある出来事を14区間足した（plan.md の「台本の直し（2026-12-01）」の表）。映画の話と ca4_chambers_caption を外した。89区間・99カット、見積もり11分48秒、資料14%、香盤表の注意は F-022 の1件（f022 待ち）。区間の番号は s001〜s089
+      に振り直した
+    updated: '2026-12-01T02:34:58Z'
   visuals:
-    status: todo
+    status: doing
+    run: 20261130T1436Z
+    started: '2026-11-30T12:37:09Z'
+    note: 2026-12-01：script の直し（F-101〜F-104）で足した14角度を作る：vault_97 g、loomis_office f・g、bank_97 g、stone_house e・f、fbi_office_97 j・k、cancun_97 e・f、morning_street_98 b・c、airport_closed_97 b、courtroom_99 c（中身は
+      narration.json の visual.note と plan.md の「新しく作るイメージ映像」の冒頭）。s003 の最初のカットの visual.where（日付と場所の文字）を ep013-loomis.tsx で左上に出す（航空写真の地名の札と同じ見た目、動かさない。F-105 の焼き付け字幕が下の真ん中に出るので下に置かない）。F-105 の字幕（SubsOn・NarrationSubs）も
+      ep013-loomis.tsx に入れ、航空写真の左下の地名・地図の地名と重ならないか静止画で確かめる。変えていない区間の角度はそのまま。作ったら香盤表と build_assets.py、Scene-Check の静止画
+    updated: '2026-12-01T02:52:42Z'
+    finished: '2026-11-30T15:17:13Z'
   checks:
-    status: todo
+    status: doing
+    run: 20261130T1637Z
+    started: '2026-11-30T16:37:22Z'
+    note: 2026-12-01：checks の 4b（F-101〜F-103）を確かめ、新しいカットの静止画を見てから review へ。前の仮編集（draft.mp4）は古いので、Windows の draft_review.ps1 で作り直してもらう
+    updated: '2026-12-01T02:34:58Z'
+    finished: '2026-11-30T18:12:05Z'
   review:
     status: todo
 gates:
@@ -68,3 +87,9 @@ gates:
   blocks: null
   status: open
   asked: '2026-11-30T08:43:42Z'
+- id: figure_ghantt
+  q: ガントの服装（F-078。記録に仕事の服がない）：2案を作った。案A 無地の紺のワークシャツとグレーの作業ズボン（GHANTT_97）／案B 無地の白い T シャツとジーンズ（GHANTT_97B）。確認の静止画は episodes/013-loomis/build/figure_check/figures_013_a.png（左の4体が案A、右の4体が案B。build は Git に入らないので、Studio
+    の Scene-Check で scene=figures_013, variant=a でも見られる）。ほかの人物（キャンベル・ミシェル・チェンバース・捜査官2人・メキシコのガント）は figures_013_b.png（variant=b）。返事が来るまで案A で場面に入れた（案B にするなら Scenes013a.tsx などの GHANTT_97 を GHANTT_97B に替えるだけ）。人形の袖は長袖だけなので半袖にはしていない。メキシコの場面の野球帽は部品がないのでかぶせていない
+  blocks: null
+  status: open
+  asked: '2026-11-30T13:00:23Z'

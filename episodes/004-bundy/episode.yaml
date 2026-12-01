@@ -7,3 +7,11 @@ bgm:
   tracks: [assets/bgm/house_on_the_hill.mp3, assets/bgm/twin_lynches.mp3]
 # 本人が写った使用可の素材（F-022。香盤表が最初の30秒に出ているかを確かめる）
 person_photos: [fbi_top_ten_360, trial_wide_bundy, trial_face_a, trial_face_b, trial_face_c]  # 1979年の裁判の中継（F-076）も本人の姿
+
+# 2026-12-01 の「視聴を保つ作り」（F-101〜F-104）より前に声を作って公開した回。公開した尺と画面を変えないため、新しい決まりを当てない
+tts:
+  tempo: null      # 本編の声の速さ（F-104：文の間を詰めて1.1倍）を当てない
+shots:
+  pacing: false    # 冒頭の入り方と資料の割合の注意（F-101・F-103）を香盤表に出さない
+subtitles:
+  burn: false     # 本編の日本語字幕の焼き付け（F-105）をしない（公開済み・保留の回）

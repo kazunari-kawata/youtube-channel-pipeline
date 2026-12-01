@@ -6,7 +6,10 @@
  *     d 11月の夕方の丘と松、冷たい青い空                                b 夕方、郊外の道を遠くから。家々の窓に灯り（特定できる家なし）
  *     j 夕方の丘の上から、遠くの町の灯りを見下ろす（カメラは止める）    h 冬の朝の乾いた丘と松
  *     i 夕方の丘と松を遠くから。空の色がゆっくり変わる
- *   redding_roadside  a 乾いた草の道ばたに落ちた黒い携帯電話（画面は消えたまま。ロゴ・ボタンの形なし）
+ *     k 昼の郊外の道を遠くへ走っていく本人の後ろ姿（28〜42m、顔なし。家は描かない）
+ *     n 曇った昼、斜面の道ばたに止めた白い捜索の車（警光灯は消えた灰色）と、斜面を歩く3人（35m 以上）
+ *   redding_roadside（夕方の道ばた。電話の画面は光ったまま、文字は読めない。ロゴ・ボタンの形なし。髪の毛は描かない）
+ *     a 電話とイヤホンを斜め上から   b 少し離れて、草むらの中の小さな光   c 画面に寄る
  *   sheriff_office（低い役所の建物。看板・紋章・文字なし）
  *     a 2020年8月の昼、乾いた丘を背にした建物と駐車場の車   b 夕方の入口、窓の明かり   c 駐車場の端から引いて
  *     d 廊下の窓から見る昼の駐車場と丘（Scenes010a の GovHallShot）
@@ -22,7 +25,7 @@ import { interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import { Build, Figure } from "../lib/Figure";
 import { CamKey, SceneProps, Stage, useInsertDur } from "./Inserts";
-import { SEARCHERS_16 } from "./People010";
+import { PAPINI_16, SEARCHERS_16 } from "./People010";
 import { Cam006 } from "./Scenes006a";
 import { canvasTex } from "./Scenes009";
 import { GovHallShot } from "./Scenes010a";
@@ -457,6 +460,58 @@ export const InsertReddingHills010: React.FC<SceneProps> = ({ variant = "a" }) =
     );
   }
 
+  if (variant === "k") {
+    // 昼、郊外の舗装道路を遠くへ走っていく本人の後ろ姿（28〜42m。家は描かない）。走る速さは毎秒1.8m、動きは0.7倍
+    const L = LOOK010.day;
+    const run = (t: number): V3 => {
+      const z = -6 - 1.8 * t;
+      return [roadX(z) + 2.4, 0.02, z];
+    };
+    const cam: [CamKey, CamKey] = [{ pos: [roadX(14) + 1.2, 1.6, 14], target: [roadX(-30) + 2.2, 1.3, -30], fov: 32 }, { pos: [roadX(12.5) + 1.2, 1.6, 12.5], target: [roadX(-34) + 2.2, 1.3, -34], fov: 31.6 }];
+    return (
+      <Stage fog={L.fog} exposure={L.exp} bloom={0} bg={L.bg} hemi={L.hemi}>
+        <Cam006 from={cam[0]} to={cam[1]} near={0.3} far={1200} />
+        <Sky010 stops={L.sky} />
+        <Lights010 look={L} />
+        <Hills flat={roadFlat} land={L.land} seed={0.3} />
+        <Road010 z0={80} z1={-420} />
+        <Forest flat={roadFlat} seed={0.3} area={[-320, 320, -480, 70]} n={480} key0="hk" minFlat={0.15} />
+        <Figure clip="Jog_Fwd_Loop" rate={0.7} rotationY={Math.PI} path={run} build={PAPINI_16} glasses={false} />
+      </Stage>
+    );
+  }
+
+  if (variant === "n") {
+    // 曇った昼、丘の斜面の道ばたに止めた白い捜索の車（屋根の警光灯は消えた灰色。文字・しるしなし）と、斜面を遠くへ歩く3人（35m 以上）
+    const L = LOOK010.gray;
+    const cz = -26;
+    const walk = (k: number) => (t: number): V3 => {
+      const x = 34 + k * 4.5 + Math.sin(t * 0.2 + k) * 0.3;
+      const z = -40 - k * 1.5 - 0.55 * t;
+      return [x, hillY(x, z, roadFlat) - 0.04, z];
+    };
+    const avoid = (x: number, z: number) => (x > 26 && x < 52 && z > -70 && z < -30) || (Math.abs(x - roadX(z)) < 14 && z > -50 && z < 20);
+    const cam: [CamKey, CamKey] = [{ pos: [roadX(2) - 1.6, 1.7, 2], target: [roadX(cz) + 9, 2.4, cz - 8], fov: 42 }, { pos: [roadX(0.5) - 1.6, 1.7, 0.5], target: [roadX(cz) + 9, 2.4, cz - 9], fov: 41.6 }];
+    return (
+      <Stage fog={L.fog} exposure={L.exp} bloom={0} bg={L.bg} hemi={L.hemi}>
+        <Cam006 from={cam[0]} to={cam[1]} near={0.3} far={1200} />
+        <Sky010 stops={L.sky} />
+        <Lights010 look={L} />
+        <Hills flat={roadFlat} land={L.land} seed={1.1} />
+        <Road010 z0={80} z1={-420} />
+        <Forest flat={roadFlat} seed={1.1} area={[-320, 320, -480, 60]} n={460} key0="hn" minFlat={0.15} avoid={avoid} />
+        <group>
+          <Car10 position={[roadX(cz) + 5.4, 0.02, cz]} rotationY={Math.PI / 2 + 0.05} color="#e4e4e0" kind="suv" />
+          {/* 屋根の警光灯（消えたまま。灰色のふた） */}
+          <mesh position={[roadX(cz) + 5.4, 1.98, cz + 0.6]} rotation={[0, 0.05, 0]}><boxGeometry args={[1.3, 0.1, 0.26]} /><meshStandardMaterial color="#8e9296" roughness={0.4} metalness={0.3} /></mesh>
+        </group>
+        {[0, 1, 2].map((k) => (
+          <Figure key={k} clip="Walk_Loop" path={walk(k)} rotationY={Math.PI} timeOffset={k * 0.41} rate={0.6} build={SEARCHERS_16[k + 1]} glasses={false} />
+        ))}
+      </Stage>
+    );
+  }
+
   const look = variant === "d" ? LOOK010.duskCold : variant === "h" ? LOOK010.winter : variant === "i" ? LOOK010.duskWarm : LOOK010.day;
   const [from, to] = HILL_CAMS[variant] ?? HILL_CAMS.a;
   // 丘の上に立つ角度（d・i）は、足もとの丘の高さにカメラを合わせる
@@ -534,8 +589,26 @@ const Tufts: React.FC<{ area: [number, number, number, number]; n: number }> = (
   return <primitive object={obj} />;
 };
 
-/** 2016年のスマートフォン（黒い板。ロゴ・ボタン・文字なし。画面は消えたまま） */
-const Smartphone: React.FC<{ position: V3; rotation?: V3 }> = ({ position, rotation = [0, 0, 0] }) => {
+/** 画面の中身（文字なし）。music：四角い絵の枠と、太い進みの帯、丸いボタン3つ　note：通知の吹き出し1つ */
+const screenTex = (kind: "music" | "note") =>
+  canvasTex(`phonescreen010${kind}`, 128, 256, (c) => {
+    const g = c.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, "#3a4c6a"); g.addColorStop(1, "#1c2436");
+    c.fillStyle = g; c.fillRect(0, 0, 128, 256);
+    c.fillStyle = "rgba(230,236,246,0.85)";
+    const rr = (x: number, y: number, w: number, h: number, r: number) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
+    if (kind === "music") {
+      c.fillStyle = "rgba(200,180,150,0.9)"; rr(20, 40, 88, 88, 6);
+      c.fillStyle = "rgba(230,236,246,0.5)"; rr(16, 156, 96, 6, 3);
+      c.fillStyle = "rgba(230,236,246,0.95)"; rr(16, 156, 40, 6, 3);
+      [34, 64, 94].map((x, k) => { c.beginPath(); c.arc(x, 196, k === 1 ? 11 : 8, 0, Math.PI * 2); c.fill(); });
+    } else {
+      rr(10, 70, 108, 40, 9);
+    }
+  });
+
+/** 2016年のスマートフォン（黒い板。ロゴ・ボタン・文字なし）。glow で画面が光る（文字のない中身） */
+export const Smartphone: React.FC<{ position: V3; rotation?: V3; glow?: number; screen?: "music" | "note" }> = ({ position, rotation = [0, 0, 0], glow = 0, screen = "music" }) => {
   const geo = useMemo(() => {
     const w = 0.068, l = 0.138, r = 0.009;
     const s = new THREE.Shape();
@@ -548,10 +621,40 @@ const Smartphone: React.FC<{ position: V3; rotation?: V3 }> = ({ position, rotat
     g.rotateX(-Math.PI / 2);
     return g;
   }, []);
+  const tex = glow > 0 ? screenTex(screen) : null;
   return (
     <group position={position} rotation={rotation}>
       <mesh geometry={geo} castShadow><meshStandardMaterial color="#141416" roughness={0.45} metalness={0.2} /></mesh>
-      <mesh position={[0, 0.0075, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.06, 0.122]} /><meshStandardMaterial color="#0b0c0e" roughness={0.3} /></mesh>
+      <mesh position={[0, 0.0075, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.06, 0.122]} />
+        {tex ? <meshStandardMaterial color="#000" emissive="#ffffff" emissiveMap={tex} emissiveIntensity={glow} roughness={0.3} /> : <meshStandardMaterial color="#0b0c0e" roughness={0.3} />}
+      </mesh>
+    </group>
+  );
+};
+
+/** 白いイヤホン（耳に入れる2つと、細いコード）。電話のそばに輪になって落ちている */
+const Earbuds: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => {
+  const geo = useMemo(() => {
+    const pts: THREE.Vector3[] = [];
+    // 電話の下の端（-z）から出て、草の上でゆるい輪を描き、2本に分かれる手前まで
+    for (let i = 0; i <= 40; i++) {
+      const u = i / 40, a = u * Math.PI * 1.6;
+      pts.push(new THREE.Vector3(0.09 * Math.sin(a) + u * 0.06, 0.004, -0.05 - 0.11 * (1 - Math.cos(a)) * 0.6 - u * 0.05));
+    }
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, 0.0016, 6, false);
+  }, []);
+  const end = new THREE.Vector3(0.09 * Math.sin(Math.PI * 1.6) + 0.06, 0.004, -0.05 - 0.11 * (1 - Math.cos(Math.PI * 1.6)) * 0.6 - 0.05);
+  const white = useMemo(() => new THREE.MeshStandardMaterial({ color: "#eeeeea", roughness: 0.35 }), []);
+  return (
+    <group position={position} rotation={[0, rotY, 0]}>
+      <mesh geometry={geo} material={white} />
+      {[[-0.035, -0.04], [0.03, -0.055]].map(([dx, dz], k) => (
+        <group key={k} position={[end.x + dx, 0.008, end.z + dz]} rotation={[0, k * 1.9 + 0.4, 0.3]}>
+          <mesh material={white} castShadow scale={[1, 0.8, 1]}><sphereGeometry args={[0.009, 14, 10]} /></mesh>
+          <mesh position={[0.016, 0, 0]} rotation={[0, 0, Math.PI / 2]} material={white}><capsuleGeometry args={[0.0035, 0.02, 4, 8]} /></mesh>
+        </group>
+      ))}
     </group>
   );
 };
@@ -559,8 +662,10 @@ const Smartphone: React.FC<{ position: V3; rotation?: V3 }> = ({ position, rotat
 const roadsideFlat: Flat = (x) => sm(x, 40, 120);
 /** 電話の位置（道の白い線から約1.3m、草の中） */
 const PHONE: [number, number] = [-1.2, -0.06];
-export const InsertReddingRoadside010: React.FC<SceneProps> = () => {
-  const L = LOOK010.day;
+/** 道ばたの夕方（a・b・c。第1章：夕方、夫が位置を探して見つけた。画面は光ったまま、曲が流れていた） */
+const ROADSIDE_DUSK: Look = { ...LOOK010.duskWarm, hemi: ["#c8c0c4", "#4a3e32", 1.1], exp: 1.05 };
+export const InsertReddingRoadside010: React.FC<SceneProps> = ({ variant = "a" }) => {
+  const L = ROADSIDE_DUSK;
   const tex = useMemo(() => {
     const t = dryGrassTex().clone();
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
@@ -568,19 +673,27 @@ export const InsertReddingRoadside010: React.FC<SceneProps> = () => {
     t.needsUpdate = true;
     return t;
   }, []);
-  // 道は x=-1.6 より左。電話は草の中、道から 1.3m
+  // 道は x=-1.6 より左。電話は草の中、道から 1.3m。イヤホンは電話の下の端から出て輪になる
+  // a：電話とイヤホンを斜め上から（約0.7m）　b：少し離れて（約3m、道と草むらの中の小さな光）　c：画面に寄る（文字は読めない）
+  const cams: Record<string, [CamKey, CamKey]> = {
+    a: [{ pos: [-0.72, 0.5, 0.5], target: [-1.36, 0.02, -0.2], fov: 38 }, { pos: [-0.75, 0.47, 0.44], target: [-1.36, 0.02, -0.2], fov: 37.6 }],
+    b: [{ pos: [1.1, 1.25, 2.4], target: [-1.3, 0.05, -0.3], fov: 40 }, { pos: [1.0, 1.22, 2.2], target: [-1.3, 0.05, -0.3], fov: 39.6 }],
+    c: [{ pos: [-1.05, 0.22, 0.12], target: [-1.2, 0.02, -0.06], fov: 36 }, { pos: [-1.06, 0.21, 0.1], target: [-1.2, 0.02, -0.06], fov: 35.7 }],
+  };
+  const [from, to] = cams[variant] ?? cams.a;
   return (
-    <Stage fog={0.02} exposure={1.0} bloom={0} bg={L.bg} hemi={L.hemi}>
-      <Cam006 from={{ pos: [-0.72, 0.44, 0.46], target: [-1.42, 0.02, -0.16], fov: 38 }} to={{ pos: [-0.75, 0.42, 0.41], target: [-1.42, 0.02, -0.16], fov: 37.6 }} near={0.02} far={300} />
+    <Stage fog={0.02} exposure={L.exp} bloom={0} bg={L.bg} hemi={L.hemi}>
+      <Cam006 from={from} to={to} near={0.02} far={300} />
       <Sky010 stops={L.sky} />
-      <directionalLight position={[-6, 9, 4]} intensity={2.2} color="#fff1d8" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} />
+      <directionalLight position={[-9, 3.5, -6]} intensity={1.0} color="#ffcf9e" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[3, 0, -10]} receiveShadow><planeGeometry args={[30, 40]} /><meshStandardMaterial map={tex} roughness={1} /></mesh>
       {/* 砂利の路肩と道（白い端の線は太め） */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-1.95, 0.005, -10]}><planeGeometry args={[0.8, 40]} /><meshStandardMaterial color="#8e8472" roughness={1} /></mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-5.0, 0.008, -10]}><planeGeometry args={[5.4, 40]} /><meshStandardMaterial color="#4c4c4e" roughness={0.92} /></mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-2.55, 0.011, -10]}><planeGeometry args={[0.12, 40]} /><meshStandardMaterial color="#d8d6ce" roughness={0.8} /></mesh>
-      <Tufts area={[-1.4, 1.6, -2.2, 0.2]} n={34} />
-      <Smartphone position={[PHONE[0], 0.02, PHONE[1]]} rotation={[0.04, 0.5, 0.03]} />
+      <Tufts area={[-1.4, 1.6, -2.2, 0.2]} n={70} />
+      <Smartphone position={[PHONE[0], 0.02, PHONE[1]]} rotation={[0.04, 0.5, 0.03]} glow={0.85} screen="music" />
+      <Earbuds position={[PHONE[0], 0.02, PHONE[1]]} rotY={0.5} />
       {/* 遠くの丘と松（ぼんやり） */}
       {/* 丘の地面は草の板（x 3±15）と重ならない所から始める（同じ高さの板が重なると縞になる：F-001） */}
       <Hills flat={roadsideFlat} center={[330, -150]} size={600} seg={100} land={L.land} />

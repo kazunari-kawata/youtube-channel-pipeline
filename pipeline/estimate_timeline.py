@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import build_dir, load_config, load_narration, write_json  # noqa: E402
+import tempo  # noqa: E402
 
 
 def main():
@@ -22,8 +23,9 @@ def main():
     cfg = load_config(a.episode)
     t, fps = cfg["tts"], cfg["video"]["fps"]
     est = cfg.get("estimate") or {}
-    cps = est.get("chars_per_sec", 6.0)
-    pause = est.get("pause_sec", t["gap"])  # 文と文の間（章ごとにまとめて生成する v3 は、モデルの自然な間になる）
+    est.setdefault("pause_sec", t["gap"])  # 文と文の間（章ごとにまとめて生成する v3 は、モデルの自然な間になる）
+    # 本編の声の速さ（F-104。tts.tempo）：速さの分だけ速く、文の間は max_pause まで
+    cps, pause = tempo.estimate(est, t.get("tempo"))
     d = build_dir(a.episode)
     # 本番の声の尺（tts_elevenlabs.py が書いた timeline.json）を、見積もりで上書きしない
     if (d / "narration.wav").exists() and (d / "timeline.json").exists():
@@ -47,7 +49,7 @@ def main():
     pos += t["tail"]
     write_json(d / "timeline.json", {"fps": fps, "totalSeconds": round(pos, 3), "totalFrames": int(round(pos * fps)),
                                      "estimated": True, "segments": out})
-    print(f"仮の尺：{len(out)}区間、{pos / 60:.1f}分（{cps}文字/秒で見積もり）→ {d / 'timeline.json'}")
+    print(f"仮の尺：{len(out)}区間、{pos / 60:.1f}分（{cps:.2f}文字/秒・文の間 {pause:g}秒で見積もり）→ {d / 'timeline.json'}")
 
 
 if __name__ == "__main__":

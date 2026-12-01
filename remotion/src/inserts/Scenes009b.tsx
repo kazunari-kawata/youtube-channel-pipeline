@@ -3,6 +3,9 @@
  *   guard_desk：a 守衛室の机に座り、モニターを見る警備員の後ろ姿（モニターは灰色の光だけ。中身は描かない）
  *               b 机のインターホンとモニターに寄る（人物なし）
  *               c 録画機の棚。テープの抜けた差し込み口と、残ったテープの背（人物なし。ラベルの文字なし）
+ *               d 警備の責任者の部屋の椅子に置かれた、小さな空の金の額（人物なし。2026-12-01）
+ *               e だれも座っていない机と、机から数歩離れて立つ警備員の後ろ姿（2026-12-01。警官の服装の2人・武器は描かない）
+ *               f 机の端の、警察を呼ぶためのボタンに寄る（灰色の箱と丸いボタン。赤くしない。人物なし。2026-12-01）
  *   basement_hall：a 地下の廊下。天井の配管と裸電球、閉じた扉（人物なし）
  *                  b 地下の別々の所で、両手を後ろに回されて床に横たわる警備員2人（2026-11-30 ユーザーが場面を指定：F-098。
  *                    2015年の発表文「当番の警備の者を地下の別々の所に手錠でつないだ」に合わせ、2人をレンガの柱で分けた別の場所に置く。
@@ -12,6 +15,11 @@
  *                c 昼のガラスの屋根の光、d 昼の2階の窓から中庭の緑（2026年）、e 夕方の光が落ちる（どれも人物なし）
  *   dutch_room：オランダの間（緑の壁布、金の額、石の暖炉、木の梁の天井）。a 夜、額が並ぶ（盗難の前）、b 昼、空の額を正面から（2026年）、
  *               c 夜、空の額を斜めから、d 昼、窓の光と暖炉と空の額（どれも人物なし。刃物・切り口は描かない）
+ *               e 夜、彫りのある戸棚に立てかけて残された額入りの絵と、床の懐中電灯の光の輪（人物なし）、g 同じ額に低く寄る（2026-12-01）
+ *               f 夜の3階の展示室。暗い緑の壁に大きな額の絵がそのまま掛かる（手つかずのティツィアーノの絵の代わり。実在の絵に似せない。2026-12-01）
+ *               h 昼、空の額を左下から見上げる（2026-12-01）
+ *   letter_desk：1994年の事務所の机（2026-12-01）。a 夜、電気スタンドの下の封筒とタイプの手紙、b 広げた新聞の数字の欄に寄る、
+ *                c 夜、封筒が2つ（光が弱い）、d 朝、たたんだ新聞とコーヒーカップ、e タイプの手紙に寄る。文字・数字・題字は読めない灰色の線だけ
  *   case_room：2010年代の事務所（昼の灰色）。a 資料の箱の棚、b ビデオデッキと小さなモニター、c 発表の演台とマイク（しるし・文字なし）、
  *              d 壁の地図の前の捜査官の後ろ姿（地図に地名・線・印は描かない）
  * 手本は議会図書館の記録写真（HABS、2008年：中庭、オランダの間の暖炉）。額の中の絵は、実在の絵に似せない暗い色の面だけにする。
@@ -182,9 +190,9 @@ const screenTex = () =>
 /* ---------- 部品 ---------- */
 
 /** 金の額。empty なら中は壁が見える（空の額）。つやは抑える（光ると見え隠れしてチラつく） */
-const GoldFrame: React.FC<{ position: V3; w: number; h: number; rotY?: number; empty?: boolean; seed?: number; night?: boolean }> = ({ position, w, h, rotY = 0, empty = false, seed = 0, night = false }) => {
+const GoldFrame: React.FC<{ position: V3; w: number; h: number; rotY?: number; empty?: boolean; seed?: number; night?: boolean; border?: number }> = ({ position, w, h, rotY = 0, empty = false, seed = 0, night = false, border }) => {
   const gold = useMemo(() => new THREE.MeshStandardMaterial({ color: night ? "#9a7a40" : "#b39150", roughness: 0.5, metalness: 0.45 }), [night]);
-  const b = 0.13;
+  const b = border ?? 0.13;   // 小さな額は細い縁（太いままだと板に見えた）
   return (
     <group position={position} rotation={[0, rotY, 0]}>
       {/* 上下左右の4本（壁から少し出す） */}
@@ -264,7 +272,15 @@ const useCamPair = (cams: Record<string, [CamKey, CamKey]>, variant: string, fal
 
 /* ---------- guard_desk：守衛室（1990年） ---------- */
 
-const GuardRoom: React.FC<{ guard?: boolean }> = ({ guard = false }) => {
+/** 警察を呼ぶためのボタン（灰色の小さな箱に、くすんだ黄色の丸いボタン。赤くしない） */
+const PanicButton: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => (
+  <group position={position} rotation={[0, rotY, 0]}>
+    <mesh position={[0, 0.03, 0]}><boxGeometry args={[0.13, 0.06, 0.1]} /><meshStandardMaterial color="#55534e" roughness={0.6} /></mesh>
+    <mesh position={[0, 0.066, 0.005]}><cylinderGeometry args={[0.028, 0.03, 0.016, 24]} /><meshStandardMaterial color="#a8903c" roughness={0.5} /></mesh>
+  </group>
+);
+
+const GuardRoom: React.FC<{ guard?: boolean; standing?: boolean; directorChair?: boolean }> = ({ guard = false, standing = false, directorChair = false }) => {
   const wall = useMemo(() => new THREE.MeshStandardMaterial({ color: "#a99e88", roughness: 0.9 }), []);
   // テープは黒い箱。白いラベル（文字なし）は背の面だけ（全部の面に貼ると枠だけの箱に見えた）
   const tapeMats = useMemo(() => {
@@ -294,6 +310,7 @@ const GuardRoom: React.FC<{ guard?: boolean }> = ({ guard = false }) => {
         <mesh position={[0.07, 0.03, 0.066]}><boxGeometry args={[0.03, 0.02, 0.01]} /><meshStandardMaterial color="#2a2a2a" /></mesh>
       </group>
       <PaperStack position={[0.05, 0.76, -1.1]} rotY={0.05} seed={3} n={4} />
+      <PanicButton position={[0.86, 0.76, -1.05]} rotY={-0.2} />
       {/* 右の壁の録画機の棚（3段）。上の段のテープ立てに1本分の空き */}
       <group position={[2.25, 0, -0.6]} rotation={[0, -Math.PI / 2, 0]}>
         {[0.55, 0.95, 1.35, 1.75].map((y) => (
@@ -314,6 +331,19 @@ const GuardRoom: React.FC<{ guard?: boolean }> = ({ guard = false }) => {
       </group>
       <Chair position={[0, 0, -0.55]} rotY={Math.PI} />
       {guard ? <Figure clip="Sitting_Idle_Loop" position={[0, 0, -0.65]} rotationY={Math.PI} build={GUARD_90} glasses={false} /> : null}
+      {/* e：机を離れて立つ警備員（後ろ姿。部屋の左の扉の方を向く） */}
+      {standing ? <Figure clip="Idle_Loop" position={[-1.25, 0, 0.35]} rotationY={-Math.PI / 2 - 0.25} build={GUARD_90} glasses={false} /> : null}
+      {/* d：警備の責任者の部屋の椅子。座面に小さな空の金の額（マネの絵の額）を寝かせて置く */}
+      {directorChair ? (
+        <group position={[-1.5, 0, 1.0]} rotation={[0, 0.7, 0]}>
+          <Chair position={[0, 0, 0]} />
+          {/* 座面に立てて、背もたれに寄りかからせる（椅子と分かるように背もたれを見せる） */}
+          <group position={[0, 0.72, -0.1]} rotation={[-0.2, 0, 0]}>
+            <GoldFrame position={[0, 0, -0.05]} w={0.3} h={0.36} empty night border={0.045} />
+          </group>
+          <pointLight position={[0.4, 1.3, 0.6]} intensity={2.4} distance={3.5} color="#f0e2c4" />
+        </group>
+      ) : null}
     </group>
   );
 };
@@ -324,6 +354,10 @@ export const InsertGuardDesk009: React.FC<SceneProps> = ({ variant = "a" }) => {
     // 2026-11-29 checks：モニターが上で切れていたので、少し上を向ける
     b: [{ pos: [-0.15, 1.18, -0.25], target: [-0.3, 1.08, -1.5], fov: 40 }, { pos: [-0.17, 1.17, -0.33], target: [-0.3, 1.08, -1.5], fov: 39.5 }],
     c: [{ pos: [1.05, 1.35, 0.3], target: [2.25, 1.25, -0.6], fov: 38 }, { pos: [1.15, 1.34, 0.22], target: [2.25, 1.25, -0.6], fov: 37.5 }],
+    // d：椅子の上の空の額（斜め上から）、e：机から離れて立つ警備員（後ろから）、f：机の端のボタンに寄る（止めたカメラ）
+    d: [{ pos: [-0.35, 1.2, 2.2], target: [-1.5, 0.7, 1.0], fov: 38 }, { pos: [-0.4, 1.19, 2.1], target: [-1.5, 0.7, 1.0], fov: 37.6 }],
+    e: [{ pos: [1.7, 1.55, 1.55], target: [-0.7, 1.0, -0.3], fov: 46 }, { pos: [1.62, 1.54, 1.45], target: [-0.7, 1.0, -0.3], fov: 45.6 }],
+    f: [{ pos: [0.6, 1.08, -0.5], target: [0.86, 0.8, -1.05], fov: 34 }, { pos: [0.6, 1.08, -0.5], target: [0.86, 0.8, -1.05], fov: 34 }],
     // 確認用（台本では使わない）：座った人物を真横から。上体が背もたれや机に入っていないか（F-053）
     side: [{ pos: [1.7, 0.95, -0.65], target: [0, 0.85, -0.65], fov: 40 }, { pos: [1.7, 0.95, -0.65], target: [0, 0.85, -0.65], fov: 40 }],
   };
@@ -331,7 +365,7 @@ export const InsertGuardDesk009: React.FC<SceneProps> = ({ variant = "a" }) => {
   return (
     <Stage fog={0.01} exposure={1.1} bloom={0} bg="#0d0c0b" hemi={["#d8d2c4", "#2a241c", 0.45]}>
       <Cam006 from={from} to={to} near={0.03} far={40} />
-      <GuardRoom guard={variant === "a" || variant === "side"} />
+      <GuardRoom guard={variant === "a" || variant === "side"} standing={variant === "e"} directorChair={variant === "d"} />
     </Stage>
   );
 };
@@ -608,7 +642,65 @@ export const InsertMuseumHall009: React.FC<SceneProps> = ({ variant = "a" }) => 
 /* ---------- dutch_room：オランダの間 ---------- */
 
 /** 部屋（x -5〜5、z -4〜4、高さ6m）。北の壁（z=-4）に額、東の壁に暖炉、西の壁に窓2つ */
-const DutchRoom: React.FC<{ night: boolean; emptyCenter: boolean }> = ({ night, emptyCenter }) => {
+/** 彫りのある木の戸棚（四角い板の浮き彫りで表す） */
+const CarvedCabinet: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => {
+  const wood = useMemo(() => new THREE.MeshStandardMaterial({ color: "#3a2618", roughness: 0.7 }), []);
+  const panel = useMemo(() => new THREE.MeshStandardMaterial({ color: "#4a3220", roughness: 0.65 }), []);
+  return (
+    <group position={position} rotation={[0, rotY, 0]}>
+      <mesh position={[0, 0.6, 0]} material={wood} castShadow><boxGeometry args={[1.3, 1.2, 0.55]} /></mesh>
+      <mesh position={[0, 1.23, 0]} material={wood}><boxGeometry args={[1.4, 0.06, 0.62]} /></mesh>
+      {[-0.32, 0.32].map((x) => [0.35, 0.85].map((y) => (
+        <mesh key={`${x}${y}`} position={[x, y, 0.285]} material={panel}><boxGeometry args={[0.5, 0.38, 0.03]} /></mesh>
+      )))}
+      {/* 横の面：銅版画の自画像が掛かっていた小さな額（中は空） */}
+      <group position={[0.66, 0.85, 0]} rotation={[0, Math.PI / 2, 0]}>
+        <GoldFrame position={[0, 0, -0.05]} w={0.2} h={0.22} empty night border={0.03} />
+      </group>
+    </group>
+  );
+};
+
+/** 床に立てかけた額入りの絵（木の板に描かれた自画像の代わり。実在の絵に似せない暗い面） */
+const LeaningFrame: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => (
+  <group position={position} rotation={[0, rotY, 0]}>
+    <group rotation={[-0.22, 0, 0]} position={[0, 0.58, 0]}>
+      <GoldFrame position={[0, 0, -0.05]} w={0.95} h={1.15} seed={4} night />
+    </group>
+  </group>
+);
+
+/** 3階の展示室（夜）。暗い緑の壁に、大きな額の絵が1枚そのまま掛かる */
+const Gallery3: React.FC = () => {
+  const winLight = useMemo(() => {
+    const l = new THREE.SpotLight("#8fa4d0", 120, 18, 0.9, 0.7, 1.4);
+    l.position.set(-3.8, 3.2, 1.6);
+    l.target.position.set(0.5, 1.6, -3.0);
+    return l;
+  }, []);
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[8, 7]} /><meshStandardMaterial color="#3e3024" roughness={0.8} /></mesh>
+      <mesh position={[0, 2.5, -3.5]}><planeGeometry args={[8, 5]} /><meshStandardMaterial color="#3c4a3e" roughness={0.9} /></mesh>
+      <mesh position={[-4, 2.5, 0]} rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[7, 5]} /><meshStandardMaterial color="#38453a" roughness={0.9} /></mesh>
+      <mesh position={[4, 2.5, 0]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[7, 5]} /><meshStandardMaterial color="#38453a" roughness={0.9} /></mesh>
+      <mesh position={[0, 5, 0]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[8, 7]} /><meshStandardMaterial color="#2e241a" roughness={0.9} /></mesh>
+      {/* 西の窓（外の夜の光） */}
+      <group position={[-3.97, 2.6, 1.2]} rotation={[0, Math.PI / 2, 0]}>
+        <mesh position={[0, 0, -0.01]}><planeGeometry args={[1.4, 2.4]} /><meshStandardMaterial color="#4a3a2a" roughness={0.8} /></mesh>
+        <mesh><planeGeometry args={[1.2, 2.2]} /><meshStandardMaterial color="#000" emissive="#4a5a7a" emissiveIntensity={0.55} /></mesh>
+      </group>
+      <primitive object={winLight} />
+      <primitive object={winLight.target} />
+      <GoldFrame position={[0.3, 2.2, -3.47]} w={2.3} h={2.0} seed={5} night />
+      <GoldFrame position={[-2.6, 2.0, -3.47]} w={0.8} h={1.0} seed={6} night />
+      <GoldFrame position={[2.9, 2.0, -3.47]} w={0.7} h={0.9} seed={7} night />
+      <mesh position={[0.3, 0.25, -1.6]}><boxGeometry args={[1.6, 0.45, 0.45]} /><meshStandardMaterial color="#2e2218" roughness={0.75} /></mesh>
+    </group>
+  );
+};
+
+const DutchRoom: React.FC<{ night: boolean; emptyCenter: boolean; leaning?: boolean }> = ({ night, emptyCenter, leaning = false }) => {
   const wallN = useTiled(damaskTex(), 10, 6, 2.2, { color: night ? "#c8d0c0" : "#ffffff" });
   const wallE = useTiled(damaskTex(), 8, 6, 2.2, { color: night ? "#c8d0c0" : "#ffffff" });
   const winLight = useMemo(() => {
@@ -648,25 +740,58 @@ const DutchRoom: React.FC<{ night: boolean; emptyCenter: boolean }> = ({ night, 
       <GoldFrame position={[-2.6, 4.2, -3.97]} w={0.8} h={0.95} empty={false} seed={3} night={night} />
       {/* 低い棚と椅子（部屋の家具。人物なし） */}
       <mesh position={[0, 0.45, -3.6]}><boxGeometry args={[2.2, 0.9, 0.55]} /><meshStandardMaterial color="#3a2a1e" roughness={0.7} /></mesh>
+      {/* e・g：西の壁ぎわの戸棚と、立てかけて残された額入りの絵。床に懐中電灯の光の輪（動かさない） */}
+      {leaning ? (
+        <group>
+          <CarvedCabinet position={[-3.9, 0, -1.2]} rotY={Math.PI / 2} />
+          <LeaningFrame position={[-3.05, 0, -1.2]} rotY={Math.PI / 2} />
+          <TorchPool />
+        </group>
+      ) : null}
     </group>
   );
 };
 
+/** 床の懐中電灯の光の輪（止めた光。人物と光源は描かない） */
+const TorchPool: React.FC = () => {
+  const l = useMemo(() => {
+    const s = new THREE.SpotLight("#ffeccc", 45, 9, 0.42, 0.7, 1.3);
+    s.position.set(-1.0, 1.9, 0.6);
+    s.target.position.set(-3.3, 0.45, -1.2);
+    return s;
+  }, []);
+  return (<group><primitive object={l} /><primitive object={l.target} /></group>);
+};
+
 export const InsertDutchRoom009: React.FC<SceneProps> = ({ variant = "b" }) => {
+  if (variant === "f") {
+    const [f, t]: [CamKey, CamKey] = [{ pos: [0.6, 1.7, 3.0], target: [0.3, 2.0, -3.5], fov: 44 }, { pos: [0.6, 1.7, 2.8], target: [0.3, 2.0, -3.5], fov: 43.6 }];
+    return (
+      <Stage fog={0.01} exposure={1.5} bloom={0} bg="#0b0d12" hemi={["#7a88a8", "#2a2016", 1.2]}>
+        <Cam006 from={f} to={t} near={0.05} far={50} />
+        <Gallery3 />
+      </Stage>
+    );
+  }
   const cams: Record<string, [CamKey, CamKey]> = {
     a: [{ pos: [1.8, 1.75, 3.0], target: [-0.6, 2.4, -4], fov: 44 }, { pos: [1.7, 1.75, 2.8], target: [-0.6, 2.4, -4], fov: 43.5 }],
     // 空の額を正面から（サムネイルの候補）。真ん中に置く
     b: [{ pos: [0, 2.3, 1.6], target: [0, 2.45, -4], fov: 40 }, { pos: [0, 2.3, 1.35], target: [0, 2.45, -4], fov: 39.5 }],
     c: [{ pos: [2.6, 1.9, 0.8], target: [0, 2.5, -4], fov: 40 }, { pos: [2.5, 1.9, 0.65], target: [0, 2.5, -4], fov: 39.5 }],
     d: [{ pos: [-2.6, 1.75, 3.2], target: [3.0, 2.2, -2.2], fov: 46 }, { pos: [-2.45, 1.75, 3.0], target: [3.0, 2.2, -2.2], fov: 45.5 }],
+    // e：戸棚と立てかけた額を部屋の中ほどから、g：同じ額に低く寄る（止めに近い）
+    e: [{ pos: [0.4, 1.55, 1.6], target: [-3.3, 0.6, -1.2], fov: 42 }, { pos: [0.3, 1.54, 1.5], target: [-3.3, 0.6, -1.2], fov: 41.6 }],
+    g: [{ pos: [-1.6, 0.75, 0.2], target: [-3.1, 0.6, -1.2], fov: 40 }, { pos: [-1.65, 0.75, 0.15], target: [-3.1, 0.6, -1.2], fov: 40 }],
+    // h：昼、空の額を左下から見上げる（2026-12-01、s077 の美術館の説明「戻ると信じて掛けている」。b の正面・c の夜の斜めとは別の角度）
+    h: [{ pos: [-2.2, 1.35, 1.3], target: [0.1, 2.5, -4], fov: 38 }, { pos: [-2.1, 1.35, 1.1], target: [0.1, 2.5, -4], fov: 37.6 }],
   };
   const [from, to] = useCamPair(cams, variant, "b");
-  const night = variant === "a" || variant === "c";
+  const night = variant === "a" || variant === "c" || variant === "e" || variant === "g";
   // 夜も、静止画1コマで額の並んだ部屋と分かる明るさにする（F-052。最初は上位10%の明るさが 13 で暗すぎた）
   return (
     <Stage fog={0.008} exposure={night ? 1.45 : 1.05} bloom={0} bg={night ? "#0b0d12" : "#c8c4bc"} hemi={night ? ["#7a88a8", "#2a2016", 1.3] : ["#fff4e4", "#5a4a3a", 1.2]}>
       <Cam006 from={from} to={to} near={0.05} far={60} />
-      <DutchRoom night={night} emptyCenter={variant !== "a"} />
+      <DutchRoom night={night} emptyCenter={variant !== "a"} leaning={variant === "e" || variant === "g"} />
     </Stage>
   );
 };
@@ -757,6 +882,112 @@ export const InsertCaseRoom009: React.FC<SceneProps> = ({ variant = "a" }) => {
     <Stage fog={0.008} exposure={1.0} bloom={0} bg="#9aa0a4" hemi={["#eef0f2", "#4a4a48", 0.9]}>
       <Cam006 from={from} to={to} near={0.03} far={40} />
       <CaseOffice variant={variant} />
+    </Stage>
+  );
+};
+
+/* ---------- letter_desk：1994年の事務所の机（2026-12-01） ---------- */
+
+/** タイプで打った手紙（読めない灰色の線だけ） */
+const letterTex = () =>
+  canvasTex("letter009", 256, 340, (c) => {
+    c.fillStyle = "#f1eee6"; c.fillRect(0, 0, 256, 340);
+    c.fillStyle = "rgba(60,60,60,0.55)";
+    let y = 40;
+    for (let k = 0; k < 16; k++) {
+      const w = k === 0 ? 90 : k % 5 === 4 ? 120 : 176 - (k % 3) * 14;
+      c.fillRect(36, y, w, 5);
+      y += k === 0 ? 22 : 14;
+    }
+  });
+/** 封筒（白。ふたの V の線だけ） */
+const envelopeTex = () =>
+  canvasTex("envelope009", 256, 128, (c) => {
+    c.fillStyle = "#eeebe2"; c.fillRect(0, 0, 256, 128);
+    c.strokeStyle = "rgba(120,110,95,0.5)"; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(4, 4); c.lineTo(128, 70); c.lineTo(252, 4); c.stroke();
+  });
+/** 新聞（題字なし。段組みの灰色の線と、数字の並ぶ表の欄） */
+const newsTex = () =>
+  canvasTex("news009", 512, 360, (c) => {
+    c.fillStyle = "#e4dfd2"; c.fillRect(0, 0, 512, 360);
+    c.fillStyle = "rgba(70,70,70,0.5)";
+    for (let col = 0; col < 3; col++) {
+      for (let k = 0; k < 26; k++) c.fillRect(20 + col * 128, 24 + k * 12, 104 - (k % 4) * 6, 4);
+    }
+    // 右の列：数字の並ぶ表（短い線を2列に）
+    c.fillStyle = "rgba(55,55,55,0.6)";
+    for (let k = 0; k < 24; k++) { c.fillRect(404, 24 + k * 13, 40, 5); c.fillRect(456, 24 + k * 13, 34, 5); }
+  });
+
+const Lamp: React.FC<{ position: V3; on: number }> = ({ position, on }) => (
+  <group position={position}>
+    <mesh position={[0, 0.015, 0]}><cylinderGeometry args={[0.09, 0.1, 0.03, 20]} /><meshStandardMaterial color="#2a2a28" roughness={0.5} /></mesh>
+    <mesh position={[0, 0.2, 0]}><cylinderGeometry args={[0.012, 0.012, 0.38, 10]} /><meshStandardMaterial color="#2a2a28" roughness={0.5} /></mesh>
+    <mesh position={[0.05, 0.4, 0.06]} rotation={[0.5, 0, -0.3]}><coneGeometry args={[0.11, 0.16, 20, 1, true]} /><meshStandardMaterial color="#2d4a3a" roughness={0.5} side={THREE.DoubleSide} /></mesh>
+    {on > 0 ? <pointLight position={[0.1, 0.28, 0.14]} intensity={2.6 * on} distance={2.4} color="#ffd9a8" /> : null}
+  </group>
+);
+
+const LetterDesk: React.FC<{ variant: string }> = ({ variant }) => {
+  const night = variant === "a" || variant === "c" || variant === "e";
+  const letter = letterTex();
+  const env = envelopeTex();
+  const news = newsTex();
+  const top = 0.762;
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[6, 5]} /><meshStandardMaterial color="#3e352c" roughness={0.85} /></mesh>
+      <mesh position={[0, 1.4, -1.2]}><planeGeometry args={[6, 2.8]} /><meshStandardMaterial color={night ? "#6e665a" : "#a8a090"} roughness={0.9} /></mesh>
+      {/* 左の窓（昼・朝は外の光） */}
+      <group position={[-1.6, 1.55, -1.18]}>
+        <mesh><planeGeometry args={[1.0, 1.2]} /><meshStandardMaterial color="#000" emissive={night ? "#2a3446" : "#dfe6ea"} emissiveIntensity={night ? 0.4 : 0.9} /></mesh>
+        <mesh position={[0, 0, 0.01]}><boxGeometry args={[0.05, 1.2, 0.02]} /><meshStandardMaterial color="#4a3a2a" /></mesh>
+      </group>
+      {night ? null : <directionalLight position={[-2, 3, 1]} intensity={1.2} color="#fff4e4" />}
+      <Desk position={[0, 0, -0.5]} w={1.5} />
+      <Lamp position={[0.5, top, -0.7]} on={variant === "a" || variant === "e" ? 1 : variant === "c" ? 0.45 : 0} />
+      {/* 手紙と封筒 */}
+      {variant === "a" || variant === "e" || variant === "c" ? (
+        <group>
+          <mesh position={[0.02, top + 0.002, -0.42]} rotation={[-Math.PI / 2, 0, 0.08]}><planeGeometry args={[0.21, 0.28]} /><meshStandardMaterial map={letter} roughness={0.85} /></mesh>
+          <mesh position={[-0.28, top + 0.003, -0.5]} rotation={[-Math.PI / 2, 0, -0.15]}><planeGeometry args={[0.24, 0.12]} /><meshStandardMaterial map={env} roughness={0.85} /></mesh>
+          {variant === "c" ? (
+            <mesh position={[-0.26, top + 0.006, -0.33]} rotation={[-Math.PI / 2, 0, 0.1]}><planeGeometry args={[0.24, 0.12]} /><meshStandardMaterial map={env} roughness={0.85} /></mesh>
+          ) : null}
+        </group>
+      ) : null}
+      {/* 広げた新聞 */}
+      {variant === "b" ? (
+        <mesh position={[0, top + 0.002, -0.45]} rotation={[-Math.PI / 2, 0, 0.04]}><planeGeometry args={[0.6, 0.42]} /><meshStandardMaterial map={news} roughness={0.9} /></mesh>
+      ) : null}
+      {/* 朝：たたんだ新聞とコーヒーカップ */}
+      {variant === "d" ? (
+        <group>
+          <mesh position={[-0.05, top + 0.012, -0.45]} rotation={[0, 0.15, 0]}><boxGeometry args={[0.3, 0.02, 0.42]} /><meshStandardMaterial color="#ddd8cb" roughness={0.9} /></mesh>
+          <mesh position={[-0.05, top + 0.0225, -0.45]} rotation={[-Math.PI / 2, 0, 0.15]}><planeGeometry args={[0.29, 0.41]} /><meshStandardMaterial map={news} roughness={0.9} /></mesh>
+          <mesh position={[0.32, top + 0.05, -0.35]}><cylinderGeometry args={[0.04, 0.035, 0.1, 20]} /><meshStandardMaterial color="#e8e4da" roughness={0.4} /></mesh>
+          <mesh position={[0.365, top + 0.05, -0.35]} rotation={[0, 0, Math.PI / 2]}><torusGeometry args={[0.022, 0.006, 8, 16]} /><meshStandardMaterial color="#e8e4da" roughness={0.4} /></mesh>
+        </group>
+      ) : null}
+    </group>
+  );
+};
+
+export const InsertLetterDesk009: React.FC<SceneProps> = ({ variant = "a" }) => {
+  const cams: Record<string, [CamKey, CamKey]> = {
+    a: [{ pos: [0.75, 1.35, 0.75], target: [-0.05, 0.76, -0.45], fov: 40 }, { pos: [0.7, 1.33, 0.68], target: [-0.05, 0.76, -0.45], fov: 39.6 }],
+    b: [{ pos: [0.12, 1.2, -0.05], target: [0.05, 0.76, -0.45], fov: 40 }, { pos: [0.12, 1.2, -0.05], target: [0.05, 0.76, -0.45], fov: 40 }],
+    c: [{ pos: [0.75, 1.35, 0.75], target: [-0.1, 0.76, -0.42], fov: 40 }, { pos: [0.72, 1.34, 0.7], target: [-0.1, 0.76, -0.42], fov: 39.8 }],
+    d: [{ pos: [-0.85, 1.3, 0.55], target: [0.05, 0.76, -0.45], fov: 40 }, { pos: [-0.8, 1.29, 0.5], target: [0.05, 0.76, -0.45], fov: 39.7 }],
+    e: [{ pos: [0.06, 1.12, -0.2], target: [0.02, 0.76, -0.42], fov: 38 }, { pos: [0.06, 1.12, -0.2], target: [0.02, 0.76, -0.42], fov: 38 }],
+  };
+  const [from, to] = useCamPair(cams, variant, "a");
+  const night = variant === "a" || variant === "c" || variant === "e";
+  return (
+    <Stage fog={0.01} exposure={night ? 1.3 : 1.0} bloom={0} bg={night ? "#0c0b0a" : "#bdb7aa"} hemi={night ? ["#8a8070", "#1e1a14", 0.55] : ["#fff4e4", "#5a4a3a", 1.0]}>
+      <Cam006 from={from} to={to} near={0.02} far={30} />
+      <LetterDesk variant={variant} />
     </Stage>
   );
 };
