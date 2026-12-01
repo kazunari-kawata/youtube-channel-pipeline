@@ -153,6 +153,28 @@ rules:
   insert/morning_street_98: [{key: amb_street, at: 0.0}]    # 朝の住宅地の通り（サイレン・無線は入れない）
   insert/courtroom_99:      [{key: amb_room, at: 0.0}]      # 連邦の法廷（静かな室内）
   insert/case_boxes:        [{key: paper, at: 0.3}]         # 判決の紙の束と段ボールの箱（紙を置く音）
+  # 014 ダンバー（1997〜2001年のロサンゼルス）。いまある環境音を使い回す（人の声・無線・サイレン・電話の呼び出し音・警報の音・パーティーの音楽は入れない）
+  insert/dunbar_depot:      [{key: amb_street, at: 0.0}]    # 工場街の基地の外（遠くの車、街灯のジー）
+  insert/depot_lot:         [{key: amb_street, at: 0.0}]    # 基地の外の駐車場と歩道
+  insert/depot_inside:      [{key: amb_room, at: 0.0}]      # 基地の中の通路・金庫の区画の外（警報の音は入れない）
+  insert/depot_garage:      [{key: amb_room, at: 0.0}]      # 基地の車庫と装甲車（エンジンは掛けない）
+  insert/depot_dock:        [{key: amb_street, at: 0.0}]    # 荷積み場（屋外）
+  insert/la_industrial:     [{key: amb_street, at: 0.0}]    # 1990年代の工場街
+  insert/party_house_97:    [{key: amb_street, at: 0.0}]    # 夜の住宅地の家の外（パーティーの音楽・話し声は入れない）
+  insert/fbi_office_la:     [{key: amb_room, at: 0.0}]      # 1997〜2001年の FBI の事務所（タイプライターの音の amb_office は使わない）
+  insert/fbi_lab_97:        [{key: amb_room, at: 0.0}]      # FBI の研究所の机
+  insert/truck_lot_97:      [{key: amb_street, at: 0.0}]    # 貸しトラックの置き場
+  insert/truck_counter_97:  [{key: amb_room, at: 0.0}]      # 貸しトラックの店のカウンター（人の声は入れない）
+  insert/suburb_house_97:   [{key: amb_road, at: 0.0}]      # 郊外の住宅地（風、虫）
+  insert/vegas_night_97:    [{key: amb_street, at: 0.0}]    # ラスベガスの夜の通り（カジノの音・音楽は入れない）
+  insert/office_tower_97:   [{key: amb_court, at: 0.0}]     # 大通りの事務所ビルの外
+  insert/law_office_97:     [{key: amb_room, at: 0.0}]      # 弁護士事務所の机
+  insert/keys_papers:       [{key: paper, at: 0.3}]         # 机の上の書類と鍵（紙を置く音）
+  insert/cash_bands:        [{key: amb_room, at: 0.0}]      # 帯の付いた札束（静かな室内）
+  insert/arrest_street_00:  [{key: amb_street, at: 0.0}]    # 朝の住宅地の通り（サイレン・無線は入れない）
+  insert/courtroom_la01:    [{key: amb_room, at: 0.0}]      # 連邦の法廷（静かな室内）
+  insert/court_ext_01:      [{key: amb_court, at: 0.0}]     # 裁判所の外
+  insert/case_files_03:     [{key: paper, at: 0.3}]         # 判決の紙の束と段ボールの箱（紙を置く音）
 
 # 使わない音（台帳に足すときも、ファイル名・検索語に入っていたら香盤表が止める）
 forbidden:

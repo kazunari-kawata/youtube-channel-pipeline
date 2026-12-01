@@ -37,7 +37,9 @@ stages:
       plan に英語を残す。13の物件の段落は visuals で ca9_pace_2003 の2頁目から切り出す候補（証人の名前を入れない）(4) own_maps は la_basin（downtown・mateo・long_beach・bellflower、ロングビーチの点線は直線で約29キロ）と southwest（LA・ラスベガス・ヒューストン） (5) 本人の写真は f022 待ち。冒頭は判決の表紙とシルエット。香盤表に
       F-022 の注意が1件残る (6) 今の価値は約3,900万ドル（約63億円、2026-11-27 の159.39円）
   script:
-    status: todo
+    status: doing
+    run: 20261201T0036Z
+    started: '2026-12-01T00:36:53Z'
   visuals:
     status: todo
   checks:
