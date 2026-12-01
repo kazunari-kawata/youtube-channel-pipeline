@@ -260,9 +260,9 @@
   "visual": {
    "kind": "cta",
    "docs": [
-    "ca4_ghantt_caption",
-    "fbi_charloot",
-    "ca4_chambers_caption"
+    "cta_ghantt_p1",
+    "cta_ghantt_p2",
+    "cta_chambers_p2"
    ],
    "note": "この回で使った本物の記録3枚を、少し傾けて順に出す（文字は出さない。声と字幕で言う）"
   },
@@ -271,9 +271,9 @@
    "visual": {
     "kind": "cta",
     "docs": [
-     "ca4_ghantt_caption",
-     "fbi_charloot",
-     "ca4_chambers_caption"
+     "cta_ghantt_p1",
+     "cta_ghantt_p2",
+     "cta_chambers_p2"
     ],
     "button": true,
     "note": "記録を少し暗くし、真ん中に赤い「チャンネル登録」のボタン（2文目の所）"

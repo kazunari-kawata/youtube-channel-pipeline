@@ -745,7 +745,8 @@ export const InsertFbiOffice013: React.FC<SceneProps> = ({ variant = "a" }) => {
     // 起訴の書類の束と電話（少しだけ寄る）
     f: [{ pos: [0.42, 1.28, -0.72], target: [0.08, 0.77, -1.55], fov: 38 }, { pos: [0.4, 1.26, -0.78], target: [0.08, 0.77, -1.55], fov: 38 }],
     // 夜の窓辺の机：受話器を置いた電話とメモ、窓の外の街の灯り
-    g: [{ pos: [3.3, 1.28, -2.05], target: [4.6, 0.98, -2.75], fov: 42 }, { pos: [3.34, 1.27, -2.08], target: [4.6, 0.98, -2.75], fov: 42 }],
+    // 2026-12-01 checks：電話とメモが画面の下で字幕（F-105）の帯に隠れたので、少し下を向けた（約7度）
+    g: [{ pos: [3.3, 1.28, -2.05], target: [4.6, 0.78, -2.75], fov: 42 }, { pos: [3.34, 1.27, -2.08], target: [4.6, 0.78, -2.75], fov: 42 }],
     // 冬の終わりの窓辺の机：厚いファイルを閉じる手元
     h: [{ pos: [4.25, 1.5, -1.55], target: [4.36, 0.8, -2.52], fov: 40 }, { pos: [4.25, 1.5, -1.55], target: [4.36, 0.8, -2.52], fov: 40 }],
     // 掲示板（捜査官の肩越し）
@@ -1096,7 +1097,8 @@ export const InsertBank013: React.FC<SceneProps> = ({ variant = "a" }) => {
     // 机に並べた箱と捜査官の手元（止める）
     f: [{ pos: [0.5, 1.5, 0.35], target: [0.02, 0.88, -0.62], fov: 40 }, { pos: [0.5, 1.5, 0.35], target: [0.02, 0.88, -0.62], fov: 40 }],
     // 窓口の奥の事務机（係の席の後ろから、机の上の書式とスタンプ台、その向こうの窓口のガラス。止める）
-    g: [{ pos: [4.25, 1.52, -3.25], target: [2.45, 0.92, -2.45], fov: 46 }, { pos: [4.25, 1.52, -3.25], target: [2.45, 0.92, -2.45], fov: 46 }],
+    // 2026-12-01 checks：書式と鉛筆が画面の下で字幕（F-105）の帯に隠れたので、少し下を向けた（約6度）
+    g: [{ pos: [4.25, 1.52, -3.25], target: [2.45, 0.69, -2.45], fov: 46 }, { pos: [4.25, 1.52, -3.25], target: [2.45, 0.69, -2.45], fov: 46 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   const lobby = variant === "a" || variant === "c" || variant === "g";
@@ -1273,13 +1275,14 @@ const BreakRoom: React.FC<{ summer?: boolean }> = ({ summer = false }) => {
         <mesh position={[0, 0.74, 0]} castShadow receiveShadow><boxGeometry args={[0.8, 0.04, 0.8]} /><meshStandardMaterial color="#c8c0ae" roughness={0.5} /></mesh>
         <mesh position={[0, 0.37, 0]}><cylinderGeometry args={[0.05, 0.05, 0.72, 10]} /><meshStandardMaterial color="#4a4c50" roughness={0.5} metalness={0.4} /></mesh>
         <mesh position={[0, 0.02, 0]}><cylinderGeometry args={[0.28, 0.3, 0.04, 20]} /><meshStandardMaterial color="#4a4c50" roughness={0.5} metalness={0.4} /></mesh>
-        <mesh position={[0.15, 0.81, 0.1]}><cylinderGeometry args={[0.04, 0.035, 0.1, 16]} /><meshStandardMaterial color="#e6e2d8" roughness={0.5} /></mesh>
+        {/* 紙コップ。summer（g）はテーブルの奥（2026-12-01 checks：手前だと画面の下で字幕 F-105 の帯に隠れた） */}
+        <mesh position={summer ? [-0.02, 0.81, -0.3] : [0.15, 0.81, 0.1]}><cylinderGeometry args={[0.04, 0.035, 0.1, 16]} /><meshStandardMaterial color="#e6e2d8" roughness={0.5} /></mesh>
       </group>
       <OfficeChair position={[-1.15, 0, -0.9]} rotY={Math.PI / 2 + (summer ? 0.3 : 0)} color="#5a5048" />
       <OfficeChair position={summer ? [0.3, 0, -1.6] : [0.15, 0, -0.9]} rotY={-Math.PI / 2 - (summer ? 0.7 : 0)} color="#5a5048" />
       {summer ? null : <Figure clip="Sitting_Talking_Loop" position={seat(-1.15, -0.9, Math.PI / 2)} rotationY={Math.PI / 2} build={GHANTT_97} glasses={false} />}
       {summer ? null : <Figure clip="Sitting_Talking_Loop" position={seat(0.15, -0.9, -Math.PI / 2)} rotationY={-Math.PI / 2} build={CAMPBELL_97} glasses={false} timeOffset={1.3} />}
-      {summer ? <FoldedPaper position={[-0.62, 0.762, -0.95]} rotY={0.35} /> : null}
+      {summer ? <FoldedPaper position={[-0.62, 0.762, -1.02]} rotY={0.35} /> : null}
       <CeilingLights y={2.69} xs={[-1.2, 1.2]} zs={[-1.0, 1.2]} w={0.3} d={1.2} glow={1.0} />
       {[[-1.2, -1.0], [1.2, -1.0], [0, 1.2]].map(([x, z], k) => <pointLight key={k} position={[x, 2.45, z]} intensity={13} distance={9} decay={1.6} color="#eef4e6" />)}
     </group>
@@ -1304,7 +1307,8 @@ export const InsertLoomisOffice013: React.FC<SceneProps> = ({ variant = "a" }) =
     // 事務所の机の、懸賞の告知の紙と電話（右手前の斜め上から。止める）
     f: [{ pos: [0.42, 1.3, -1.12], target: [0.02, 0.76, -1.98], fov: 38 }, { pos: [0.42, 1.3, -1.12], target: [0.02, 0.76, -1.98], fov: 38 }],
     // 夏の朝の休憩室：テーブルの新聞と紙コップ、奥に窓（止める）
-    g: [{ pos: [0.18, 1.23, -0.24], target: [-0.78, 0.88, -1.4], fov: 42 }, { pos: [0.18, 1.23, -0.24], target: [-0.78, 0.88, -1.4], fov: 42 }],
+    // 2026-12-01 checks：新聞と紙コップが字幕（F-105）の帯にかかったので、物をテーブルの奥へ寄せ、少しだけ下を向けた
+    g: [{ pos: [0.18, 1.23, -0.24], target: [-0.78, 0.82, -1.4], fov: 42 }, { pos: [0.18, 1.23, -0.24], target: [-0.78, 0.82, -1.4], fov: 42 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   const night = variant === "c";

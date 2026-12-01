@@ -12,12 +12,15 @@
 - {name: ca4_ghantt_theft, file: court/ca4_99-4383_ghantt_2000.pdf, page: 2, dpi: 200, crop: [0.09, 0.272, 0.72, 0.3855]}   # 金庫の責任者、バンに 17,044,200ドル、倉庫で仲間が待つ、等分の約束、3万ドル未満でメキシコへ
 - {name: ca4_ghantt_hiding, file: court/ca4_99-4383_ghantt_2000.pdf, page: 2, dpi: 200, crop: [0.09, 0.372, 0.72, 0.485]}   # マッキニーが何度もメキシコへ金を届けた、口座・貸金庫・貸し倉庫、1998年3月にメキシコの当局が逮捕。theft と1行（than $30,000* …）重なる
 - {name: ca4_ghantt_4m, file: court/ca4_99-4383_ghantt_2000.pdf, page: 2, dpi: 200, crop: [0.09, 0.487, 0.72, 0.5455]}   # 判決のとき：受け取ったのは3万ドル以下と認めつつ、約束で400万ドルを得たとした
+- {name: cta_ghantt_p1, file: court/ca4_99-4383_ghantt_2000.pdf, page: 1, dpi: 150, crop: [0.08, 0.06, 0.66, 0.50]}   # 登録のお願い（s020c、F-116）の背の記録：表紙の上から「Affirmed by unpublished per curiam opinion」まで（COUNSEL の段は入れない）
+- {name: cta_ghantt_p2, file: court/ca4_99-4383_ghantt_2000.pdf, page: 2, dpi: 150, crop: [0.09, 0.07, 0.65, 0.64]}   # 登録のお願いの背の記録：判決の本文の1ページ（OPINION から脚注まで。名前は被告人だけ）
 
 # ---------- 第4巡回区控訴裁判所の判決（ミシェル・チェンバース、No. 99-4735、2001年3月20日。PDF 6ページ） ----------
 - {name: ca4_chambers_caption, file: court/ca4_99-4735_chambers_2001.pdf, page: 1, dpi: 200, crop: [0.20, 0.165, 0.80, 0.566]}   # 表紙：UNITED STATES COURT OF APPEALS、v. MICHELLE DENISE CHAMBERS、日付。ガントの表紙と続けて出さない（似た見た目）
 - {name: ca4_chambers_theft, file: court/ca4_99-4735_chambers_2001.pdf, page: 2, dpi: 200, crop: [0.20, 0.505, 0.80, 0.613]}   # 1997年10月4日、トラック1台分の現金。300万ドル余りを置いていき、手にしたのは1,400万ドル近く
 - {name: ca4_chambers_hiding, file: court/ca4_99-4735_chambers_2001.pdf, page: 2, dpi: 200, crop: [0.20, 0.617, 0.80, 0.724]}   # 貸金庫を共犯者に借りさせる、口座に少しずつ、小切手で高い品を買い、落ちる前に引き出す
 - {name: ca4_chambers_plea, file: court/ca4_99-4735_chambers_2001.pdf, page: 2, dpi: 200, crop: [0.20, 0.727, 0.80, 0.7805]}   # 起訴され、銀行の金の窃盗1件・銀行詐欺1件・資金洗浄7件で有罪の答弁（3行目の後半は判決の説明の書き出し）。刑の92か月は3ページ目
+- {name: cta_chambers_p2, file: court/ca4_99-4735_chambers_2001.pdf, page: 2, dpi: 150, crop: [0.22, 0.20, 0.88, 0.75]}   # 登録のお願いの背の記録：ミシェル・チェンバースの判決の本文（OPINION から。名前は被告人だけ）
 
 # ---------- FBI シャーロット支局のページ（2012年の写し）の段落。prepare_materials.py が HTML の文字をそのまま組んだ画像（1800x1227、16行） ----------
 # 行の位置は prepare_materials.py が出す「上端」の割合。字体や幅を変えたら、ここも見直す

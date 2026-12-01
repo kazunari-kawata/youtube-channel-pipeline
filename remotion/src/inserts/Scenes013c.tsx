@@ -329,9 +329,10 @@ export const InsertHome013: React.FC<SceneProps> = ({ variant = "a" }) => {
       ) : null}
       {variant === "c" ? (
         <group position={[0.55, 0.76, 0.35]}>
-          <mesh position={[0.22, 0.002, 0.2]} rotation={[-Math.PI / 2, 0, 0.18]} receiveShadow><planeGeometry args={[0.15, 0.2]} /><meshStandardMaterial map={memoTex()} roughness={0.95} /></mesh>
-          <Pencil position={[0.34, 0.006, 0.24]} rotY={-0.9} />
-          <Mug position={[0.3, 0, -0.18]} rotY={2.2} color="#7a6a54" />
+          {/* 2026-12-01 checks：メモと鉛筆が画面の下で字幕（F-105）の帯に隠れたので、テーブルの奥へ（画面の高さの約7割より上に。カメラはそのまま） */}
+          <mesh position={[-0.05, 0.002, -0.15]} rotation={[-Math.PI / 2, 0, 0.18]} receiveShadow><planeGeometry args={[0.15, 0.2]} /><meshStandardMaterial map={memoTex()} roughness={0.95} /></mesh>
+          <Pencil position={[0.07, 0.006, -0.11]} rotY={-0.9} />
+          <Mug position={[0.27, 0, -0.33]} rotY={2.2} color="#7a6a54" />
         </group>
       ) : null}
     </Stage>
