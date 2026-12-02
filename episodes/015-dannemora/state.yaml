@@ -43,7 +43,9 @@ stages:
       plan.md の「台本の工程で決めたこと」。visuals への申し送り：(1) 35場面（plan.md の「新しく作るイメージ映像」）と人物 MATT_15・SWEAT_15・MITCHELL_15（2案）・OFFICER_15（2案）、(2) 地図 ny_north（点 capture・border_pt は国境の約2.4キロ南の「辺り」）、(3) 航空写真 naip_dannemora_wall
       に点を重ねる pins（初めての部品）と発電所の位置を NAIP で確かめる、(4) ep015.tsx の case cta・quote・where、(5) 新しい場面の効果音は config/sfx.yaml に足した、(6) 報告書の PDF は build/materials/nyig/ にクラウドで取った（build は Git に入らない）
   visuals:
-    status: todo
+    status: doing
+    run: 20261202T0037Z
+    started: '2026-12-02T00:37:34Z'
   checks:
     status: todo
   review:

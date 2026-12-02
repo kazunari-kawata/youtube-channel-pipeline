@@ -11,3 +11,6 @@ bgm:
 # 連邦の機関が撮った2人の写真は見つかっていない（連邦保安官局の手配書の写真も DOCCS のもの）。
 # 2026-12-01（materials）：ask f022 に残した（ユーザーが fair_use と判断するか、011・013・014 と同じ例外（F-079）にするか）。返事が来るまで ig_photo_doccs を残し、香盤表に F-022 の注意が残る
 person_photos: [ig_photo_doccs]
+
+# 素材から画面用のファイルまで（python pipeline/build_assets.py 015-dannemora）。地図は米国勢調査局の境界と Natural Earth（make_maps_015.py）
+assets_steps: ["fetch", "cut", "episodes/015-dannemora/make_maps_015.py", "episodes/015-dannemora/assets_015.py"]
