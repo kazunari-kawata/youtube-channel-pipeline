@@ -40,6 +40,7 @@ import { InsertArrestStreet00014, InsertCourtExt01014, InsertCourtroomLa01014 } 
 import { InsertFigures015 } from "./People015";
 import { InsertCellDawn015, InsertCellDay015, InsertCellNight015 } from "./Scenes015a";
 import { InsertCatwalk015 } from "./Scenes015b";
+import { InsertHonorBlock015 } from "./Scenes015c";
 import { InsertExitDiagram003, InsertForestFloor003, InsertPlaneClouds003, InsertRainForest003, InsertRainWindow003, InsertRiverBank003 } from "./Scenes003b";
 
 export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
@@ -191,4 +192,5 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   cell_dawn: InsertCellDawn015,
   cell_day: InsertCellDay015,
   catwalk: InsertCatwalk015,
+  honor_block: InsertHonorBlock015,
 };
