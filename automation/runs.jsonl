@@ -37,3 +37,4 @@
 {"run": "20261202T0037Z", "at": "2026-12-02T00:58:48Z", "episode": "015-dannemora", "stage": "visuals", "credits": 0, "connectors": [], "summary": "015 visuals 1回目：地図2枚・航空写真の点・ep015 の定義と登録・人物・房の7角度（残り32場面）"}
 {"run": "20261202T0237Z", "at": "2026-12-02T03:45:22Z", "episode": "015-dannemora", "stage": "visuals", "credits": 0, "connectors": [], "summary": "015 visuals 2回目：残り32場面（119角度）を作り35場面がそろった。tsc・build_assets 通過、香盤表の注意は F-022 のみ。次は checks"}
 {"run": "20261202T0437Z", "at": "2026-12-02T06:13:27Z", "episode": "015-dannemora", "stage": "checks", "credits": 0, "connectors": [], "summary": "015 checks 1回目：130カットの静止画を見て6角度を直し、チラつき44角度を検査（0コマ）。残り66角度"}
+{"run": "20261202T0637Z", "at": "2026-12-02T08:32:55Z", "episode": "015-dannemora", "stage": "checks", "credits": 0, "connectors": [], "summary": "015 checks 2回目：残り66角度のチラつき検査（110角度すべて0コマ、front_gate b を直した）、字幕の折れ5区間を言い方で直し、review へ"}

@@ -54,14 +54,13 @@ stages:
     updated: '2026-12-02T00:58:48Z'
     finished: '2026-12-02T03:45:16Z'
   checks:
-    status: doing
+    status: done
     run: 20261202T0637Z
     started: '2026-12-02T04:37:48Z'
-    note: 1回目（20261202T0437Z）：本編の130カットを字幕つきの静止画（1920x1080）で全部見た。直した6角度：store_tools a（額縁の壁に見えた→弓のこと刃の包み、F-049）、honor_block g（暗い天井の隅だけ→3層目の通路の端から金具と格子、F-052）、village_night d・b と tree_stand a（暗すぎ p90 13・13・17→45・47・28）、cell_night
-      a（冒頭・サムネイルの絵。2cm のカメラの動きで柱の影の縞がチラつき53コマ→カメラを止めて0コマ。CLAUDE.md の例に足した）。主語2区間（s040・s062、F-112）。香盤表の注意は F-022 の1件だけ、F-101〜F-104・F-116 は0件、字幕の折れ0件、仮の尺13分16秒。チラつきは110角度のうち44角度を検査し0コマ（visuals の申し送りの13角度は全部済み）。残り：66角度の動画のチラつき検査（plan.md
-      の「確かめの工程で決めたこと」にそのまま貼れる一覧。約1時間40分）→ 終わったら done で review へ。fetch_materials.py は NLM の空の返事（WAF の確認）を curl で取り直すようにした（build/materials と remotion/public/015 は新しいセッションでは fetch_materials.py と build_assets.py
-      で作り直す）
+    note: 2回目（20261202T0637Z）：残りの66角度のチラつきを検査し、本編に出る110角度すべて0コマ・p90 18以上（いちばん暗いのは tunnel g の18）。front_gate b（夕方の正門）だけ2コマ → 歩きを0.6倍・影の解像度2048で0コマ（CLAUDE.md に足した）。字幕の行を --all で全部読み、行の頭が「と」の3区間（s063・s090・s110）と数字・語の前後の折れ2区間（s044・s108）を言い方で直した。仮の尺13分12秒、香盤表の注意は
+      F-022 の1件だけ、字幕の折れ0件。review で見てほしいことは plan.md の「確認してほしいこと」（問い・題・f022・ig_photos・人物の服の2案・BGM・006 との公開の順・manual_cbp）。仮編集は Windows の automation/windows/draft_review.ps1 で
     updated: '2026-12-02T06:13:27Z'
+    finished: '2026-12-02T08:32:55Z'
   review:
     status: todo
 gates:
