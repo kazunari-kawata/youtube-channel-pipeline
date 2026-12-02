@@ -85,7 +85,7 @@ const brickTex = () =>
   });
 
 /** 蒸気・霧の丸いぼかし */
-const puffTex = () =>
+export const puffTex = () =>
   canvasTex("puff015", 64, 64, (c) => {
     const g = c.createRadialGradient(32, 32, 2, 32, 32, 31);
     g.addColorStop(0, "rgba(240,240,236,0.8)"); g.addColorStop(0.6, "rgba(240,240,236,0.35)"); g.addColorStop(1, "rgba(240,240,236,0)");
@@ -261,8 +261,8 @@ const Manhole: React.FC = () => (
 );
 
 /** 木（広葉樹と針葉樹）。y は地面の高さに合わせる */
-const Tree: React.FC<{ x: number; z: number; h: number; pine?: boolean; color: string; seed: string }> = ({ x, z, h, pine = false, color, seed }) => (
-  <group position={[x, groundY(z), z]}>
+export const Tree: React.FC<{ x: number; z: number; h: number; pine?: boolean; color: string; seed: string; y?: number }> = ({ x, z, h, pine = false, color, seed, y }) => (
+  <group position={[x, y ?? groundY(z), z]}>
     <mesh position={[0, h * 0.3, 0]} castShadow><cylinderGeometry args={[h * 0.025, h * 0.04, h * 0.6, 7]} /><meshStandardMaterial color="#3e3228" roughness={1} /></mesh>
     {pine
       ? [0, 1, 2].map((k) => (
@@ -277,7 +277,7 @@ const Tree: React.FC<{ x: number; z: number; h: number; pine?: boolean; color: s
   </group>
 );
 
-const Woods: React.FC<{ seed: string; n: number; x: [number, number]; z: [number, number]; h: [number, number]; pine?: number; colors: string[]; avoid?: (x: number, z: number) => boolean }> = ({ seed, n, x, z, h, pine = 0.4, colors, avoid }) => {
+export const Woods: React.FC<{ seed: string; n: number; x: [number, number]; z: [number, number]; h: [number, number]; pine?: number; colors: string[]; avoid?: (x: number, z: number) => boolean; ground?: (x: number, z: number) => number }> = ({ seed, n, x, z, h, pine = 0.4, colors, avoid, ground }) => {
   const trees = useMemo(() => {
     const out: { x: number; z: number; h: number; pine: boolean; color: string; s: string }[] = [];
     for (let i = 0; i < n * 3 && out.length < n; i++) {
@@ -287,7 +287,7 @@ const Woods: React.FC<{ seed: string; n: number; x: [number, number]; z: [number
     }
     return out;
   }, [seed, n, x, z, h, pine, colors, avoid]);
-  return <group>{trees.map((t) => <Tree key={t.s} x={t.x} z={t.z} h={t.h} pine={t.pine} color={t.color} seed={t.s} />)}</group>;
+  return <group>{trees.map((t) => <Tree key={t.s} x={t.x} z={t.z} h={t.h} pine={t.pine} color={t.color} seed={t.s} y={ground ? ground(t.x, t.z) : undefined} />)}</group>;
 };
 
 /** 発電所（れんがの建物と高い煙突、屋根のサイレン）。steam：煙突の蒸気の濃さ（0〜1） */
@@ -335,7 +335,7 @@ const PowerPlant: React.FC<{ steam: number }> = ({ steam }) => {
 };
 
 /** 2010年代の無地のセダン（車名・ロゴ・ナンバーなし。走らせない）。前は +x。lights：ヘッドライト */
-const Sedan15: React.FC<{ position: V3; rotY?: number; color?: string; lights?: boolean }> = ({ position, rotY = 0, color = "#5a5e64", lights = false }) => {
+export const Sedan15: React.FC<{ position: V3; rotY?: number; color?: string; lights?: boolean }> = ({ position, rotY = 0, color = "#5a5e64", lights = false }) => {
   const body = useMemo(() => {
     const s = new THREE.Shape();
     s.moveTo(-2.4, 0.3); s.lineTo(-2.42, 0.8); s.quadraticCurveTo(-2.2, 0.95, -1.4, 1.0); s.lineTo(-0.9, 1.45); s.quadraticCurveTo(0.2, 1.52, 0.9, 1.4); s.lineTo(1.5, 1.0);

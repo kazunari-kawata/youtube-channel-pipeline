@@ -44,6 +44,7 @@ import { InsertHonorBlock015 } from "./Scenes015c";
 import { InsertBrickWall015, InsertTunnel015, InsertWallBase015 } from "./Scenes015d";
 import { InsertDoccsHq015, InsertIndustryOffice015, InsertNightDesk015, InsertReportDesk015, InsertSecurityOffice015 } from "./Scenes015e";
 import { InsertPowerPlant015, InsertTower015, InsertVillageNight015, InsertWallDusk015, InsertYard015 } from "./Scenes015f";
+import { InsertBorderField015, InsertCabin015, InsertCheckpoint015, InsertForest015, InsertHospitalExt015, InsertStatePolice015, InsertTreeStand015 } from "./Scenes015g";
 import { InsertExitDiagram003, InsertForestFloor003, InsertPlaneClouds003, InsertRainForest003, InsertRainWindow003, InsertRiverBank003 } from "./Scenes003b";
 
 export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
@@ -209,4 +210,11 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   yard: InsertYard015,
   power_plant: InsertPowerPlant015,
   village_night: InsertVillageNight015,
+  forest: InsertForest015,
+  cabin: InsertCabin015,
+  tree_stand: InsertTreeStand015,
+  border_field: InsertBorderField015,
+  checkpoint: InsertCheckpoint015,
+  state_police: InsertStatePolice015,
+  hospital_ext: InsertHospitalExt015,
 };
