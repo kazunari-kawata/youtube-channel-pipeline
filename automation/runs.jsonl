@@ -35,3 +35,4 @@
 {"run": "20261201T2036Z", "at": "2026-12-01T20:48:00Z", "episode": "015-dannemora", "stage": "plan", "credits": 0, "connectors": [], "summary": "015-dannemora plan：構成案（問いは案A＝刑務所が見ていなかった3つの所と1つの偶然、題は第1案で仮、7章・約12分40秒）、時系列に報告書の出来事を追加、Sweat をスウェットに統一"}
 {"run": "20261201T2236Z", "at": "2026-12-01T22:54:13Z", "episode": "015-dannemora", "stage": "script", "credits": 0, "connectors": [], "summary": "015-dannemora の台本と香盤表（110区間、見積もり13分09秒、注意は F-022 だけ）。visuals へ"}
 {"run": "20261202T0037Z", "at": "2026-12-02T00:58:48Z", "episode": "015-dannemora", "stage": "visuals", "credits": 0, "connectors": [], "summary": "015 visuals 1回目：地図2枚・航空写真の点・ep015 の定義と登録・人物・房の7角度（残り32場面）"}
+{"run": "20261202T0237Z", "at": "2026-12-02T03:45:22Z", "episode": "015-dannemora", "stage": "visuals", "credits": 0, "connectors": [], "summary": "015 visuals 2回目：残り32場面（119角度）を作り35場面がそろった。tsc・build_assets 通過、香盤表の注意は F-022 のみ。次は checks"}
