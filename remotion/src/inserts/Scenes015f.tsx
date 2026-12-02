@@ -523,6 +523,9 @@ export const InsertVillageNight015: React.FC<SceneProps> = ({ variant = "a" }) =
     return (
       <World look="night" cam={still([-22, groundY(Z_INT + 4) + 1.7, Z_INT + 4], [4, yI + 1.2, Z_INT + 6], 44)} houseLit={0.3}>
         <PassingBeam p0={[30, yI + 0.75, Z_INT + 1.5]} p1={[24, yI + 0.75, Z_INT + 1.5]} dir={[-14, -0.7, 0]} />
+        {/* 2026-12-02（checks）：動画の真ん中の1コマの p90 が13で暗すぎた（F-052、基準18）。d と同じ月明かりを足す */}
+        <ambientLight intensity={0.5} color="#7486a8" />
+        <directionalLight position={[-40, 60, 120]} intensity={1.1} color="#9fb0d0" />
         <Figure clip="Jog_Fwd_Loop" rate={0.7} path={(s) => [3 + s * 0.4, groundY(Z_INT + 4 + s * 2.2), Z_INT + 4 + s * 2.2]} rotationY={0.18} build={MATT_15} glasses={false} />
       </World>
     );
