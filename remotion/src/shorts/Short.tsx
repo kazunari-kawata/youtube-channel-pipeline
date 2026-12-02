@@ -311,6 +311,28 @@ const PhotoV: React.FC<{ v: Visual; dir: string; dur?: number }> = ({ v, dir, du
   );
 };
 
+/** 絵画を全面の背景に（盗まれた実物の絵。ショートの0〜3秒＝サムネイルの1コマにも使う。2026-12-02 ユーザー指示「実際に盗まれた名画を背景に」）。
+ * 縦の画面に合わせて横を切る（x：残す位置 %）。push はごくゆっくり（細かい筆の線がちらつかない範囲） */
+const WallV: React.FC<{ v: Visual; dir: string; dur?: number }> = ({ v, dir, dur = 90 }) => {
+  const f = useCurrentFrame();
+  const push = 1 + (v.push ?? 0.04) * interpolate(f, [0, dur], [0, 1], { ...clamp, easing: Easing.out(Easing.quad) });
+  const name = imgName(dir, v);
+  const meta = DOCS[dir].assets[name];
+  return (
+    <Film bg="#0b0908">
+      <AbsoluteFill style={{ overflow: "hidden" }}>
+        <Img
+          src={staticFile(`${dir}/${name}.jpg`)}
+          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: `${v.x ?? 50}% ${v.y ?? 50}%`, display: "block", transform: `scale(${push})`, transformOrigin: `${v.x ?? 50}% 45%`, filter: "brightness(0.82) contrast(1.06)" }}
+        />
+      </AbsoluteFill>
+      <AbsoluteFill style={{ background: "linear-gradient(rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.6) 100%)" }} />
+      {v.label ? <div style={{ position: "absolute", left: 40, top: 1010, right: 100, fontFamily: FONT, fontSize: 20, fontWeight: 700, color: C.cream, textShadow: "0 2px 8px #000" }}>{v.label}</div> : null}
+      <Source text={meta.source} top={1060} />
+    </Film>
+  );
+};
+
 /** 文字カード：数字・期間・問い */
 const CardV: React.FC<{ v: Visual }> = ({ v }) => {
   // 数字の大きさは、文字の数で決める（「20万ドル」が170では画面からはみ出した）。数字と英字は幅0.6字で数える
@@ -419,6 +441,7 @@ const ShotView: React.FC<{ s: Shot; dir: string }> = ({ s, dir }) => {
   if (v.kind === "cta") return <CtaV v={v} dir={dir} />;
   if (v.kind === "insert") return <InsertV v={v} dur={s.to - s.from + XF} />;
   if (v.kind === "doc") return <DocV v={v} dir={dir} />;
+  if (v.kind === "wall") return <WallV v={v} dir={dir} dur={s.to - s.from + XF} />;
   if (v.kind === "photo") return <PhotoV v={v} dir={dir} dur={s.to - s.from + XF} />;
   return <CardV v={v} />;
 };
