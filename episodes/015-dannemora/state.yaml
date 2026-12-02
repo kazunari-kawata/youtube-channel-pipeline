@@ -43,13 +43,16 @@ stages:
       plan.md の「台本の工程で決めたこと」。visuals への申し送り：(1) 35場面（plan.md の「新しく作るイメージ映像」）と人物 MATT_15・SWEAT_15・MITCHELL_15（2案）・OFFICER_15（2案）、(2) 地図 ny_north（点 capture・border_pt は国境の約2.4キロ南の「辺り」）、(3) 航空写真 naip_dannemora_wall
       に点を重ねる pins（初めての部品）と発電所の位置を NAIP で確かめる、(4) ep015.tsx の case cta・quote・where、(5) 新しい場面の効果音は config/sfx.yaml に足した、(6) 報告書の PDF は build/materials/nyig/ にクラウドで取った（build は Git に入らない）
   visuals:
-    status: doing
+    status: done
     run: 20261202T0237Z
     started: '2026-12-02T00:37:34Z'
-    note: 1回目（20261202T0037Z）：地図2枚（ny_north、国境まで寄せた ny_border。s104 の台本を ny_border に替えた）、航空写真の点（ep015 の Aerial015。マンホールだけ、発電所は資料で決まらないので打たない。切り出しを南へずらした）、ep015-dannemora.tsx と index.ts の登録、assets_015.py
-      と episode.yaml の assets_steps、人物 People015（ask figure_mitchell・figure_officer）、房の7角度（cell_night a〜f、cell_dawn a。Scenes015a）。残り32場面：cell_day（7）・catwalk（4）は Scenes015a の CellShell015・Dummy015・Desk015
-      で作れる。次に honor_block（11）・tunnel（9）・night_desk（6）・tailor_shop（11）など。チラつきの検査は未（新しい7角度）。香盤表の注意は F-022 だけ。build_assets.py：fetch で NLM の PDF が0バイトになったことがあり、取り直して切り出せた
+    note: 2回目（20261202T0237Z）：残りの32場面（119角度）を作り、台本の35場面がそろった（Scenes015a の cell_day、015b catwalk、015c honor_block、015d tunnel・brick_wall・wall_base、015e night_desk・security_office・industry_office・report_desk・doccs_hq、015f
+      wall_dusk・tower・yard・power_plant・village_night、015g forest・cabin・tree_stand・border_field・checkpoint・state_police・hospital_ext、015h tailor_shop・escort_walk・front_gate・staff_lot・store_tools、015i escape_diagram・steam_pipe・court_ext_15・courtroom_15。registry.ts
+      に登録）。全角度を静止画で確かめ、Main の静止画11コマで字幕つきの描画も確かめた。tsc 通過、build_assets.py 通過（NLM の PDF が0バイトになる件は fetch_materials.py で取り直すように直した）、香盤表の足りないもの0件・注意は F-022 の1件（ask f022 待ち）。checks への申し送り：(1) 新しい角度のチラつきの検査は未（Scene-Check
+      の動画か scene_clips.mjs で。とくにカメラが動く catwalk a・tunnel a・tailor_shop a、動く懐中電灯 honor_block f・i、tunnel b・e・f、tree_stand a、catwalk d、画面の外の車の光 village_night b、蒸気 power_plant a・湯気 wall_base b、格子の多い honor_block）、(2)
+      冒頭と出来事のない区間の見直し（F-101〜F-104、checks.md）、(3) 看守の案A の灰色のシャツは昼の場面で白っぽい（plan.md に記録。ask figure_officer）、(4) 仮編集の書き出し
     updated: '2026-12-02T00:58:48Z'
+    finished: '2026-12-02T03:45:16Z'
   checks:
     status: todo
   review:

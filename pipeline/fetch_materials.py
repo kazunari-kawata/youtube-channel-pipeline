@@ -52,7 +52,14 @@ def fetch_url(url: str, dest: Path) -> None:
     tmp = dest.with_suffix(dest.suffix + ".part")
     for attempt in range(4):
         try:
-            tmp.write_bytes(http_get(url))
+            body = http_get(url)
+            # 中身が空で返ることがある（2026-12-01〜02、NLM の PDF が2回0バイトになり、切り出しが止まった）。空なら待って取り直す
+            if not body and attempt < 3:
+                time.sleep(10 * (attempt + 1))
+                continue
+            if not body:
+                raise RuntimeError("中身が空でした（4回）")
+            tmp.write_bytes(body)
             break
         except urllib.error.HTTPError as e:
             if e.code == 429 and attempt < 3:  # 混んでいるときは待って再試行（Wikimedia など）
@@ -105,9 +112,11 @@ def main():
             print(f"[{label}] {m['id']}: {m['title']}")
             continue
         dest = out / m["file"]
-        if dest.exists():
+        if dest.exists() and dest.stat().st_size > 0:
             print(f"[{label}] {m['id']}: 取得済み")
             continue
+        if dest.exists():
+            dest.unlink()  # 0バイトのまま残った前の取得は取り直す
         try:
             if "url" in m:
                 fetch_url(m["url"], dest)
