@@ -11,7 +11,9 @@
 台本で使える指定（F-059。002 のショートAは「視聴された」20.2%で、最初の1秒で離れられていた）：
   speed      声の速さ（1.2 なら1.2倍。高さは変えない。ffmpeg の atempo）
   max_pause  区間の中の声の切れ目（読点の間など）を、この秒数まで詰める
-  hook       最初の区間のあいだ、画面に大きく出す一言（{"tag", "lines", "hl"}）。0秒から出し、動く絵の上に重ねる
+  hook       0秒から少しだけ画面に大きく出す一言（{"tag", "lines", "hl", "sec"}）。動く絵の上に重ねる。
+             出すのは sec 秒（既定 HOOK_SEC。最初の区間の声が終わる方が早ければそこまで）。あとは字幕とナレーションで進める
+             （F-118。2026-12-02 ユーザー：最初の6秒ずっと同じ文言が出ているのはおかしい。サムネイルの役なので最初だけでいい）
   thumb      止まったサムネイルを最初に出すときだけ書く（hook と同時には使わない）
   max_shot_sec  1つの絵の長さの上限（既定3秒。F-062。QA が検査）
 区間ごと：skip（文頭の数文字を落とす。例 "中の"。落とした語の終わりが聞こえるときは skip_at に使い始める秒）、cut（1つ、またはリスト）、captions_off、visual "same"（前の区間の絵を続ける）、
@@ -43,6 +45,7 @@ from common import PUBLIC, ROOT, build_dir, decode_audio, episode_dir, ffmpeg_bi
 SR = 48000
 FPS = 30
 XF = 8  # Short.tsx のカットの切り替え（クロスフェード）のフレーム数
+HOOK_SEC = 2.0  # 一言（hook）を出す秒数（F-118）。サムネイルに選ぶコマ（1.5秒ごろ）まで消えないように
 SFX_REF_DB = -18.0  # stage.py と同じ（fetch_sfx.py がそろえた効果音の音量）
 PUNCT = re.compile(r"[、。,.・「」『』（）()\s　]")
 
@@ -422,6 +425,13 @@ def main():
     caps = [c for g in segs if not g["spec"].get("captions_off") for c in g["caps"]]
     for c in caps:
         c["from"] = max(c["from"], thumb_f)  # サムネイルのフレームには字幕を重ねない
+    # 一言（hook）は最初の HOOK_SEC 秒だけ（F-118）。一言が消えきるまで（hook_to + XF）は字幕を出さない（一言に字幕を重ねない）。
+    # その間に読み終わる字幕は落とし、読んでいる途中の字幕は、消えきった所から出す（0.3秒も残らないものは落とす）
+    hook_to = None
+    if spec.get("hook"):
+        hook_to = int(round(min(segs[0]["t1"] + 0.05, float(spec["hook"].get("sec", HOOK_SEC))) * FPS))
+        clear = hook_to + XF
+        caps = [{**c, "from": max(c["from"], clear)} for c in caps if c["to"] >= clear + 9]
     # 字幕の切り替えを、画面の切り替え（XF フレームのクロスフェード）の途中に置かない。
     # 途中で字幕が消えて出ると、文字の所の明るさが下がって上がり、チラつきと判定された（ショートA の最初の書き出し）
     fades = [(sh["from"], sh["from"] + XF) for sh in shots[1:]]
@@ -505,8 +515,8 @@ def main():
 
     hook = None
     if spec.get("hook"):
-        # 最初の区間の声が終わるまで（次の画面に替わる所まで）出す
-        hook = {**spec["hook"], "from": 0, "to": int(round((segs[0]["t1"] + 0.05) * FPS))}
+        # 最初の HOOK_SEC 秒だけ出す（F-118。以前は最初の区間の声が終わるまで出していた）
+        hook = {**spec["hook"], "from": 0, "to": hook_to}
     data = {
         "id": sid, "episode": args.episode, "dir": args.episode.split("-")[0], "fps": FPS, "durationInFrames": n_total,
         "audio": f"shorts/{sid}/audio.wav", "thumb": {**(spec.get("thumb") or {}), "frames": thumb_f}, "hook": hook,
