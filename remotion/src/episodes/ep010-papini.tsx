@@ -16,6 +16,7 @@ import current from "../data/current.json";
 import { InsertDuration } from "../inserts/Inserts";
 import { INSERT_SCENES } from "../inserts/registry";
 import { FONT } from "../lib/font";
+import { CtaShot } from "../lib/cta";
 import { C, CardShot, CardV, DocMeta, FilmFrame, PaperShot, Reveal } from "../lib/shots";
 import { NarrationSubs, SubsOn } from "../lib/subtitles";
 import { bgmVolume, ClipMeta, clipSoundRanges, VideoShot, VideoV } from "../lib/video";
@@ -52,6 +53,7 @@ const META: Record<string, DocMeta> = {
   aff_p5_men: { title: "FBI特別捜査官の宣誓供述書：携帯電話の中の2つの番号", source: COURT },
   aff_p5_person1: { title: "FBI特別捜査官の宣誓供述書：昔を知る人たちの話", source: COURT },
   aff_p6_man3: { title: "FBI特別捜査官の宣誓供述書：昔を知る人たちの話（続き）", source: COURT },
+  aff_p6_man3_13: { title: "FBI特別捜査官の宣誓供述書：最初の夫の話", source: COURT },
   aff_p6_found: { title: "FBI特別捜査官の宣誓供述書：見つかった朝", source: COURT },
   aff_p7_recorder: { title: "FBI特別捜査官の宣誓供述書：病院と救急車での聞き取り", source: COURT },
   aff_p8_suv: { title: "FBI特別捜査官の宣誓供述書：彼女の話（2016年11月24日）", source: COURT },
@@ -139,6 +141,9 @@ const ShotView: React.FC<{ v: Visual; reveal?: Reveal }> = ({ v, reveal }) => {
       if (!meta) return <Pending what="映像" id={v.src} note={v.note} />;
       return <VideoShot dir={DIR} v={v as unknown as VideoV} meta={meta} />;
     }
+    case "cta":
+      // 登録のお願い（F-116。lib/cta.tsx）。背にこの回の本物の記録、button で赤いボタン
+      return <CtaShot dir={DIR} docs={v.docs ?? []} button={!!v.button} />;
     case "insert": {
       const Scene = INSERT_SCENES[v.scene];
       if (!Scene) return <Pending what="イメージ映像" id={`${v.scene}:${v.var}`} note={v.note} />;

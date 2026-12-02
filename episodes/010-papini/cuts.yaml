@@ -40,6 +40,7 @@
 - {name: aff_p5_men, file: usao/affidavit_2022-03.pdf, page: 5, dpi: 200, crop: [0.06, 0.326, 0.97, 0.597]}   # 10段：女性の名前で登録された2つの番号は男性（Man 1・Man 2）、ミシガン州の男性の旅程、州の外での聞き取り
 - {name: aff_p5_person1, file: usao/affidavit_2022-03.pdf, page: 5, dpi: 200, crop: [0.06, 0.599, 0.97, 0.900]}   # 11〜12段：昔の交際相手（Man 2）と若者の活動の責任者（Person 1）の話
 - {name: aff_p6_man3, file: usao/affidavit_2022-03.pdf, page: 6, dpi: 200, crop: [0.06, 0.084, 0.97, 0.567]}   # 13〜14段：最初の夫（Man 3、2006年、日本の任地を訪ねた1度だけ）と友人たち（16歳の家出、被害のうそ）
+- {name: aff_p6_man3_13, file: usao/affidavit_2022-03.pdf, page: 6, dpi: 200, crop: [0.06, 0.07, 0.97, 0.356]}   # 13段の1〜8行目だけ（最初の夫：2006年、派遣の前、医療保険、一緒に暮らさず日本を訪ねた1度だけ）。s037 の F-107：横長にして説明の箱が字幕にかからないように
 - {name: aff_p6_found, file: usao/affidavit_2022-03.pdf, page: 6, dpi: 200, crop: [0.06, 0.599, 0.97, 0.779]}   # 15段の前半：午前4時30分ごろ、911、トラックの運転手、146マイル南、腰の鎖。次の行（けが）からは入れない
 - {name: aff_p7_recorder, file: usao/affidavit_2022-03.pdf, page: 7, dpi: 200, crop: [0.06, 0.569, 0.97, 0.749]}   # 17段：刑事と話すのを断り、録音機を夫に渡し、夫が聞き取った（録音と書き起こし）
 - {name: aff_p8_buyer, file: usao/affidavit_2022-03.pdf, page: 8, dpi: 200, crop: [0.06, 0.084, 0.97, 0.173]}   # 本人の話：「だれもあなたを信じない。みんなあなたが逃げたと思ってる。買い手は警官」
@@ -51,3 +52,7 @@
 - {name: aff_p31_fn15, file: usao/affidavit_2022-03.pdf, page: 31, dpi: 200, crop: [0.06, 0.897, 0.97, 0.926]}   # 脚注15：保安官事務所に、本人から夫への DV の届けはなかった
 - {name: aff_p34_closet, file: usao/affidavit_2022-03.pdf, page: 34, dpi: 200, crop: [0.06, 0.417, 0.97, 0.810]}   # 元交際相手の家の部屋のクローゼットと棒、板でふさいだ窓（本人に頼まれた）
 - {name: aff_p46_gofundme, file: usao/affidavit_2022-03.pdf, page: 46, dpi: 200, crop: [0.06, 0.326, 0.97, 0.809]}   # 50〜53段：11月4日の寄付の呼びかけ「シェリーを無事に連れ帰るために」、約49,070ドル。54段（使い道）は入れない
+# 登録のお願い（s024c、F-116）の背の記録。CtaShot の箱（340x380）に収まるよう、ページの形に近い切り出し（013 と同じ考え）。文字は読めない大きさで出る
+- {name: cta_complaint_p1, file: usao/affidavit_2022-03.pdf, page: 1, dpi: 150, crop: [0.05, 0.02, 0.95, 0.66]}   # 刑事告訴の書式：裁判所の名、合衆国 対 シェリー・パピーニ、罪名。下の署名の欄（捜査官・判事）は入れない
+- {name: cta_affidavit_p3, file: usao/affidavit_2022-03.pdf, page: 3, dpi: 150, crop: [0.04, 0.03, 0.97, 0.97]}   # 宣誓供述書の3ページ目（II. 嫌疑の要約：2人の女性の話は作り話、元交際相手の家にいた、DNA の一致）。元交際相手は名前でなく Ex-Boyfriend と書かれている
+- {name: cta_information_p1, file: usao/information_2022-04-12.pdf, page: 1, dpi: 150, crop: [0.04, 0.03, 0.97, 0.97]}   # 起訴状の1ページ目（FILED の印、罪名、1段）。上の弁護士の欄は連邦検事局の検事
