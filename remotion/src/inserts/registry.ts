@@ -42,6 +42,7 @@ import { InsertCellDawn015, InsertCellDay015, InsertCellNight015 } from "./Scene
 import { InsertCatwalk015 } from "./Scenes015b";
 import { InsertHonorBlock015 } from "./Scenes015c";
 import { InsertBrickWall015, InsertTunnel015, InsertWallBase015 } from "./Scenes015d";
+import { InsertDoccsHq015, InsertIndustryOffice015, InsertNightDesk015, InsertReportDesk015, InsertSecurityOffice015 } from "./Scenes015e";
 import { InsertExitDiagram003, InsertForestFloor003, InsertPlaneClouds003, InsertRainForest003, InsertRainWindow003, InsertRiverBank003 } from "./Scenes003b";
 
 export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
@@ -197,4 +198,9 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   tunnel: InsertTunnel015,
   brick_wall: InsertBrickWall015,
   wall_base: InsertWallBase015,
+  night_desk: InsertNightDesk015,
+  security_office: InsertSecurityOffice015,
+  industry_office: InsertIndustryOffice015,
+  report_desk: InsertReportDesk015,
+  doccs_hq: InsertDoccsHq015,
 };
