@@ -472,17 +472,34 @@ export const InsertStaffLot015: React.FC<SceneProps> = () => {
 
 /* ---------- 大型店の工具の棚 ---------- */
 
+// 弓のこの刃の包み（縦長の台紙、暗い地の上の銀の刃3本。歯の側は暗い線。文字・値札なし）
+const BladePack: React.FC<{ c: string }> = ({ c }) => (
+  <group>
+    <Box015 p={[0, -0.17, 0.1]} s={[0.15, 0.36, 0.012]} color={c} rough={0.7} />
+    <Box015 p={[0, -0.2, 0.108]} s={[0.1, 0.27, 0.006]} color="#26282c" rough={0.6} />
+    {[-0.028, 0, 0.028].map((x) => (
+      <group key={x}>
+        <Box015 p={[x, -0.2, 0.114]} s={[0.012, 0.25, 0.004]} color="#d4d8dc" rough={0.25} metal={0.7} />
+        <Box015 p={[x + 0.008, -0.2, 0.114]} s={[0.003, 0.25, 0.004]} color="#55585c" rough={0.5} metal={0.4} />
+      </group>
+    ))}
+  </group>
+);
+
 export const InsertStoreTools015: React.FC<SceneProps> = () => {
   const frame = useCurrentFrame();
   const dur = useInsertDur();
   const k = ss015(0.2, 0.85, frame / Math.max(1, dur - 1));
-  // 棚の包み（台紙と透明の包み。文字・値札なし）。かける棒は太め、カメラは止める
+  // 棚の包み（台紙と、中の弓のこの刃。文字・値札なし）。かける棒は太め、カメラは止める
+  // 2026-12-02（checks）：台紙に白い四角の窓だけだと、額縁を並べた壁に見えて工具の棚と分からなかった（F-049）。
+  // 刃の包みは縦長の台紙に、暗い地の上の銀の刃3本（歯の側は暗い線）。いちばん上の段には弓のこ（枠と柄と刃）を横に掛ける
   const packs = useMemo(() => {
-    const out: { p: V3; c: string; h: number }[] = [];
+    const out: { p: V3; c: string }[] = [];
     const cols = ["#c8402e", "#e0a030", "#3a6a9a", "#d8d4c8", "#2e2e30"];
-    for (let r = 0; r < 4; r++) for (let i = 0; i < 9; i++) out.push({ p: [-1.2 + i * 0.3, 1.9 - r * 0.42, 0], c: cols[(r * 3 + i) % cols.length], h: 0.22 + (i % 3) * 0.03 });
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 10; i++) out.push({ p: [-1.35 + i * 0.27, 1.5 - r * 0.46, 0], c: cols[(r * 3 + i) % cols.length] });
     return out;
   }, []);
+  const saws: { x: number; c: string }[] = [{ x: -1.05, c: "#3a6a9a" }, { x: -0.4, c: "#c8402e" }, { x: 0.25, c: "#e0a030" }, { x: 0.9, c: "#3a6a9a" }];
   const cam: CamKey = { pos: [0.45, 1.55, 2.3], target: [0.1, 1.3, 0], fov: 36 };
   return (
     <Stage fog={0.01} exposure={1.0} bloom={0.06} bg="#8a8a84" grade={GRADE_15} hemi={["#e6e8e4", "#5a5650", 0.95]}>
@@ -492,17 +509,27 @@ export const InsertStoreTools015: React.FC<SceneProps> = () => {
       <Box015 p={[0, 1.4, -0.06]} s={[3.2, 2.4, 0.03]} color="#5a5c5e" rough={0.7} />
       {[-1.6, 1.6].map((x) => <Box015 key={x} p={[x, 1.2, 0]} s={[0.08, 2.4, 0.5]} color="#e06a2a" rough={0.6} metal={0.2} />)}
       <Box015 p={[0, 0.3, 0.2]} s={[3.2, 0.05, 0.6]} color="#7a7c7e" rough={0.6} metal={0.3} />
+      {/* いちばん上の段：横に掛けた弓のこ（色を塗った枠、黒い柄、銀の刃） */}
+      {saws.map((sw) => (
+        <group key={sw.x} position={[sw.x, 2.05, 0.08]}>
+          <Box015 p={[-0.02, 0.07, 0]} s={[0.44, 0.018, 0.018]} color={sw.c} rough={0.5} metal={0.3} />
+          <Box015 p={[-0.235, 0.025, 0]} s={[0.018, 0.1, 0.018]} color={sw.c} rough={0.5} metal={0.3} />
+          <Box015 p={[0.19, 0.025, 0]} s={[0.018, 0.1, 0.018]} color={sw.c} rough={0.5} metal={0.3} />
+          <Box015 p={[-0.02, -0.02, 0]} s={[0.42, 0.014, 0.004]} color="#d4d8dc" rough={0.25} metal={0.7} />
+          <Box015 p={[0.25, -0.01, 0]} s={[0.07, 0.12, 0.028]} color="#1e1f22" rough={0.8} />
+          <mesh position={[-0.02, 0.07, -0.06]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.006, 0.006, 0.12, 8]} /><meshStandardMaterial color="#9a9c9e" metalness={0.6} roughness={0.4} /></mesh>
+        </group>
+      ))}
       {packs.map((pk, i) => (
         <group key={i} position={pk.p}>
           <mesh position={[0, 0.06, 0.06]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.006, 0.006, 0.18, 8]} /><meshStandardMaterial color="#9a9c9e" metalness={0.6} roughness={0.4} /></mesh>
-          <Box015 p={[0, -0.06 - pk.h / 2 + 0.1, 0.1]} s={[0.17, pk.h, 0.012]} color={pk.c} rough={0.7} />
-          <Box015 p={[0, -0.08 - pk.h / 2 + 0.1, 0.11]} s={[0.12, pk.h * 0.6, 0.02]} color="#e8ecee" rough={0.3} />
+          <BladePack c={pk.c} />
         </group>
       ))}
       <pointLight position={[0, 3, 1.5]} intensity={8} distance={8} decay={1.4} color="#f4f6f2" />
       {/* 女性の手元：棚から小さな刃の包みを取って手前へ（袖は案A のカーディガンの色。腕は画面の右下の外へ） */}
       <group position={[0.3 + 0.05 * k, 1.36 - 0.05 * k, 0.15 + 0.35 * k]}>
-        <Box015 p={[-0.02, 0.0, 0.04]} s={[0.15, 0.24, 0.012]} color="#c8402e" rough={0.7} />
+        <group position={[-0.02, 0.17, -0.06]}><BladePack c="#c8402e" /></group>
         <LongArm position={[0.1, -0.04, 0.08]} rotation={[0.1, -1.88, 0]} sleeve={MITCHELL_15.jacket} />
       </group>
     </Stage>

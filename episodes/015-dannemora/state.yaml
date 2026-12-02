@@ -54,7 +54,9 @@ stages:
     updated: '2026-12-02T00:58:48Z'
     finished: '2026-12-02T03:45:16Z'
   checks:
-    status: todo
+    status: doing
+    run: 20261202T0437Z
+    started: '2026-12-02T04:37:48Z'
   review:
     status: todo
 gates:

@@ -46,6 +46,15 @@ def http_get(url: str, data: dict | None = None):
     return urllib.request.urlopen(req, timeout=300).read()
 
 
+def fetch_with_curl(url: str) -> bytes:
+    import shutil
+    import subprocess
+    if not shutil.which("curl"):
+        return b""
+    r = subprocess.run(["curl", "-sS", "-L", "--fail", "--max-time", "300", url], capture_output=True)
+    return r.stdout if r.returncode == 0 else b""
+
+
 def fetch_url(url: str, dest: Path) -> None:
     import urllib.error
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -53,12 +62,16 @@ def fetch_url(url: str, dest: Path) -> None:
     for attempt in range(4):
         try:
             body = http_get(url)
-            # 中身が空で返ることがある（2026-12-01〜02、NLM の PDF が2回0バイトになり、切り出しが止まった）。空なら待って取り直す
-            if not body and attempt < 3:
+            # 中身が空で返ることがある（2026-12-01〜02、NLM の PDF が0バイトになり、切り出しが止まった）。
+            # 2026-12-02：NLM（collections.nlm.nih.gov）の空の返事は、CloudFront の WAF の確認（202、x-amzn-waf-action: challenge）だった。
+            # Python の urllib は何度でも止められるが、curl は通る。空のときだけ curl で取り直す（ほかの取得は変わらない）
+            if not body:
+                body = fetch_with_curl(url)
+            if not body and attempt < 3:  # それでも空なら待って取り直す
                 time.sleep(10 * (attempt + 1))
                 continue
             if not body:
-                raise RuntimeError("中身が空でした（4回）")
+                raise RuntimeError("中身が空でした（4回、curl でも）")
             tmp.write_bytes(body)
             break
         except urllib.error.HTTPError as e:
