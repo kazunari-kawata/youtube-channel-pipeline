@@ -46,6 +46,7 @@ import { InsertDoccsHq015, InsertIndustryOffice015, InsertNightDesk015, InsertRe
 import { InsertPowerPlant015, InsertTower015, InsertVillageNight015, InsertWallDusk015, InsertYard015 } from "./Scenes015f";
 import { InsertBorderField015, InsertCabin015, InsertCheckpoint015, InsertForest015, InsertHospitalExt015, InsertStatePolice015, InsertTreeStand015 } from "./Scenes015g";
 import { InsertEscortWalk015, InsertFrontGate015, InsertStaffLot015, InsertStoreTools015, InsertTailorShop015 } from "./Scenes015h";
+import { InsertCourtExt15, InsertCourtroom15, InsertEscapeDiagram015, InsertSteamPipe015 } from "./Scenes015i";
 import { InsertExitDiagram003, InsertForestFloor003, InsertPlaneClouds003, InsertRainForest003, InsertRainWindow003, InsertRiverBank003 } from "./Scenes003b";
 
 export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
@@ -223,4 +224,8 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   front_gate: InsertFrontGate015,
   staff_lot: InsertStaffLot015,
   store_tools: InsertStoreTools015,
+  escape_diagram: InsertEscapeDiagram015,
+  steam_pipe: InsertSteamPipe015,
+  court_ext_15: InsertCourtExt15,
+  courtroom_15: InsertCourtroom15,
 };
