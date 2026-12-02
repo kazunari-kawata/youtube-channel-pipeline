@@ -38,6 +38,7 @@ import { InsertKeysPapers014, InsertOfficeTower014, InsertSuburbHouse014, Insert
 import { InsertCaseFiles03014, InsertFbiLab97014, InsertFbiOfficeLa014, InsertLawOffice97014 } from "./Scenes014f";
 import { InsertArrestStreet00014, InsertCourtExt01014, InsertCourtroomLa01014 } from "./Scenes014g";
 import { InsertFigures015 } from "./People015";
+import { InsertCellDawn015, InsertCellNight015 } from "./Scenes015a";
 import { InsertExitDiagram003, InsertForestFloor003, InsertPlaneClouds003, InsertRainForest003, InsertRainWindow003, InsertRiverBank003 } from "./Scenes003b";
 
 export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
@@ -185,4 +186,6 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   court_ext_01: InsertCourtExt01014,
   // 015 ダネモラ刑務所の脱獄（2015年、ニューヨーク州）
   figures_015: InsertFigures015, // 確認用（ミッチェルの2案、看守の2案、ほかの人物）。台本では使わない
+  cell_night: InsertCellNight015,
+  cell_dawn: InsertCellDawn015,
 };
