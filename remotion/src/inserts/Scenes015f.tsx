@@ -504,9 +504,15 @@ export const InsertVillageNight015: React.FC<SceneProps> = ({ variant = "a" }) =
   if (variant === "c") return <World look="night" cam={still([1.2, groundY(Z_INT + 26) + 1.6, Z_INT + 26], [0, yI + 3.0, 0], 44)} houseLit={0.25} />;
   if (variant === "d") {
     // 村の外れ：道が暗い森へ。遠ざかる2つの小さなシルエット（月の薄明かり）
+    // 2026-12-02（checks）：月明かりだけでは真ん中の1コマの明るさ p90 が13で、何の場所か分からなかった（F-052、基準18）。
+    // 村の外れの最後の街灯を、2人の少し先（2人はその手前までしか歩かない：街灯の真下で脚が明滅しないように）に置き、道の光の輪に2人の影絵を重ねる
     const z0 = 190;
     return (
       <World look="night" cam={still([1.0, groundY(z0 - 22) + 1.6, z0 - 22], [0, groundY(z0 + 30) + 2.5, z0 + 30], 40)} houseLit={0.15}>
+        <PoleLamp position={[3.4, groundY(z0 + 16), z0 + 16]} h={7} intensity={420} armDir={-1} />
+        {/* 月の明かりを強めに（道と森の端の形が見える程度。街灯だけでは p90 が12のままだった） */}
+        <ambientLight intensity={0.5} color="#7486a8" />
+        <directionalLight position={[-40, 60, 120]} intensity={1.1} color="#9fb0d0" />
         <Figure clip="Walk_Loop" rate={0.8} path={(s) => [-0.6, groundY(z0 + s * 0.9), z0 + s * 0.9]} rotationY={0} build={MATT_15} glasses={false} />
         <Figure clip="Walk_Loop" rate={0.8} path={(s) => [0.7, groundY(z0 + 2 + s * 0.9), z0 + 2 + s * 0.9]} rotationY={0} timeOffset={0.4} build={SWEAT_15U} glasses={false} />
       </World>

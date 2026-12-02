@@ -511,7 +511,7 @@ export const InsertStoreTools015: React.FC<SceneProps> = () => {
       <Box015 p={[0, 0.3, 0.2]} s={[3.2, 0.05, 0.6]} color="#7a7c7e" rough={0.6} metal={0.3} />
       {/* いちばん上の段：横に掛けた弓のこ（色を塗った枠、黒い柄、銀の刃） */}
       {saws.map((sw) => (
-        <group key={sw.x} position={[sw.x, 2.05, 0.08]}>
+        <group key={sw.x} position={[sw.x, 1.8, 0.08]}>
           <Box015 p={[-0.02, 0.07, 0]} s={[0.44, 0.018, 0.018]} color={sw.c} rough={0.5} metal={0.3} />
           <Box015 p={[-0.235, 0.025, 0]} s={[0.018, 0.1, 0.018]} color={sw.c} rough={0.5} metal={0.3} />
           <Box015 p={[0.19, 0.025, 0]} s={[0.018, 0.1, 0.018]} color={sw.c} rough={0.5} metal={0.3} />

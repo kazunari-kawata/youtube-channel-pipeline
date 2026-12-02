@@ -42,6 +42,8 @@ const LOOKS: Record<Look, { sky: Stops; hemi: [string, string, number]; exposure
 
 /** 月明かりの夜空（木の上の台の形が空に浮かぶ明るさ） */
 const MOON_SKY: Stops = [[0, "#1a2230"], [0.5, "#2c3a50"], [0.65, "#1e2a3c"], [1, "#0e141e"]];
+/** 木の上の台（tree_stand）だけ：見上げると空が画面の多くを占めるので、月の空を少し明るく（2026-12-02 checks：p90 17 → F-052） */
+const MOON_SKY_STAND: Stops = [[0, "#28344c"], [0.5, "#44587a"], [0.65, "#30405a"], [1, "#161e2c"]];
 
 const Outdoor: React.FC<{ look: Look; cam: [CamKey, CamKey]; fog?: number; ground?: string; children: React.ReactNode; groundGeo?: THREE.BufferGeometry; sky?: Stops }> = ({ look, cam, fog = 0.012, ground = "#4a5a3a", children, groundGeo, sky }) => {
   const L = { ...LOOKS[look], sky: sky ?? LOOKS[look].sky };
@@ -298,8 +300,8 @@ export const InsertTreeStand015: React.FC<SceneProps> = () => {
   const target = useMemo(() => new THREE.Object3D(), []);
   target.position.set(...to); target.updateMatrixWorld();
   return (
-    <Outdoor look="night" cam={still([-4.0, 1.2, 7.0], [0.4, 3.0, -0.6], 46)} fog={0.012} ground="#2a3224" sky={MOON_SKY}>
-      <Woods seed="ts" n={90} x={[-30, 30]} z={[-40, 10]} h={[11, 17]} pine={0.5} colors={["#1c2818", "#223020", "#1a2416"]} avoid={(x, z) => Math.hypot(x + 1.6, z - 3.0) < 9.5} ground={flat} />
+    <Outdoor look="night" cam={still([-4.0, 1.2, 7.0], [0.4, 3.0, -0.6], 46)} fog={0.012} ground="#2a3224" sky={MOON_SKY_STAND}>
+      <Woods seed="ts" n={90} x={[-30, 30]} z={[-40, 10]} h={[11, 17]} pine={0.5} colors={["#2a3a24", "#30422c", "#263420"]} avoid={(x, z) => Math.hypot(x + 1.6, z - 3.0) < 9.5} ground={flat} />
       {/* 台を付けた木（太め）と、狩り用の台（床・手すり・はしご） */}
       {/* 台を付けた木は広葉樹（針葉樹の枝は台を隠した）。葉は高い所だけ */}
       <Tree x={0} z={0} h={17} color="#1e2a1a" seed="stand" y={0} />
@@ -311,8 +313,9 @@ export const InsertTreeStand015: React.FC<SceneProps> = () => {
         {[-0.2, 0.2].map((x) => <Box015 key={`l${x}`} p={[x, -2.15, 0.62]} s={[0.05, 4.3, 0.05]} color="#6a6a64" rough={0.6} metal={0.35} />)}
         {Array.from({ length: 9 }, (_, i) => -0.4 - i * 0.45).map((y) => <Box015 key={y} p={[0, y, 0.62]} s={[0.4, 0.04, 0.04]} color="#6a6a64" rough={0.6} metal={0.35} />)}
       </group>
-      {/* 台を照らす弱い月明かり（台の形が見える程度） */}
-      <pointLight position={[-2.2, 5.6, 3.0]} intensity={2.2} distance={8} decay={1.4} color="#9fb2d6" />
+      {/* 台を照らす弱い月明かり（台の形が見える程度）。2026-12-02（checks）：p90 が17で基準（18）を下回ったので、少し強く広く（F-052） */}
+      <pointLight position={[-2.2, 5.6, 3.0]} intensity={6} distance={14} decay={1.4} color="#9fb2d6" />
+      <ambientLight intensity={1.0} color="#6e80a4" />
       <primitive object={target} />
       <spotLight target={target} position={from} angle={0.32} penumbra={0.7} intensity={26} distance={14} decay={1.4} color="#fff0d4" castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0008} />
     </Outdoor>
