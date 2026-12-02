@@ -46,6 +46,10 @@ stages:
     status: doing
     run: 20261202T0037Z
     started: '2026-12-02T00:37:34Z'
+    note: 1回目（20261202T0037Z）：地図2枚（ny_north、国境まで寄せた ny_border。s104 の台本を ny_border に替えた）、航空写真の点（ep015 の Aerial015。マンホールだけ、発電所は資料で決まらないので打たない。切り出しを南へずらした）、ep015-dannemora.tsx と index.ts の登録、assets_015.py
+      と episode.yaml の assets_steps、人物 People015（ask figure_mitchell・figure_officer）、房の7角度（cell_night a〜f、cell_dawn a。Scenes015a）。残り32場面：cell_day（7）・catwalk（4）は Scenes015a の CellShell015・Dummy015・Desk015
+      で作れる。次に honor_block（11）・tunnel（9）・night_desk（6）・tailor_shop（11）など。チラつきの検査は未（新しい7角度）。香盤表の注意は F-022 だけ。build_assets.py：fetch で NLM の PDF が0バイトになったことがあり、取り直して切り出せた
+    updated: '2026-12-02T00:58:48Z'
   checks:
     status: todo
   review:
