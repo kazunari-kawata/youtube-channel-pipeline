@@ -390,7 +390,7 @@ export const InsertFrontGate015: React.FC<SceneProps> = ({ variant = "a" }) => {
       {/* 奥の壁と外への戸口（夕方は開いて、傾いた日の光が差し込む） */}
       <mesh position={[0, 1.5, -6]} material={wall}><planeGeometry args={[6, 3]} /></mesh>
       <mesh position={[0.4, 1.15, -5.98]}><planeGeometry args={[1.6, 2.3]} /><meshStandardMaterial color={evening ? "#f0c890" : "#c8ccc8"} emissive={evening ? "#f0c890" : "#c8ccc8"} emissiveIntensity={evening ? 1.0 : 0.4} /></mesh>
-      {evening ? <spotLight position={[0.8, 1.6, -9]} target-position={[-0.3, 0, 2]} angle={0.5} penumbra={0.5} intensity={60} distance={18} decay={1.3} color="#f4b878" castShadow shadow-mapSize={[1024, 1024]} /> : null}
+      {evening ? <spotLight position={[0.8, 1.6, -9]} target-position={[-0.3, 0, 2]} angle={0.5} penumbra={0.5} intensity={60} distance={18} decay={1.3} color="#f4b878" castShadow shadow-mapSize={[2048, 2048]} /> : null}
       <pointLight position={[0, 2.7, 0]} intensity={evening ? 3 : 7} distance={9} decay={1.4} color="#eef2ec" />
       {/* 検査の机（右）と、座る看守。使われていない金属探知機の枠（左） */}
       <group position={[1.9, 0, -1.2]}>
@@ -408,8 +408,9 @@ export const InsertFrontGate015: React.FC<SceneProps> = ({ variant = "a" }) => {
         </group>
       ) : (
         <group>
+          {/* 2026-12-02 checks：低い夕日で脚の影が手前（画面の左下）まで長く伸び、歩く脚の影の縁が2コマ明滅した。歩きを0.6倍に遅くし、影の解像度を上げた */}
           {[0, 1, 2].map((k) => (
-            <Figure key={k} clip="Walk_Loop" rate={0.75} path={(s) => [-0.6 + k * 0.75, 0, -1.0 - k * 1.1 - s * 0.8]} rotationY={Math.PI} timeOffset={k * 0.5} build={[GUARDS_15[0], MITCHELL_15, GUARDS_15[1]][k]} glasses={false} />
+            <Figure key={k} clip="Walk_Loop" rate={0.6} path={(s) => [-0.6 + k * 0.75, 0, -1.0 - k * 1.1 - s * 0.69]} rotationY={Math.PI} timeOffset={k * 0.5} build={[GUARDS_15[0], MITCHELL_15, GUARDS_15[1]][k]} glasses={false} />
           ))}
         </group>
       )}

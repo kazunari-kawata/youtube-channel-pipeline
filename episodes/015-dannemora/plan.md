@@ -11,6 +11,7 @@
   2026-12-02（定期実行 20261202T0037Z の visuals、1回目）：地図2枚・航空写真の点・ep015 の定義と登録・人物・房の7角度まで。決めたことは「画面の工程で決めたこと」。
   2026-12-02（定期実行 20261202T0237Z の visuals、2回目）：残りの32場面をすべて作った（Scenes015a〜i）。次は checks（チラつきの検査と仮編集）
   2026-12-02（定期実行 20261202T0437Z の checks、1回目）：本編の130カットを字幕つきの静止画で見て、6角度を直した。チラつきの検査は途中（下の「確かめの工程で決めたこと」）
+  2026-12-02（定期実行 20261202T0637Z の checks、2回目）：残りの66角度のチラつきを検査し、110角度すべて0コマ（front_gate b だけ直した）。字幕の行を全部読み、5区間の言い方を直した。review（人の確認待ち）へ
 - 事件のあらまし（説明欄の要約。一次資料での確認は materials・fetch で）：
   殺人で服役していたリチャード・マットとデヴィッド・スウェットが、約3か月かけて房の裏の鋼板を切り、配管の通路と蒸気管を通って、塀の外のマンホールから出た。
   刃は冷凍のひき肉に隠して持ち込まれた。残したメモは「Have a nice day」。逃走の車を用意するはずだった刑務所の女性職員は来なかった。3週間の捜索の最後に2人とも撃たれ、マットは死亡、スウェットは捕まった
@@ -243,6 +244,15 @@
   （visuals の申し送りの13角度＝カメラが動く・光が動く・蒸気・格子の多い角度は全部済み）。**残り66角度**は次の checks の実行で（そのまま貼れる一覧）：
   `cd remotion && node scene_clips.mjs ../episodes/015-dannemora/build/clips_rest2 cell_night:d:123,night_desk:c:231,night_desk:d:237,honor_block:g:129,cell_day:c:132,cell_day:d:237,security_office:c:300,security_office:d:147,cell_day:f:186,tunnel:c:150,security_office:e:156,escape_diagram:b:273,brick_wall:a:231,tunnel:d:147,tunnel:h:183,wall_base:a:222,tailor_shop:l:165,tailor_shop:f:207,escort_walk:c:291,escort_walk:e:267,cell_night:e:258,escape_diagram:c:249,steam_pipe:a:186,tunnel:i:111,tailor_shop:g:201,escort_walk:d:174,yard:a:129,doccs_hq:a:282,tower:a:219,tower:b:258,honor_block:h:147,tailor_shop:h:273,tailor_shop:i:159,tailor_shop:j:198,front_gate:b:225,cell_night:f:150,tunnel:g:249,village_night:a:84,village_night:e:282,village_night:c:111,hospital_ext:a:258,village_night:d:159,night_desk:e:213,cell_dawn:a:219,honor_block:j:165,power_plant:b:213,village_night:f:261,checkpoint:a:87,state_police:a:186,court_ext_15:a:129,forest:a:210,cabin:a:174,forest:b:132,court_ext_15:b:123,forest:c:255,cabin:b:138,forest:e:174,border_field:a:249,forest:d:90,courtroom_15:a:231,courtroom_15:b:186,wall_dusk:b:186,report_desk:a:285,night_desk:f:219,escape_diagram:d:276,wall_dusk:c:249` → `python episodes/006-alcatraz/check_scenes.py episodes/015-dannemora/build/clips_rest2`
   （2コアで約0.45秒/コマ、全部で約1時間40分。2回に分けてよい。honor_block g・village_night d は直したあとの形で、まだ動画で検査していない）
+- 2026-12-02（定期実行 20261202T0637Z の checks、2回目）：残りの66角度を検査した（scene_clips.mjs、本編のカットと同じ長さ。honor_block g・village_night d の直したあとの形も含む）。
+  **本編に出る110角度すべてで、チラつき0コマ・真っ黒0・明るさ p90 は18以上**
+  - front_gate b（s075 の次、6月5日の夕方の正門）：2コマ（最大43画素）。低い夕日（戸口の外の高さ1.6m のスポットライト）で、歩く3人の脚の影が手前の画面の左下まで長く伸び、脚の影の縁が明滅していた →
+    歩きを0.75倍から0.6倍に遅くし（進む速さも同じ割合で 0.69m/秒）、影の解像度を1024から2048に上げて0コマ（Scenes015h.tsx の夕方の分だけ。CLAUDE.md のチラつきの例に足した）
+  - いちばん暗いのは tunnel g（s079 のマンホールの下の縦穴、p90 18 で基準ちょうど）。静止画で、はしごと丸いふたの縦穴と分かる。ふたのすき間の光は細い縁に見える程度
+- 字幕の行を --all で全部読んだ（F-119 で足した手順）。注意に出ない折れを5区間、言い方で直した：
+  行の頭が「と」になる3区間（s063「〜思わなかったのか、／と問われ」→「思わなかったのかと問われ、」、s090「〜だろう、／と考えられて」→「鳴らしても何の音か、だれにも分からないと考えられていました」、
+  s110「〜続いている、／と答えて」→「続いていると答えていました」）、数字や語の前後で折れていた2区間（s044「およそ／47センチ」→「ベッドの裏の壁の、およそ47センチと37センチの穴を」、
+  s108「終身刑に／加えて」→「終身刑に3年半から7年の刑が加わりました」）。仮の尺は13分12秒、香盤表の注意は F-022 の1件だけ、字幕の折れ0件（22字を超えた行は名前を折らないための1行）
 - 見たが直さなかったもの（review で見てほしい）：看守の案A の灰色のシャツは昼の工場の寄り（tailor_shop j）でも白っぽい（ask figure_officer）。staff_lot a の SUV は箱に近い形。tailor_shop g の冷凍の肉は緑の布の袋に包んだ形。cell_night d は真上寄りで毛布だけが写る（人形の頭は毛布の中：「肌に見えるところは何もない」に合う）
 - fetch_materials.py：NLM（collections.nlm.nih.gov）の PDF が0バイトで返ったのは、CloudFront の WAF の確認（202、x-amzn-waf-action: challenge）だった。Python の urllib は止められ、curl は通るので、空のときだけ curl で取り直すようにした（ほかの取得は変わらない）
 
@@ -326,8 +336,8 @@
 8. 人物の服装（ask figure_mitchell・figure_officer）：確認の静止画は build/figure_check/figures_015_a〜c.png（Git に入らない。Studio の Scene-Check の scene=figures_015, variant=a・b・c でも見られる）。
    看守の案A（灰色のシャツ）は昼の明るい場面で白っぽく見える（cell_day c、honor_block j、tailor_shop j）
 9. 手作業で取ってほしい素材（ask manual_cbp）：CBP の事例の要約の PDF（急がない。届くまで結びは議会の記録・地図・3D で組んである）
-10. 香盤表で残った注意：F-022 の1件だけ（ask f022 の返事で消える）。字幕の折れ0件
-11. 仮編集：声なし・見積もりの尺（13分16秒）。クラウドでは全編を書き出していないので、Windows の `automation/windows/draft_review.ps1` で作って Studio か動画で見てほしい
+10. 香盤表で残った注意：F-022 の1件だけ（ask f022 の返事で消える）。字幕の折れ0件。チラつきは本編に出る110角度すべて0コマ（front_gate b は夕方の歩きを遅くして直した）
+11. 仮編集：声なし・見積もりの尺（13分12秒）。クラウドでは全編を書き出していないので、Windows の `automation/windows/draft_review.ps1` で作って Studio か動画で見てほしい
 12. 確かめきれなかった事実：下の「要確認」（捜索の3週間は当時の報道とスウェットの供述だけ、連邦保安官局の発表文は未読、CBP の要約は手作業待ち）。台本では出どころを添えて言っている
 
 ## 要確認（公開までに確かめる。確かめるまで台本では出どころを付けて言うか、言わない）
