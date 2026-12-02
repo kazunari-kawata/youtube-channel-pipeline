@@ -82,3 +82,16 @@ gates:
   blocks: null
   status: open
   asked: '2026-12-01T20:47:35Z'
+- id: figure_mitchell
+  q: ミッチェルの服装（F-078。記録に仕事の服がない）：2案を作った。案A 無地の灰青のカーディガン（腰の下まで）と濃い色のズボン（MITCHELL_15）／案B 無地のくすんだ赤のブラウスと膝丈の濃い色のスカート（MITCHELL_15B）。どちらも肩までの髪と女性の体つき（F-080）。確認の静止画は episodes/015-dannemora/build/figure_check/figures_015_a.png（左の4体が案A、右の4体が案B。build
+    は Git に入らないので、Studio の Scene-Check で scene=figures_015, variant=a でも見られる）。ほかの人物（マット・スウェットの昼と地下・受刑者・捜索の警官）は figures_015_c.png（variant=c）。返事が来るまで案A で場面に入れる（案B にするなら Scenes015*.tsx の MITCHELL_15 を MITCHELL_15B
+    に替えるだけ）。2人と同じ画面で親しげな動きはさせない
+  blocks: null
+  status: open
+  asked: '2026-12-02T00:48:50Z'
+- id: figure_officer
+  q: 看守（パーマー・夜勤・検査の看守）の服装（F-078。制服の写真が記録にない）：2案を作った。案A 無地の灰色のシャツ（襟の開き）と濃い緑のズボン（OFFICER_15）／案B 同じシャツの上に濃い緑の上着（OFFICER_15B）。記章・文字・州のしるしは付けない。パーマーは灰色の髪、ほかの看守は暗い色の髪（GUARDS_15）。確認の静止画は episodes/015-dannemora/build/figure_check/figures_015_b.png（左の4体が案A、右の4体が案B。Scene-Check
+    の scene=figures_015, variant=b）。返事が来るまで案A で場面に入れる（案B にするなら People015.tsx の GUARDS_15 の土台と、場面の OFFICER_15 を OFFICER_15B に替える）。明るい灰色は確認の照明で白く飛んだので、暗めの灰色にした
+  blocks: null
+  status: open
+  asked: '2026-12-02T00:48:50Z'
