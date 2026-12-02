@@ -33,7 +33,7 @@ import { OFFICER_15 } from "./People015";
 
 type V3 = [number, number, number];
 const SLEEVE = OFFICER_15.jacket; // 看守の制服の袖（案A。ask figure_officer）
-const SLEEVE_DIM = "#565a5d"; // 卓上灯の下では明るい灰色が白く飛んだ（2026-12-02 の静止画）ので、手元は暗めに
+export const SLEEVE_DIM = "#565a5d"; // 卓上灯の下では明るい灰色が白く飛んだ（2026-12-02 の静止画）ので、手元は暗めに
 const TOP = 0.76; // 机の天板の上面
 
 /* ---------- 紙のテクスチャ（読めない線だけ） ---------- */
@@ -151,7 +151,7 @@ const stoneTex = () =>
 /* ---------- 部品 ---------- */
 
 /** 手元の腕：Forearm（手首から0.42m）の先に、同じ向きの袖を足して、腕の切り口を画面の外へ出す（visuals.md） */
-const LongArm: React.FC<{ position: V3; rotation: V3; sleeve?: string }> = ({ position, rotation, sleeve = SLEEVE_DIM }) => (
+export const LongArm: React.FC<{ position: V3; rotation: V3; sleeve?: string }> = ({ position, rotation, sleeve = SLEEVE_DIM }) => (
   <group position={position} rotation={rotation}>
     <Forearm position={[0, 0, 0]} sleeve={sleeve} />
     <mesh position={[0, 0, -0.75]} rotation={[Math.PI / 2, 0, 0]} castShadow>

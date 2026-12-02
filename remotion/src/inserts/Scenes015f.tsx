@@ -54,7 +54,7 @@ const LOOKS: Record<Look, { sky: Stops; hemi: [string, string, number]; exposure
 /* ---------- テクスチャ ---------- */
 
 /** 塀のコンクリート（灰色のむらと、3m ごとの太い継ぎ目、雨のしみ） */
-const wallTex = () =>
+export const wallTex = () =>
   canvasTex("extwall015", 256, 256, (c) => {
     c.fillStyle = "#8d8b84"; c.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 700; i++) {
