@@ -3,6 +3,7 @@
  * 一覧と角度は episodes/013-loomis/plan.md の「新しく作るイメージ映像」、何を映すかは narration.json の visual.note。
  *   home_97（1997年の家の台所。家の外・通りは見せない。人は手元だけ）
  *     a 夕方のテーブルの請求書の封筒とマグ  b 夜、壁掛けの電話の受話器を持つ手元  c 夜のテーブルの走り書きのメモと鉛筆（窓の外は暗い）
+ *     d 2000年夏の昼のテーブル：手書きの便せん数枚とボールペン、マグ（窓の光。人物なし。止める）  e 同じテーブルの便せんに寄る（脇に白い封筒。止める）（2026-12-03、F-124）
  *   trailer_97（森の中の横長のトレーラーハウス。実在の家に似せない、通りは出さない）  a 夏の夕方、家の前に立つ男の遠い姿  b 秋の夕方の別の角度（古いピックアップ、窓に明かり）
  *   warehouse_97 a（夜の倉庫の中：無地の白いバン、濃い色のピックアップ、青いドラム缶の列、裸電球。人は遠いシルエット3人。カメラは止める）
  *   airport_closed_97 a（夜の閉まった小さな空港：暗いターミナルと外の灯り、照らされた管制塔、駐機場の小型の旅客機、駐車場の小型トラック、遠い人影1人）
@@ -77,6 +78,21 @@ const memoTex = () =>
     }
     c.beginPath(); c.ellipse(170, 150, 50, 22, -0.1, 0, Math.PI * 2); c.stroke();
     c.beginPath(); c.moveTo(24, 268); c.lineTo(220, 268); c.stroke();
+  });
+/** 手書きの便せん（淡い罫線に、読めない筆記の線。名前・日付・数字は描かない。2026-12-03、F-124） */
+const letterTex = (seed: number) =>
+  canvasTex(`letter013-${seed}`, 256, 340, (c) => {
+    c.fillStyle = "#f6f2e6"; c.fillRect(0, 0, 256, 340);
+    c.strokeStyle = "rgba(130,160,200,0.4)"; c.lineWidth = 2;
+    for (let y = 34; y < 340; y += 22) { c.beginPath(); c.moveTo(14, y); c.lineTo(242, y); c.stroke(); }
+    c.strokeStyle = "rgba(25,35,80,0.75)"; c.lineWidth = 2.6;
+    for (let r = 0; r < 13; r++) {
+      const y = 30 + r * 22;
+      const end = r === 12 ? 90 + random(`le${seed}${r}`) * 60 : 200 + random(`le${seed}${r}`) * 36;
+      c.beginPath(); c.moveTo(22, y);
+      for (let x = 22; x < end; x += 5) c.lineTo(x, y - 4 + Math.sin(x * 0.55 + r + seed) * 3 + (random(`lf${seed}${r}${x}`) - 0.5) * 3);
+      c.stroke();
+    }
   });
 /** 横張りの外壁（トレーラーハウス。目は淡く太め） */
 const sidingTex = (base: string) =>
@@ -236,11 +252,12 @@ const Pencil: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 
 );
 
 /** 台所（x -2.5〜2.5、z -2〜2.5、高さ 2.5）。奥の壁に流しと窓、右の壁に電話、真ん中にテーブル。look で窓の外と灯り */
-const Kitchen: React.FC<{ look: "evening" | "night"; phone: boolean }> = ({ look, phone }) => {
+const Kitchen: React.FC<{ look: "evening" | "night" | "day"; phone: boolean }> = ({ look, phone }) => {
   const floor = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(vinylTex(), 10, 9), roughness: 0.55 }), []);
   const wall = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(paperWallTex(), 20, 10), roughness: 0.95 }), []);
   const wood = useMemo(() => new THREE.MeshStandardMaterial({ color: "#7a5636", roughness: 0.6 }), []);
   const evening = look === "evening";
+  const day = look === "day";
   return (
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0.25]} material={floor} receiveShadow><planeGeometry args={[5, 4.5]} /></mesh>
@@ -255,7 +272,7 @@ const Kitchen: React.FC<{ look: "evening" | "night"; phone: boolean }> = ({ look
       {[-2.05, 0.05].map((x) => <mesh key={x} position={[x, 1.85, -1.83]} material={wood} castShadow><boxGeometry args={[0.8, 0.7, 0.34]} /></mesh>)}
       {/* 流しの上の窓（外は空だけ。通りは見せない）とカーテン */}
       <group position={[-1.0, 1.55, -1.99]}>
-        <mesh position={[0, 0, 0.004]}><planeGeometry args={[0.95, 0.75]} /><meshStandardMaterial color="#000" emissive={evening ? "#d99a6a" : "#0d1222"} emissiveIntensity={evening ? 0.9 : 0.8} /></mesh>
+        <mesh position={[0, 0, 0.004]}><planeGeometry args={[0.95, 0.75]} /><meshStandardMaterial color="#000" emissive={day ? "#eef2ee" : evening ? "#d99a6a" : "#0d1222"} emissiveIntensity={day ? 1.05 : evening ? 0.9 : 0.8} /></mesh>
         {[-1, 1].map((s) => <mesh key={s} position={[s * 0.5, 0, 0.03]}><boxGeometry args={[0.05, 0.85, 0.05]} /><meshStandardMaterial color="#e6e0d2" roughness={0.6} /></mesh>)}
         {[-1, 1].map((s) => <mesh key={`h${s}`} position={[0, s * 0.4, 0.03]}><boxGeometry args={[1.05, 0.05, 0.05]} /><meshStandardMaterial color="#e6e0d2" roughness={0.6} /></mesh>)}
         <mesh position={[0, 0, 0.03]}><boxGeometry args={[0.04, 0.75, 0.04]} /><meshStandardMaterial color="#e6e0d2" roughness={0.6} /></mesh>
@@ -277,8 +294,8 @@ const Kitchen: React.FC<{ look: "evening" | "night"; phone: boolean }> = ({ look
       <group position={[0.55, 1.95, 0.35]}>
         <mesh position={[0, 0.27, 0]}><cylinderGeometry args={[0.008, 0.008, 0.55, 6]} /><meshStandardMaterial color="#222" /></mesh>
         <mesh><sphereGeometry args={[0.2, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#c8b48c" roughness={0.6} side={THREE.DoubleSide} /></mesh>
-        <mesh position={[0, -0.01, 0]} rotation={[Math.PI / 2, 0, 0]}><circleGeometry args={[0.19, 20]} /><meshStandardMaterial color="#000" emissive="#ffe2b4" emissiveIntensity={0.9} side={THREE.DoubleSide} /></mesh>
-        <pointLight position={[0, -0.12, 0]} intensity={evening ? 5 : 7} distance={5} decay={1.6} color="#ffd6a0" castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.001} />
+        <mesh position={[0, -0.01, 0]} rotation={[Math.PI / 2, 0, 0]}><circleGeometry args={[0.19, 20]} /><meshStandardMaterial color="#000" emissive="#ffe2b4" emissiveIntensity={day ? 0 : 0.9} side={THREE.DoubleSide} /></mesh>
+        <pointLight position={[0, -0.12, 0]} intensity={day ? 0 : evening ? 5 : 7} distance={5} decay={1.6} color="#ffd6a0" castShadow={!day} shadow-mapSize={[1024, 1024]} shadow-bias={-0.001} />
       </group>
       {/* 壁の電話（右の壁） */}
       {phone ? <WallPhone position={[2.49, 1.45, -0.6]} rotY={-Math.PI / 2} handset={false} /> : <WallPhone position={[2.49, 1.45, -0.6]} rotY={-Math.PI / 2} />}
@@ -297,14 +314,20 @@ export const InsertHome013: React.FC<SceneProps> = ({ variant = "a" }) => {
     b: [{ pos: [0.12, 1.55, 0.72], target: [2.2, 1.25, -0.8], fov: 42 }, { pos: [0.18, 1.55, 0.66], target: [2.2, 1.25, -0.8], fov: 42 }],
     // 夜のテーブル：メモと鉛筆、奥に暗い窓
     c: [{ pos: [1.3, 1.2, 1.35], target: [0.2, 0.86, -0.4], fov: 40 }, { pos: [1.28, 1.19, 1.31], target: [0.2, 0.86, -0.4], fov: 40 }],
+    // 2000年夏の昼のテーブル：手書きの便せんとボールペン（斜め上から。止める。2026-12-03）
+    d: [{ pos: [1.35, 1.32, 1.25], target: [0.45, 0.78, 0.15], fov: 40 }, { pos: [1.35, 1.32, 1.25], target: [0.45, 0.78, 0.15], fov: 40 }],
+    // 同じテーブルの便せんに寄る（止める）
+    e: [{ pos: [0.82, 1.16, 0.6], target: [0.42, 0.77, 0.12], fov: 38 }, { pos: [0.82, 1.16, 0.6], target: [0.42, 0.77, 0.12], fov: 38 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   const evening = variant === "a";
+  const day = variant === "d" || variant === "e";
   return (
-    <Stage fog={0.02} exposure={1.0} bloom={0} bg={evening ? "#4a3a2e" : "#0b0c10"} hemi={evening ? ["#f0d8b8", "#4a3a2a", 0.7] : ["#7a7a8a", "#1a140e", 0.35]}>
+    <Stage fog={0.02} exposure={1.0} bloom={0} bg={day ? "#d8d4c8" : evening ? "#4a3a2e" : "#0b0c10"} hemi={day ? ["#f4f2ea", "#6a5a46", 1.0] : evening ? ["#f0d8b8", "#4a3a2a", 0.7] : ["#7a7a8a", "#1a140e", 0.35]}>
       <Cam006 from={from} to={to} near={0.02} far={40} />
       {evening ? <directionalLight position={[-3, 3, -6]} intensity={1.4} color="#ffb27a" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-3} shadow-camera-right={3} shadow-camera-top={3} shadow-camera-bottom={-3} /> : null}
-      <Kitchen look={evening ? "evening" : "night"} phone={variant === "b"} />
+      {day ? <directionalLight position={[-2.5, 4, -6]} intensity={1.6} color="#fff4e2" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-3} shadow-camera-right={3} shadow-camera-top={3} shadow-camera-bottom={-3} /> : null}
+      <Kitchen look={day ? "day" : evening ? "evening" : "night"} phone={variant === "b"} />
       {variant === "a" ? (
         <group position={[0.55, 0.76, 0.35]}>
           {[0, 1, 2, 3, 4].map((k) => (
@@ -333,6 +356,19 @@ export const InsertHome013: React.FC<SceneProps> = ({ variant = "a" }) => {
           <mesh position={[-0.05, 0.002, -0.15]} rotation={[-Math.PI / 2, 0, 0.18]} receiveShadow><planeGeometry args={[0.15, 0.2]} /><meshStandardMaterial map={memoTex()} roughness={0.95} /></mesh>
           <Pencil position={[0.07, 0.006, -0.11]} rotY={-0.9} />
           <Mug position={[0.27, 0, -0.33]} rotY={2.2} color="#7a6a54" />
+        </group>
+      ) : null}
+      {day ? (
+        <group position={[0.55, 0.76, 0.35]}>
+          {/* 手書きの便せん3枚（少しずらして重ねる）、ボールペン、マグ。e は脇に白い封筒（2026-12-03、F-124） */}
+          {[0, 1, 2].map((k) => (
+            <mesh key={k} position={[-0.16 + k * 0.1, 0.002 + k * 0.0015, -0.08 + k * 0.03]} rotation={[-Math.PI / 2, 0, 0.12 - k * 0.1]} receiveShadow>
+              <planeGeometry args={[0.18, 0.24]} /><meshStandardMaterial map={letterTex(k)} roughness={0.95} />
+            </mesh>
+          ))}
+          <mesh position={[0.15, 0.008, 0.05]} rotation={[0, -0.5, Math.PI / 2]}><cylinderGeometry args={[0.0055, 0.0055, 0.14, 8]} /><meshStandardMaterial color="#1e2a4a" roughness={0.4} /></mesh>
+          {variant === "e" ? <mesh position={[0.24, 0.003, -0.2]} rotation={[-Math.PI / 2, 0, -0.3]} receiveShadow><planeGeometry args={[0.24, 0.105]} /><meshStandardMaterial color="#f2f0ea" roughness={0.95} /></mesh> : null}
+          <Mug position={[-0.36, 0, -0.26]} rotY={1.4} color="#3c5a48" />
         </group>
       ) : null}
     </Stage>

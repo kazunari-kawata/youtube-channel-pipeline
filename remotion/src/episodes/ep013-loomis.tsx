@@ -32,6 +32,8 @@ const LEAD = 8; // ナレーションより少し先に画面を変える
 const CA4_G = "出典：第4巡回区連邦控訴裁判所（United States v. Ghantt, No. 99-4383）";
 const CA4_C = "出典：第4巡回区連邦控訴裁判所（United States v. Chambers, No. 99-4735）";
 const FBI = "出典：FBI シャーロット支局（2012年9月の写し、北テキサス大学の Web アーカイブ）";
+// 2026-12-03（F-124）：貸し倉庫の130万ドルの夫の控訴の判決。名前は台本で出さないので、見出しと出典にも書かない（判決の名前は cuts.yaml で黒塗り）
+const CA4_K = "出典：第4巡回区連邦控訴裁判所（No. 03-4152、2004年1月15日）";
 
 /** 画面に出す素材の見出しと出典（cuts.yaml の name ごと）。写真は台本の label が見出しになる */
 const META: Record<string, DocMeta> = {
@@ -44,6 +46,7 @@ const META: Record<string, DocMeta> = {
   ca4_chambers_theft: { title: "連邦控訴裁判所の判決（ミシェル・チェンバース、2001年3月20日）", source: CA4_C },
   ca4_chambers_hiding: { title: "連邦控訴裁判所の判決（ミシェル・チェンバース、2001年3月20日）", source: CA4_C },
   ca4_chambers_plea: { title: "連邦控訴裁判所の判決（ミシェル・チェンバース、2001年3月20日）", source: CA4_C },
+  ca4_calloway_plea: { title: "連邦控訴裁判所の判決（貸し倉庫の130万ドルの夫、2004年1月15日）", source: CA4_K },
   fbi_charloot: { title: "FBI シャーロット支局のページ（2012年の写し）", source: FBI },
   fbi_plot: { title: "FBI シャーロット支局のページ（2012年の写し）", source: FBI },
   fbi_result: { title: "FBI シャーロット支局のページ（2012年の写し）", source: FBI },

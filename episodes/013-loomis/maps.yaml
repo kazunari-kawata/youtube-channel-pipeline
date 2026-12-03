@@ -23,6 +23,11 @@ places:
   cozumel: {lat: 20.5083, lon: -86.9458, label: "コスメル島"}
   # 逮捕の場所は資料で島か本土かが分かれる（plan.md の「言い方の決まり」）。どちらかに決めず、海峡を含む丸い範囲（半径約16km）で
   arrest_area: {kind: area, boundary: circle, lat: 20.57, lon: -87.01, radius_km: 16, label: "逮捕された辺り", label_at: above}
+  # 2026-12-03（第4章 s052b・第7章 s083g。F-124）：リンカーン郡（ノースカロライナ州、GEOID 37109）の境界を面で。リンカーントンは郡の中心の町（貸し倉庫の位置は出さない）
+  lincoln: {kind: area, boundary: county, geoid: "37109", label: "リンカーン郡", label_at: inside, label_dy: -62}   # 真ん中だとリンカーントンの名前と重なる（2026-12-03 静止画）
+  lincolnton: {lat: 35.4737, lon: -81.2545, label: "リンカーントン"}
+  # コロラド州リトルトン（デンバーの南の市。市の中心。家の位置は出さない）
+  littleton: {lat: 39.6133, lon: -105.0166, label: "リトルトン"}
 
 views:
   southeast:   # 第1章（ジャクソンビル）・第3章（アトランタ → ニューオーリンズ → カンクン）
@@ -61,3 +66,19 @@ views:
     points: [cancun, playa, cozumel, arrest_area]
     labels:
       - {lat: 20.95, lon: -86.45, text: "カリブ海", kind: water}
+  lincoln_area:   # 第4章 s052b：ガストン郡と、その北のリンカーン郡（貸し倉庫のあった郡）。charlotte_area より北へ広げた（約110km の幅）
+    lon: [-81.78, -80.58]
+    lat: [35.05, 35.68]
+    land: counties
+    points: [charlotte, gaston, lincoln, lincolnton]
+    labels:
+      - {lat: 35.40, lon: -80.72, text: "メクレンバーグ郡"}
+  westward:   # 第7章 s083g：シャーロットからコロラド州リトルトンへ（夫婦の引っ越し）。点だけ（距離は言わないので点線は引かない）
+    lon: [-111.5, -74.0]
+    lat: [29.5, 46.0]
+    fit: contain
+    land: states_mexico
+    points: [charlotte, littleton]
+    labels:
+      - {lat: 38.9, lon: -105.6, text: "コロラド州"}
+      - {lat: 35.75, lon: -79.3, text: "ノースカロライナ州"}

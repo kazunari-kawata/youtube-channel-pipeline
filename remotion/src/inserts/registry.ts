@@ -29,6 +29,7 @@ import { InsertLoomisLot013, InsertVault013 } from "./Scenes013a";
 import { InsertBank013, InsertCaseBoxes013, InsertFbiOffice013, InsertLoomisOffice013, InsertVaultDiagram013 } from "./Scenes013b";
 import { InsertBusNight013, InsertHome013, InsertTrailer013, InsertVanWoods013, InsertWarehouse013 } from "./Scenes013c";
 import { InsertAirport013, InsertCancun013, InsertCourtroom013, InsertMorningStreet013, InsertStoneHouse013 } from "./Scenes013d";
+import { InsertColoradoHouse013, InsertInsurerOffice013, InsertStorage013, InsertTownHouse013 } from "./Scenes013e";
 import { InsertFigures014 } from "./People014";
 import { InsertDepotDock014, InsertDepotLot014, InsertDunbarDepot014, InsertLaIndustrial014 } from "./Scenes014a";
 import { InsertDepotGarage014, InsertDepotInside014 } from "./Scenes014b";
@@ -169,6 +170,11 @@ export const INSERT_SCENES: Record<string, React.FC<SceneProps>> = {
   cancun_97: InsertCancun013,
   morning_street_98: InsertMorningStreet013,
   courtroom_99: InsertCourtroom013,
+  // 2026-12-03（F-124）：貸し倉庫の130万ドル（第4章・第7章）
+  storage_97: InsertStorage013,
+  colorado_house: InsertColoradoHouse013,
+  insurer_office_00: InsertInsurerOffice013,
+  town_house_00: InsertTownHouse013,
   // 014 ダンバーの基地の強盗（1997年、ロサンゼルス）
   figures_014: InsertFigures014, // 確認用（ペースの2案、ほかの人物）。台本では使わない
   dunbar_depot: InsertDunbarDepot014,

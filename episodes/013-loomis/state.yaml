@@ -64,7 +64,10 @@ stages:
     updated: '2026-12-01T02:34:58Z'
     finished: '2026-12-01T07:00:39Z'
   review:
-    status: todo
+    status: doing
+    note: 2026-12-03 会話（F-124）：ユーザーの指示で、貸し倉庫の130万ドルを持ち去った夫婦の話を足した（第4章 s052b〜s052d、新しい第7章 s083b〜s083j。98区間、見積もり12.3分、香盤表の注意は前からの3件だけ）。新しい場面 storage_97・colorado_house・insurer_office_00・town_house_00（Scenes013e）と
+      home_97 d・e、courtroom_99 d、地図 lincoln_area・westward、資料 ca4_calloway_plea（名前は黒塗り）。仮編集は Windows で作り直す（public/013 に地図2枚と切り出し1枚を写す）。声はまだ
+    updated: '2026-12-03T05:41:10Z'
 gates:
 - id: f022
   q: 冒頭30秒の本人の姿（F-022）：使える本人の写真・映像がない。逮捕のときの写真（mugshots_1998）・金庫の防犯カメラの映像（loomis_vault_video、会社のカメラ）・FBI の捜索の映像（fbi_footage_1998）は、Web 検索で公式の公開先が見つからなかった（出回っているのは報道・まとめの写しだけ）。案A（いまの進め方）：011 と同じ例外（F-079）にして

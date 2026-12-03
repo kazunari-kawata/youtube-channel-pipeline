@@ -35,7 +35,7 @@ TIGER = ROOT / "data" / "raw" / "tiger"
 NE = ROOT / "data" / "raw" / "ne"
 OUT = ROOT / "remotion" / "public" / "013"
 W, H = 1280, 720
-WATER_COUNTIES = ["37071", "37119", "45091"]  # ガストン、メクレンバーグ（シャーロット）、ヨーク（サウスカロライナ州。ワイリー湖）
+WATER_COUNTIES = ["37071", "37119", "45091", "37109"]  # ガストン、メクレンバーグ（シャーロット）、ヨーク（サウスカロライナ州。ワイリー湖）、リンカーン（ノーマン湖。2026-12-03）
 BASE = "https://www2.census.gov/geo/tiger/"
 FILES = {
     "cb_2023_us_state_500k.zip": BASE + "GENZ2023/shp/cb_2023_us_state_500k.zip",
@@ -167,7 +167,9 @@ def main():
                 tw = len(p["label"]) * 28
                 at = p.get("label_at", "right")
                 if at == "inside":
-                    bb = [bb[0], c.y, c.x - tw / 2 - 14, c.y]
+                    # label_dy：中の町の名前と重なるとき、郡の名前を上下にずらす（画面の点。2026-12-03 リンカーン郡とリンカーントン）
+                    cy = c.y + p.get("label_dy", 0)
+                    bb = [bb[0], cy, c.x - tw / 2 - 14, cy]
                 elif at == "above":
                     bb = [bb[0], bb[1] - 26, c.x - tw / 2 - 14, bb[1] - 26]
                 pts[k] = {"x": round(c.x, 1), "y": round(c.y, 1), "label": p["label"], "kind": "area"}

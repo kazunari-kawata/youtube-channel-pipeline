@@ -13,6 +13,7 @@
  *     c 1990年代の昼、店の外の壁の公衆電話（押しボタン・受話器・金属のコード・小さな屋根。文字・しるしなし。人物なし。止める）
  *   courtroom_99（1999年の連邦の法廷。木の壁、判事の席、星条旗。判事は描かない。人は遠い後ろ姿だけ）  a 後ろの傍聴席から  b 横から
  *     c 裁判所の廊下：木の長椅子、高い窓、磨いた床（人物なし。止める）
+ *     d 2001年の法廷を前の方から：弁護側の机と椅子、机の上の書類の束（人物なし。判事の席は遠く。止める。2026-12-03、F-124）
  *   airport_closed_97 b（メキシコの夜の小さな空港の駐機場：小型の旅客機のタラップへ歩く3人の遠い後ろ姿、照らされた管制塔、ヤシ。止める）
  *     a は Scenes013c の InsertAirportClosed013。registry は InsertAirport013（ここ）で角度を振り分ける
  * チラつき対策：水のある場面はカメラを止め、波の模様は淡く、ゆっくり流す。旗の縞は止めたカメラで遠くから。
@@ -966,6 +967,8 @@ export const InsertCourtroom013: React.FC<SceneProps> = ({ variant = "a" }) => {
     a: [{ pos: [1.4, 1.95, 9.4], target: [-0.2, 1.45, -5], fov: 46 }, { pos: [1.4, 1.95, 9.4], target: [-0.2, 1.45, -5], fov: 46 }],
     // 横から（右の壁ぎわ。止める）
     b: [{ pos: [6.5, 2.1, 1.7], target: [-2.4, 1.1, -2.6], fov: 44 }, { pos: [6.5, 2.1, 1.7], target: [-2.4, 1.1, -2.6], fov: 44 }],
+    // 前の方から、弁護側の机（人物なし。判事の席は奥に遠く。止める。2026-12-03）
+    d: [{ pos: [0.6, 1.45, 0.75], target: [-2.0, 0.9, -1.6], fov: 42 }, { pos: [0.6, 1.45, 0.75], target: [-2.0, 0.9, -1.6], fov: 42 }],
   };
   const [from, to] = cams[variant] ?? cams.a;
   const wood = useMemo(() => new THREE.MeshStandardMaterial({ color: "#7a5636", roughness: 0.55 }), []);
@@ -1021,14 +1024,28 @@ export const InsertCourtroom013: React.FC<SceneProps> = ({ variant = "a" }) => {
           ))}
         </group>
       ))}
-      <Figure clip="Sitting_Idle_Loop" position={[-2.3, -0.02, -0.75]} rotationY={Math.PI} build={COURT_PEOPLE[0]} glasses={false} />
-      <Figure clip="Sitting_Idle_Loop" position={[-1.3, -0.02, -0.75]} rotationY={Math.PI} build={COURT_PEOPLE[3]} glasses={false} timeOffset={0.9} />
-      <Figure clip="Sitting_Idle_Loop" position={[1.3, -0.02, -0.75]} rotationY={Math.PI} build={COURT_PEOPLE[2]} glasses={false} timeOffset={1.7} />
+      {variant !== "d" ? (
+        <>
+          <Figure clip="Sitting_Idle_Loop" position={[-2.3, -0.02, -0.75]} rotationY={Math.PI} build={COURT_PEOPLE[0]} glasses={false} />
+          <Figure clip="Sitting_Idle_Loop" position={[-1.3, -0.02, -0.75]} rotationY={Math.PI} build={COURT_PEOPLE[3]} glasses={false} timeOffset={0.9} />
+          <Figure clip="Sitting_Idle_Loop" position={[1.3, -0.02, -0.75]} rotationY={Math.PI} build={COURT_PEOPLE[2]} glasses={false} timeOffset={1.7} />
+        </>
+      ) : (
+        <group>
+          {/* d：弁護側の机の上の書類の束（文字は読めない。名前なし）とフォルダー */}
+          {[0, 1, 2].map((k) => (
+            <mesh key={k} position={[-2.15 + k * 0.32, 0.795 + k * 0.004, -1.25 + (k % 2) * 0.06]} rotation={[-Math.PI / 2, 0, (k - 1) * 0.08]} receiveShadow>
+              <planeGeometry args={[0.22, 0.29]} /><meshStandardMaterial color="#f0ece2" roughness={0.95} />
+            </mesh>
+          ))}
+          <mesh position={[-1.25, 0.81, -1.3]} rotation={[0, 0.1, 0]} castShadow><boxGeometry args={[0.32, 0.04, 0.25]} /><meshStandardMaterial color="#b89a6a" roughness={0.85} /></mesh>
+        </group>
+      )}
       {/* 傍聴席（長いす4列。まばらに人） */}
       {[3.0, 4.3, 5.6, 6.9].map((z, r) => [-3.4, 3.4].map((x, c) => (
         <group key={`${z}${x}`}>
           <Pew position={[x, 0, z]} w={4.4} wood={wood} />
-          {[[-1.2, 0], [0.4, 1], [1.5, 2]].filter((_, k) => random(`pw${r}${c}${k}`) < 0.45 && !(variant === "b" && c === 1)).map(([dx, b], k) => (
+          {[[-1.2, 0], [0.4, 1], [1.5, 2]].filter((_, k) => random(`pw${r}${c}${k}`) < 0.45 && !(variant === "b" && c === 1) && variant !== "d").map(([dx, b], k) => (
             <Figure key={k} clip="Sitting_Idle_Loop" position={[x + dx, sitY, z - 0.3]} rotationY={Math.PI} build={COURT_PEOPLE[(b + r + c) % COURT_PEOPLE.length]} glasses={false} timeOffset={k * 0.7 + r} />
           ))}
         </group>

@@ -160,6 +160,10 @@ rules:
   insert/morning_street_98: [{key: amb_street, at: 0.0}]    # 朝の住宅地の通り（サイレン・無線は入れない）
   insert/courtroom_99:      [{key: amb_room, at: 0.0}]      # 連邦の法廷（静かな室内）
   insert/case_boxes:        [{key: paper, at: 0.3}]         # 判決の紙の束と段ボールの箱（紙を置く音）
+  insert/storage_97:        [{key: amb_road, at: 0.0}]      # 2026-12-03（F-124）：郊外の貸し倉庫の並び（風、虫。扉を開ける音・車の音は入れない）
+  insert/colorado_house:    [{key: amb_road, at: 0.0}]      # 2026-12-03（F-124）：コロラドの郊外の家と車寄せ（風）
+  insert/insurer_office_00: [{key: amb_room, at: 0.0}]     # 2026-12-03（F-124）：2000年の調査会社の事務所の机（電話の呼び出し音は入れない）
+  insert/town_house_00:     [{key: amb_street, at: 0.0}]    # 2026-12-03（F-124）：2000年夏の小さな町の通りと玄関先
   # 014 ダンバー（1997〜2001年のロサンゼルス）。いまある環境音を使い回す（人の声・無線・サイレン・電話の呼び出し音・警報の音・パーティーの音楽は入れない）
   insert/dunbar_depot:      [{key: amb_street, at: 0.0}]    # 工場街の基地の外（遠くの車、街灯のジー）
   insert/depot_lot:         [{key: amb_street, at: 0.0}]    # 基地の外の駐車場と歩道
