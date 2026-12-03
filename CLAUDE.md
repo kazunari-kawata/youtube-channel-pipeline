@@ -538,4 +538,5 @@ YouTubeチャンネル（Syncage）の動画を、毎回同じ品質で作るた
 - フォントは `remotion/public/fonts/NotoSansJP.ttf` に固定（PCによって見た目が変わらないように）
 - `remotion/public/`（フォント、人物の3Dモデル、回ごとの資料・地図）はGitに入らない。クラウドで作ったものはWindowsの同じ場所へ写す。
   画像はzipにまとめて写し、向こうで展開する（1枚ずつ写すとJPEGが再圧縮されて中身が変わる）。写したあと sha256 で一致を確かめる
+  **Windows で仮編集や Studio を見てもらう前に、その回の `public/<番号>/` の画像と地図がそろっているかを確かめる**（F-122。010 で Windows の public/010 が空のまま、資料・写真・地図が全部空白だった。フォルダがあるだけで準備が通っていた）。`stage.py` と `draft_preview.py`（side_studio.ps1・draft_review.ps1 も通る）が、台本で使う画像・地図のうち無いものの数を出す。足りなければ、クラウドで作った `public/<番号>/` を zip で写す（下の作業用シェルの手順）
   地形を使わない回でも `stage.py` が `remotion/src/defaults/meta.json` を置く（地形を使う回だけ episode.yaml に `terrain: true`）

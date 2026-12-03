@@ -100,6 +100,50 @@ def check_public(ep: str) -> None:
     if missing:
         sys.exit("remotion/public/ に足りないものがあります: " + ", ".join(missing)
                  + "（フォントは fetch_data.py、資料と地図は cut_materials.py と make_maps.py で作る）")
+    # F-122（2026-12-03、010）：Windows の public/010 が空のままでも、フォルダがあるだけで通っていた（資料・写真・地図が全部出なかった）。
+    # 台本で使う画像と地図が1つずつそろっているかを数える。足りなければ大きく知らせる（ほかの回の作りの違いで止めないよう、止めはしない）
+    lack = missing_images(ep)
+    if lack:
+        print("=" * 60)
+        print(f"注意：{PUBLIC.relative_to(ROOT) if PUBLIC.is_relative_to(ROOT) else PUBLIC}/{num}/ に、台本で使う画像・地図が {len(lack)}個 ありません"
+              f"（画面は空白か「素材待ち」になります）: {', '.join(lack[:8])}{' …' if len(lack) > 8 else ''}")
+        print("  Windows では、クラウドの会話に「public の画像を写して」と頼む（zip で写して sha256 で確かめる）か、"
+              "python pipeline/build_assets.py <回> を回す（PDF の切り出しには poppler の pdftoppm が要る）")
+        print("=" * 60)
+
+
+def missing_images(ep: str) -> list[str]:
+    """台本（narration.json）の資料・写真・登録のお願いの背の記録・地図のうち、remotion/public/<番号>/ に無いものの名前"""
+    num = ep.split("-")[0]
+    nar = ROOT / "episodes" / ep / "narration.json"
+    if not nar.exists():
+        return []
+    raw = json.loads(nar.read_text(encoding="utf-8"))
+    segs = raw["segments"] if isinstance(raw, dict) else raw
+    names: set[str] = set()
+
+    def walk(v):
+        if isinstance(v, list):
+            for x in v:
+                walk(x)
+            return
+        if not isinstance(v, dict):
+            return
+        k = v.get("kind")
+        if k in ("doc", "photo") and isinstance(v.get("src"), str):
+            names.add(v["src"])
+        elif k == "cta":
+            names.update(d for d in v.get("docs", []) if isinstance(d, str))
+        elif k == "map" and isinstance(v.get("view"), str):
+            names.add("map_" + v["view"] + ".json")
+        for x in v.values():
+            walk(x)
+
+    for s in segs:
+        walk(s.get("visual"))
+        walk(s.get("cut"))
+    d = PUBLIC / num
+    return sorted(n for n in names if not (d / (n if n.endswith(".json") else n + ".jpg")).exists())
 
 
 SFX_REF_DB = -18.0  # fetch_sfx.py がそろえた効果音の音量（単発：鳴っている部分のRMS、環境音：LUFS）
