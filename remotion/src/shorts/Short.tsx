@@ -19,6 +19,8 @@ import { META as META_006 } from "../episodes/ep006-alcatraz";
 import SIZES_006 from "../episodes/ep006-assets.json";
 import { META as META_009 } from "../episodes/ep009-gardner";
 import SIZES_009 from "../episodes/ep009-assets.json";
+import { META as META_010 } from "../episodes/ep010-papini";
+import SIZES_010 from "../episodes/ep010-assets.json";
 import { FILM_GRADE, InsertDuration, PortraitAim, PortraitZoom } from "../inserts/Inserts";
 import { INSERT_SCENES } from "../inserts/registry";
 import { FONT } from "../lib/font";
@@ -65,12 +67,20 @@ const ASSETS_009: Record<string, AssetMeta> = Object.fromEntries(
     return [k, { title: m?.title ?? k, source: m?.source ?? "", aspect: w / h }];
   }),
 );
+/** 010：009 と同じ作り（題と出典は ep010 の META） */
+const ASSETS_010: Record<string, AssetMeta> = Object.fromEntries(
+  Object.entries(SIZES_010 as unknown as Record<string, [number, number]>).map(([k, [w, h]]) => {
+    const m = META_010[k] ?? META_010[k.split("__")[0]];
+    return [k, { title: m?.title ?? k, source: m?.source ?? "", aspect: w / h }];
+  }),
+);
 const DOCS: Record<string, { assets: Record<string, AssetMeta>; ja: Record<string, string[]> }> = {
   "002": { assets: ASSETS_002, ja: JA_002 },
   "003": { assets: ASSETS_003, ja: {} },
   "004": { assets: ASSETS_004, ja: {} },
   "006": { assets: ASSETS_006, ja: {} },
   "009": { assets: ASSETS_009, ja: {} },
+  "010": { assets: ASSETS_010, ja: {} },
 };
 /** 台本の src と focus から、出す画像の名前（同じ資料の別の所は <src>__<focus>） */
 const imgName = (dir: string, v: Visual) => (v.focus && DOCS[dir].assets[`${v.src}__${v.focus}`] ? `${v.src}__${v.focus}` : v.src);

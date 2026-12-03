@@ -31,7 +31,7 @@ const LEAD = 8; // ナレーションより少し先に画面を変える（conf
 const COURT = "出典：カリフォルニア州東部地区連邦地裁の記録（連邦検事局の公開）";
 
 /** 画面に出す素材の見出しと出典（cuts.yaml の name ごと） */
-const META: Record<string, DocMeta> = {
+export const META: Record<string, DocMeta> = {
   // 2026-12-03：ユーザーが用意した写真（materials.yaml の sso_interview_2020・papini_lake・papini_couple・fbi_sketches_2017）。写真の左上は台本の label で置き換える
   sso_interview_2020: { title: "事情聴取の録画の1コマ（2020年8月13日）", source: "シャスタ郡保安官事務所の録画（2020年8月13日。2022年9月に公開）",
     sub: "白い服がパピーニさん。ほかの3人は、夫と、捜査官と刑事" },

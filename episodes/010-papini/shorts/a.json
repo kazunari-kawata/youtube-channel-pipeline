@@ -1,0 +1,360 @@
+{
+ "note": "ショートA（2026-12-03、ユーザー指示「ショート動画も作っていってほしい。サムネイルにはシェリー・パピーニが入るように」）。0秒はシェリー・パピーニ本人の写真を全面に（F-120。サムネイルは1.5秒のコマ）、一言「誘拐は／自作自演」（答弁の合意書で本人が認めた「自分の偽の誘拐を計画して加わった」）。問い → ゴーン・ガールのように妻が消え夫も疑われた → 22日後、道路に女性 → 鎖と焼き印 → 2人の女性を追った捜査 → 2人は実在しない → 服に夫ではない男性のDNA → だれのDNAかは本編へ、チャンネル登録（声、F-099）。本編の声を1.2倍で使い、本編にない文は x_cta_a だけ（short_lines.py）",
+ "title": "22日間の誘拐は、なぜ作り話と分かったのか #シェリー・パピーニ",
+ "speed": 1.2,
+ "max_pause": 0.12,
+ "gap_sec": 0.14,
+ "lead_sec": 0.12,
+ "max_shot_sec": 3,
+ "hook": {
+  "tag": "2016年 カリフォルニア",
+  "lines": [
+   "誘拐は",
+   "自作自演"
+  ],
+  "hl": [
+   "自作自演"
+  ],
+  "sub": "夫もFBIも信じた22日間"
+ },
+ "end": {
+  "sec": 1.8,
+  "text": "本編はこの下のリンクから",
+  "subscribe": true
+ },
+ "bgm": "assets/bgm/red_shift.mp3",
+ "segments": [
+  {
+   "id": "s001",
+   "visual": {
+    "kind": "wall",
+    "src": "papini_lake",
+    "x": 52,
+    "push": 0.04,
+    "label": "シェリー・パピーニ（事件の前の写真）"
+   },
+   "sfx": [
+    {
+     "file": "low_hit_1.wav",
+     "level": "mid",
+     "at": 0.0
+    }
+   ],
+   "captions": [
+    "夫もFBIも信じた",
+    "22日間の誘拐は",
+    "どうやって",
+    "作り話だと",
+    "分かったのか"
+   ],
+   "hl": [
+    "22日間",
+    "作り話"
+   ],
+   "cut": {
+    "at": 0.52,
+    "visual": {
+     "kind": "wall",
+     "src": "papini_couple",
+     "x": 50,
+     "push": 0.04,
+     "label": "シェリー・パピーニと夫（事件の前の写真）"
+    },
+    "sfx": [
+     {
+      "file": "photo_1.wav",
+      "level": "light",
+      "at": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s002",
+   "visual": {
+    "kind": "insert",
+    "scene": "redding_hills",
+    "var": "k",
+    "zoom": 0.6
+   },
+   "sfx": [
+    {
+     "file": "amb_street_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "映画ゴーン・ガールのように",
+    "妻が消え",
+    "夫も疑われました"
+   ],
+   "hl": [
+    "妻が消え"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "insert",
+     "scene": "redding_roadside",
+     "var": "a",
+     "zoom": 0.6
+    }
+   }
+  },
+  {
+   "id": "s043",
+   "skip": "午前4時30分ごろ、サクラメントの北西の州間高速5号線で、",
+   "visual": {
+    "kind": "insert",
+    "scene": "i5_dawn",
+    "var": "c",
+    "zoom": 0.6
+   },
+   "sfx": [
+    {
+     "file": "amb_street_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "道路に女性がいるという",
+    "911の電話が",
+    "何本も入りました"
+   ],
+   "hl": [
+    "911"
+   ],
+   "notes": {
+    "道路に女性がいるという": "消えてから22日後の朝"
+   },
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "insert",
+     "scene": "i5_truck",
+     "var": "a",
+     "zoom": 0.6
+    }
+   }
+  },
+  {
+   "id": "s046",
+   "sentences": 1,
+   "visual": {
+    "kind": "insert",
+    "scene": "i5_dawn",
+    "var": "e",
+    "zoom": 0.6
+   },
+   "captions": [
+    "彼女の腰には",
+    "鎖が巻かれ",
+    "片方の腕が",
+    "その鎖に",
+    "つながれていました"
+   ],
+   "hl": [
+    "鎖"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "insert",
+     "scene": "i5_truck",
+     "var": "b",
+     "zoom": 0.6
+    }
+   }
+  },
+  {
+   "id": "s047",
+   "skip": "彼女の体重は大きく落ち、長い金髪は、ずっと短く切られていました。",
+   "sentences": 2,
+   "visual": {
+    "kind": "insert",
+    "scene": "ambulance_2016",
+    "var": "c",
+    "zoom": 0.6
+   },
+   "captions": [
+    "右の肩には",
+    "焼き印が",
+    "押されていました"
+   ],
+   "hl": [
+    "焼き印"
+   ]
+  },
+  {
+   "id": "s004",
+   "visual": {
+    "kind": "insert",
+    "scene": "sketch_desk",
+    "var": "a",
+    "zoom": 0.6
+   },
+   "sfx": [
+    {
+     "file": "amb_room_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "捜査が追い続けたのは",
+    "妻を連れ去ったという",
+    "2人の女性"
+   ],
+   "hl": [
+    "2人の女性"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "insert",
+     "scene": "sketch_desk",
+     "var": "b",
+     "zoom": 0.6
+    }
+   }
+  },
+  {
+   "id": "s056",
+   "skip": "パピーニさんの話をもとに、2017年6月、FBIの似顔絵の担当者が2人の女性の顔を描き、手配書が作られました。",
+   "visual": {
+    "kind": "photo",
+    "src": "fbi_sketches_2017",
+    "push": 0.06,
+    "label": "FBIの似顔絵（2017年）",
+    "sub": "どちらも実在しない人の顔"
+   },
+   "sfx": [
+    {
+     "file": "photo_1.wav",
+     "level": "light",
+     "at": 0.0
+    }
+   ],
+   "captions": [
+    "けれど",
+    "この2人の女性は",
+    "実在しません"
+   ],
+   "hl": [
+    "実在しません"
+   ]
+  },
+  {
+   "id": "s060",
+   "visual": {
+    "kind": "insert",
+    "scene": "dna_lab",
+    "var": "a",
+    "zoom": 0.6
+   },
+   "sfx": [
+    {
+     "file": "amb_room_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "パピーニさんの服からは",
+    "彼女のほかに",
+    "1人の男性のDNAが",
+    "検出されていました",
+    "見つかったときに",
+    "着ていた服です",
+    "夫のDNAでは",
+    "ありません"
+   ],
+   "hl": [
+    "男性のDNA",
+    "夫のDNAでは"
+   ],
+   "cut": [
+    {
+     "at": 0.34,
+     "visual": {
+      "kind": "insert",
+      "scene": "dna_lab",
+      "var": "b",
+      "zoom": 0.6
+     }
+    },
+    {
+     "at": 0.68,
+     "visual": {
+      "kind": "insert",
+      "scene": "dna_lab",
+      "var": "f",
+      "zoom": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "x_cta_a",
+   "text": "そのDNAが、だれのものだったのか。答えは本編で。このチャンネルでは、世界の犯罪の記録やミステリーを紹介しています。チャンネル登録をして、次の事件もご覧ください。",
+   "visual": "same",
+   "captions": [
+    "そのDNAが",
+    "だれのものだったのか",
+    "答えは本編で",
+    "このチャンネルでは",
+    "世界の犯罪の記録や",
+    "ミステリーを",
+    "紹介しています",
+    "チャンネル登録をして",
+    "次の事件も",
+    "ご覧ください"
+   ],
+   "hl": [
+    "チャンネル登録"
+   ],
+   "cut": [
+    {
+     "at": 0.14,
+     "visual": {
+      "kind": "cta",
+      "style": "value",
+      "lines": [
+       "宣誓供述書",
+       "答弁の合意書",
+       "事情聴取の録画"
+      ],
+      "docs": [
+       "cta_affidavit_p3"
+      ]
+     }
+    },
+    {
+     "at": 0.4,
+     "visual": {
+      "kind": "cta",
+      "style": "value",
+      "lines": [
+       "宣誓供述書",
+       "答弁の合意書",
+       "事情聴取の録画"
+      ],
+      "docs": [
+       "cta_affidavit_p3",
+       "usao_plea_p1",
+       "cta_complaint_p1"
+      ]
+     }
+    },
+    {
+     "at": 0.69,
+     "visual": {
+      "kind": "cta",
+      "style": "subscribe",
+      "lines": [
+       "見逃さないように"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
