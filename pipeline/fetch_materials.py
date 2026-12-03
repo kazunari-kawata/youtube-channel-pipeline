@@ -13,6 +13,7 @@
 """
 import argparse
 import json
+import ssl
 import sys
 import time
 import urllib.request
@@ -51,7 +52,11 @@ def fetch_with_curl(url: str) -> bytes:
     import subprocess
     if not shutil.which("curl"):
         return b""
-    r = subprocess.run(["curl", "-sS", "-L", "--fail", "--max-time", "300", url], capture_output=True)
+    cmd = ["curl", "-sS", "-L", "--fail", "--max-time", "300", url]
+    if sys.platform == "win32":
+        # Windows の curl（Schannel）は証明書の失効確認で止まることがあるので、確かめられないときだけ飛ばす
+        cmd.insert(1, "--ssl-revoke-best-effort")
+    r = subprocess.run(cmd, capture_output=True)
     return r.stdout if r.returncode == 0 else b""
 
 
@@ -61,7 +66,17 @@ def fetch_url(url: str, dest: Path) -> None:
     tmp = dest.with_suffix(dest.suffix + ".part")
     for attempt in range(4):
         try:
-            body = http_get(url)
+            try:
+                body = http_get(url)
+            except urllib.error.URLError as e:
+                # 2026-12-03：Windows の Python が、UNT の Web アーカイブ（webarchive.library.unt.edu）の証明書を確かめられず止まった
+                #   （CERTIFICATE_VERIFY_FAILED。サーバーが中間の証明書を送らないとみられる。クラウドとブラウザでは取れる）。
+                #   証明書の確認の失敗だけ curl で取り直す（Windows の curl は OS の証明書の仕組みで確かめる）。確認を外すことはしない
+                if not isinstance(getattr(e, "reason", None), ssl.SSLCertVerificationError):
+                    raise
+                body = fetch_with_curl(url)
+                if not body:
+                    raise RuntimeError(f"証明書を確かめられず、curl でも取れませんでした（{e.reason}）") from e
             # 中身が空で返ることがある（2026-12-01〜02、NLM の PDF が0バイトになり、切り出しが止まった）。
             # 2026-12-02：NLM（collections.nlm.nih.gov）の空の返事は、CloudFront の WAF の確認（202、x-amzn-waf-action: challenge）だった。
             # Python の urllib は何度でも止められるが、curl は通る。空のときだけ curl で取り直す（ほかの取得は変わらない）

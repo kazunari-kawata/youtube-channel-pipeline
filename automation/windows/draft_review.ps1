@@ -11,6 +11,9 @@ param([string]$Episode = "", [switch]$NoRender, [switch]$Force)
 $ErrorActionPreference = "Continue"
 $env:PYTHONUTF8 = "1"
 $env:PYTHONIOENCODING = "utf-8"
+# Python の出力（UTF-8）を PowerShell が Shift_JIS として読み、ログの日本語が化けた（2026-12-03）。外のコマンドの出力を UTF-8 で読む
+# （コンソールのない定期実行では設定できないので、失敗しても続ける）
+try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Set-Location $root
 $logDir = Join-Path $root "build"
