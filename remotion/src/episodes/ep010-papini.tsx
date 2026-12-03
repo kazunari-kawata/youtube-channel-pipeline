@@ -32,6 +32,13 @@ const COURT = "出典：カリフォルニア州東部地区連邦地裁の記�
 
 /** 画面に出す素材の見出しと出典（cuts.yaml の name ごと） */
 const META: Record<string, DocMeta> = {
+  // 2026-12-03：ユーザーが用意した写真（materials.yaml の sso_interview_2020・papini_lake・papini_couple・fbi_sketches_2017）。写真の左上は台本の label で置き換える
+  sso_interview_2020: { title: "事情聴取の録画の1コマ（2020年8月13日）", source: "シャスタ郡保安官事務所の録画（2020年8月13日。2022年9月に公開）",
+    sub: "白い服がパピーニさん。ほかの3人は、夫と、捜査官と刑事" },
+  papini_lake: { title: "シェリー・パピーニ（事件の前の写真）", source: "個人の写真（事件の報道で使われたもの）" },
+  papini_couple: { title: "シェリー・パピーニと夫（事件の前の写真）", source: "個人の写真（事件の報道で使われたもの）" },
+  fbi_sketches_2017: { title: "FBIの似顔絵：パピーニさんの話の2人の女性（2017年）", source: "FBI（2017年に公開）",
+    sub: "どちらも実在しない人の顔" },
   usao_complaint_p1: { title: "刑事告訴（2022年3月2日）", source: COURT },
   usao_affidavit_summary: { title: "FBI特別捜査官の宣誓供述書（2022年3月）：要約", source: COURT },
   usao_affidavit_interview: { title: "FBI特別捜査官の宣誓供述書：2020年8月13日の事情聴取", source: COURT },

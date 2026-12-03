@@ -11,4 +11,4 @@ bgm:
   tracks: [assets/bgm/aether.mp3, assets/bgm/red_shift.mp3]
 
 # 本人の姿（F-022）。事情聴取の録画の1コマを候補にする（素材台帳では要確認。権利の判断はユーザー）
-person_photos: [sso_interview_2020]
+person_photos: [sso_interview_2020, papini_lake, papini_couple]

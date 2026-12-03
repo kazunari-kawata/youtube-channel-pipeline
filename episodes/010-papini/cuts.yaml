@@ -56,3 +56,8 @@
 - {name: cta_complaint_p1, file: usao/affidavit_2022-03.pdf, page: 1, dpi: 150, crop: [0.05, 0.02, 0.95, 0.66]}   # 刑事告訴の書式：裁判所の名、合衆国 対 シェリー・パピーニ、罪名。下の署名の欄（捜査官・判事）は入れない
 - {name: cta_affidavit_p3, file: usao/affidavit_2022-03.pdf, page: 3, dpi: 150, crop: [0.04, 0.03, 0.97, 0.97]}   # 宣誓供述書の3ページ目（II. 嫌疑の要約：2人の女性の話は作り話、元交際相手の家にいた、DNA の一致）。元交際相手は名前でなく Ex-Boyfriend と書かれている
 - {name: cta_information_p1, file: usao/information_2022-04-12.pdf, page: 1, dpi: 150, crop: [0.04, 0.03, 0.97, 0.97]}   # 起訴状の1ページ目（FILED の印、罪名、1段）。上の弁護士の欄は連邦検事局の検事
+# 2026-12-03（会話）：ユーザーが用意した画像（ユーザーの PC の youtubeチャンネル/010_papini/01_素材。Claude は人物の写真を自分で取らない）。切り抜き・色の加工をしない
+- {name: sso_interview_2020, file: user/sso_interview_2020_still.png}   # 事情聴取の録画の1コマ（767×578。録画の時刻 AUG-13-20 16:2x が下に焼き込まれている）。s001（0秒）と s084
+- {name: papini_lake, file: user/papini_lake.jpg}   # 本人の写真（湖を背に。599×512）。s015b（名前の資料のすぐあと。F-022・F-039）
+- {name: papini_couple, file: user/papini_couple.jpg}   # 本人と夫の写真（小型機の座席。976×549）。s002（冒頭）と s027
+- {name: fbi_sketches_2017, file: user/fbi_sketches_2017.jpg}   # FBI の似顔絵2枚（2100×1214）。s056 だけ（実在しないと同じ区間で言う。1回だけ）

@@ -96,14 +96,18 @@ gates:
 - id: manual_fbi
   q: FBI が2017年に公開した2人の女性の似顔絵と呼びかけ（情報に最大1万ドル）の fbi.gov の公開先を、Windows の Chrome で探して保存してほしい（fbi.gov はクラウドから届かない）。公開日（2017年10月25日か9月か）を確かめるのと、第2章で「実在しない人の顔」として短く1回出すため。保存先は episodes/010-papini/build/materials/fbi/
   blocks: null
-  status: open
+  status: closed
   asked: '2026-11-29T12:25:05Z'
+  answer: 2026-12-03：ユーザーが似顔絵2枚の画像を用意した（fbi_sketches_2017、pd_federal）。ファイル名の Unix 時刻は 2017年10月25日（報道の公開日と合うが、9月とする報道もあり、画面には年だけを出す）。s056 で1回だけ出す。fbi.gov の公開先は未確認のまま
+  closed: '2026-12-03T01:45:38Z'
 - id: f022
   q: 冒頭30秒の本人の姿（F-022）：使用可の本人の写真・映像がまだない（事情聴取の録画 sso_interview_2020 は権利待ち、保安官事務所の写真 sso_photo_papini は check）。台本の第1稿は、顔のないシルエットの3D（s001 の聴取の部屋に座る姿、s005 の路肩を歩く姿）で組んだ。episode.yaml の person_photos は [sso_interview_2020]
     のままなので、香盤表に F-022 の注意が1件残る。案：録画が使えるなら make_narration.py の INTERVIEW を True にして s001 を録画の1コマにする（注意は消える）。使わないなら、011 と同じ例外（F-079）にして person_photos を空にする
   blocks: null
-  status: open
+  status: closed
   asked: '2026-11-29T16:54:17Z'
+  answer: 解決（2026-12-03）：ユーザーが本人の写真・事情聴取の録画の1コマ・夫との写真を用意した。s001 の0秒を録画の1コマ、s015b を本人の写真（名前の資料のすぐあと）、s002・s027 を夫との写真にした。person_photos は [sso_interview_2020, papini_lake, papini_couple]。香盤表の注意は0件
+  closed: '2026-12-03T01:45:38Z'
 - id: records_request
   status: open
   asked: '2026-11-30T07:14:52Z'
