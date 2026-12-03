@@ -194,6 +194,7 @@ def build_segmentwise(segs, t, fps, key, cache, seg_dir, only):
 # v3 は1回の生成の終わりで、音が鳴っている途中で打ち切る（語尾の「す」が「スッ」と切れる）。
 # そこで、章（長ければ途中の区間の切れ目）ごとに1回で読ませ、うしろに「次の文」を1つ足しておき、
 # 文字ごとの時刻（alignment）で足した文の手前の無音を探して切る。区間の境目も同じ無音から求める。
+HEAD_CLIP_DB = -30  # まとまりの最初の20ミリ秒がこれより大きいと、頭が欠けているかもしれない（F-123）
 TAIL_LAST = "それでは、また次の動画でお会いしましょう。"  # 最後のまとまりに足す文（切り捨てるので聞こえない）
 QUIET_DB = (-50, -45, -40)  # 無音とみなす音量（見つからなければ順にゆるめる）
 VOICE_DB = -45              # 声の始まり・終わりとみなす音量
@@ -310,6 +311,12 @@ def gen_chunk(chunk, tail, t, key, cache, force):
         js.write_text(json.dumps({"text": full, "alignment": r.get("alignment")}, ensure_ascii=False), encoding="utf-8")
         billed = len(full)
     a = decode_audio(mp3, SR)
+    # v3 は、まとまりの頭の音を欠いて返すことがある（F-123：010 の s068「元交際相手」の「も」が欠けて「おっと交際相手」と聞こえた）。
+    # 生成した音が最初の20ミリ秒から鳴っていれば知らせる。直すときは、その区間の tts の頭に「、」を付けて作り直す
+    head = a[: int(0.02 * SR)]
+    if len(head) and 20 * np.log10(np.sqrt(np.mean(head ** 2)) + 1e-9) > HEAD_CLIP_DB:
+        print(f"  注意：{chunk[0]['id']} の頭の音が欠けているかもしれません（生成した音が0秒から鳴っている）。"
+              f"聞いて欠けていれば、その区間の tts の頭に「、」を付けて作り直す（F-123）")
     al = json.loads(js.read_text(encoding="utf-8"))["alignment"]
     idx = _align_index(full, al["characters"])
     st = al["character_start_times_seconds"]
@@ -343,7 +350,8 @@ def build_chunked(segs, t, fps, key, cache, seg_dir, only, max_new=None):
         print(f"本編の声の速さ（F-104）：{tempo.get('speed', 1.0)}倍、声の切れ目は {tempo.get('max_pause')}秒まで（素の声は segments_raw/）")
     new = 0
     for k, ch in enumerate(chunks):
-        tail = tts_text(chunks[k + 1][0]) if k + 1 < len(chunks) else TAIL_LAST
+        # 次のまとまりの頭の「、」（頭の欠けを防ぐ印。F-123）は、足す文には付けない（前のまとまりを作り直さずに済む）
+        tail = tts_text(chunks[k + 1][0]).lstrip("、") if k + 1 < len(chunks) else TAIL_LAST
         force = any(s["id"] in only for s in ch)
         mp3, js, _ = chunk_paths(ch, tail, t, cache)
         if force or not (mp3.exists() and js.exists()):
