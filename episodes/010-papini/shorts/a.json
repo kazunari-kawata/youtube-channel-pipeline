@@ -220,20 +220,7 @@
   {
    "id": "s056",
    "skip": "パピーニさんの話をもとに、2017年6月、FBIの似顔絵の担当者が2人の女性の顔を描き、手配書が作られました。",
-   "visual": {
-    "kind": "photo",
-    "src": "fbi_sketches_2017",
-    "push": 0.06,
-    "label": "FBIの似顔絵（2017年）",
-    "sub": "どちらも実在しない人の顔"
-   },
-   "sfx": [
-    {
-     "file": "photo_1.wav",
-     "level": "light",
-     "at": 0.0
-    }
-   ],
+   "visual": "same",
    "captions": [
     "けれど",
     "この2人の女性は",
@@ -241,7 +228,24 @@
    ],
    "hl": [
     "実在しません"
-   ]
+   ],
+   "cut": {
+    "at": 0.1,
+    "visual": {
+     "kind": "photo",
+     "src": "fbi_sketches_2017",
+     "push": 0.06,
+     "label": "FBIの似顔絵（2017年）",
+     "sub": "どちらも実在しない人の顔"
+    },
+    "sfx": [
+     {
+      "file": "photo_1.wav",
+      "level": "light",
+      "at": 0.0
+     }
+    ]
+   }
   },
   {
    "id": "s060",
@@ -273,7 +277,7 @@
    ],
    "cut": [
     {
-     "at": 0.34,
+     "at": 0.25,
      "visual": {
       "kind": "insert",
       "scene": "dna_lab",
@@ -282,11 +286,20 @@
      }
     },
     {
-     "at": 0.68,
+     "at": 0.5,
      "visual": {
       "kind": "insert",
       "scene": "dna_lab",
       "var": "f",
+      "zoom": 0.6
+     }
+    },
+    {
+     "at": 0.75,
+     "visual": {
+      "kind": "insert",
+      "scene": "dna_lab",
+      "var": "c",
       "zoom": 0.6
      }
     }
@@ -313,7 +326,7 @@
    ],
    "cut": [
     {
-     "at": 0.14,
+     "at": 0.05,
      "visual": {
       "kind": "cta",
       "style": "value",
@@ -328,7 +341,7 @@
      }
     },
     {
-     "at": 0.4,
+     "at": 0.33,
      "visual": {
       "kind": "cta",
       "style": "value",
@@ -345,12 +358,22 @@
      }
     },
     {
-     "at": 0.69,
+     "at": 0.6,
      "visual": {
       "kind": "cta",
       "style": "subscribe",
       "lines": [
        "見逃さないように"
+      ]
+     }
+    },
+    {
+     "at": 0.82,
+     "visual": {
+      "kind": "cta",
+      "style": "subscribe",
+      "lines": [
+       "次の事件も"
       ]
      }
     }

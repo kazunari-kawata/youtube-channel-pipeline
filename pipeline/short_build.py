@@ -178,7 +178,8 @@ def tighten(clip: np.ndarray, max_pause: float | None) -> tuple[np.ndarray, list
     keep = []  # 残す区間（秒）
     for k, (r0, r1) in enumerate(runs):
         s0 = 0.0 if k == 0 else r0 - max_pause / 2
-        s1 = n if k == len(runs) - 1 else r1 + max_pause / 2
+        # 最後の声のあとの無音（息や残響）は 0.15秒まで残して落とす（010 のショートAで、区間の終わりに0.7秒の無音が残り、次の区間との間が0.83秒の途切れになった）
+        s1 = min(n, r1 + 0.15) if k == len(runs) - 1 else r1 + max_pause / 2
         if keep and s0 <= keep[-1][1]:
             keep[-1][1] = max(keep[-1][1], s1)
         else:
