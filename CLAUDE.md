@@ -542,3 +542,4 @@ YouTubeチャンネル（Syncage）の動画を、毎回同じ品質で作るた
   画像はzipにまとめて写し、向こうで展開する（1枚ずつ写すとJPEGが再圧縮されて中身が変わる）。写したあと sha256 で一致を確かめる
   **Windows で仮編集や Studio を見てもらう前に、その回の `public/<番号>/` の画像と地図がそろっているかを確かめる**（F-122。010 で Windows の public/010 が空のまま、資料・写真・地図が全部空白だった。フォルダがあるだけで準備が通っていた）。`stage.py` と `draft_preview.py`（side_studio.ps1・draft_review.ps1 も通る）が、台本で使う画像・地図のうち無いものの数を出す。足りなければ、クラウドで作った `public/<番号>/` を zip で写す（下の作業用シェルの手順）
   地形を使わない回でも `stage.py` が `remotion/src/defaults/meta.json` を置く（地形を使う回だけ episode.yaml に `terrain: true`）
+  Windows には PDF をページの画像にする pdftoppm（poppler）が入っていない（F-126。2026-12-03、013 の仮編集の準備が cut_materials.py で止まった）。PDF の切り出しはクラウドで作り、public/<番号>/ を zip で写してから draft_review.ps1 を回す（cut_materials.py は、pdftoppm が無ければ今ある画像を使い、欠けていれば止まる）。cuts.yaml を変えたら、クラウドで作り直して写し直す。地図の工程は shapely を使う（requirements.txt）

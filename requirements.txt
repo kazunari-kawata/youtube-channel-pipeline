@@ -3,6 +3,7 @@ scipy
 pillow
 rasterio
 pyshp
+shapely
 soundfile
 pyloudnorm
 pyyaml
