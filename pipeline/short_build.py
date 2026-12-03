@@ -431,7 +431,8 @@ def main():
     hook_to = None
     if spec.get("hook"):
         hook_to = int(round(min(segs[0]["t1"] + 0.05, float(spec["hook"].get("sec", HOOK_SEC))) * FPS))
-        clear = hook_to + XF
+        # 消えきった直後のフレームに字幕を出すと、一言の下の行が消えた所に字幕が出て、明るさが下がって上がる（010 のショートAでチラつき1フレーム）。2フレーム空ける
+        clear = hook_to + XF + 2
         caps = [{**c, "from": max(c["from"], clear)} for c in caps if c["to"] >= clear + 9]
     # 字幕の切り替えを、画面の切り替え（XF フレームのクロスフェード）の途中に置かない。
     # 途中で字幕が消えて出ると、文字の所の明るさが下がって上がり、チラつきと判定された（ショートA の最初の書き出し）
