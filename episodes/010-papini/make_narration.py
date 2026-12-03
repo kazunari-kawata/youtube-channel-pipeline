@@ -545,5 +545,14 @@ a(seg("s105", "end", "AP通信は、彼女を「現実のゴーン・ガール�
       cut={"at": 0.5, "visual": ins("courtroom_fed", "b", "人のいない証言台とマイクを、横から（004 の場面をそのまま使う）"), "sfx": "amb_room"}))
 a(seg("s107", "end", "最後までご覧いただき、ありがとうございました。他にどのような事件を扱ってほしいか、コメント欄で教えてください。",
       ins("redding_hills", "i", "夕方の乾いた丘と松を遠くから。空の色がゆっくり変わる（人物なし）")))
+# 読み方の指定（F-051・F-056。2026-12-03 に reading_test.py で聞き比べ、ユーザーが耳で選んだ。字幕は caption のまま）
+#   911 → ナインワンワン（短い番号のカタカナ。F-051 の例外）、身代金 → みのしろきん（v3 が「みのだきん」と読んだ）
+TTS = {"911": "ナインワンワン", "身代金": "みのしろきん"}
+for s in S:
+    t = s["caption"]
+    for k, v in TTS.items():
+        t = t.replace(k, v)
+    if t != s["caption"]:
+        s["tts"] = t
 OUT.write_text(json.dumps(S, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(S), "segments,", sum(len(s["read"]) for s in S), "read chars")
