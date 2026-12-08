@@ -51,12 +51,13 @@ M = {
     "Shirt": mat("Shirt", "#2b3a55"), "Trousers": mat("Trousers", "#6b6b68"), "Belt": mat("Belt", "#2a2018", 0.6),
     "Shoes": mat("Shoes", "#231d18", 0.55), "Skin": mat("Skin", "#c8a58a", 0.95), "Hair": mat("Hair", "#2a2118", 0.9),
     "Button": mat("Button", "#d8d4c8", 0.5),
+    "ShirtTrim": mat("ShirtTrim", "#1e2a3f"),   # 前立て・ポケットのふた・袖口・襟（遠目でも形が読めるよう、シャツより暗く）
 }
 
 # ---------- 体つき：マネキンの筋肉質な体を、中くらいの体つきに細める（F-008、F-010） ----------
 # 骨はそのまま、面だけを骨の軸へ寄せる（重みは変えないので、動きは同じ）。胴は横幅と厚みを縮める
 SLIM = {"DEF-upper_arm": 0.78, "DEF-forearm": 0.8, "DEF-hand": 0.92, "DEF-thigh": 0.86, "DEF-shin": 0.84, "DEF-neck": 0.85}
-TORSO = ("DEF-hips", "DEF-spine", "DEF-shoulder")
+TORSO = ("DEF-hips", "DEF-spine")
 gname0 = {g.index: g.name for g in body.vertex_groups}
 bones = {b.name: (rig.matrix_world @ b.head_local, rig.matrix_world @ b.tail_local) for b in rig.data.bones}
 
@@ -78,7 +79,9 @@ for v in body.data.vertices:
         c = axis_point(v.co, h, t)
         v.co = c + (v.co - c) * f
     elif name.startswith(TORSO):
-        v.co.x *= 0.88
+        # 胸と腰は横幅を縮める。肩に近い高さ（脇から上）は縮めを弱めて、腕の付け根となめらかにつなぐ
+        k = 0.88 + 0.12 * max(0.0, min(1.0, (v.co.z - 1.30) / 0.14))
+        v.co.x *= k
         v.co.y = 0.02 + (v.co.y - 0.02) * 0.93
 body.data.update()
 
@@ -111,7 +114,7 @@ def region(i):
         return {"pants"}
     # 胴（腰・背骨・肩）：ベルトの高さで分け、重なる帯を両方に入れる
     s = set()
-    if p.z >= SHIRT_BOT - 0.01:
+    if p.z >= SHIRT_BOT + 0.01:          # 裾はベルトの帯の中で終える（下まで伸ばすと、腰の横で裾がとがって外に出た）
         s.add("shirt")
     if p.z < BELT_TOP + 0.012:
         s.add("pants")
@@ -227,12 +230,16 @@ def cloth(o, thick=0.006):
 head = copy_part("SkinHead", lambda i: dom[i] in ("DEF-head", "DEF-neck"), M["Skin"])
 wrap(head, 0.002, voxel=0.008, smooth=6)
 # 腕と手：半袖から出る所だけ。指はまとめて、遠目で手と分かる形にする
-arms = copy_part("SkinArms", lambda i: "skin" in REG[i] and dom[i] not in ("DEF-head", "DEF-neck"), M["Skin"])
+arms = copy_part("SkinArms", lambda i: "skin" in REG[i] and not dom[i].startswith(("DEF-head", "DEF-neck", "DEF-hand", "DEF-f_", "DEF-thumb")), M["Skin"])
 wrap(arms, 0.003, voxel=0.008, smooth=8)
+# 手と指は写したまま（重みと骨の動きもそのまま持っている）。指の形が残るので、遠目でも手と分かる
+hands = copy_part("SkinHands", lambda i: dom[i].startswith(("DEF-hand", "DEF-f_", "DEF-thumb")), M["Skin"])
+for p_ in hands.data.polygons:
+    p_.use_smooth = True
 
 # ---------- シャツ ----------
 shirt = copy_part("Shirt", lambda i: "shirt" in REG[i], M["Shirt"])
-wrap(shirt, 0.018, smooth=10)
+wrap(shirt, 0.016, smooth=14, extra=lambda p: -0.008 if abs(p.x) > 0.17 else 0.0)
 # ---------- ズボン（腰の上の帯はシャツより外：シャツを入れた形） ----------
 pants = copy_part("Trousers", lambda i: "pants" in REG[i], M["Trousers"])
 wrap(pants, 0.016, smooth=14, extra=lambda p: 0.012 if p.z > SHIRT_BOT - 0.02 else (0.012 if p.z < 0.55 else 0.004))
@@ -305,11 +312,39 @@ def lin(a, b, n):
 
 
 details = []
-details.append(surface_strip("Placket", shirt_bvh, lin(-0.018, 0.018, 3), lin(1.43, SHIRT_BOT + 0.02, 14), M["Shirt"], lift=0.004))
+details.append(surface_strip("Placket", shirt_bvh, lin(-0.018, 0.018, 3), lin(1.43, SHIRT_BOT + 0.02, 14), M["ShirtTrim"], lift=0.004))
 for s in (-1, 1):
     x0, x1 = (0.05, 0.15) if s > 0 else (-0.15, -0.05)
     details.append(surface_strip(f"Pocket{s}", shirt_bvh, lin(x0, x1, 5), lin(1.37, 1.27, 6), M["Shirt"], lift=0.005))
-    details.append(surface_strip(f"PocketFlap{s}", shirt_bvh, lin(x0 - 0.005, x1 + 0.005, 5), lin(1.385, 1.35, 3), M["Shirt"], lift=0.01))
+    details.append(surface_strip(f"PocketFlap{s}", shirt_bvh, lin(x0 - 0.005, x1 + 0.005, 5), lin(1.385, 1.35, 3), M["ShirtTrim"], lift=0.01))
+# 袖口：袖の端に、暗い色の帯を巻く（光線を腕の軸から外へ当てて輪を取る）
+for sx in (-1, 1):
+    bm = bmesh.new()
+    rings = []
+    for x in (0.305, 0.33):
+        ring = []
+        for k in range(32):
+            a_ = 2 * math.pi * k / 32
+            d = Vector((0, math.cos(a_), math.sin(a_)))
+            c_ = Vector((sx * x, 0.065, 1.441))
+            hit = shirt_bvh.ray_cast(c_ + d * 0.3, -d)
+            q = hit[0] if hit[0] is not None else c_ + d * 0.06
+            ring.append(bm.verts.new(q + d * 0.003))
+        rings.append(ring)
+    for k in range(32):
+        bm.faces.new([rings[0][k], rings[0][(k + 1) % 32], rings[1][(k + 1) % 32], rings[1][k]])
+    me = bpy.data.meshes.new(f"Cuff{sx}")
+    bm.to_mesh(me)
+    bm.free()
+    cf = bpy.data.objects.new(f"Cuff{sx}", me)
+    scene.collection.objects.link(cf)
+    me.materials.append(M["ShirtTrim"])
+    for p_ in me.polygons:
+        p_.use_smooth = True
+    sd_ = cf.modifiers.new("thick", "SOLIDIFY")
+    sd_.thickness = 0.004
+    sd_.offset = 1
+    details.append(cf)
 # ボタン
 for k, z in enumerate(lin(1.40, 1.02, 6)):
     p = front_point(shirt_bvh, 0.0, z, 0.009)
@@ -333,7 +368,7 @@ for z in (BELT_BOT, BELT_TOP):
         o_ = Vector((0, ring_cy, z))
         hit = pants_bvh.ray_cast(o_ + d * 0.6, -d)
         p_ = hit[0] if hit[0] is not None else o_ + d * 0.17
-        ring.append(bm.verts.new(p_ + d * 0.004))
+        ring.append(bm.verts.new(p_ + d * 0.008))
     rings.append(ring)
 for k in range(N):
     bm.faces.new([rings[0][k], rings[0][(k + 1) % N], rings[1][(k + 1) % N], rings[1][k]])
@@ -367,7 +402,7 @@ ry = max(abs(p.y - ncy) for p in neck_pts) + 0.016
 bm = bmesh.new()
 N = 28
 rings = []
-for (dr, z) in ((0.0, 1.445), (0.004, 1.50), (0.05, 1.455)):
+for (dr, z) in ((0.0, 1.44), (0.006, 1.505), (0.075, 1.45)):
     ring = []
     for k in range(N + 1):
         a_ = math.radians(-90 + 22 + k * (360 - 44) / N)   # 前（-Y）の 44 度を開ける
@@ -381,11 +416,11 @@ bm.to_mesh(me)
 bm.free()
 col = bpy.data.objects.new("Collar", me)
 scene.collection.objects.link(col)
-me.materials.append(M["Shirt"])
+me.materials.append(M["ShirtTrim"])
 for p in me.polygons:
     p.use_smooth = True
 sd = col.modifiers.new("thick", "SOLIDIFY")
-sd.thickness = 0.005
+sd.thickness = 0.008
 details.append(col)
 
 # 足した形（厚みの面は先に付けてから）に、体の骨の重みを写す

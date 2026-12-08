@@ -26,7 +26,8 @@ const loadOutfit = (src: string) => {
 
 /** Blender の服（glb）の骨で動く面を、人物の骨に付け替える（骨の番号は名前で合わせる） */
 const outfitMeshes = (g: GLTF, main: THREE.SkinnedMesh, build: Build): THREE.SkinnedMesh[] => {
-  const color: Record<string, string> = { Shirt: build.jacket, Trousers: build.trousers, Shoes: build.shoes, Skin: build.skin, Hair: build.hair };
+  const trim = "#" + new THREE.Color(build.jacket).multiplyScalar(0.7).getHexString(); // 前立て・ポケットのふた・袖口・襟（シャツより暗く）
+  const color: Record<string, string> = { Shirt: build.jacket, ShirtTrim: trim, Trousers: build.trousers, Shoes: build.shoes, Skin: build.skin, Hair: build.hair };
   const index = new Map(main.skeleton.bones.map((b, i) => [b.name, i]));
   const out: THREE.SkinnedMesh[] = [];
   const mats = new Map<string, THREE.Material>();
