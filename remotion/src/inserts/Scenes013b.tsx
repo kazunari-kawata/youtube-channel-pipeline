@@ -965,28 +965,23 @@ export const InsertCaseBoxes013: React.FC<SceneProps> = ({ variant = "a" }) => {
 /* ---------- bank_97：1990年代の銀行 ---------- */
 
 /** 窓口のカウンター（木の腰板、石の天板、ガラスの仕切り）。x0〜x1、z は客の側の面。窓口の人は描かない */
+/** 窓口のカウンター（客の側が +z、前の面が z）。2026-12-08 から Blender で作った1区画（幅 1.5m）を並べる（F-127、assets/models/teller90.py） */
 const TellerCounter: React.FC<{ x0: number; x1: number; z: number }> = ({ x0, x1, z }) => {
-  const w = x1 - x0, cx = (x0 + x1) / 2;
-  const wood = useMemo(() => new THREE.MeshStandardMaterial({ color: "#6a4a32", roughness: 0.55 }), []);
-  const brass = useMemo(() => new THREE.MeshStandardMaterial({ color: "#a8894f", roughness: 0.35, metalness: 0.5 }), []);
-  const sp = w / Math.floor(w / 1.5);
-  const posts = Array.from({ length: Math.floor(w / 1.5) + 1 }, (_, k) => x0 + k * sp);
+  const n = Math.max(1, Math.floor((x1 - x0) / 1.5));
+  const sp = (x1 - x0) / n;
+  const glass = (name: string, m: THREE.MeshStandardMaterial) => {
+    if (name !== "Glass") return;
+    m.transparent = true;
+    m.opacity = 0.16;
+    m.depthWrite = false;
+    m.side = THREE.DoubleSide;
+  };
   return (
     <group>
-      <mesh position={[cx, 0.52, z - 0.3]} material={wood} castShadow receiveShadow><boxGeometry args={[w, 1.04, 0.6]} /></mesh>
-      {/* 腰板の枠（少し前に出す） */}
-      {posts.slice(0, -1).map((x, k) => (
-        <mesh key={k} position={[x + sp / 2, 0.55, z + 0.012]}><boxGeometry args={[sp - 0.25, 0.7, 0.02]} /><meshStandardMaterial color="#7a573c" roughness={0.5} /></mesh>
+      {Array.from({ length: n }, (_, k) => (
+        <GlbProp key={k} src="props/teller90.glb" position={[x0 + k * sp, 0, z]} scale={[sp / 1.5, 1, 1]} edit={glass} editKey="glass" />
       ))}
-      <mesh position={[cx, 1.06, z - 0.3]} castShadow receiveShadow><boxGeometry args={[w + 0.06, 0.04, 0.68]} /><meshStandardMaterial color="#d6cfc2" roughness={0.3} /></mesh>
-      {/* ガラスの仕切り（窓口ごと）と真ちゅうの柱 */}
-      {posts.map((x) => <mesh key={x} position={[x, 1.42, z - 0.5]} material={brass}><boxGeometry args={[0.05, 0.7, 0.05]} /></mesh>)}
-      {posts.slice(0, -1).map((x, k) => (
-        <group key={`g${k}`}>
-          <mesh position={[x + (posts[k + 1] - x) / 2, 1.5, z - 0.5]}><planeGeometry args={[posts[k + 1] - x - 0.05, 0.54]} /><meshStandardMaterial color="#cfdde2" transparent opacity={0.16} roughness={0.05} metalness={0.3} side={THREE.DoubleSide} depthWrite={false} /></mesh>
-          <mesh position={[x + (posts[k + 1] - x) / 2, 1.78, z - 0.5]} material={brass}><boxGeometry args={[posts[k + 1] - x, 0.04, 0.05]} /></mesh>
-        </group>
-      ))}
+      <GlbProp src="props/teller90_post.glb" position={[x1, 0, z]} />
     </group>
   );
 };

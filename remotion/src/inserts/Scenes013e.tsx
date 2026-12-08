@@ -14,6 +14,7 @@
  * チラつき対策：カメラはすべて止める。巻き上げ扉の段は太く少なく（明暗の差を小さく）。網戸は網の目を描かず、淡い灰色の半透明の面にする。
  * 細い棒（オートバイ・トレーラーの枠）は太めに。山並みは空の球の内側の稜線の壁（004 の MountainRing と同じ作り。円すいを並べない）
  */
+import { Sedan90 } from "../lib/props/Sedan90";
 import React, { useMemo } from "react";
 import { random } from "remotion";
 import * as THREE from "three";
@@ -503,7 +504,7 @@ export const InsertTownHouse013: React.FC<SceneProps> = ({ variant = "a" }) => {
       <Ranch010 position={[0, 0, -8]} color="#d4ccb8" roof="#5a524a" />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.8, 0.025, 0.2]} receiveShadow><planeGeometry args={[1.1, 7.8]} /><meshStandardMaterial color="#b8b2a6" roughness={0.9} /></mesh>
       {/* 家の前の道ばたに止めた無地のセダン（車名・ナンバーなし） */}
-      <Sedan06 position={[1.5, 0, 4.6]} rotationY={0.01} color="#5a5e66" />
+      <Sedan90 position={[1.5, 0, 4.6]} rotationY={0.01} color="#5a5e66" />
       <LeafWood seed={82} n={36} x={[-40, 40]} z={[-40, -2]} h={[9, 14]} colors={["#6a7a44", "#58663a", "#4a5a34", "#7a8650"]} avoid={lawnClear} />
       <LeafWood seed={83} n={10} x={[-30, 30]} z={[11, 30]} h={[9, 13]} colors={["#6a7a44", "#58663a"]} avoid={(x, z) => Math.hypot(x + 13, z - 15) < 12} />
       <Ranch010 position={[-26, 0, -10]} color="#bcb09c" roof="#5a524a" />

@@ -18,6 +18,7 @@
  *     a は Scenes013c の InsertAirportClosed013。registry は InsertAirport013（ここ）で角度を振り分ける
  * チラつき対策：水のある場面はカメラを止め、波の模様は淡く、ゆっくり流す。旗の縞は止めたカメラで遠くから。
  */
+import { Sedan90 } from "../lib/props/Sedan90";
 import React, { useMemo } from "react";
 import { interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
@@ -356,8 +357,8 @@ export const InsertStoneHouse013: React.FC<SceneProps> = ({ variant = "a" }) => 
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-3.6, 0.02, 10.0]} receiveShadow><planeGeometry args={[9, 5]} /><meshStandardMaterial color="#8a857a" roughness={0.9} /></mesh>
         {variant === "b" ? (
           <>
-            <Sedan06 position={[-5.6, 0, 10.2]} rotationY={-Math.PI / 2 + 0.05} color="#2e3d34" />
-            <Sedan06 position={[-2.6, 0, 10.4]} rotationY={-Math.PI / 2 - 0.04} color="#8e9196" />
+            <Sedan90 position={[-5.6, 0, 10.2]} rotationY={-Math.PI / 2 + 0.05} color="#2e3d34" />
+            <Sedan90 position={[-2.6, 0, 10.4]} rotationY={-Math.PI / 2 - 0.04} color="#8e9196" />
           </>
         ) : null}
         <LeafWood seed={51} n={18} x={[-22, 24]} z={[-16, 22]} h={[8, 12]} colors={look.leaves} avoid={near} />
@@ -703,13 +704,13 @@ export const CardBox: React.FC<{ position: V3; rotY?: number; size?: V3 }> = ({ 
   </group>
 );
 
-/** セダン（Sedan06。前は +x）の荷室を開けた形：暗い荷室の口、上へ開いた荷室のふた、荷室に並べた段ボールの箱 */
+/** セダン（Sedan90。前は +x）の荷室を開けた形：暗い荷室の口、上へ開いた荷室のふた、荷室に並べた段ボールの箱 */
 const OpenTrunk: React.FC<{ color: string }> = ({ color }) => {
   const paint = useMemo(() => new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.3 }), [color]);
   return (
     <group>
       {/* 荷室の口（車体の上の面より少し上に、暗い面） */}
-      <mesh position={[-1.84, 1.0, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.86, 1.5]} /><meshStandardMaterial color="#151517" roughness={0.9} /></mesh>
+      <mesh position={[-1.84, 1.008, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.86, 1.46]} /><meshStandardMaterial color="#151517" roughness={0.9} /></mesh>
       {/* 箱（底は車体の中。上の部分だけが口から出る） */}
       {[[-1.62, -0.42, 0.05], [-1.62, 0.1, -0.04], [-2.02, -0.3, 0.08], [-2.0, 0.28, -0.06], [-1.66, 0.55, 0.1]].map(([x, z, r], k) => (
         <CardBox key={k} position={[x, 0.74 + (k % 2) * 0.03, z]} rotY={r} size={[0.38, 0.4, 0.42]} />
@@ -792,10 +793,10 @@ export const InsertMorningStreet013: React.FC<SceneProps> = ({ variant = "a" }) 
           shadow-camera-left={-25} shadow-camera-right={25} shadow-camera-top={25} shadow-camera-bottom={-25} />
         <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[400, 400]} /><meshStandardMaterial map={rep(asphaltTex(), 80, 80)} color="#9a9a9c" roughness={0.9} /></mesh>
         {[-3.0, 3.0, 6.0].map((z) => <mesh key={z} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, z - 1.5]}><planeGeometry args={[5.2, 0.12]} /><meshStandardMaterial color="#d8d4c8" roughness={0.9} /></mesh>)}
-        <Sedan06 position={[0, 0, 0]} rotationY={0} color="#5a5e66" />
+        <Sedan90 position={[0, 0, 0]} rotationY={0} color="#5a5e66" />
         <group><OpenTrunk color="#5a5e66" /></group>
-        <Sedan06 position={[0.3, 0, -3.1]} rotationY={0.02} color="#8e9196" />
-        <Sedan06 position={[-0.2, 0, 6.2]} rotationY={-0.03} color="#5a4e44" />
+        <Sedan90 position={[0.3, 0, -3.1]} rotationY={0.02} color="#8e9196" />
+        <Sedan90 position={[-0.2, 0, 6.2]} rotationY={-0.03} color="#5a4e44" />
         {/* 遠くの低い事務所の建物（れんが。名前なし）と木立 */}
         <mesh position={[30, 4, -6]} castShadow receiveShadow><boxGeometry args={[12, 8, 40]} /><meshStandardMaterial color="#8a6a58" roughness={0.9} /></mesh>
         {[-12, -4, 4, 12].map((z) => <mesh key={z} position={[23.98, 4.2, z - 6]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[5, 1.2]} /><meshStandardMaterial color="#2c3640" roughness={0.15} metalness={0.4} /></mesh>)}
@@ -836,7 +837,7 @@ export const InsertMorningStreet013: React.FC<SceneProps> = ({ variant = "a" }) 
       {[-1, 1].map((s) => <mesh key={`w${s}`} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, s * 5.2]} receiveShadow><planeGeometry args={[160, 1.4]} /><meshStandardMaterial color="#c4c0b6" roughness={0.9} /></mesh>)}
       {/* 止まった無地のセダンの列（警光灯なし、車名・ナンバーなし） */}
       {[[-1.5, "#3a3e46"], [4.0, "#5a5e62"], [9.5, "#2c3038"], [15.0, "#4a4e44"]].map(([x, c], k) => (
-        <Sedan06 key={k} position={[x as number, 0, -2.5]} rotationY={0.02 * (k % 2 ? 1 : -1)} color={c as string} />
+        <Sedan90 key={k} position={[x as number, 0, -2.5]} rotationY={0.02 * (k % 2 ? 1 : -1)} color={c as string} />
       ))}
       {/* 家は木の影の中で遠く（形だけ） */}
       <Ranch010 position={[-6, 0, -30]} color="#b8ad98" />

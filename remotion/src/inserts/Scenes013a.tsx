@@ -14,6 +14,7 @@
  * チラつき対策：カメラは止めるか、ゆっくり（a の横移動は約2m）。走る車は置かない。金網は太めの目で、遠くはぼける（ミップマップ）。
  * 棚の細かい並びの前でカメラを横へ流さない。灯りの点き消えはゆっくり（約1秒）。
  */
+import { Sedan90 } from "../lib/props/Sedan90";
 import { Van97 } from "../lib/props/Van97";
 import { Pickup97 } from "../lib/props/Pickup97";
 import React, { useMemo } from "react";
@@ -26,7 +27,6 @@ import { CeilingLights, Forest } from "./Props003";
 import { Cam006 } from "./Scenes006a";
 import { canvasTex } from "./Scenes009";
 import { Sky010, Stops } from "./Scenes010b";
-import { Sedan06 } from "./Scenes011b";
 
 type V3 = [number, number, number];
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -458,8 +458,8 @@ export const InsertLoomisLot013: React.FC<SceneProps> = ({ variant = "a" }) => {
       {/* b：無地のセダン2台（警光灯なし）と、建物の角の近くに立つ捜査官2人（後ろ姿、遠目） */}
       {variant === "b" ? (
         <>
-          <Sedan06 position={[-34.5, 0, 1.5]} rotationY={-Math.PI / 2 + 0.2} color="#3c4048" />
-          <Sedan06 position={[-38.5, 0, -1.0]} rotationY={-Math.PI / 2 + 0.1} color="#5a5650" />
+          <Sedan90 position={[-34.5, 0, 1.5]} rotationY={-Math.PI / 2 + 0.2} color="#3c4048" />
+          <Sedan90 position={[-38.5, 0, -1.0]} rotationY={-Math.PI / 2 + 0.1} color="#5a5650" />
           <Figure clip="Idle_Loop" position={[-30.2, 0, 3.6]} rotationY={2.34} build={AGENT_97} glasses={false} />
           <Figure clip="Idle_Talking_Loop" position={[-31.2, 0, 4.5]} rotationY={2.5} build={AGENT_97B} glasses={false} timeOffset={0.7} />
         </>

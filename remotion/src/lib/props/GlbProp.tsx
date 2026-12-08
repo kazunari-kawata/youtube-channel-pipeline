@@ -28,10 +28,12 @@ export const GlbProp: React.FC<{
   scale?: number | V3;
   colors?: Record<string, string>;
   shadows?: boolean;
+  /** 影を受けるか（false で落とすだけ。曲面の車体が自分の影を受けると細い縞が出た：2026-12-08、013 の石造りの家のセダン） */
+  receive?: boolean;
   /** 材質の名前ごとに手を加える（画面の絵と光など）。中身が変わったら key を変える */
   edit?: (name: string, m: THREE.MeshStandardMaterial) => void;
   editKey?: string;
-}> = ({ src, position, rotationY = 0, scale = 1, colors = {}, shadows = true, edit, editKey = "" }) => {
+}> = ({ src, position, rotationY = 0, scale = 1, colors = {}, shadows = true, receive = true, edit, editKey = "" }) => {
   const [gltf, setGltf] = useState<GLTF | null>(null);
   const [handle] = useState(() => delayRender(`glb: ${src}`));
   useEffect(() => {
@@ -48,7 +50,7 @@ export const GlbProp: React.FC<{
       const m = o as THREE.Mesh;
       if (!m.isMesh) return;
       m.castShadow = shadows;
-      m.receiveShadow = shadows;
+      m.receiveShadow = shadows && receive;
       const src0 = m.material as THREE.MeshStandardMaterial;
       if (!mats.has(src0)) {
         const c = src0.clone();
@@ -61,7 +63,7 @@ export const GlbProp: React.FC<{
     });
     return root;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gltf, key, shadows, editKey]);
+  }, [gltf, key, shadows, receive, editKey]);
   // 場面に置いて1コマ描いてから、書き出しを進める（読み込んだ直後に進めると、置く前のコマが写った：2026-12-08、013 の FBI の事務所 f で机が消えた）
   const { advance } = useThree();
   useEffect(() => {
