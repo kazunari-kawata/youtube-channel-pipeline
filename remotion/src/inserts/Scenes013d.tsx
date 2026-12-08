@@ -18,6 +18,7 @@
  *     a は Scenes013c の InsertAirportClosed013。registry は InsertAirport013（ここ）で角度を振り分ける
  * チラつき対策：水のある場面はカメラを止め、波の模様は淡く、ゆっくり流す。旗の縞は止めたカメラで遠くから。
  */
+import { GlbProp } from "../lib/props/GlbProp";
 import { Sedan90 } from "../lib/props/Sedan90";
 import React, { useMemo } from "react";
 import { interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
@@ -183,27 +184,25 @@ const StoneHouse: React.FC<{ lit: number }> = ({ lit }) => {
   const stoneFront = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(stoneTex(), 14 / 1.4, 7 / 1.4), roughness: 0.9 }), []);
   const stoneSide = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(stoneTex(), 10 / 1.4, 7 / 1.4), roughness: 0.9 }), []);
   const stoneWing = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(stoneTex(), 6 / 1.4, 4.2 / 1.4), roughness: 0.9 }), []);
-  const roof = "#3c3e44";
   return (
     <group>
       {/* 本体 */}
       <mesh position={[0, 3.5, 0]} castShadow receiveShadow><boxGeometry args={[14, 7, 10]} /><meshStandardMaterial color="#8d8676" roughness={0.9} /></mesh>
       <mesh position={[0, 3.5, 5.01]} material={stoneFront}><planeGeometry args={[14, 7]} /></mesh>
       {[-1, 1].map((s) => <mesh key={s} position={[s * 7.01, 3.5, 0]} rotation={[0, s * Math.PI / 2, 0]} material={stoneSide}><planeGeometry args={[10, 7]} /></mesh>)}
-      <GableRoof position={[0, 7, 0]} len={14} d={10} h={3.6} color={roof} />
       {/* 右の平屋の棟 */}
       <mesh position={[10, 2.1, -0.5]} castShadow receiveShadow><boxGeometry args={[6, 4.2, 8]} /><meshStandardMaterial color="#8d8676" roughness={0.9} /></mesh>
       <mesh position={[10, 2.1, 3.51]} material={stoneWing}><planeGeometry args={[6, 4.2]} /></mesh>
-      <GableRoof position={[10, 4.2, -0.5]} len={6} d={8} h={2.4} color={roof} />
-      {/* 煙突 */}
-      <mesh position={[-5.2, 9.4, -1.5]} castShadow><boxGeometry args={[1.2, 4.0, 1.2]} /><meshStandardMaterial map={stoneWing.map} roughness={0.9} /></mesh>
+      {/* 2026-12-08（F-127）：屋根・破風の石の壁・軒と破風の白い板・隅石・土台の帯・窓の台と楣・雨戸・煙突・玄関の切妻は Blender（assets/models/stone_house90.py） */}
+      <GlbProp src="props/stone_house90.glb" position={[0, 0, 0]} editKey="stone" edit={(name, m) => {
+        if (name === "Stone") m.map = rep(stoneTex(), 1, 1);
+      }} />
       {/* 窓：2階に5つ、1階に4つ、棟に2つ */}
       {[-5.2, -2.6, 0, 2.6, 5.2].map((x) => <HouseWindow key={`u${x}`} position={[x, 5.1, 5.0]} lit={lit * (random(`hw${x}`) < 0.6 ? 1 : 0.15)} />)}
       {[-5.2, -2.6, 2.6, 5.2].map((x) => <HouseWindow key={`l${x}`} position={[x, 1.9, 5.0]} h={1.7} lit={lit * (random(`hl${x}`) < 0.75 ? 1 : 0.2)} />)}
       {[8.6, 11.4].map((x) => <HouseWindow key={`w${x}`} position={[x, 1.9, 3.5]} lit={lit * 0.8} />)}
       {/* 玄関（扉、小さな切妻のひさし、2本の柱、石段） */}
       <mesh position={[0, 1.25, 5.03]}><planeGeometry args={[1.3, 2.5]} /><meshStandardMaterial color="#3e2c20" roughness={0.6} /></mesh>
-      <GableRoof position={[0, 3.0, 6.3]} len={3.2} d={2.6} h={1.0} color={roof} />
       {[-1.3, 1.3].map((x) => <mesh key={x} position={[x, 1.5, 7.3]} castShadow><cylinderGeometry args={[0.14, 0.16, 3.0, 12]} /><meshStandardMaterial color="#e6e2d8" roughness={0.6} /></mesh>)}
       {[0, 1].map((k) => <mesh key={k} position={[0, 0.1 + k * 0.18 - 0.05, 7.0 + (1 - k) * 0.35]} receiveShadow><boxGeometry args={[3.4, 0.2, 1.4 - k * 0.5]} /><meshStandardMaterial color="#9a9284" roughness={0.9} /></mesh>)}
       {lit > 0 ? <pointLight position={[0, 2.6, 6.6]} intensity={8 * lit} distance={8} decay={1.6} color="#ffcf8e" /> : null}
@@ -380,17 +379,9 @@ const Palm: React.FC<{ position: V3; h: number; lean?: number; rotY?: number; le
   return (
     <group position={position} rotation={[0, rotY, 0]}>
       <mesh geometry={trunk} castShadow><meshStandardMaterial color="#8a7a60" roughness={0.95} /></mesh>
-      {Array.from({ length: 9 }, (_, k) => {
-        const a = (k / 9) * Math.PI * 2;
-        return (
-          <group key={k} position={top} rotation={[0, a, 0]}>
-            <mesh position={[0.95, -0.25, 0]} rotation={[0, 0, -0.5 - (k % 3) * 0.12]} scale={[1, 0.12, 0.42]} castShadow>
-              <sphereGeometry args={[1.0, 10, 6]} />
-              <meshStandardMaterial color={leafColor} roughness={0.9} />
-            </mesh>
-          </group>
-        );
-      })}
+      {/* 葉の冠（2026-12-08、F-127：Blender の羽の形の葉と実。assets/models/misc013.py）。大きさは高さに合わせる */}
+      <GlbProp src="props/palm_crown.glb" position={top} rotationY={(h * 7.3) % (Math.PI * 2)} scale={Math.max(0.75, Math.min(1.3, h / 7))}
+        colors={{ Leaf: leafColor }} />
     </group>
   );
 };
@@ -883,6 +874,15 @@ export const Pew: React.FC<{ position: V3; w: number; wood: THREE.Material }> = 
   </group>
 );
 
+/** 傍聴席の長椅子（2026-12-08、F-127。Blender の座と背を幅 w に伸ばし、端の板を両側に。assets/models/misc013.py）。013 の法廷だけ。
+ *  前の Pew は 010・014 が使うので残す */
+export const Pew90: React.FC<{ position: V3; w: number; wood?: THREE.Material }> = ({ position, w }) => (
+  <group position={position}>
+    <GlbProp src="props/pew90_mid.glb" position={[0, 0, 0]} scale={[w, 1, 1]} />
+    {[-1, 1].map((s) => <GlbProp key={s} src="props/pew90_end.glb" position={[s * (w / 2), 0, 0]} />)}
+  </group>
+);
+
 /** 磨いた石の床（淡い地に小さな粒。目地は淡く太め） */
 export const terrazzoTex = () =>
   canvasTex("terrazzo013", 256, 256, (c) => {
@@ -1045,7 +1045,7 @@ export const InsertCourtroom013: React.FC<SceneProps> = ({ variant = "a" }) => {
       {/* 傍聴席（長いす4列。まばらに人） */}
       {[3.0, 4.3, 5.6, 6.9].map((z, r) => [-3.4, 3.4].map((x, c) => (
         <group key={`${z}${x}`}>
-          <Pew position={[x, 0, z]} w={4.4} wood={wood} />
+          <Pew90 position={[x, 0, z]} w={4.4} wood={wood} />
           {[[-1.2, 0], [0.4, 1], [1.5, 2]].filter((_, k) => random(`pw${r}${c}${k}`) < 0.45 && !(variant === "b" && c === 1) && variant !== "d").map(([dx, b], k) => (
             <Figure key={k} clip="Sitting_Idle_Loop" position={[x + dx, sitY, z - 0.3]} rotationY={Math.PI} build={COURT_PEOPLE[(b + r + c) % COURT_PEOPLE.length]} glasses={false} timeOffset={k * 0.7 + r} />
           ))}

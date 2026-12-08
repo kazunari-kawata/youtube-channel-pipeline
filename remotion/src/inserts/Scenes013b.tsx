@@ -30,7 +30,6 @@ import { AGENT_97, AGENT_97B, CAMPBELL_97, GHANTT_97, MICHELLE_97 } from "./Peop
 import { bokehTexture, CeilingLights, FileBox, FilingCabinet } from "./Props003";
 import { Cam006 } from "./Scenes006a";
 import { canvasTex } from "./Scenes009";
-import { OfficeChair } from "./Scenes010a";
 import { Forearm } from "./Scenes011b";
 import { Van97 } from "./Scenes013a";
 
@@ -1138,26 +1137,20 @@ export const InsertBank013: React.FC<SceneProps> = ({ variant = "a" }) => {
   );
 };
 
+/** 事務の回転椅子（Blender の部品 swivel_chair90。F-127）。座の上 0.53、背は -z。010 の箱の椅子と同じ置き方 */
+const OfficeChair: React.FC<{ position: V3; rotY?: number; color?: string }> = ({ position, rotY = 0, color = "#2c2e33" }) => (
+  <GlbProp src="props/swivel_chair90.glb" position={position} rotationY={rotY} colors={{ Fabric: color }} />
+);
+
+/** 休憩室の椅子（stack_chair90）。背は -z */
+const StackChair: React.FC<{ position: V3; rotY?: number; color?: string }> = ({ position, rotY = 0, color = "#5a5048" }) => (
+  <GlbProp src="props/stack_chair90.glb" position={position} rotationY={rotY} colors={{ Fabric: color }} />
+);
+
 /* ---------- loomis_office：会社の施設の事務所・休憩室 ---------- */
 
 /** 金庫の扉（閉じた厚い鉄の扉。ちょうつがいと取っ手だけ。鍵・時計・警報は描かない）。前が +z */
-const VaultDoor: React.FC<{ position: V3 }> = ({ position }) => {
-  const steel = useMemo(() => new THREE.MeshStandardMaterial({ color: "#8d9194", roughness: 0.42, metalness: 0.35 }), []);
-  const dark = useMemo(() => new THREE.MeshStandardMaterial({ color: "#4a4d50", roughness: 0.5, metalness: 0.4 }), []);
-  return (
-    <group position={position}>
-      <mesh position={[0, 1.17, 0.03]} material={dark}><boxGeometry args={[1.8, 2.34, 0.06]} /></mesh>
-      <mesh position={[0, 1.1, 0.12]} material={steel} castShadow receiveShadow><boxGeometry args={[1.36, 2.08, 0.12]} /></mesh>
-      {/* 扉の面の段（横の帯2本） */}
-      {[0.55, 1.65].map((y) => <mesh key={y} position={[0, y, 0.184]} material={dark}><boxGeometry args={[1.2, 0.04, 0.01]} /></mesh>)}
-      {/* ちょうつがい（左） */}
-      {[0.45, 1.1, 1.75].map((y) => <mesh key={y} position={[-0.72, y, 0.16]} material={dark}><cylinderGeometry args={[0.05, 0.05, 0.26, 16]} /></mesh>)}
-      {/* 縦の取っ手（右） */}
-      <mesh position={[0.5, 1.1, 0.25]} material={dark}><cylinderGeometry args={[0.025, 0.025, 0.5, 12]} /></mesh>
-      {[0.88, 1.32].map((y) => <mesh key={y} position={[0.5, y, 0.21]} rotation={[Math.PI / 2, 0, 0]} material={dark}><cylinderGeometry args={[0.02, 0.02, 0.08, 10]} /></mesh>)}
-    </group>
-  );
-};
+const VaultDoor: React.FC<{ position: V3 }> = ({ position }) => <GlbProp src="props/vault_door90.glb" position={position} />;
 
 /** 飲み物の自販機（缶の並びの色だけ。商品名・ロゴなし）。前が +z */
 const VendingMachine: React.FC<{ position: V3; rotY?: number; body?: string }> = ({ position, rotY = 0, body = "#d9d5cb" }) => (
@@ -1253,14 +1246,12 @@ const BreakRoom: React.FC<{ summer?: boolean }> = ({ summer = false }) => {
       </group>
       {/* 机と椅子2つ（2人は向かい合って座る） */}
       <group position={[-0.5, 0, -0.9]}>
-        <mesh position={[0, 0.74, 0]} castShadow receiveShadow><boxGeometry args={[0.8, 0.04, 0.8]} /><meshStandardMaterial color="#c8c0ae" roughness={0.5} /></mesh>
-        <mesh position={[0, 0.37, 0]}><cylinderGeometry args={[0.05, 0.05, 0.72, 10]} /><meshStandardMaterial color="#4a4c50" roughness={0.5} metalness={0.4} /></mesh>
-        <mesh position={[0, 0.02, 0]}><cylinderGeometry args={[0.28, 0.3, 0.04, 20]} /><meshStandardMaterial color="#4a4c50" roughness={0.5} metalness={0.4} /></mesh>
+        <GlbProp src="props/break_table90.glb" position={[0, 0, 0]} />
         {/* 紙コップ。summer（g）はテーブルの奥（2026-12-01 checks：手前だと画面の下で字幕 F-105 の帯に隠れた） */}
         <mesh position={summer ? [-0.02, 0.81, -0.3] : [0.15, 0.81, 0.1]}><cylinderGeometry args={[0.04, 0.035, 0.1, 16]} /><meshStandardMaterial color="#e6e2d8" roughness={0.5} /></mesh>
       </group>
-      <OfficeChair position={[-1.15, 0, -0.9]} rotY={Math.PI / 2 + (summer ? 0.3 : 0)} color="#5a5048" />
-      <OfficeChair position={summer ? [0.3, 0, -1.6] : [0.15, 0, -0.9]} rotY={-Math.PI / 2 - (summer ? 0.7 : 0)} color="#5a5048" />
+      <StackChair position={[-1.15, 0, -0.9]} rotY={Math.PI / 2 + (summer ? 0.3 : 0)} />
+      <StackChair position={summer ? [0.3, 0, -1.6] : [0.15, 0, -0.9]} rotY={-Math.PI / 2 - (summer ? 0.7 : 0)} />
       {summer ? null : <Figure clip="Sitting_Talking_Loop" position={seat(-1.15, -0.9, Math.PI / 2)} rotationY={Math.PI / 2} build={GHANTT_97} glasses={false} />}
       {summer ? null : <Figure clip="Sitting_Talking_Loop" position={seat(0.15, -0.9, -Math.PI / 2)} rotationY={-Math.PI / 2} build={CAMPBELL_97} glasses={false} timeOffset={1.3} />}
       {summer ? <FoldedPaper position={[-0.62, 0.762, -1.02]} rotY={0.35} /> : null}

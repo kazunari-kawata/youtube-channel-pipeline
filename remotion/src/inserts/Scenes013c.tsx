@@ -11,6 +11,7 @@
  *   van_woods a（昼の森の未舗装の道に止まった無地の白いバン。木漏れ日。遠くに捜査官の人影。カメラは止める）
  * 実在の車名・会社のしるし・読める文字は入れない。チラつき対策：カメラは止めるか、ゆっくり。窓の外の灯りはぼけた大きな点で、ゆっくり流す。
  */
+import { GlbProp } from "../lib/props/GlbProp";
 import React, { useMemo } from "react";
 import { interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
@@ -267,9 +268,8 @@ const Kitchen: React.FC<{ look: "evening" | "night" | "day"; phone: boolean }> =
       <mesh position={[-2.5, 1.25, 0.25]} rotation={[0, Math.PI / 2, 0]} material={wall}><planeGeometry args={[4.5, 2.5]} /></mesh>
       <mesh position={[0, 1.25, 2.5]} rotation={[0, Math.PI, 0]} material={wall}><planeGeometry args={[5, 2.5]} /></mesh>
       {/* 流しの台・吊り戸棚（木） */}
-      <mesh position={[-1.1, 0.45, -1.7]} material={wood} castShadow receiveShadow><boxGeometry args={[2.6, 0.9, 0.6]} /></mesh>
-      <mesh position={[-1.1, 0.915, -1.69]} receiveShadow><boxGeometry args={[2.64, 0.03, 0.64]} /><meshStandardMaterial color="#cfc6ae" roughness={0.5} /></mesh>
-      {[-2.05, 0.05].map((x) => <mesh key={x} position={[x, 1.85, -1.83]} material={wood} castShadow><boxGeometry args={[0.8, 0.7, 0.34]} /></mesh>)}
+      <GlbProp src="props/sink_counter90.glb" position={[-1.1, 0, -1.69]} />
+      {[-2.05, 0.05].map((x) => <GlbProp key={x} src="props/wall_cabinet90.glb" position={[x, 1.85, -1.83]} />)}
       {/* 流しの上の窓（外は空だけ。通りは見せない）とカーテン */}
       <group position={[-1.0, 1.55, -1.99]}>
         <mesh position={[0, 0, 0.004]}><planeGeometry args={[0.95, 0.75]} /><meshStandardMaterial color="#000" emissive={day ? "#eef2ee" : evening ? "#d99a6a" : "#0d1222"} emissiveIntensity={day ? 1.05 : evening ? 0.9 : 0.8} /></mesh>
@@ -278,24 +278,17 @@ const Kitchen: React.FC<{ look: "evening" | "night" | "day"; phone: boolean }> =
         <mesh position={[0, 0, 0.03]}><boxGeometry args={[0.04, 0.75, 0.04]} /><meshStandardMaterial color="#e6e0d2" roughness={0.6} /></mesh>
         {[-1, 1].map((s) => <mesh key={`c${s}`} position={[s * 0.56, 0.05, 0.06]}><boxGeometry args={[0.2, 0.85, 0.03]} /><meshStandardMaterial color="#b9a274" roughness={0.9} /></mesh>)}
       </group>
-      {/* テーブルと椅子（木） */}
+      {/* テーブルと椅子（木。Blender の部品） */}
       <group position={[0.55, 0, 0.35]}>
-        <mesh position={[0, 0.74, 0]} material={wood} castShadow receiveShadow><boxGeometry args={[1.1, 0.04, 0.8]} /></mesh>
-        {[[-0.5, -0.35], [0.5, -0.35], [-0.5, 0.35], [0.5, 0.35]].map(([x, z], k) => <mesh key={k} position={[x, 0.36, z]} material={wood}><boxGeometry args={[0.05, 0.72, 0.05]} /></mesh>)}
-        {[[-0.25, -0.62, 0], [0.3, 0.62, Math.PI]].map(([x, z, r], k) => (
-          <group key={k} position={[x, 0, z]} rotation={[0, r, 0]}>
-            <mesh position={[0, 0.45, 0]} material={wood} castShadow><boxGeometry args={[0.42, 0.04, 0.4]} /></mesh>
-            <mesh position={[0, 0.72, -0.19]} material={wood}><boxGeometry args={[0.42, 0.5, 0.03]} /></mesh>
-            {[[-0.18, -0.17], [0.18, -0.17], [-0.18, 0.17], [0.18, 0.17]].map(([a, b], j) => <mesh key={j} position={[a, 0.22, b]} material={wood}><boxGeometry args={[0.03, 0.44, 0.03]} /></mesh>)}
-          </group>
-        ))}
+        <GlbProp src="props/kitchen_table90.glb" position={[0, 0, 0]} />
+        {[[-0.25, -0.62, 0], [0.3, 0.62, Math.PI]].map(([x, z, r], k) => <GlbProp key={k} src="props/kitchen_chair90.glb" position={[x, 0, z]} rotationY={r} />)}
       </group>
       {/* テーブルの上の吊り下げの灯り（笠の内側が光る） */}
       <group position={[0.55, 1.95, 0.35]}>
         <mesh position={[0, 0.27, 0]}><cylinderGeometry args={[0.008, 0.008, 0.55, 6]} /><meshStandardMaterial color="#222" /></mesh>
         <mesh><sphereGeometry args={[0.2, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#c8b48c" roughness={0.6} side={THREE.DoubleSide} /></mesh>
         <mesh position={[0, -0.01, 0]} rotation={[Math.PI / 2, 0, 0]}><circleGeometry args={[0.19, 20]} /><meshStandardMaterial color="#000" emissive="#ffe2b4" emissiveIntensity={day ? 0 : 0.9} side={THREE.DoubleSide} /></mesh>
-        <pointLight position={[0, -0.12, 0]} intensity={day ? 0 : evening ? 5 : 7} distance={5} decay={1.6} color="#ffd6a0" castShadow={!day} shadow-mapSize={[1024, 1024]} shadow-bias={-0.001} />
+        <pointLight position={[0, -0.12, 0]} intensity={day ? 0 : evening ? 5 : 7} distance={5} decay={1.6} color="#ffd6a0" castShadow={!day} shadow-mapSize={[1024, 1024]} shadow-bias={-0.002} shadow-normalBias={0.03} />
       </group>
       {/* 壁の電話（右の壁） */}
       {phone ? <WallPhone position={[2.49, 1.45, -0.6]} rotY={-Math.PI / 2} handset={false} /> : <WallPhone position={[2.49, 1.45, -0.6]} rotY={-Math.PI / 2} />}
@@ -325,8 +318,8 @@ export const InsertHome013: React.FC<SceneProps> = ({ variant = "a" }) => {
   return (
     <Stage fog={0.02} exposure={1.0} bloom={0} bg={day ? "#d8d4c8" : evening ? "#4a3a2e" : "#0b0c10"} hemi={day ? ["#f4f2ea", "#6a5a46", 1.0] : evening ? ["#f0d8b8", "#4a3a2a", 0.7] : ["#7a7a8a", "#1a140e", 0.35]}>
       <Cam006 from={from} to={to} near={0.02} far={40} />
-      {evening ? <directionalLight position={[-3, 3, -6]} intensity={1.4} color="#ffb27a" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-3} shadow-camera-right={3} shadow-camera-top={3} shadow-camera-bottom={-3} /> : null}
-      {day ? <directionalLight position={[-2.5, 4, -6]} intensity={1.6} color="#fff4e2" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-3} shadow-camera-right={3} shadow-camera-top={3} shadow-camera-bottom={-3} /> : null}
+      {evening ? <directionalLight position={[-3, 3, -6]} intensity={1.4} color="#ffb27a" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-3} shadow-camera-right={3} shadow-camera-top={3} shadow-camera-bottom={-3} shadow-bias={-0.0005} shadow-normalBias={0.02} /> : null}
+      {day ? <directionalLight position={[-2.5, 4, -6]} intensity={1.6} color="#fff4e2" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-3} shadow-camera-right={3} shadow-camera-top={3} shadow-camera-bottom={-3} shadow-bias={-0.0005} shadow-normalBias={0.02} /> : null}
       <Kitchen look={day ? "day" : evening ? "evening" : "night"} phone={variant === "b"} />
       {variant === "a" ? (
         <group position={[0.55, 0.76, 0.35]}>
@@ -378,42 +371,23 @@ export const InsertHome013: React.FC<SceneProps> = ({ variant = "a" }) => {
 /* ---------- trailer_97：森の中のトレーラーハウス ---------- */
 
 /** 横長のトレーラーハウス（長さ 18m、幅 4.2m。下はスカートで囲む）。正面（入口の側）は +z。lit は窓の明かり */
-const TrailerHome: React.FC<{ position: V3; rotY?: number; lit?: number }> = ({ position, rotY = 0, lit = 0 }) => {
-  const L = 18, W = 4.2, H = 2.6, base = 0.7;
-  const siding = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(sidingTex("#d9d2bf"), L / 2, H / 2), roughness: 0.7 }), []);
-  const sidingEnd = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(sidingTex("#d9d2bf"), W / 2, H / 2), roughness: 0.7 }), []);
-  const glass = useMemo(() => new THREE.MeshStandardMaterial({ color: "#1c2228", roughness: 0.2, metalness: 0.4, emissive: "#ffc98a", emissiveIntensity: lit }), [lit]);
-  const trim = useMemo(() => new THREE.MeshStandardMaterial({ color: "#a9a59a", roughness: 0.5, metalness: 0.3 }), []);
-  const windows = [-7, -4.6, -1.2, 3.2, 6.4];
-  return (
-    <group position={position} rotation={[0, rotY, 0]}>
-      <mesh position={[0, base + H / 2, 0]} castShadow receiveShadow><boxGeometry args={[L, H, W]} /><meshStandardMaterial color="#cfc8b4" roughness={0.8} /></mesh>
-      {[-1, 1].map((s) => <mesh key={s} position={[0, base + H / 2, s * (W / 2 + 0.01)]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} material={siding}><planeGeometry args={[L, H]} /></mesh>)}
-      {[-1, 1].map((s) => <mesh key={`e${s}`} position={[s * (L / 2 + 0.01), base + H / 2, 0]} rotation={[0, s * Math.PI / 2, 0]} material={sidingEnd}><planeGeometry args={[W, H]} /></mesh>)}
-      {/* 茶色の帯（横に1本） */}
-      <mesh position={[0, base + 0.55, W / 2 + 0.02]}><planeGeometry args={[L, 0.22]} /><meshStandardMaterial color="#7a5a3c" roughness={0.7} /></mesh>
-      {/* 屋根（ゆるい山） */}
-      <mesh position={[0, base + H + 0.08, 0]} castShadow><boxGeometry args={[L + 0.1, 0.16, W + 0.1]} /><meshStandardMaterial color="#9a9890" roughness={0.6} metalness={0.2} /></mesh>
-      {/* スカート（下の囲い） */}
-      <mesh position={[0, base / 2, 0]} receiveShadow><boxGeometry args={[L - 0.1, base, W - 0.1]} /><meshStandardMaterial color="#8a8470" roughness={0.9} /></mesh>
-      {/* 窓（暗いガラス、枠） */}
-      {windows.map((x) => (
-        <group key={x} position={[x, base + 1.45, W / 2 + 0.03]}>
-          <mesh material={glass}><planeGeometry args={[1.0, 0.85]} /></mesh>
-          {[-1, 1].map((s) => <mesh key={s} position={[s * 0.52, 0, 0.01]} material={trim}><boxGeometry args={[0.05, 0.9, 0.03]} /></mesh>)}
-          {[-1, 1].map((s) => <mesh key={`h${s}`} position={[0, s * 0.45, 0.01]} material={trim}><boxGeometry args={[1.08, 0.05, 0.03]} /></mesh>)}
-        </group>
-      ))}
-      {/* 入口の扉と木の段 */}
-      <mesh position={[1.0, base + 1.0, W / 2 + 0.03]}><planeGeometry args={[0.85, 2.0]} /><meshStandardMaterial color="#8c8676" roughness={0.6} /></mesh>
-      <mesh position={[1.0, base + 1.2, W / 2 + 0.035]}><planeGeometry args={[0.4, 0.35]} /><meshStandardMaterial color="#1c2228" emissive="#ffc98a" emissiveIntensity={lit * 0.8} /></mesh>
-      <group position={[1.0, 0, W / 2 + 0.6]}>
-        <mesh position={[0, 0.55, -0.15]} castShadow><boxGeometry args={[1.4, 0.1, 0.9]} /><meshStandardMaterial color="#7a6248" roughness={0.9} /></mesh>
-        {[0.18, 0.36].map((y, k) => <mesh key={y} position={[0, y, 0.35 + (1 - k) * 0.25]} castShadow><boxGeometry args={[1.0, 0.08, 0.3]} /><meshStandardMaterial color="#7a6248" roughness={0.9} /></mesh>)}
-      </group>
-    </group>
-  );
-};
+/** トレーラーハウス（長さ 18m、正面が +z、扉は x=1.0）。2026-12-08 から Blender で作った形（F-127、assets/models/trailer97.py）。
+ *  外壁の横板の模様と、窓の明かり（lit）はここで付ける */
+const TrailerHome: React.FC<{ position: V3; rotY?: number; lit?: number }> = ({ position, rotY = 0, lit = 0 }) => (
+  <GlbProp
+    src="props/trailer97.glb"
+    position={position}
+    rotationY={rotY}
+    editKey={`${lit}`}
+    edit={(name, m) => {
+      if (name === "Siding") m.map = rep(sidingTex("#d9d2bf"), 1, 1);
+      if (name === "Glass") {
+        m.emissive = new THREE.Color("#ffc98a");
+        m.emissiveIntensity = lit;
+      }
+    }}
+  />
+);
 
 export const InsertTrailer013: React.FC<SceneProps> = ({ variant = "a" }) => {
   const cams: Record<string, [CamKey, CamKey]> = {
@@ -616,11 +590,9 @@ export const InsertBusNight013: React.FC<SceneProps> = () => {
       ))}
       {/* 座席の列（左右に2席ずつ。前は -z） */}
       {rows.flatMap((z) => [-0.98, -0.54, 0.54, 0.98].map((x) => (
-        <group key={`${z}${x}`} position={[x, 0, z]}>
-          <mesh position={[0, 0.46, 0]} material={fabric} castShadow><boxGeometry args={[0.42, 0.12, 0.45]} /></mesh>
-          <mesh position={[0, 0.86, 0.22]} rotation={[0.12, 0, 0]} material={fabric} castShadow><boxGeometry args={[0.42, 0.78, 0.1]} /></mesh>
-          <mesh position={[0, 1.2, 0.26]} rotation={[0.12, 0, 0]} material={cover}><boxGeometry args={[0.36, 0.18, 0.11]} /></mesh>
-        </group>
+        // 座席は Blender（2026-12-08、F-127、assets/models/misc013.py の coach_seat90）。脚は通路の側へ（左の列は左右を返す）
+        <GlbProp key={`${z}${x}`} src="props/coach_seat90.glb" position={[x, 0, z]} scale={[x < 0 ? -1 : 1, 1, 1]}
+          colors={{ Fabric: "#" + (fabric as THREE.MeshStandardMaterial).color.getHexString(), Frame: "#2e3648" }} />
       )))}
       {/* 通路の床の小さな灯り（青く弱い）と、天井の消えかけの灯り */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, -2.5]}><planeGeometry args={[0.04, 12]} /><meshStandardMaterial color="#000" emissive="#5a7ab0" emissiveIntensity={0.25} /></mesh>

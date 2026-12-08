@@ -27,21 +27,21 @@ export const GHANTT_97_OLD: Build = { ...GHANTT_97, outfit: undefined };
 export const GHANTT_97_BL = GHANTT_97;
 export const GHANTT_97B: Build = { shoulder: 0.9, width: 1.02, jacket: "#cfccc4", trousers: "#34455f", shoes: "#d3cfc6", skin: SKIN, hair: "#231a14", suit: { shirt: SKIN } };
 /** メキシコのガント（1997年秋〜1998年3月）：同じ体つきで、明るい色のシャツと薄いベージュのズボン */
-export const GHANTT_MX: Build = { shoulder: 0.9, width: 1.02, jacket: "#7fb0b4", trousers: "#b7a98c", shoes: "#d6cfc0", skin: SKIN, hair: "#231a14", suit: { shirt: SKIN, lapel: "#8cbcc0" } };
+export const GHANTT_MX: Build = { outfit: "props/outfit_polo.glb",  shoulder: 0.9, width: 1.02, jacket: "#7fb0b4", trousers: "#b7a98c", shoes: "#d6cfc0", skin: SKIN, hair: "#231a14", suit: { shirt: SKIN, lapel: "#8cbcc0" } };
 /** キャンベル：ブラウスとジーンズ、肩までの髪（女性。F-080） */
-export const CAMPBELL_97: Build = { shoulder: 0.76, width: 0.84, jacket: "#9a6e7e", trousers: "#3a4864", shoes: "#2a2420", skin: SKIN, hair: "#6a4a2e", longHair: true, female: "blouse" };
-/** スティーヴ・チェンバース：ポロシャツ（襟の開き）とジーンズ */
-export const CHAMBERS_97: Build = { shoulder: 0.94, width: 1.1, jacket: "#4f6a56", trousers: "#33405a", shoes: "#1e1b18", skin: SKIN, hair: "#4a3624", suit: { shirt: SKIN, lapel: "#5b785f" } };
+export const CAMPBELL_97: Build = { outfit: "props/outfit_blouse.glb",  shoulder: 0.76, width: 0.84, jacket: "#9a6e7e", trousers: "#3a4864", shoes: "#2a2420", skin: SKIN, hair: "#6a4a2e", longHair: true, female: "blouse" };
+/** スティーヴ・チェンバース：ポロシャツ（襟の開き）とジーンズ。2026-12-08 から服は Blender（outfit_polo。F-127） */
+export const CHAMBERS_97: Build = { outfit: "props/outfit_polo.glb",  shoulder: 0.94, width: 1.1, jacket: "#4f6a56", trousers: "#33405a", shoes: "#1e1b18", skin: SKIN, hair: "#4a3624", suit: { shirt: SKIN, lapel: "#5b785f" } };
 /** ミシェル・チェンバース：青みのブラウスと濃い色のズボン、肩までの髪（女性）。ベージュは肌の色に見えたのでやめた */
-export const MICHELLE_97: Build = { shoulder: 0.76, width: 0.86, jacket: "#6f86a0", trousers: "#2c2f3a", shoes: "#2a2420", skin: SKIN, hair: "#3c2a1c", longHair: true, female: "blouse" };
+export const MICHELLE_97: Build = { outfit: "props/outfit_blouse.glb",  shoulder: 0.76, width: 0.86, jacket: "#6f86a0", trousers: "#2c2f3a", shoes: "#2a2420", skin: SKIN, hair: "#3c2a1c", longHair: true, female: "blouse" };
 /** 捜査官（1997年）：紺のスーツ、白いシャツ、紺のネクタイ（記章・文字なし） */
-export const AGENT_97: Build = { shoulder: 0.94, width: 1.06, jacket: "#252b3a", trousers: "#232836", shoes: "#111111", skin: SKIN, hair: "#2b2119", suit: { shirt: "#d5d1c7", tie: "#3a4562", lapel: "#2c3346" } };
+export const AGENT_97: Build = { outfit: "props/outfit_suit.glb",  shoulder: 0.94, width: 1.06, jacket: "#252b3a", trousers: "#232836", shoes: "#111111", skin: SKIN, hair: "#2b2119", suit: { shirt: "#d5d1c7", tie: "#3a4562", lapel: "#2c3346" } };
 /** 2人目の捜査官：グレーのスーツ（並んだときに見分けがつくように） */
-export const AGENT_97B: Build = { shoulder: 0.9, width: 1.0, jacket: "#4b4c50", trousers: "#45464a", shoes: "#111111", skin: SKIN, hair: "#5a4632", suit: { shirt: "#cfd3d6", tie: "#5a4a3a", lapel: "#55565b" } };
+export const AGENT_97B: Build = { outfit: "props/outfit_suit.glb",  shoulder: 0.9, width: 1.0, jacket: "#4b4c50", trousers: "#45464a", shoes: "#111111", skin: SKIN, hair: "#5a4632", suit: { shirt: "#cfd3d6", tie: "#5a4a3a", lapel: "#55565b" } };
 /** 遠い作業員（施設の外の遠いシルエット。会社の制服にしない） */
 export const WORKERS_97: Build[] = [
-  { shoulder: 0.92, width: 1.08, jacket: "#4a4e56", trousers: "#2e3036", shoes: "#1a1a1a", skin: SKIN, hair: "#2a2018" },
-  { shoulder: 0.88, width: 1.02, jacket: "#6a5a44", trousers: "#383632", shoes: "#1a1a1a", skin: SKIN, hair: "#3a2c20" },
+  { outfit: "props/outfit_workshirt.glb", shoulder: 0.92, width: 1.08, jacket: "#4a4e56", trousers: "#2e3036", shoes: "#1a1a1a", skin: SKIN, hair: "#2a2018" },
+  { outfit: "props/outfit_workshirt.glb", shoulder: 0.88, width: 1.02, jacket: "#6a5a44", trousers: "#383632", shoes: "#1a1a1a", skin: SKIN, hair: "#3a2c20" },
 ];
 
 /** 確認用：灰色の背景で前後左右から（本編には使わない）。a＝ガントの案A（左の4体）と案B（右の4体）、b＝ほかの人物（前と後ろ） */

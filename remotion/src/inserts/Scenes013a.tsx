@@ -14,6 +14,7 @@
  * チラつき対策：カメラは止めるか、ゆっくり（a の横移動は約2m）。走る車は置かない。金網は太めの目で、遠くはぼける（ミップマップ）。
  * 棚の細かい並びの前でカメラを横へ流さない。灯りの点き消えはゆっくり（約1秒）。
  */
+import { GlbProp } from "../lib/props/GlbProp";
 import { Sedan90 } from "../lib/props/Sedan90";
 import { Van97 } from "../lib/props/Van97";
 import { Pickup97 } from "../lib/props/Pickup97";
@@ -516,12 +517,14 @@ const Rack: React.FC<{ position: V3; rotY?: number; len?: number; fill?: number[
   const perRow = Math.floor(len / (BRICK[0] + 0.01));
   return (
     <group position={position} rotation={[0, rotY, 0]}>
-      {[-len / 2, len / 2].flatMap((x) => [-0.28, 0.28].map((z) => (
-        <mesh key={`${x}${z}`} position={[x, 1.1, z]} material={steel}><boxGeometry args={[0.05, 2.2, 0.05]} /></mesh>
+      {/* 柱と段は Blender（2026-12-08、F-127、assets/models/vault013.py）。L 字の柱は角を外へ向ける */}
+      {[-1, 1].flatMap((sx) => [-1, 1].map((sz) => (
+        <GlbProp key={`${sx}${sz}`} src="props/rack90_post.glb" position={[sx * (len / 2), 0, sz * 0.28]}
+          rotationY={sx > 0 ? (sz > 0 ? Math.PI / 2 : 0) : (sz > 0 ? Math.PI : -Math.PI / 2)} />
       )))}
       {levels.map((y, k) => (
         <group key={k}>
-          <mesh position={[0, y, 0]} material={steel} receiveShadow><boxGeometry args={[len + 0.04, 0.03, 0.6]} /></mesh>
+          <GlbProp src="props/rack90_level.glb" position={[0, y, 0]} scale={[len + 0.04, 1, 1]} />
           {(fill[k] ?? 0) > 0 ? (
             <CashPile position={[-(len - Math.max(1, Math.round(perRow * (fill[k] ?? 0))) * (BRICK[0] + 0.01)) / 2, y + 0.015, 0]} cols={Math.max(1, Math.round(perRow * (fill[k] ?? 0)))} rows={2} layers={2} seed={seed * 10 + k} band={k % 2 ? "#b59a52" : "#8e7a5a"} />
           ) : null}
@@ -536,14 +539,9 @@ const Cart: React.FC<{ position: V3; rotY?: number; load?: number }> = ({ positi
   const steel = useMemo(() => new THREE.MeshStandardMaterial({ color: "#5d6166", roughness: 0.5, metalness: 0.5 }), []);
   return (
     <group position={position} rotation={[0, rotY, 0]}>
-      <mesh position={[0, 0.24, 0]} material={steel} castShadow receiveShadow><boxGeometry args={[1.2, 0.05, 0.7]} /></mesh>
-      {[[0.5, 0.28], [0.5, -0.28], [-0.5, 0.28], [-0.5, -0.28]].map(([x, z], k) => (
-        <mesh key={k} position={[x, 0.09, z]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.08, 0.08, 0.05, 14]} /><meshStandardMaterial color="#1a1a1a" roughness={0.8} /></mesh>
-      ))}
-      {/* 押し手（U の字。太め） */}
-      {[-0.3, 0.3].map((z) => <mesh key={z} position={[-0.6, 0.62, z]} material={steel}><cylinderGeometry args={[0.022, 0.022, 0.76, 8]} /></mesh>)}
-      <mesh position={[-0.6, 1.0, 0]} rotation={[Math.PI / 2, 0, 0]} material={steel}><cylinderGeometry args={[0.022, 0.022, 0.64, 8]} /></mesh>
-      {load > 0 ? <CashPile position={[0.04, 0.265, 0]} cols={3} rows={3} layers={load} seed={7} /> : null}
+      {/* 台・ゴムの滑り止め・車輪・角を丸めた押し手は Blender（2026-12-08、F-127、assets/models/vault013.py） */}
+      <GlbProp src="props/cart90.glb" position={[0, 0, 0]} />
+      {load > 0 ? <CashPile position={[0.04, 0.285, 0]} cols={3} rows={3} layers={load} seed={7} /> : null}
     </group>
   );
 };
