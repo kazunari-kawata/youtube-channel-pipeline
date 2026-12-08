@@ -90,8 +90,19 @@ def stage_timeline(ep: str, out: Path) -> dict:
     return tl
 
 
+def sync_props() -> None:
+    """共通の小道具（Blender で作った glb。正本は assets/models/*.glb で Git に入る）を remotion/public/props/ に置く（F-127、2026-12-08）。
+    中身が同じなら触らない（Studio を開いたままでもよい）"""
+    src = ROOT / "assets" / "models"
+    out = PUBLIC / "props"
+    for f in sorted(src.glob("*.glb")):
+        out.mkdir(parents=True, exist_ok=True)
+        place(f, out / f.name)
+
+
 def check_public(ep: str) -> None:
     """書き出しに要る remotion/public/ のファイル（Gitに入らない）がそろっているか"""
+    sync_props()
     need = [PUBLIC / "fonts" / "NotoSansJP.ttf", PUBLIC / "figures" / "mannequin.glb"]
     num = ep.split("-")[0]
     if (PUBLIC / num).exists() or (ROOT / "episodes" / ep / "cuts.yaml").exists():

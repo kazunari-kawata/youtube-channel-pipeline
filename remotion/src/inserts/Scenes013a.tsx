@@ -14,6 +14,7 @@
  * チラつき対策：カメラは止めるか、ゆっくり（a の横移動は約2m）。走る車は置かない。金網は太めの目で、遠くはぼける（ミップマップ）。
  * 棚の細かい並びの前でカメラを横へ流さない。灯りの点き消えはゆっくり（約1秒）。
  */
+import { Van97 } from "../lib/props/Van97";
 import React, { useMemo } from "react";
 import { interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
@@ -149,8 +150,11 @@ export const Pickup97: React.FC<{ position: V3; rotationY?: number; color?: stri
   );
 };
 
-/** 1990年代の白い大型のバン（前は +X。無地、会社のしるし・車名・ナンバーなし） */
-export const Van97: React.FC<{ position: V3; rotationY?: number; color?: string }> = ({ position, rotationY = 0, color = "#d6d5cf" }) => {
+/** バンは共通の小道具（src/lib/props/Van97.tsx、Blender で作った形）。ほかの 013 の場面のために、ここからも出す */
+export { Van97 };
+
+/** 前の箱の組み合わせのバン（2026-12-08 まで）。比べるために残す */
+export const Van97Box: React.FC<{ position: V3; rotationY?: number; color?: string }> = ({ position, rotationY = 0, color = "#d6d5cf" }) => {
   const paint = useMemo(() => new THREE.MeshStandardMaterial({ color, roughness: 0.5, metalness: 0.15 }), [color]);
   const glass = useMemo(() => new THREE.MeshStandardMaterial({ color: "#36404a", roughness: 0.15, metalness: 0.55, emissive: "#0c1016", emissiveIntensity: 1 }), []);
   const trim = useMemo(() => new THREE.MeshStandardMaterial({ color: "#2c2d30", roughness: 0.7 }), []);
