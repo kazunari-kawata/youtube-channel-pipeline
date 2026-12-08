@@ -975,7 +975,6 @@ export const InsertCourtroom013: React.FC<SceneProps> = ({ variant = "a" }) => {
   const wood = useMemo(() => new THREE.MeshStandardMaterial({ color: "#7a5636", roughness: 0.55 }), []);
   const panel = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(woodPanelTex("#8a6440"), 14 / 1.2, 3.2 / 1.6), roughness: 0.6 }), []);
   const panelSide = useMemo(() => new THREE.MeshStandardMaterial({ map: rep(woodPanelTex("#8a6440"), 16 / 1.2, 3.2 / 1.6), roughness: 0.6 }), []);
-  const leather = useMemo(() => new THREE.MeshStandardMaterial({ color: "#2a2422", roughness: 0.5 }), []);
   const sitY = -0.09;
   return (
     <Stage fog={0.006} exposure={1.05} bloom={0} bg="#2a2420" hemi={["#f0e6d4", "#4a3a2a", 1.2]}>
@@ -993,18 +992,12 @@ export const InsertCourtroom013: React.FC<SceneProps> = ({ variant = "a" }) => {
       <mesh position={[0, 2.4, 10]} rotation={[0, Math.PI, 0]}><planeGeometry args={[14, 4.8]} /><meshStandardMaterial color="#8a6440" roughness={0.6} /></mesh>
       <mesh position={[0, 4.8, 2]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[14, 16]} /><meshStandardMaterial color="#e2dacb" roughness={1} /></mesh>
       {/* 判事の席（一段高い台と机、背の高い椅子。判事は描かない） */}
-      <mesh position={[0, 0.25, -5.0]} material={wood} receiveShadow><boxGeometry args={[5.2, 0.5, 2.0]} /></mesh>
-      <mesh position={[0, 1.1, -4.2]} material={wood} castShadow receiveShadow><boxGeometry args={[4.2, 1.2, 0.5]} /></mesh>
-      <mesh position={[0, 1.72, -4.3]} material={wood}><boxGeometry args={[4.4, 0.06, 0.7]} /></mesh>
-      <mesh position={[0, 1.5, -5.4]} material={leather} castShadow><boxGeometry args={[0.7, 1.5, 0.15]} /></mesh>
+      <GlbProp src="props/judge_bench90.glb" position={[0, 0, -5.0]} />
       {/* 証言台（左）と、陪審席（右。2列の椅子、空） */}
-      <mesh position={[-3.4, 0.62, -3.6]} material={wood} castShadow><boxGeometry args={[1.3, 1.24, 1.0]} /></mesh>
+      <GlbProp src="props/witness_box90.glb" position={[-3.4, 0, -3.6]} />
       <mesh position={[4.9, 0.5, -1.4]} material={wood}><boxGeometry args={[0.15, 1.0, 5.0]} /></mesh>
       {Array.from({ length: 12 }, (_, i) => (
-        <group key={i} position={[5.5 + (i >= 6 ? 0.9 : 0), i >= 6 ? 0.2 : 0, -3.4 + (i % 6) * 0.78]} rotation={[0, -Math.PI / 2, 0]}>
-          <mesh position={[0, 0.48, 0]} material={leather}><boxGeometry args={[0.5, 0.08, 0.5]} /></mesh>
-          <mesh position={[0, 0.85, -0.23]} material={leather}><boxGeometry args={[0.5, 0.7, 0.08]} /></mesh>
-        </group>
+        <GlbProp key={i} src="props/court_chair90.glb" position={[5.5 + (i >= 6 ? 0.9 : 0), i >= 6 ? 0.2 : 0, -3.4 + (i % 6) * 0.78]} rotationY={-Math.PI / 2} />
       ))}
       {/* 星条旗（判事の席の左） */}
       <Flag position={[-2.9, 0.5, -5.3]} rotY={0.25} />
@@ -1015,14 +1008,8 @@ export const InsertCourtroom013: React.FC<SceneProps> = ({ variant = "a" }) => {
       {/* 弁護人と検察の机（人は後ろ姿で座る） */}
       {[-1.8, 1.8].map((x) => (
         <group key={x}>
-          <mesh position={[x, 0.76, -1.2]} material={wood} castShadow receiveShadow><boxGeometry args={[2.2, 0.06, 0.9]} /></mesh>
-          {[-0.95, 0.95].map((dx) => <mesh key={dx} position={[x + dx, 0.37, -1.2]} material={wood}><boxGeometry args={[0.07, 0.74, 0.8]} /></mesh>)}
-          {[-0.5, 0.5].map((dx) => (
-            <group key={dx} position={[x + dx, 0, -0.45]}>
-              <mesh position={[0, 0.5, 0]} material={leather}><boxGeometry args={[0.5, 0.08, 0.5]} /></mesh>
-              <mesh position={[0, 0.85, 0.23]} material={leather}><boxGeometry args={[0.5, 0.7, 0.08]} /></mesh>
-            </group>
-          ))}
+          <GlbProp src="props/counsel_table90.glb" position={[x, 0, -1.2]} />
+          {[-0.5, 0.5].map((dx) => <GlbProp key={dx} src="props/court_chair90.glb" position={[x + dx, 0, -0.45]} rotationY={Math.PI} />)}
         </group>
       ))}
       {variant !== "d" ? (

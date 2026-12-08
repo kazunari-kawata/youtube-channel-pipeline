@@ -391,6 +391,8 @@ YouTubeチャンネル（Syncage）の動画を、毎回同じ品質で作るた
 
 - 作り方：`remotion/src/inserts/`（場面）と `remotion/src/lib/Figure.tsx`（人物）。骨と動きは Quaternius の CC0 モデル
 - **共通の小道具は Blender で作る**（F-127。2026-12-08 ユーザー決定「全体的にブラッシュアップ」。013 のバンで試した）。作り方は `assets/models/<名前>.py`（bpy。クラウドは `pip install bpy`、`python3 assets/models/<名前>.py`）、正本の glb は同じ場所の `<名前>.glb`（Git に入る）。`stage.py`・`draft_preview.py` が `remotion/public/props/` に置き、場面は `remotion/src/lib/props/` の部品（`GlbProp`、`Van97` など）で置く。回の場面ファイルに同じ物を箱の組み合わせで作り直さない（どの回でも使い回す）。寸法・向き（前は +X、地面は 0）は前の部品に合わせ、色は材質の名前で替える。会社のしるし・車名・ナンバー・実在の型の名前は入れない。作ったら、使う角度を本編のカットの長さで書き出してチラつきを検査する（細かい部品は遠くでチラつきやすい）
+  人物の服も Blender で作る（`assets/models/outfit.py`。マネキンを細らせてから包み、骨の重みを移す。型は workshirt・polo・suit・blouse、glb は `outfit_<型>.glb`）。`Build` の `outfit` に glb を書くと、マネキンの体と従来の服・髪の代わりにそれを着る。色は今までどおり `jacket`・`trousers`・`shoes`・`suit` で替える（服の材質の名前 Shirt・Trousers・Shoes・InnerShirt・Tie・Lapel・Skin・Hair に割り当てる）。新しい型を足したら Figure-Check で前後左右を見てから場面に入れる（F-008・F-010 はそのまま）
+  家具や車の glb の曲面が自分の影を受けて細い縞や同心円が出たら、その部品は `receive={false}` にするか、灯りに `shadow-normalBias`（0.02〜0.03）を足す（013 のセダン・台所のテーブル）
 - 人物は**顔のないシルエット**。本人を写実的に再現しない（AI動画生成で本人に似せた人物を作らない）。連想させるのは体つき・眼鏡・髪型・服の輪郭まで
 - **マネキンの筋肉質な体は見せない**（F-008）。服で隠れる部分は描かず、骨に沿って作った服（ジャケット・ズボン・靴）と、頭の形に沿った髪をかぶせる。
   体つきは服の太さの表と肩幅で決める。人物を変えたら `Figure-Check`（灰色の背景で一周）で前後左右を静止画で確かめ、ユーザーのOKをもらってから場面に入れる
