@@ -19,10 +19,12 @@ import { Cam006 } from "./Scenes006a";
 const SKIN = "#16110e";
 
 /** ガント（案A）：無地の紺のワークシャツ（しるし・文字なし）とグレーの作業ズボン。前は開いた襟（V の中は肌の色）で、シャツに見せる（F-036） */
-export const GHANTT_97: Build = { shoulder: 0.9, width: 1.02, jacket: "#2b3a56", trousers: "#5b5d5f", shoes: "#1c1a18", skin: SKIN, hair: "#231a14", suit: { shirt: SKIN, lapel: "#34466a" } };
+/** 2026-12-08 から服・髪・肌は Blender で作ったもの（F-127、assets/models/outfit_workshirt.py）。色は案A のまま */
+export const GHANTT_97: Build = { outfit: "props/outfit_workshirt.glb",  shoulder: 0.9, width: 1.02, jacket: "#2b3a56", trousers: "#5b5d5f", shoes: "#1c1a18", skin: SKIN, hair: "#231a14", suit: { shirt: SKIN, lapel: "#34466a" } };
 /** ガント（案B）：無地の白い T シャツとジーンズ。首の V で T シャツに見せる（襟を立てたままだとタートルネックに見える） */
-/** テスト（F-127、2026-12-08）：案A と同じ色で、服・髪・肌を Blender で作ったもの（assets/models/outfit_workshirt.py） */
-export const GHANTT_97_BL: Build = { ...GHANTT_97, jacket: "#2b3a56", trousers: "#5b5d5f", outfit: "props/outfit_workshirt.glb" };
+/** 比べる用（F-127）：Blender の服にする前の、コードで作った服 */
+export const GHANTT_97_OLD: Build = { ...GHANTT_97, outfit: undefined };
+export const GHANTT_97_BL = GHANTT_97;
 export const GHANTT_97B: Build = { shoulder: 0.9, width: 1.02, jacket: "#cfccc4", trousers: "#34455f", shoes: "#d3cfc6", skin: SKIN, hair: "#231a14", suit: { shirt: SKIN } };
 /** メキシコのガント（1997年秋〜1998年3月）：同じ体つきで、明るい色のシャツと薄いベージュのズボン */
 export const GHANTT_MX: Build = { shoulder: 0.9, width: 1.02, jacket: "#7fb0b4", trousers: "#b7a98c", shoes: "#d6cfc0", skin: SKIN, hair: "#231a14", suit: { shirt: SKIN, lapel: "#8cbcc0" } };
@@ -51,7 +53,7 @@ export const InsertFigures013: React.FC<SceneProps> = ({ variant = "a" }) => {
       <Cam006 from={{ pos: [0, 1.2, 11.5], target: [0, 0.95, 0], fov: 34 }} to={{ pos: [0, 1.2, 11.5], target: [0, 0.95, 0], fov: 34 }} near={0.1} far={100} />
       <directionalLight position={[3, 5, 6]} intensity={2.2} />
       {variant === "c"
-        ? [GHANTT_97, GHANTT_97_BL].map((b, i) => turns.map((r, k) => (
+        ? [GHANTT_97_OLD, GHANTT_97_BL].map((b, i) => turns.map((r, k) => (
             // テスト（F-127）：左の4体がいまの作り、右の4体が Blender の服。前・右・後ろ・左
             <Figure key={`${i}-${k}`} clip="Idle_Loop" position={[-4.9 + (i * 4 + k) * 1.25 + i * 0.4, 0, 0]} rotationY={r} build={b} glasses={false} />
           )))

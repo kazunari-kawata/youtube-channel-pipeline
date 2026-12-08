@@ -10,6 +10,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { cancelRender, continueRender, delayRender, staticFile } from "remotion";
 import * as THREE from "three";
+import { useThree } from "@react-three/fiber";
 import { GLTF, GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 type V3 = [number, number, number];
@@ -24,20 +25,20 @@ export const GlbProp: React.FC<{
   src: string;
   position: V3;
   rotationY?: number;
-  scale?: number;
+  scale?: number | V3;
   colors?: Record<string, string>;
   shadows?: boolean;
-}> = ({ src, position, rotationY = 0, scale = 1, colors = {}, shadows = true }) => {
+  /** 材質の名前ごとに手を加える（画面の絵と光など）。中身が変わったら key を変える */
+  edit?: (name: string, m: THREE.MeshStandardMaterial) => void;
+  editKey?: string;
+}> = ({ src, position, rotationY = 0, scale = 1, colors = {}, shadows = true, edit, editKey = "" }) => {
   const [gltf, setGltf] = useState<GLTF | null>(null);
   const [handle] = useState(() => delayRender(`glb: ${src}`));
   useEffect(() => {
     load(src)
-      .then((g) => {
-        setGltf(g);
-        continueRender(handle);
-      })
+      .then(setGltf)
       .catch((e) => cancelRender(e));
-  }, [src, handle]);
+  }, [src]);
   const key = JSON.stringify(colors);
   const obj = useMemo(() => {
     if (!gltf) return null;
@@ -53,13 +54,21 @@ export const GlbProp: React.FC<{
         const c = src0.clone();
         const want = colors[src0.name];
         if (want) c.color = new THREE.Color(want);
+        if (edit) edit(src0.name, c as THREE.MeshStandardMaterial);
         mats.set(src0, c);
       }
       m.material = mats.get(src0)!;
     });
     return root;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gltf, key, shadows]);
+  }, [gltf, key, shadows, editKey]);
+  // 場面に置いて1コマ描いてから、書き出しを進める（読み込んだ直後に進めると、置く前のコマが写った：2026-12-08、013 の FBI の事務所 f で机が消えた）
+  const { advance } = useThree();
+  useEffect(() => {
+    if (!obj) return;
+    advance(performance.now());
+    continueRender(handle);
+  }, [obj, advance, handle]);
   if (!obj) return null;
   return <primitive object={obj} position={position} rotation={[0, rotationY, 0]} scale={scale} />;
 };
