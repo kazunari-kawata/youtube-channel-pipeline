@@ -19,6 +19,7 @@
  * チラつき対策：細かい並び（貸金庫の扉、格子、ファイル棚）の前ではカメラを止める。ブラインドは上げた形で板を描かない。壁は塗った平らな面（ブロックの目地を描かない）。
  * 表紙を回すときは、表と裏を同じ色にして、ゆっくり回す（010 の写真を裏返す場面のチラつき）。ブルームは使わない（室内の小さな光がにじまないように）。
  */
+import { GlbProp } from "../lib/props/GlbProp";
 import React, { useMemo } from "react";
 import { AbsoluteFill, interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
@@ -290,48 +291,33 @@ const manilaEnvTex = () =>
 /* ---------- 部品 ---------- */
 
 /** 1990年代の鉄の事務机（天板は明るい化粧板、右に引き出しの袖。使う人の側が +z） */
-export const SteelDesk: React.FC<{ position: V3; rotY?: number; w?: number }> = ({ position, rotY = 0, w = 1.5 }) => {
-  const body = useMemo(() => new THREE.MeshStandardMaterial({ color: "#7b7f7a", roughness: 0.5, metalness: 0.3 }), []);
-  const top = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b8ae98", roughness: 0.6 }), []);
-  return (
-    <group position={position} rotation={[0, rotY, 0]}>
-      <mesh position={[0, 0.74, 0]} material={top} castShadow receiveShadow><boxGeometry args={[w, 0.035, 0.76]} /></mesh>
-      <mesh position={[w / 2 - 0.24, 0.36, 0]} material={body} castShadow receiveShadow><boxGeometry args={[0.44, 0.72, 0.7]} /></mesh>
-      {[0.16, 0.38, 0.6].map((y) => (
-        <mesh key={y} position={[w / 2 - 0.24, y, 0.352]}><boxGeometry args={[0.14, 0.02, 0.014]} /><meshStandardMaterial color="#c4c6c1" roughness={0.3} metalness={0.6} /></mesh>
-      ))}
-      <mesh position={[-w / 2 + 0.03, 0.36, 0]} material={body} castShadow><boxGeometry args={[0.04, 0.72, 0.7]} /></mesh>
-      <mesh position={[-0.2, 0.44, -0.33]} material={body}><boxGeometry args={[w - 0.5, 0.56, 0.02]} /></mesh>
-    </group>
-  );
-};
+/** 鉄の事務机（右に引き出しの袖、前は +z）。2026-12-08 から Blender で作った形（F-127、assets/models/office90.py → steel_desk90.glb）。
+ *  w は幅（作ったのは 1.5m。ほかの幅は横に伸ばす） */
+export const SteelDesk: React.FC<{ position: V3; rotY?: number; w?: number }> = ({ position, rotY = 0, w = 1.5 }) => (
+  <GlbProp src="props/steel_desk90.glb" position={position} rotationY={rotY} scale={[w / 1.5, 1, 1]} />
+);
 
 /** ベージュのブラウン管とパソコンの本体（前が +z）。glow 0 で消えた画面 */
 export const Computer97: React.FC<{ position: V3; rotY?: number; glow?: number; keyboard?: boolean }> = ({ position, rotY = 0, glow = 0.45, keyboard = true }) => {
-  const shell = useMemo(() => new THREE.MeshStandardMaterial({ color: BEIGE, roughness: 0.55 }), []);
+  // 2026-12-08 から Blender で作った形（F-127、assets/models/office90.py → computer90.glb・keyboard90.glb）。画面の絵と光はここで付ける
   const tex = screenTex();
   return (
     <group position={position} rotation={[0, rotY, 0]}>
-      {/* 本体（横置き）とフロッピーの差し込み口 */}
-      <mesh position={[0, 0.065, 0]} material={shell} castShadow receiveShadow><boxGeometry args={[0.44, 0.13, 0.4]} /></mesh>
-      <mesh position={[0.1, 0.075, 0.201]}><planeGeometry args={[0.1, 0.012]} /><meshStandardMaterial color="#3a3833" roughness={0.8} /></mesh>
-      {/* 画面 */}
-      <group position={[0, 0.13, -0.02]}>
-        <mesh position={[0, 0.02, 0]} material={shell}><cylinderGeometry args={[0.12, 0.14, 0.04, 20]} /></mesh>
-        <mesh position={[0, 0.23, 0.06]} material={shell} castShadow><boxGeometry args={[0.4, 0.36, 0.1]} /></mesh>
-        <mesh position={[0, 0.22, -0.12]} material={shell} castShadow><boxGeometry args={[0.32, 0.29, 0.28]} /></mesh>
-        <mesh position={[0, 0.24, 0.111]}>
-          <planeGeometry args={[0.31, 0.24]} />
-          <meshStandardMaterial map={tex} color={glow > 0 ? "#5d6870" : "#1c1f22"} emissive="#9fb2c4" emissiveMap={tex} emissiveIntensity={glow} roughness={0.25} />
-        </mesh>
-      </group>
-      {/* キーボード（キーの並びは描かず、暗い面だけ） */}
-      {keyboard ? (
-        <group position={[0.02, 0, 0.36]} rotation={[0, 0.05, 0]}>
-          <mesh position={[0, 0.015, 0]} material={shell} castShadow><boxGeometry args={[0.46, 0.03, 0.17]} /></mesh>
-          <mesh position={[0, 0.0305, 0.005]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.42, 0.12]} /><meshStandardMaterial color="#a59d89" roughness={0.7} /></mesh>
-        </group>
-      ) : null}
+      <GlbProp
+        src="props/computer90.glb"
+        position={[0, 0, 0]}
+        editKey={`${glow}`}
+        edit={(name, m) => {
+          if (name !== "Screen") return;
+          m.map = tex;
+          m.color = new THREE.Color(glow > 0 ? "#5d6870" : "#1c1f22");
+          m.emissive = new THREE.Color("#9fb2c4");
+          m.emissiveMap = tex;
+          m.emissiveIntensity = glow;
+          m.roughness = 0.25;
+        }}
+      />
+      {keyboard ? <GlbProp src="props/keyboard90.glb" position={[0.02, 0, 0.36]} rotationY={0.05} /> : null}
       {glow > 0 ? <pointLight position={[0, 0.4, 0.4]} intensity={0.5 * glow} distance={1.4} color="#a8bccc" /> : null}
     </group>
   );
