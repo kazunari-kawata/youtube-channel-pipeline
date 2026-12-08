@@ -15,6 +15,7 @@
  * 棚の細かい並びの前でカメラを横へ流さない。灯りの点き消えはゆっくり（約1秒）。
  */
 import { Van97 } from "../lib/props/Van97";
+import { Pickup97 } from "../lib/props/Pickup97";
 import React, { useMemo } from "react";
 import { interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
@@ -99,7 +100,8 @@ const LOOKS: Record<string, Look013> = {
 /* ---------- 部品：車 ---------- */
 
 /** 1990年代の小型のピックアップトラック（前は +X。無地、車名・ナンバーなし）。赤は暗めの赤（夜明けの光で明るく飛ばない） */
-export const Pickup97: React.FC<{ position: V3; rotationY?: number; color?: string; doorSeam?: boolean }> = ({ position, rotationY = 0, color = "#7e1d1b", doorSeam = false }) => {
+/** 前の箱の組み合わせのピックアップ（2026-12-08 まで）。いまは共通の Pickup97（src/lib/props、Blender） */
+export const Pickup97Box: React.FC<{ position: V3; rotationY?: number; color?: string; doorSeam?: boolean }> = ({ position, rotationY = 0, color = "#7e1d1b", doorSeam = false }) => {
   const paint = useMemo(() => new THREE.MeshStandardMaterial({ color, roughness: 0.42, metalness: 0.25 }), [color]);
   const glass = useMemo(() => new THREE.MeshStandardMaterial({ color: "#3a4450", roughness: 0.15, metalness: 0.55, emissive: "#0c1016", emissiveIntensity: 1 }), []);
   const trim = useMemo(() => new THREE.MeshStandardMaterial({ color: "#2a2b2d", roughness: 0.7 }), []);
@@ -151,7 +153,7 @@ export const Pickup97: React.FC<{ position: V3; rotationY?: number; color?: stri
 };
 
 /** バンは共通の小道具（src/lib/props/Van97.tsx、Blender で作った形）。ほかの 013 の場面のために、ここからも出す */
-export { Van97 };
+export { Van97, Pickup97 };
 
 /** 前の箱の組み合わせのバン（2026-12-08 まで）。比べるために残す */
 export const Van97Box: React.FC<{ position: V3; rotationY?: number; color?: string }> = ({ position, rotationY = 0, color = "#d6d5cf" }) => {

@@ -184,9 +184,9 @@ export const InsertStorage013: React.FC<SceneProps> = ({ variant = "a" }) => {
       {variant === "b" ? (
         <group>
           <Pickup97 position={[doorX(7), 0, 3.6]} rotationY={-Math.PI / 2} color="#5a5248" />
-          <CardBox position={[doorX(7) - 0.35, 1.02, 1.9]} rotY={0.1} />
-          <CardBox position={[doorX(7) + 0.32, 1.02, 2.1]} rotY={-0.15} />
-          <CardBox position={[doorX(7) - 0.05, 1.02, 2.8]} rotY={0.05} size={[0.5, 0.3, 0.4]} />
+          <CardBox position={[doorX(7) - 0.35, 0.735, 1.9]} rotY={0.1} />
+          <CardBox position={[doorX(7) + 0.32, 0.735, 2.1]} rotY={-0.15} />
+          <CardBox position={[doorX(7) - 0.02, 1.075, 2.0]} rotY={0.05} size={[0.5, 0.3, 0.4]} />
           <CardBox position={[doorX(7) - 0.6, 0, -1.6]} rotY={0.2} />
           <CardBox position={[doorX(7) + 0.7, 0, -2.4]} rotY={-0.1} />
         </group>
