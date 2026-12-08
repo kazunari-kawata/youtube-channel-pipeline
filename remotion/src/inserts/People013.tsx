@@ -21,6 +21,8 @@ const SKIN = "#16110e";
 /** ガント（案A）：無地の紺のワークシャツ（しるし・文字なし）とグレーの作業ズボン。前は開いた襟（V の中は肌の色）で、シャツに見せる（F-036） */
 export const GHANTT_97: Build = { shoulder: 0.9, width: 1.02, jacket: "#2b3a56", trousers: "#5b5d5f", shoes: "#1c1a18", skin: SKIN, hair: "#231a14", suit: { shirt: SKIN, lapel: "#34466a" } };
 /** ガント（案B）：無地の白い T シャツとジーンズ。首の V で T シャツに見せる（襟を立てたままだとタートルネックに見える） */
+/** テスト（F-127、2026-12-08）：案A と同じ色で、服・髪・肌を Blender で作ったもの（assets/models/outfit_workshirt.py） */
+export const GHANTT_97_BL: Build = { ...GHANTT_97, jacket: "#2b3a56", trousers: "#5b5d5f", outfit: "props/outfit_workshirt.glb" };
 export const GHANTT_97B: Build = { shoulder: 0.9, width: 1.02, jacket: "#cfccc4", trousers: "#34455f", shoes: "#d3cfc6", skin: SKIN, hair: "#231a14", suit: { shirt: SKIN } };
 /** メキシコのガント（1997年秋〜1998年3月）：同じ体つきで、明るい色のシャツと薄いベージュのズボン */
 export const GHANTT_MX: Build = { shoulder: 0.9, width: 1.02, jacket: "#7fb0b4", trousers: "#b7a98c", shoes: "#d6cfc0", skin: SKIN, hair: "#231a14", suit: { shirt: SKIN, lapel: "#8cbcc0" } };
@@ -48,7 +50,19 @@ export const InsertFigures013: React.FC<SceneProps> = ({ variant = "a" }) => {
     <Stage fog={0} exposure={1.0} bloom={0} bg="#7a7a7a" grade="none" hemi={["#ffffff", "#444444", 2.0]}>
       <Cam006 from={{ pos: [0, 1.2, 11.5], target: [0, 0.95, 0], fov: 34 }} to={{ pos: [0, 1.2, 11.5], target: [0, 0.95, 0], fov: 34 }} near={0.1} far={100} />
       <directionalLight position={[3, 5, 6]} intensity={2.2} />
-      {variant === "b"
+      {variant === "c"
+        ? [GHANTT_97, GHANTT_97_BL].map((b, i) => turns.map((r, k) => (
+            // テスト（F-127）：左の4体がいまの作り、右の4体が Blender の服。前・右・後ろ・左
+            <Figure key={`${i}-${k}`} clip="Idle_Loop" position={[-4.9 + (i * 4 + k) * 1.25 + i * 0.4, 0, 0]} rotationY={r} build={b} glasses={false} />
+          )))
+        : null}
+      {variant === "d"
+        ? ([["Walk_Loop", 0], ["Walk_Loop", Math.PI / 2], ["Sitting_Idle_Loop", Math.PI / 4], ["Interact", 0], ["Jog_Fwd_Loop", Math.PI / 2], ["Idle_Talking_Loop", -Math.PI / 4]] as const).map(([c, r], k) => (
+            // テスト（F-127）：Blender の服が、歩く・座る・手を伸ばす・走る・話す動きで体についてくるか
+            <Figure key={k} clip={c} position={[-4.6 + k * 1.85, 0, 0]} rotationY={r} build={GHANTT_97_BL} glasses={false} />
+          ))
+        : null}
+      {variant === "c" || variant === "d" ? null : variant === "b"
         ? others.map((b, i) => [0, Math.PI].map((r, k) => (
             // 左から キャンベル・ミシェル・チェンバース・捜査官（紺）・捜査官（グレー）・メキシコのガント。各2体（前・後ろ）
             <Figure key={`${i}-${k}`} clip="Idle_Loop" position={[-5.4 + i * 2.05 + k * 0.78, 0, -k * 0.5]} rotationY={r} build={b} glasses={false} />

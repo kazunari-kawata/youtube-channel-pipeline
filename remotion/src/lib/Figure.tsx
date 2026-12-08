@@ -18,6 +18,43 @@ import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js
 
 let cache: Promise<GLTF> | null = null;
 const loadFigure = () => (cache ??= new GLTFLoader().loadAsync(staticFile("figures/mannequin.glb")));
+const outfitCache = new Map<string, Promise<GLTF>>();
+const loadOutfit = (src: string) => {
+  if (!outfitCache.has(src)) outfitCache.set(src, new GLTFLoader().loadAsync(staticFile(src)));
+  return outfitCache.get(src)!;
+};
+
+/** Blender の服（glb）の骨で動く面を、人物の骨に付け替える（骨の番号は名前で合わせる） */
+const outfitMeshes = (g: GLTF, main: THREE.SkinnedMesh, build: Build): THREE.SkinnedMesh[] => {
+  const color: Record<string, string> = { Shirt: build.jacket, Trousers: build.trousers, Shoes: build.shoes, Skin: build.skin, Hair: build.hair };
+  const index = new Map(main.skeleton.bones.map((b, i) => [b.name, i]));
+  const out: THREE.SkinnedMesh[] = [];
+  const mats = new Map<string, THREE.Material>();
+  g.scene.traverse((o) => {
+    const om = o as THREE.SkinnedMesh;
+    if (!om.isSkinnedMesh) return;
+    const geo = om.geometry.clone();
+    const si = geo.getAttribute("skinIndex") as THREE.BufferAttribute;
+    for (let k = 0; k < si.count * 4; k++) {
+      const name = om.skeleton.bones[si.array[k] as number]?.name;
+      (si.array as Uint16Array | Uint8Array)[k] = index.get(name ?? "") ?? 0;
+    }
+    si.needsUpdate = true;
+    const src = om.material as THREE.MeshStandardMaterial;
+    if (!mats.has(src.name)) {
+      const m = src.clone();
+      if (color[src.name]) m.color = new THREE.Color(color[src.name]);
+      mats.set(src.name, m);
+    }
+    const sm = new THREE.SkinnedMesh(geo, mats.get(src.name)!);
+    sm.bind(main.skeleton, main.bindMatrix);
+    sm.castShadow = true;
+    sm.receiveShadow = true;
+    sm.frustumCulled = false;
+    out.push(sm);
+  });
+  return out;
+};
 
 /* ---------- 体つきと服の設定 ---------- */
 
@@ -37,6 +74,9 @@ export type Build = {
   bun?: boolean;
   /** 肩までの髪（女性。F-074）。後頭部から肩の上まで、髪の色で包む */
   longHair?: boolean;
+  /** Blender で作った服（public の glb。例 "props/outfit_workshirt.glb"）を着せる（F-127、2026-12-08 のテスト）。
+   *  指定すると、コードで作る服・髪の代わりに、その glb の服・髪・肌を骨に合わせて動かす。色は jacket→Shirt、trousers→Trousers、shoes→Shoes、skin→Skin、hair→Hair */
+  outfit?: string;
   /** 右手に持つ財布（バッジ入り）の色（004 のユタのモール。F-074） */
   wallet?: string;
   /** 左腕のつり布の色（004 の本人。F-074）。前腕を包む布と、首にかける帯。腕の形は Figure の fixed で決める */
@@ -711,12 +751,16 @@ export const Figure: React.FC<FigureProps> = ({ clip, position = [0, 0, 0], rota
   const [handle] = useState(() => delayRender("figure: mannequin.glb"));
   const [gltf, setGltf] = useState<GLTF | null>(null);
 
+  const [outfitG, setOutfitG] = useState<GLTF | null>(null);
   useEffect(() => {
     loadFigure().then(setGltf).catch((e) => cancelRender(e));
   }, []);
+  useEffect(() => {
+    if (build.outfit) loadOutfit(build.outfit).then(setOutfitG).catch((e) => cancelRender(e));
+  }, [build.outfit]);
 
   const rig = useMemo(() => {
-    if (!gltf) return null;
+    if (!gltf || (build.outfit && !outfitG)) return null;
     const obj = cloneSkinned(gltf.scene) as THREE.Object3D;
     const skin = new THREE.MeshStandardMaterial({ color: build.skin, roughness: 0.95 });
     const bodies: THREE.SkinnedMesh[] = [];
@@ -736,10 +780,17 @@ export const Figure: React.FC<FigureProps> = ({ clip, position = [0, 0, 0], rota
       return Array.from(dominantBones(m.geometry)).filter((d) => d === hi).length;
     };
     const main = [...bodies].sort((a, b) => headCount(b) - headCount(a))[0];
-    const hair = build.hair === "none" ? null : makeHair(main, build.hair); // 体を削る前に頭の形を取る
+    const useOutfit = !!(build.outfit && outfitG);
+    const hair = useOutfit || build.hair === "none" ? null : makeHair(main, build.hair); // 体を削る前に頭の形を取る
     const hbox = headBox(main);
-    for (const m of bodies) hideCovered(m);
-    for (const c of makeClothes(main, build)) main.parent!.add(c);
+    if (useOutfit) {
+      // Blender の服：マネキンの体は隠し、glb の服・髪・肌を同じ骨で動かす
+      for (const m of bodies) m.visible = false;
+      for (const c of outfitMeshes(outfitG!, main, build)) main.parent!.add(c);
+    } else {
+      for (const m of bodies) hideCovered(m);
+      for (const c of makeClothes(main, build)) main.parent!.add(c);
+    }
     if (hair) main.parent!.add(hair);
     const head = obj.getObjectByName("DEF-head");
     if (head && build.bun && build.hair !== "none") {
@@ -848,7 +899,7 @@ export const Figure: React.FC<FigureProps> = ({ clip, position = [0, 0, 0], rota
     // 前のフレームで足した変更（肩幅・pose）。次のフレームの頭で取り消す（下のコメント）
     const applied = { done: false, pose: [] as [THREE.Object3D, THREE.Quaternion][] };
     return { obj, mixer, arms, bones, duration: anim!.duration, applied, sling };
-  }, [gltf, clip, build, glasses, hat]);
+  }, [gltf, outfitG, clip, build, glasses, hat]);
 
   useLayoutEffect(() => {
     if (!rig) return;
