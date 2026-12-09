@@ -36,7 +36,7 @@ const FBI = "出典：FBI シャーロット支局（2012年9月の写し、北�
 const CA4_K = "出典：第4巡回区連邦控訴裁判所（No. 03-4152、2004年1月15日）";
 
 /** 画面に出す素材の見出しと出典（cuts.yaml の name ごと）。写真は台本の label が見出しになる */
-const META: Record<string, DocMeta> = {
+export const META: Record<string, DocMeta> = {
   ca4_ghantt_caption: { title: "連邦控訴裁判所の判決（ガント、2000年3月31日）", source: CA4_G },
   ca4_ghantt_theft: { title: "連邦控訴裁判所の判決（ガント、2000年3月31日）", source: CA4_G },
   ca4_ghantt_hiding: { title: "連邦控訴裁判所の判決（ガント、2000年3月31日）", source: CA4_G },
