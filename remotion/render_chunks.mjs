@@ -1,6 +1,8 @@
 // 長い動画を区間（チャンク）に分けて書き出す。途中で止まっても、次に動かすと書き出し済みの区間は飛ばして続きから。
 //   node render_chunks.mjs <出力フォルダ> [区間の秒数=20] [使う時間の上限（分）=9] [scale=1]
 //   ショート：COMP=Short PROPS='{"id":"003a"}' node render_chunks.mjs <出力フォルダ> 5 100 1.5
+//   画質と並列（本番。pipeline/render_chunks.py --final が渡す）：CRF=18 JPEG_QUALITY=92 CONCURRENCY=3
+//   区間ごとに新しいブラウザで描くので、長い回でもメモリが積み上がらない（F-128：013 を1回で書き出すと、6並列で GPU、3並列で Chrome のメモリが尽きた）
 // 時間の上限を過ぎたら、新しい区間を始めずに終わる（終了コード 3 ＝まだ残りがある）。全部そろったら終了コード 0。
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
@@ -32,7 +34,9 @@ for (let i = 0; i < n; i++) {
   const tmp = out + ".part.mp4";
   const s = Date.now();
   await renderMedia({
-    serveUrl, composition, inputProps: composition.props, codec: "h264", crf: 20, outputLocation: tmp, frameRange: [a, b],
+    serveUrl, composition, inputProps: composition.props, codec: "h264", crf: Number(process.env.CRF ?? 20), outputLocation: tmp, frameRange: [a, b],
+    jpegQuality: process.env.JPEG_QUALITY ? Number(process.env.JPEG_QUALITY) : undefined,
+    concurrency: process.env.CONCURRENCY ? Number(process.env.CONCURRENCY) : null,
     scale: Number(scaleArg), browserExecutable, chromiumOptions: { gl }, muted: true,
     onBrowserLog: (l) => { if (l.type === "error") console.log("[browser]", l.text); },
   });
