@@ -5,7 +5,8 @@
 # 解像度・画質は config\channel.yaml の video.render_scale（1.5 → 1920x1080）、render.jpeg_quality（92）、render.crf（18）に合わせている
 # 2026-12-09（013）：既定の並列（6）で 1920x1080 を書き出すと、Blender の部品と服の多い場面で GPU のメモリが尽き、
 #   シェーダーの検証の失敗のあと「WebGL context could not be created」で 429 コマ目に止まった。並列は既定で 3（-Concurrency で変えられる）
-param([Parameter(Mandatory = $true)][string]$Episode, [int]$Concurrency = 3)
+# -Gl：GPU の描き方（既定 angle）。angle で WebGL の文脈が失われて止まるときは vulkan、それでもだめなら swangle（CPU。遅いが確実）
+param([Parameter(Mandatory = $true)][string]$Episode, [int]$Concurrency = 3, [string]$Gl = "")
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $build = Join-Path $root "episodes\$Episode\build"
@@ -18,6 +19,7 @@ Write-Host "書き出しを始めます：$start"
 # 1回で全編を書き出すと、長い回では Chrome のメモリが積み上がって止まった（F-128：013、3並列で 1950 コマ目）。
 # 60秒ずつ新しいブラウザで書き出してつなぐ（止まっても、もう一度実行すると書き出し済みの区間は飛ばして続きから）
 Set-Location $root
+if ($Gl -ne "") { $env:RENDER_GL = $Gl } else { Remove-Item Env:RENDER_GL -ErrorAction SilentlyContinue }
 python pipeline\render_chunks.py $Episode --final --concurrency $Concurrency
 if ($LASTEXITCODE -ne 0) { throw "書き出しに失敗しました（終了コード $LASTEXITCODE）。もう一度同じコマンドを実行すると、書き出し済みの区間は飛ばして続きから書き出します" }
 $end = Get-Date

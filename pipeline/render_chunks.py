@@ -64,7 +64,7 @@ def main():
     chunks.mkdir(parents=True, exist_ok=True)
     fpf.write_text(fp)
 
-    gl = cfg["render"]["gl_linux"] if sys.platform.startswith("linux") else cfg["render"]["gl_windows"] if os.name == "nt" else cfg["render"]["gl_mac"]
+    gl = os.environ.get("RENDER_GL") or (cfg["render"]["gl_linux"] if sys.platform.startswith("linux") else cfg["render"]["gl_windows"] if os.name == "nt" else cfg["render"]["gl_mac"])
     env = {**os.environ, "REMOTION_GL": gl}
     if a.final:
         env.update({"CRF": str(cfg["render"]["crf"]), "JPEG_QUALITY": str(cfg["render"]["jpeg_quality"]), "CONCURRENCY": str(a.concurrency)})
