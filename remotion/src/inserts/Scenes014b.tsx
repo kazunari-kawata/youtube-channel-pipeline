@@ -23,6 +23,7 @@ import React, { useMemo } from "react";
 import { random, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import { Figure } from "../lib/Figure";
+import { GlbProp } from "../lib/props/GlbProp";
 import { CamKey, SceneProps, Stage } from "./Inserts";
 import { PACE_97 } from "./People014";
 import { CeilingLights } from "./Props003";
@@ -340,80 +341,12 @@ const Corridor014: React.FC<{ night: boolean; chair?: boolean }> = ({ night, cha
 /* ---------- 車庫（x -16〜16、z -18〜6、高さ 6.5m） ---------- */
 
 /** 無地の灰色の箱型の装甲車（1990年代の形。運転席の後ろに箱の荷室。ロゴ・文字・塗り分けなし）。前は +z、後ろの端が z=0 */
-const ArmoredTruck014: React.FC<{ position: V3; rotationY?: number }> = ({ position, rotationY = 0 }) => {
-  const paint = useMemo(() => new THREE.MeshStandardMaterial({ color: "#838990", roughness: 0.5, metalness: 0.25 }), []);
-  const seam = useMemo(() => new THREE.MeshStandardMaterial({ color: "#5b6066", roughness: 0.6, metalness: 0.2 }), []);
-  // 窓（つやを強くすると蛍光灯が白く映り込み、前照灯が点いて見えたので、つやを抑える）
-  const glass = useMemo(() => new THREE.MeshStandardMaterial({ color: "#2a3038", roughness: 0.35, metalness: 0.3 }), []);
-  const black = useMemo(() => new THREE.MeshStandardMaterial({ color: "#1c1d1f", roughness: 0.7 }), []);
-  const tire = useMemo(() => new THREE.MeshStandardMaterial({ color: "#121212", roughness: 0.9 }), []);
-  const hub = useMemo(() => new THREE.MeshStandardMaterial({ color: "#8a8c8e", roughness: 0.4, metalness: 0.6 }), []);
-  // 前照灯のガラス（点けない。白くつやを出すと点いて見えたので、灰色でつやを抑える）
-  const lamp = useMemo(() => new THREE.MeshStandardMaterial({ color: "#8e8d88", roughness: 0.42, metalness: 0.15 }), []);
-  const BL = 4.2, BW = 2.4, BY0 = 0.95, BH = 2.2;
-  const wheel = (x: number, z: number, k: string, dual = false) => (
-    <group key={k} position={[x, 0.48, z]}>
-      <mesh rotation={[0, 0, Math.PI / 2]} material={tire} castShadow><cylinderGeometry args={[0.48, 0.48, dual ? 0.56 : 0.3, 24]} /></mesh>
-      <mesh position={[Math.sign(x) * (dual ? 0.285 : 0.155), 0, 0]} rotation={[0, 0, Math.PI / 2]} material={hub}><cylinderGeometry args={[0.24, 0.24, 0.02, 20]} /></mesh>
-    </group>
-  );
-  return (
-    <group position={position} rotation={[0, rotationY, 0]}>
-      {/* 荷室（箱）と屋根の縁 */}
-      <mesh position={[0, BY0 + BH / 2, BL / 2]} material={paint} castShadow receiveShadow><boxGeometry args={[BW, BH, BL]} /></mesh>
-      <mesh position={[0, BY0 + BH + 0.05, BL / 2]} material={paint} castShadow><boxGeometry args={[BW - 0.12, 0.1, BL - 0.12]} /></mesh>
-      <mesh position={[0, BY0 + BH + 0.16, BL * 0.62]} material={seam}><boxGeometry args={[0.7, 0.12, 0.7]} /></mesh>
-      {/* 荷室の横の小さな厚い窓（左右2つずつ） */}
-      {[-1, 1].flatMap((s) => [1.2, 3.1].map((z) => <mesh key={`${s}${z}`} position={[s * (BW / 2 + 0.006), 2.55, z]} rotation={[0, s * Math.PI / 2, 0]} material={glass}><planeGeometry args={[0.4, 0.24]} /></mesh>))}
-      {/* 右の横の扉の継ぎ目（太めの暗い線） */}
-      {[[2.7, 0.04, 1.85], [3.6, 0.04, 1.85]].map(([z, w, h], k) => <mesh key={k} position={[BW / 2 + 0.008, BY0 + 0.15 + h / 2, z]} rotation={[0, Math.PI / 2, 0]} material={seam}><planeGeometry args={[w, h]} /></mesh>)}
-      <mesh position={[BW / 2 + 0.008, BY0 + 2.02, 3.15]} rotation={[0, Math.PI / 2, 0]} material={seam}><planeGeometry args={[0.94, 0.04]} /></mesh>
-      {/* 後ろの観音扉の継ぎ目と取っ手、バンパー */}
-      <mesh position={[0, BY0 + BH / 2, -0.008]} rotation={[0, Math.PI, 0]} material={seam}><planeGeometry args={[0.04, BH - 0.2]} /></mesh>
-      {[-0.22, 0.22].map((x) => <mesh key={x} position={[x, BY0 + 1.0, -0.03]} material={black}><boxGeometry args={[0.06, 0.2, 0.04]} /></mesh>)}
-      <mesh position={[0, BY0 - 0.18, -0.08]} material={black}><boxGeometry args={[BW, 0.18, 0.18]} /></mesh>
-      {/* 荷室の下の台枠 */}
-      <mesh position={[0, BY0 - 0.2, BL / 2 + 0.8]} material={black}><boxGeometry args={[1.1, 0.3, BL + 2.0]} /></mesh>
-      {/* 運転席（前は +z） */}
-      <group position={[0, 0, BL + 0.05]}>
-        <mesh position={[0, 1.8, 0.68]} material={paint} castShadow receiveShadow><boxGeometry args={[2.3, 1.8, 1.36]} /></mesh>
-        {/* 前の窓（少し寝かせる）と横の窓 */}
-        <mesh position={[0, 2.25, 1.372]} rotation={[-0.12, 0, 0]} material={glass}><planeGeometry args={[1.95, 0.62]} /></mesh>
-        {[-1, 1].map((s) => <mesh key={s} position={[s * 1.156, 2.2, 0.75]} rotation={[0, s * Math.PI / 2, 0]} material={glass}><planeGeometry args={[0.75, 0.5]} /></mesh>)}
-        {/* 運転席の扉の継ぎ目 */}
-        {[-1, 1].map((s) => <mesh key={`d${s}`} position={[s * 1.157, 1.55, 0.2]} rotation={[0, s * Math.PI / 2, 0]} material={seam}><planeGeometry args={[0.04, 1.3]} /></mesh>)}
-        {/* ボンネット */}
-        <mesh position={[0, 1.33, 1.85]} material={paint} castShadow receiveShadow><boxGeometry args={[2.1, 0.86, 1.0]} /></mesh>
-        <mesh position={[0, 1.775, 1.85]} material={paint}><boxGeometry args={[2.0, 0.03, 0.96]} /></mesh>
-        {/* 前の格子（暗い板と、太い横の桟）と丸い前照灯（点けない） */}
-        <mesh position={[0, 1.3, 2.355]} material={black}><boxGeometry args={[1.2, 0.5, 0.02]} /></mesh>
-        {[1.18, 1.3, 1.42].map((y) => <mesh key={y} position={[0, y, 2.37]} material={seam}><boxGeometry args={[1.16, 0.05, 0.02]} /></mesh>)}
-        {[-1, 1].map((s) => (
-          <group key={s} position={[s * 0.82, 1.32, 2.36]}>
-            <mesh rotation={[Math.PI / 2, 0, 0]} material={seam}><cylinderGeometry args={[0.14, 0.14, 0.04, 20]} /></mesh>
-            <mesh position={[0, 0, 0.022]} rotation={[Math.PI / 2, 0, 0]} material={lamp}><cylinderGeometry args={[0.11, 0.11, 0.01, 20]} /></mesh>
-          </group>
-        ))}
-        {/* 前のバンパー */}
-        <mesh position={[0, 0.78, 2.45]} material={black} castShadow><boxGeometry args={[2.3, 0.24, 0.2]} /></mesh>
-        {/* 前輪の上の泥よけ */}
-        {[-1, 1].map((s) => <mesh key={`f${s}`} position={[s * 1.06, 0.98, 1.75]} material={black}><boxGeometry args={[0.22, 0.12, 1.1]} /></mesh>)}
-        {/* 横の鏡（腕と箱） */}
-        {[-1, 1].map((s) => (
-          <group key={`m${s}`} position={[s * 1.28, 2.15, 1.25]}>
-            <mesh material={black}><boxGeometry args={[0.06, 0.34, 0.14]} /></mesh>
-            <mesh position={[-s * 0.08, 0, 0]} rotation={[0, 0, Math.PI / 2]} material={black}><cylinderGeometry args={[0.015, 0.015, 0.16, 8]} /></mesh>
-          </group>
-        ))}
-      </group>
-      {/* 車輪（前は1つずつ、後ろは2つずつ） */}
-      {wheel(1.02, BL + 1.85, "fr")}
-      {wheel(-1.02, BL + 1.85, "fl")}
-      {wheel(0.98, 1.1, "rr", true)}
-      {wheel(-0.98, 1.1, "rl", true)}
-    </group>
-  );
-};
+const ArmoredTruck014: React.FC<{ position: V3; rotationY?: number }> = ({ position, rotationY = 0 }) => (
+  // 形は Blender（assets/models/trucks014.py → armored97.glb。F-127、2026-12-09）。前照灯は点けない（灰色でつやを抑えた材質）
+  <group position={position} rotation={[0, rotationY, 0]}>
+    <GlbProp src="props/armored97.glb" position={[0, 0, 0]} rotationY={-Math.PI / 2} />
+  </group>
+);
 
 /** 壁の赤い消火器（壁は -x の側。掛け金と黒い管と取っ手）。赤は物の色だけ（光は出さない） */
 const Extinguisher014: React.FC<{ position: V3 }> = ({ position }) => {

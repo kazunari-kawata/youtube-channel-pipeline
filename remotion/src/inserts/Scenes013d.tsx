@@ -876,10 +876,10 @@ export const Pew: React.FC<{ position: V3; w: number; wood: THREE.Material }> = 
 
 /** 傍聴席の長椅子（2026-12-08、F-127。Blender の座と背を幅 w に伸ばし、端の板を両側に。assets/models/misc013.py）。013 の法廷だけ。
  *  前の Pew は 010・014 が使うので残す */
-export const Pew90: React.FC<{ position: V3; w: number; wood?: THREE.Material }> = ({ position, w }) => (
+export const Pew90: React.FC<{ position: V3; w: number; wood?: THREE.Material; colors?: Record<string, string> }> = ({ position, w, colors = {} }) => (
   <group position={position}>
-    <GlbProp src="props/pew90_mid.glb" position={[0, 0, 0]} scale={[w, 1, 1]} />
-    {[-1, 1].map((s) => <GlbProp key={s} src="props/pew90_end.glb" position={[s * (w / 2), 0, 0]} />)}
+    <GlbProp src="props/pew90_mid.glb" position={[0, 0, 0]} scale={[w, 1, 1]} colors={colors} />
+    {[-1, 1].map((s) => <GlbProp key={s} src="props/pew90_end.glb" position={[s * (w / 2), 0, 0]} colors={colors} />)}
   </group>
 );
 

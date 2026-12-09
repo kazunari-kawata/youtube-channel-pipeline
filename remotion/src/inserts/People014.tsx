@@ -23,34 +23,35 @@ import { Cam006 } from "./Scenes006a";
 const SKIN = "#16110e";
 
 /** ペース（案A）：無地の白いワイシャツ（開いた襟。V の中は肌の色）と紺のスラックス。白は確認の照明で飛ぶので、少し灰色に寄せる */
-export const PACE_97: Build = { shoulder: 0.95, width: 1.06, jacket: "#c9c7c0", trousers: "#222a3c", shoes: "#141312", skin: SKIN, hair: "#1d1612", suit: { shirt: SKIN, lapel: "#d8d6cf" } };
+/** 2026-12-09 から服は Blender（assets/models/outfit.py の型。F-127）。スカートの客と研究所の白衣は前のまま */
+export const PACE_97: Build = { outfit: "props/outfit_workshirt.glb", shoulder: 0.95, width: 1.06, jacket: "#c9c7c0", trousers: "#222a3c", shoes: "#141312", skin: SKIN, hair: "#1d1612", suit: { shirt: SKIN, lapel: "#d8d6cf" } };
 /** ペース（案B）：無地の紺のポロシャツ（襟の開き）とベージュのチノパン、茶色の靴 */
-export const PACE_97B: Build = { shoulder: 0.95, width: 1.06, jacket: "#27334c", trousers: "#a99877", shoes: "#3a2a1e", skin: SKIN, hair: "#1d1612", suit: { shirt: SKIN, lapel: "#31405e" } };
+export const PACE_97B: Build = { outfit: "props/outfit_workshirt.glb", shoulder: 0.95, width: 1.06, jacket: "#27334c", trousers: "#a99877", shoes: "#3a2a1e", skin: SKIN, hair: "#1d1612", suit: { shirt: SKIN, lapel: "#31405e" } };
 /** ペースの正装（パーティーに戻る夜明け前・法廷）：濃い炭色のスーツ、白いシャツ、暗い赤のネクタイ。捜査官の紺・グレーと見分ける */
-export const PACE_SUIT: Build = { shoulder: 0.95, width: 1.06, jacket: "#232326", trousers: "#202023", shoes: "#0f0f0f", skin: SKIN, hair: "#1d1612", suit: { shirt: "#d3d0c8", tie: "#5a2a2e", lapel: "#2c2c30" } };
+export const PACE_SUIT: Build = { outfit: "props/outfit_suit.glb", shoulder: 0.95, width: 1.06, jacket: "#232326", trousers: "#202023", shoes: "#0f0f0f", skin: SKIN, hair: "#1d1612", suit: { shirt: "#d3d0c8", tie: "#5a2a2e", lapel: "#2c2c30" } };
 /** ペースの言い渡しの日（2001年6月18日）の服装：記録（LA Times 2001年6月19日「wearing a green jacket and sandals」）の緑の上着。シャツは記録にないので無地の淡い色、ネクタイなし。
  *  サンダルは遠い後ろ姿では見えないので、靴は暗い色のまま（2026-12-01 checks。F-036：服は記録にある服装に合わせる） */
-export const PACE_GREEN: Build = { shoulder: 0.95, width: 1.06, jacket: "#4a5e3e", trousers: "#2a2c2e", shoes: "#2a2622", skin: SKIN, hair: "#1d1612", suit: { shirt: "#cfccc2", lapel: "#53684a" } };
+export const PACE_GREEN: Build = { outfit: "props/outfit_suit.glb", shoulder: 0.95, width: 1.06, jacket: "#4a5e3e", trousers: "#2a2c2e", shoes: "#2a2622", skin: SKIN, hair: "#1d1612", suit: { shirt: "#cfccc2", tie: "#cfccc2", lapel: "#53684a" } };
 /** ボイドの父（証言台の遠い姿だけ。灰色の髪、地味な茶色の上着。2026-12-01 checks。名前・顔は出さない） */
-export const FATHER_01: Build = { shoulder: 0.96, width: 1.12, jacket: "#5a4a3c", trousers: "#3a3632", shoes: "#1c1a18", skin: SKIN, hair: "#8c8a84", suit: { shirt: "#d6d2c6", tie: "#3a3a40", lapel: "#62523f" } };
+export const FATHER_01: Build = { outfit: "props/outfit_suit.glb", shoulder: 0.96, width: 1.12, jacket: "#5a4a3c", trousers: "#3a3632", shoes: "#1c1a18", skin: SKIN, hair: "#8c8a84", suit: { shirt: "#d6d2c6", tie: "#3a3a40", lapel: "#62523f" } };
 /** 正装に着替えて戻るほかの男たち（夜明け前の遠い姿）。スーツの色を少しずつ替える */
 export const SUITS_97: Build[] = [
-  { shoulder: 0.98, width: 1.12, jacket: "#2a2e38", trousers: "#262a33", shoes: "#111111", skin: SKIN, hair: "#1a1410", suit: { shirt: "#cfccc4", tie: "#2c3348", lapel: "#323744" } },
-  { shoulder: 0.92, width: 1.04, jacket: "#3a3732", trousers: "#34322e", shoes: "#111111", skin: SKIN, hair: "#241a12", suit: { shirt: "#d6d2c8", tie: "#3c3a30", lapel: "#43403a" } },
+  { outfit: "props/outfit_suit.glb", shoulder: 0.98, width: 1.12, jacket: "#2a2e38", trousers: "#262a33", shoes: "#111111", skin: SKIN, hair: "#1a1410", suit: { shirt: "#cfccc4", tie: "#2c3348", lapel: "#323744" } },
+  { outfit: "props/outfit_suit.glb", shoulder: 0.92, width: 1.04, jacket: "#3a3732", trousers: "#34322e", shoes: "#111111", skin: SKIN, hair: "#241a12", suit: { shirt: "#d6d2c8", tie: "#3c3a30", lapel: "#43403a" } },
 ];
 /** 黒い服に着替えた男たち（パーティーの家の裏へ向かう遠い姿。武器・手袋・覆面は描かない） */
 export const BLACK_97: Build[] = [
-  { shoulder: 0.95, width: 1.08, jacket: "#18181b", trousers: "#16161a", shoes: "#0d0d0d", skin: SKIN, hair: "#141010" },
-  { shoulder: 1.0, width: 1.14, jacket: "#1c1c1f", trousers: "#18181c", shoes: "#0d0d0d", skin: SKIN, hair: "#141010" },
-  { shoulder: 0.9, width: 1.02, jacket: "#1a1a1e", trousers: "#151518", shoes: "#0d0d0d", skin: SKIN, hair: "#141010" },
+  { outfit: "props/outfit_workshirt.glb", shoulder: 0.95, width: 1.08, jacket: "#18181b", trousers: "#16161a", shoes: "#0d0d0d", skin: SKIN, hair: "#141010" },
+  { outfit: "props/outfit_workshirt.glb", shoulder: 1.0, width: 1.14, jacket: "#1c1c1f", trousers: "#18181c", shoes: "#0d0d0d", skin: SKIN, hair: "#141010" },
+  { outfit: "props/outfit_workshirt.glb", shoulder: 0.9, width: 1.02, jacket: "#1a1a1e", trousers: "#151518", shoes: "#0d0d0d", skin: SKIN, hair: "#141010" },
 ];
 /** ヒル：無地のくすんだ緑のシャツ（襟の開き）とジーンズ（逮捕の遠い姿だけ） */
-export const HILL_97: Build = { shoulder: 0.98, width: 1.12, jacket: "#5b6452", trousers: "#33445e", shoes: "#1c1a18", skin: SKIN, hair: "#161210", suit: { shirt: SKIN, lapel: "#667060" } };
+export const HILL_97: Build = { outfit: "props/outfit_workshirt.glb", shoulder: 0.98, width: 1.12, jacket: "#5b6452", trousers: "#33445e", shoes: "#1c1a18", skin: SKIN, hair: "#161210", suit: { shirt: SKIN, lapel: "#667060" } };
 /** パーティーの客（90年代の普段着。窓の中の遠いシルエット）。女性は F-080 の体つき（female: "blouse"） */
 export const GUESTS_97: Build[] = [
-  { shoulder: 0.94, width: 1.08, jacket: "#7a5a46", trousers: "#2f3a52", shoes: "#1c1a18", skin: SKIN, hair: "#1a1410" },
-  { shoulder: 0.76, width: 0.84, jacket: "#a2566a", trousers: "#2a2f3c", shoes: "#2a2420", skin: SKIN, hair: "#2a1c14", longHair: true, female: "blouse" },
-  { shoulder: 0.92, width: 1.04, jacket: "#3f5a6e", trousers: "#5a5248", shoes: "#1c1a18", skin: SKIN, hair: "#201812" },
+  { outfit: "props/outfit_polo.glb", shoulder: 0.94, width: 1.08, jacket: "#7a5a46", trousers: "#2f3a52", shoes: "#1c1a18", skin: SKIN, hair: "#1a1410" },
+  { outfit: "props/outfit_blouse.glb", shoulder: 0.76, width: 0.84, jacket: "#a2566a", trousers: "#2a2f3c", shoes: "#2a2420", skin: SKIN, hair: "#2a1c14", longHair: true, female: "blouse" },
+  { outfit: "props/outfit_polo.glb", shoulder: 0.92, width: 1.04, jacket: "#3f5a6e", trousers: "#5a5248", shoes: "#1c1a18", skin: SKIN, hair: "#201812" },
   { shoulder: 0.74, width: 0.82, jacket: "#5f7f9a", trousers: "#3a3330", shoes: "#2a2420", skin: SKIN, hair: "#3c2618", longHair: true, female: "blouse", skirt: "#3a3330" },
 ];
 /** 研究所の検査官（1997年）。003 の白衣 */

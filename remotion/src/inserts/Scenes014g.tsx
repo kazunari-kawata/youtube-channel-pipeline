@@ -24,13 +24,15 @@ import { CamKey, SceneProps, Stage } from "./Inserts";
 import { AGENT_97, AGENT_97B } from "./People013";
 import { FATHER_01, HILL_97, PACE_GREEN, PACE_SUIT } from "./People014";
 import { HANDS_BEHIND } from "./ScenesArrest";
-import { Flag, HOLD_ARM, Pew, woodPanelTex } from "./Scenes013d";
+import { Flag, HOLD_ARM, Pew90, woodPanelTex } from "./Scenes013d";
+import { GlbProp } from "../lib/props/GlbProp";
+import { CourtChair90 } from "../lib/props/Chairs90";
 import { LOOK014, Palm014, UtilityPole014, Wires014, asphalt014 } from "./Scenes014a";
 import { House014 } from "./Scenes014c";
 import { Cam006 } from "./Scenes006a";
 import { canvasTex } from "./Scenes009";
 import { Sky010 } from "./Scenes010b";
-import { Sedan06 } from "./Scenes011b";
+import { Sedan90 } from "../lib/props/Sedan90";
 
 type V3 = [number, number, number];
 
@@ -46,10 +48,10 @@ const rep = (t: THREE.Texture, rx: number, ry: number) => {
 
 /** 法廷の人（遠い後ろ姿。2001年のスーツ・普段着） */
 const COURT_01: Build[] = [
-  { shoulder: 0.9, width: 1.04, jacket: "#3c3e44", trousers: "#2c2e34", shoes: "#111", skin: "#16110e", hair: "#3a2c20", suit: { shirt: "#d6d2c8", tie: "#2e3a50" } },
-  { shoulder: 0.76, width: 0.84, jacket: "#5a6070", trousers: "#2a2a30", shoes: "#1a1816", skin: "#16110e", hair: "#4a3424", longHair: true, female: "blouse" },
-  { shoulder: 0.92, width: 1.08, jacket: "#6a6254", trousers: "#3a3832", shoes: "#151311", skin: "#16110e", hair: "#20180f" },
-  { shoulder: 0.88, width: 1.0, jacket: "#2a3040", trousers: "#262a34", shoes: "#111", skin: "#16110e", hair: "#6a5a48", suit: { shirt: "#cfd3d6", tie: "#4a3a3a" } },
+  { outfit: "props/outfit_suit.glb", shoulder: 0.9, width: 1.04, jacket: "#3c3e44", trousers: "#2c2e34", shoes: "#111", skin: "#16110e", hair: "#3a2c20", suit: { shirt: "#d6d2c8", tie: "#2e3a50" } },
+  { outfit: "props/outfit_blouse.glb", shoulder: 0.76, width: 0.84, jacket: "#5a6070", trousers: "#2a2a30", shoes: "#1a1816", skin: "#16110e", hair: "#4a3424", longHair: true, female: "blouse" },
+  { outfit: "props/outfit_polo.glb", shoulder: 0.92, width: 1.08, jacket: "#6a6254", trousers: "#3a3832", shoes: "#151311", skin: "#16110e", hair: "#20180f" },
+  { outfit: "props/outfit_suit.glb", shoulder: 0.88, width: 1.0, jacket: "#2a3040", trousers: "#262a34", shoes: "#111", skin: "#16110e", hair: "#6a5a48", suit: { shirt: "#cfd3d6", tie: "#4a3a3a" } },
   { shoulder: 0.78, width: 0.86, jacket: "#7a5a50", trousers: "#2c2a2a", shoes: "#2a2420", skin: "#16110e", hair: "#2e2018", longHair: true, female: "coat" },
 ];
 /** 判事（黒い法服。顔なし） */
@@ -113,8 +115,8 @@ export const InsertArrestStreet00014: React.FC<SceneProps> = () => {
       {poles.map((x) => <UtilityPole014 key={x} x={x} z={19.6} on={0} armDir={-1} light={false} />)}
       <Wires014 xs={poles} z={19.6} />
       {/* 止めた無地のセダン（警光灯なし、車名・ナンバーなし）。男の前に1台、うしろに1台 */}
-      <Sedan06 position={[-8.2, 0, 11.3]} rotationY={Math.PI} color="#3a3e46" />
-      <Sedan06 position={[4.6, 0, 11.3]} rotationY={Math.PI} color="#4e5258" />
+      <Sedan90 position={[-8.2, 0, 11.3]} rotationY={Math.PI} color="#3a3e46" />
+      <Sedan90 position={[4.6, 0, 11.3]} rotationY={Math.PI} color="#4e5258" />
       {/* 人物：男（両手を後ろ）、うしろの捜査官（腕に手を添える）、前のセダンのそばで待つ捜査官 */}
       <Figure clip="Idle_Loop" position={[me[0], 0.12, me[1]]} rotationY={face} pose={HANDS_BEHIND} build={HILL_97} glasses={false} />
       <Figure clip="Idle_Loop" position={[off[0], 0.12, off[1]]} rotationY={face} pose={HOLD_ARM} build={AGENT_97} glasses={false} timeOffset={0.8} />
@@ -126,13 +128,8 @@ export const InsertArrestStreet00014: React.FC<SceneProps> = () => {
 /* ---------- courtroom_la01：2001年の連邦の法廷 ---------- */
 
 /** 椅子（布張りの事務用。前は +z） */
-const CourtChair014: React.FC<{ position: V3; rotY?: number; color?: string }> = ({ position, rotY = 0, color = "#2a3448" }) => (
-  <group position={position} rotation={[0, rotY, 0]}>
-    <mesh position={[0, 0.48, 0]} castShadow><boxGeometry args={[0.5, 0.08, 0.48]} /><meshStandardMaterial color={color} roughness={0.8} /></mesh>
-    <mesh position={[0, 0.88, -0.22]} castShadow><boxGeometry args={[0.48, 0.66, 0.08]} /><meshStandardMaterial color={color} roughness={0.8} /></mesh>
-    <mesh position={[0, 0.22, 0]}><cylinderGeometry args={[0.03, 0.03, 0.4, 10]} /><meshStandardMaterial color="#2a2a2a" metalness={0.5} roughness={0.4} /></mesh>
-  </group>
-);
+// 椅子は Blender の革の肘掛け椅子（F-127、2026-12-09）。色は布張りの紺のまま
+const CourtChair014: React.FC<{ position: V3; rotY?: number; color?: string }> = ({ position, rotY = 0, color = "#2a3448" }) => <CourtChair90 position={position} rotY={rotY} color={color} />;
 
 /** 2001年の連邦の法廷（x -7〜7、z -7.5〜9、高さ 5）。判事の席は奥（z=-6）、証言台は判事の右手前（x=+3.3）、陪審席は左の壁ぎわ、右の壁に高い窓3つ。
  *  people：傍聴席・弁護人の机の人。evening：窓の外を夕方の色に */
@@ -232,9 +229,7 @@ const Courtroom014: React.FC<{ people: boolean; gallery: boolean; judge: boolean
       {/* 弁護人と検察の机（2つ）と、真ん中の演台 */}
       {[-2.0, 2.2].map((x, k) => (
         <group key={x} position={[x, 0, -1.6]}>
-          <mesh position={[0, 0.76, 0]} material={wood} castShadow receiveShadow><boxGeometry args={[2.4, 0.05, 0.95]} /></mesh>
-          <mesh position={[0, 0.4, -0.44]} material={wood}><boxGeometry args={[2.3, 0.7, 0.04]} /></mesh>
-          {[-1.15, 1.15].map((dx) => <mesh key={dx} position={[dx, 0.37, 0]} material={wood}><boxGeometry args={[0.06, 0.74, 0.9]} /></mesh>)}
+          <GlbProp src="props/counsel_table90.glb" position={[0, 0, 0]} scale={[2.4 / 2.2, 1, 1.05]} colors={{ Wood: woodTone, WoodDark: "#7e5c3a" }} />
           {/* 机の上の書類の束と水差し（読めない紙） */}
           <mesh position={[-0.5, 0.8, 0.05]} castShadow><boxGeometry args={[0.32, 0.05, 0.26]} /><meshStandardMaterial color="#e6dfcd" roughness={0.95} /></mesh>
           <mesh position={[0.6, 0.86, -0.1]}><cylinderGeometry args={[0.05, 0.06, 0.18, 14]} /><meshStandardMaterial color="#d8dcdc" roughness={0.2} metalness={0.3} /></mesh>
@@ -262,7 +257,7 @@ const Courtroom014: React.FC<{ people: boolean; gallery: boolean; judge: boolean
       {/* 傍聴席（長いす5列。まばらに人） */}
       {[2.4, 3.7, 5.0, 6.3, 7.6].map((z, r) => [-3.6, 3.6].map((x, c) => (
         <group key={`${z}${x}`}>
-          <Pew position={[x, 0, z]} w={4.6} wood={wood} />
+          <Pew90 position={[x, 0, z]} w={4.6} colors={{ Wood: woodTone, WoodDark: "#7e5c3a" }} />
           {gallery ? [[-1.4, 0], [0.2, 1], [1.5, 2]].filter((_, k) => random(`gl${r}${c}${k}`) < 0.42).map(([dx, b], k) => (
             <Figure key={k} clip="Sitting_Idle_Loop" position={[x + dx, -0.09, z - 0.3]} rotationY={Math.PI} build={COURT_01[(b + r + c * 2) % COURT_01.length]} glasses={false} timeOffset={k * 0.7 + r} />
           )) : null}

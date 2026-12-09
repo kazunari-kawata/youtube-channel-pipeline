@@ -25,6 +25,7 @@ import React, { useMemo } from "react";
 import { interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import { Figure } from "../lib/Figure";
+import { GlbProp } from "../lib/props/GlbProp";
 import { CamKey, SceneProps, Stage, useInsertDur } from "./Inserts";
 import { AGENT_97, AGENT_97B, WORKERS_97 } from "./People013";
 import { GUESTS_97, PACE_97 } from "./People014";
@@ -32,7 +33,7 @@ import { ChainFence, Pickup97 } from "./Scenes013a";
 import { Cam006 } from "./Scenes006a";
 import { canvasTex } from "./Scenes009";
 import { Sky010, Stops } from "./Scenes010b";
-import { Sedan06 } from "./Scenes011b";
+import { Sedan90 } from "../lib/props/Sedan90";
 
 type V3 = [number, number, number];
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -257,18 +258,8 @@ export const Palm014: React.FC<{ position: V3; h: number; seed: number; color?: 
       <mesh position={[0, h / 2, 0]}><cylinderGeometry args={[0.22, 0.32, h, 7]} /><meshStandardMaterial color="#4a3e32" roughness={1} /></mesh>
       {/* 枯れ葉のスカート（幹の頂の下） */}
       <mesh position={[0, h - 0.9, 0]}><cylinderGeometry args={[0.55, 0.42, 1.6, 8]} /><meshStandardMaterial color="#5a4c3a" roughness={1} /></mesh>
-      {Array.from({ length: 12 }, (_, k) => {
-        const a = (k / 12) * Math.PI * 2 + random(`pa${seed}${k}`) * 0.3;
-        const droop = 0.55 + random(`pd${seed}${k}`) * 0.5;
-        return (
-          <group key={k} position={[0, h, 0]} rotation={[0, a, 0]}>
-            <mesh position={[0, -0.2, 1.3]} rotation={[Math.PI / 2 + droop, 0, 0]} scale={[1, 1, 0.25]}>
-              <coneGeometry args={[0.55, 2.8, 6]} />
-              <meshStandardMaterial color={color} roughness={1} />
-            </mesh>
-          </group>
-        );
-      })}
+      {/* 葉の冠（Blender の羽の形の葉。assets/models/misc013.py の palm_crown。F-127、2026-12-09） */}
+      <GlbProp src="props/palm_crown.glb" position={[0, h, 0]} rotationY={random(`pa${seed}`) * Math.PI * 2} scale={Math.max(0.8, Math.min(1.3, h / 8))} colors={{ Leaf: color }} />
     </group>
   );
 };
@@ -313,46 +304,16 @@ export const TailLamp014: React.FC<{ position: V3 }> = ({ position }) => {
 
 /** 1990年代の白い箱型の貸しトラック（長さ約4.3m の荷台。ロゴ・文字なし）。前は +z。後ろの端が z=0 */
 /** tailDetail：寄って映す角度用に、テールランプを枠つきの赤とだいだいのレンズ（表の筋）にする（光らせない。truck_lot_97 b） */
-export const BoxTruck014: React.FC<{ position: V3; rotationY?: number; doorOpen?: boolean; tailDetail?: boolean }> = ({ position, rotationY = 0, doorOpen = false, tailDetail = false }) => {
-  const white = useMemo(() => new THREE.MeshStandardMaterial({ color: "#dedcd4", roughness: 0.55, metalness: 0.1 }), []);
-  const cabPaint = useMemo(() => new THREE.MeshStandardMaterial({ color: "#e2e0d8", roughness: 0.45, metalness: 0.2 }), []);
-  const glass = useMemo(() => new THREE.MeshStandardMaterial({ color: "#36404a", roughness: 0.15, metalness: 0.55, emissive: "#0c1016", emissiveIntensity: 1 }), []);
-  const trim = useMemo(() => new THREE.MeshStandardMaterial({ color: "#2c2d30", roughness: 0.7 }), []);
-  const tire = useMemo(() => new THREE.MeshStandardMaterial({ color: "#0d0d0d", roughness: 0.9 }), []);
-  // テールランプ（点いていない赤いプラスチック。光らせない）
-  const tail = useMemo(() => new THREE.MeshStandardMaterial({ color: "#6a1e1a", roughness: 0.35 }), []);
-  const BOX_L = 4.3, BOX_W = 2.3, BOX_H = 2.3, FLOOR = 1.0;
-  return (
-    <group position={position} rotation={[0, rotationY, 0]}>
-      {/* 荷台 */}
-      <mesh position={[0, FLOOR + BOX_H / 2, BOX_L / 2]} material={white} castShadow receiveShadow><boxGeometry args={[BOX_W, BOX_H, BOX_L]} /></mesh>
-      {/* 後ろの扉（巻き上げの段）か、開いた口（暗い） */}
-      {doorOpen ? (
-        <mesh position={[0, FLOOR + BOX_H / 2 - 0.05, -0.012]}><planeGeometry args={[BOX_W - 0.24, BOX_H - 0.2]} /><meshStandardMaterial color="#0a0a0c" roughness={1} side={THREE.DoubleSide} /></mesh>
-      ) : (
-        <mesh position={[0, FLOOR + BOX_H / 2 - 0.05, -0.012]} rotation={[0, Math.PI, 0]}><planeGeometry args={[BOX_W - 0.24, BOX_H - 0.2]} /><meshStandardMaterial color="#cfcdc6" roughness={0.6} /></mesh>
-      )}
-      {/* 後ろのバンパーと、角のテールランプ（点けない） */}
-      <mesh position={[0, FLOOR - 0.25, 0.05]} material={trim}><boxGeometry args={[BOX_W, 0.16, 0.14]} /></mesh>
-      {tailDetail ? [-1, 1].map((s) => <TailLamp014 key={s} position={[s * (BOX_W / 2 - 0.13), FLOOR + 0.36, -0.01]} />)
-        : [-1, 1].map((s) => <mesh key={s} position={[s * (BOX_W / 2 - 0.1), FLOOR + 0.35, -0.015]} material={tail}><boxGeometry args={[0.14, 0.24, 0.03]} /></mesh>)}
-      {/* 荷台の下の台枠 */}
-      <mesh position={[0, FLOOR - 0.15, BOX_L / 2 + 0.6]} material={trim}><boxGeometry args={[1.0, 0.2, BOX_L + 1.4]} /></mesh>
-      {/* 運転席（前は +z） */}
-      <group position={[0, 0, BOX_L + 0.08]}>
-        <mesh position={[0, 1.45, 0.75]} material={cabPaint} castShadow><boxGeometry args={[2.1, 1.3, 1.5]} /></mesh>
-        <mesh position={[0, 0.85, 1.75]} material={cabPaint} castShadow><boxGeometry args={[2.0, 0.7, 0.9]} /></mesh>
-        <mesh position={[0, 1.75, 1.505]} rotation={[-0.35, 0, 0]} material={glass}><planeGeometry args={[1.8, 0.62]} /></mesh>
-        {[-1, 1].map((s) => <mesh key={s} position={[s * 1.055, 1.72, 0.85]} rotation={[0, s * Math.PI / 2, 0]} material={glass}><planeGeometry args={[0.9, 0.5]} /></mesh>)}
-        <mesh position={[0, 0.55, 2.22]} material={trim}><boxGeometry args={[2.1, 0.2, 0.12]} /></mesh>
-      </group>
-      {/* タイヤ（後ろは2つずつ） */}
-      {[[1.0, BOX_L * 0.25], [-1.0, BOX_L * 0.25], [1.0, BOX_L + 1.6], [-1.0, BOX_L + 1.6]].map(([x, z], k) => (
-        <mesh key={k} position={[x, 0.4, z]} rotation={[0, 0, Math.PI / 2]} material={tire}><cylinderGeometry args={[0.4, 0.4, 0.28, 18]} /></mesh>
-      ))}
-    </group>
-  );
-};
+export const BoxTruck014: React.FC<{ position: V3; rotationY?: number; doorOpen?: boolean; tailDetail?: boolean }> = ({ position, rotationY = 0, doorOpen = false, tailDetail = false }) => (
+  // 形は Blender（assets/models/trucks014.py → boxtruck97.glb。F-127、2026-12-09）。glb は前が +X なので -90度回して前を +z に
+  <group position={position} rotation={[0, rotationY, 0]}>
+    <GlbProp src="props/boxtruck97.glb" position={[0, 0, 0]} rotationY={-Math.PI / 2}
+      colors={doorOpen ? { Door: "#0a0a0c" } : {}}
+      edit={(name, m) => { if (tailDetail && name === "Tail") m.visible = false; if (doorOpen && name === "Door") { m.roughness = 1; m.metalness = 0; } }}
+      editKey={`${tailDetail}${doorOpen}`} />
+    {tailDetail && [-1, 1].map((s) => <TailLamp014 key={s} position={[s * (2.3 / 2 - 0.13), 1.36, -0.03]} />)}
+  </group>
+);
 
 /** テールランプのレンズのかけら（赤とだいだいの透けるプラスチック）。床に寝かせて置く。光らせない。
  *  血だまりに見えないよう、厚み（面取り）・表の筋・つやで「硬いプラスチックの破片」と分かるようにする。いちばん大きなかけらには、灰色の枠（ランプの縁）の一部が付いたまま */
@@ -501,9 +462,9 @@ const Depot014: React.FC<{ look: Look014; lamps: (k: number) => number; lot?: bo
       {lot ? (
         <group>
           {[-80, -76, -72, -68, -64, -60, -56].map((x) => <mesh key={x} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.015, -3]}><planeGeometry args={[0.12, 5.2]} /><meshStandardMaterial color="#c8c4b6" roughness={0.9} /></mesh>)}
-          <Sedan06 position={[-66, 0, -3]} rotationY={Math.PI / 2} color="#5a6470" />
-          <Sedan06 position={[-74, 0, -3]} rotationY={Math.PI / 2} color="#7a6a58" />
-          <Sedan06 position={[-58, 0, -3.2]} rotationY={-Math.PI / 2} color="#3c3e44" />
+          <Sedan90 position={[-66, 0, -3]} rotationY={Math.PI / 2} color="#5a6470" />
+          <Sedan90 position={[-74, 0, -3]} rotationY={Math.PI / 2} color="#7a6a58" />
+          <Sedan90 position={[-58, 0, -3.2]} rotationY={-Math.PI / 2} color="#3c3e44" />
         </group>
       ) : null}
 
@@ -561,8 +522,8 @@ export const InsertDunbarDepot014: React.FC<SceneProps> = ({ variant = "a" }) =>
       {/* b：門の前に止まった無地のセダン2台（警光灯なし）と、門のそばの捜査官2人（遠い姿、顔なし） */}
       {variant === "b" ? (
         <>
-          <Sedan06 position={[-2.5, 0, 26.2]} rotationY={0} color="#3c4048" />
-          <Sedan06 position={[-9.5, 0, 26.4]} rotationY={0.04} color="#5e5a52" />
+          <Sedan90 position={[-2.5, 0, 26.2]} rotationY={0} color="#3c4048" />
+          <Sedan90 position={[-9.5, 0, 26.4]} rotationY={0.04} color="#5e5a52" />
           <Figure clip="Idle_Loop" position={[8.4, 0.12, 22.7]} rotationY={Math.PI * 0.78} build={AGENT_97} glasses={false} />
           <Figure clip="Idle_Talking_Loop" position={[9.7, 0.12, 23.5]} rotationY={-Math.PI * 0.8} build={AGENT_97B} glasses={false} timeOffset={0.7} />
         </>
@@ -806,12 +767,12 @@ export const InsertLaIndustrial014: React.FC<SceneProps> = ({ variant = "a" }) =
       <Industrial014 look={look} lamps={look.lamp} />
       {/* 止めた車（車名・ナンバーなし） */}
       <Pickup97 position={[6, 0, -4.7]} rotationY={0} color="#5d6a76" />
-      <Sedan06 position={[-20, 0, -4.8]} rotationY={Math.PI / 2} color="#8a7a62" />
+      <Sedan90 position={[-20, 0, -4.8]} rotationY={Math.PI / 2} color="#8a7a62" />
       <Pickup97 position={[52, 0, 4.7]} rotationY={Math.PI} color="#8c8272" />
       {/* b：駐車場のセダンと、そのそばに立つ男たち3人（顔なし。手に物を持たない） */}
       {variant === "b" ? (
         <>
-          <Sedan06 position={[3.2, 0, 22.4]} rotationY={0.25} color="#4a4e58" />
+          <Sedan90 position={[3.2, 0, 22.4]} rotationY={0.25} color="#4a4e58" />
           <Figure clip="Idle_Loop" position={[1.0, 0, 20.3]} rotationY={0.9} build={PACE_97} glasses={false} />
           <Figure clip="Idle_Talking_Loop" position={[2.6, 0, 19.6]} rotationY={-0.4} build={GUESTS_97[0]} glasses={false} timeOffset={0.5} />
           <Figure clip="Idle_Loop" position={[2.2, 0, 21.0]} rotationY={-2.4} build={GUESTS_97[2]} glasses={false} timeOffset={1.1} />

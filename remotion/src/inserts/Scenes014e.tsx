@@ -28,7 +28,8 @@ import { KeyBoard014 } from "./Scenes014d";
 import { Cam006 } from "./Scenes006a";
 import { canvasTex } from "./Scenes009";
 import { Sky010 } from "./Scenes010b";
-import { Forearm, Sedan06 } from "./Scenes011b";
+import { Forearm } from "./Scenes011b";
+import { Sedan90 } from "../lib/props/Sedan90";
 
 type V3 = [number, number, number];
 
@@ -185,7 +186,7 @@ export const InsertSuburbHouse014: React.FC<SceneProps> = ({ variant = "a" }) =>
       {/* a：車寄せの新しい大きなセダンと小型トラック（車名・ナンバーなし） */}
       {variant === "a" ? (
         <>
-          <Sedan06 position={[-11.3, 0, 4.6]} rotationY={Math.PI / 2} color="#2e3a4c" />
+          <Sedan90 position={[-11.3, 0, 4.6]} rotationY={Math.PI / 2} color="#2e3a4c" />
           <Pickup97 position={[-8.7, 0, 4.4]} rotationY={Math.PI / 2} color="#cfcac0" />
         </>
       ) : null}
@@ -338,7 +339,7 @@ export const InsertOfficeTower014: React.FC<SceneProps> = ({ variant = "a" }) =>
       <Boulevard014 look={look} />
       {variant === "b" ? (
         <>
-          <Sedan06 position={[-3.5, 0, 9.6]} rotationY={Math.PI / 2} color="#3a3e46" />
+          <Sedan90 position={[-3.5, 0, 9.6]} rotationY={Math.PI / 2} color="#3a3e46" />
           <Figure clip="Idle_Loop" position={[-1.2, 0.12, 4.2]} rotationY={0.3} build={AGENT_97} glasses={false} />
           <Figure clip="Idle_Talking_Loop" position={[-2.3, 0.12, 4.6]} rotationY={1.2} build={AGENT_97B} glasses={false} timeOffset={0.6} />
         </>

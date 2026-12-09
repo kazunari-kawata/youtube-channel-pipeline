@@ -28,7 +28,7 @@ import { CamKey, SceneProps, Stage } from "./Inserts";
 import { AGENT_97, AGENT_97B } from "./People013";
 import { LAB_97 } from "./People014";
 import { bokehTexture, CeilingLights, FileBox, FilingCabinet } from "./Props003";
-import { OfficeChair } from "./Scenes010a";
+import { OfficeChair90 as OfficeChair } from "../lib/props/Chairs90";
 import { Forearm } from "./Scenes011b";
 import {
   carpetTex, Computer97, DESK_TOP, DeskLamp, DocStack, FolderPile, formTex, legalTex, listTex, Pencil, PHONE_ARM, Phone97, PrintCalc, Recorder97, rep, SteelDesk, typedTex,
@@ -61,7 +61,7 @@ const BENCH_WORK: Pose = {
   "DEF-forearmR": [1.05, 0, 0],
 };
 /** 2001年の捜査官（013 の AGENT_97 と見分けがつくよう、灰色がかった茶の上着） */
-const AGENT_01: Build = { shoulder: 0.92, width: 1.04, jacket: "#35373d", trousers: "#2c2e33", shoes: "#141210", skin: "#16110e", hair: "#3a2c20", suit: { shirt: "#d6d2c6", tie: "#5a3a34", lapel: "#3c3e44" } };
+const AGENT_01: Build = { outfit: "props/outfit_suit.glb", shoulder: 0.92, width: 1.04, jacket: "#35373d", trousers: "#2c2e33", shoes: "#141210", skin: "#16110e", hair: "#3a2c20", suit: { shirt: "#d6d2c6", tie: "#5a3a34", lapel: "#3c3e44" } };
 
 /* ---------- 質感（文字は描かない） ---------- */
 

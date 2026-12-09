@@ -26,7 +26,7 @@ import { BoxTruck014, LOOK014, Look014, Palm014, SODIUM014, UtilityPole014, Wire
 import { Cam006 } from "./Scenes006a";
 import { canvasTex } from "./Scenes009";
 import { Sky010 } from "./Scenes010b";
-import { Sedan06 } from "./Scenes011b";
+import { Sedan90 } from "../lib/props/Sedan90";
 
 type V3 = [number, number, number];
 const WARM = "#ffcf95";
@@ -205,10 +205,10 @@ const Street014: React.FC<{ look: Look014; lit: number; back?: boolean }> = ({ l
       {/* 玄関の灯りの光 */}
       {lit > 0.02 ? <pointLight position={[-2.2, 2.2, 1.0]} intensity={5 * lit} distance={6} decay={1.6} color={WARM} /> : null}
       {/* 止めた車（車名・ナンバーなし） */}
-      <Sedan06 position={[3.6, 0, 11.2]} rotationY={Math.PI / 2} color="#6a5a4a" />
+      <Sedan90 position={[3.6, 0, 11.2]} rotationY={Math.PI / 2} color="#6a5a4a" />
       <Pickup97 position={[-12, 0, 11.2]} rotationY={0} color="#4d5a4c" />
-      <Sedan06 position={[15.5, 0, 11.2]} rotationY={Math.PI / 2} color="#3a4458" />
-      <Sedan06 position={[-24, 0, 11.2]} rotationY={-Math.PI / 2} color="#7a7468" />
+      <Sedan90 position={[15.5, 0, 11.2]} rotationY={Math.PI / 2} color="#3a4458" />
+      <Sedan90 position={[-24, 0, 11.2]} rotationY={-Math.PI / 2} color="#7a7468" />
     </group>
   );
 };
@@ -244,7 +244,7 @@ export const InsertPartyHouse014: React.FC<SceneProps> = ({ variant = "a" }) => 
       {/* c：路地の奥に止めた車と、そこへ向かう黒い服の男たち3人（遠い影。手に物を持たない） */}
       {variant === "c" ? (
         <>
-          <Sedan06 position={[-5.2, 0, -18.4]} rotationY={0.2} color="#2e3036" />
+          <Sedan90 position={[-5.2, 0, -18.4]} rotationY={0.2} color="#2e3036" />
           <Figure clip="Walk_Loop" rate={0.85} path={toCar(0, 0, 0)} rotationY={Math.atan2(-0.6, -0.8)} build={BLACK_97[0]} glasses={false} />
           <Figure clip="Walk_Loop" rate={0.85} path={toCar(0.9, 0.5, 0)} rotationY={Math.atan2(-0.6, -0.8)} build={BLACK_97[1]} glasses={false} timeOffset={0.35} />
           <Figure clip="Walk_Loop" rate={0.85} path={toCar(-0.5, 1.3, 0)} rotationY={Math.atan2(-0.6, -0.8)} build={BLACK_97[2]} glasses={false} timeOffset={0.7} />
