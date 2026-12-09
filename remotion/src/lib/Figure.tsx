@@ -11,7 +11,7 @@
  */
 import { useThree } from "@react-three/fiber";
 import React, { useEffect, useLayoutEffect, useMemo, useState } from "react";
-import { cancelRender, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { cancelRender, continueRender, delayRender, getInputProps, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import { GLTF, GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
@@ -749,7 +749,9 @@ export type FigureProps = {
   rate?: number;
 };
 
-export const Figure: React.FC<FigureProps> = ({ clip, position = [0, 0, 0], rotationY = 0, path, timeOffset = 0, glasses = true, build = SLIM_90S, freeze, tilt, pose, hat, fixed, rate = 1 }) => {
+export const Figure: React.FC<FigureProps> = ({ clip, position = [0, 0, 0], rotationY = 0, path, timeOffset = 0, glasses = true, build: build0 = SLIM_90S, freeze, tilt, pose, hat, fixed, rate = 1 }) => {
+  // GPU の診断（gpu_diag.mjs）：入力に diagNoOutfit があれば Blender の服を着せない
+  const build = (getInputProps() as any)?.diagNoOutfit && build0.outfit ? { ...build0, outfit: undefined } : build0;
   const { advance } = useThree();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();

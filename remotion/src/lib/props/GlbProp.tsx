@@ -8,7 +8,7 @@
  * colors は Blender の材質の名前 → 色（回ごとに車体の色を替えるなど）。影は落として受ける。
  */
 import React, { useEffect, useMemo, useState } from "react";
-import { cancelRender, continueRender, delayRender, staticFile } from "remotion";
+import { cancelRender, continueRender, delayRender, getInputProps, staticFile } from "remotion";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
 import { GLTF, GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -34,13 +34,19 @@ export const GlbProp: React.FC<{
   edit?: (name: string, m: THREE.MeshStandardMaterial) => void;
   editKey?: string;
 }> = ({ src, position, rotationY = 0, scale = 1, colors = {}, shadows = true, receive = true, edit, editKey = "" }) => {
+  // GPU の診断（gpu_diag.mjs）：入力に diagNoGlb があれば描かない
+  const off = !!(getInputProps() as any)?.diagNoGlb;
   const [gltf, setGltf] = useState<GLTF | null>(null);
   const [handle] = useState(() => delayRender(`glb: ${src}`));
   useEffect(() => {
+    if (off) {
+      continueRender(handle);
+      return;
+    }
     load(src)
       .then(setGltf)
       .catch((e) => cancelRender(e));
-  }, [src]);
+  }, [src, off, handle]);
   const key = JSON.stringify(colors);
   const obj = useMemo(() => {
     if (!gltf) return null;
@@ -67,10 +73,10 @@ export const GlbProp: React.FC<{
   // 場面に置いて1コマ描いてから、書き出しを進める（読み込んだ直後に進めると、置く前のコマが写った：2026-12-08、013 の FBI の事務所 f で机が消えた）
   const { advance } = useThree();
   useEffect(() => {
-    if (!obj) return;
+    if (!obj || off) return;
     advance(performance.now());
     continueRender(handle);
   }, [obj, advance, handle]);
-  if (!obj) return null;
+  if (!obj || off) return null;
   return <primitive object={obj} position={position} rotation={[0, rotationY, 0]} scale={scale} />;
 };

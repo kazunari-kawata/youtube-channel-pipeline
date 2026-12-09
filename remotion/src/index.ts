@@ -12,6 +12,7 @@ import { InsertArrest, OfficerCheck } from "./inserts/ScenesArrest";
 import { INSERT_SCENES } from "./inserts/registry";
 import { calcShort, Short } from "./shorts/Short";
 import { calcVideoCheck, VideoCheck } from "./lib/video";
+import { GlInfo } from "./lib/glinfo";
 
 // どの回を書き出すかは pipeline/stage.py が src/data/current.json に書く
 const Episode = EPISODES[(current as any).episode];
@@ -38,6 +39,8 @@ const Root: React.FC = () =>
     // ショート（縦）。中身は public/shorts/<id>/data.json（pipeline/short_build.py）。--props='{"id":"002a"}'
     // 実写の映像の確認（pipeline/prep_clips.py が作った切り出し）。--props='{"id":"009","name":"desk_0047"}'
     React.createElement(Composition, { key: "Video-Check", id: "Video-Check", component: VideoCheck as React.FC<any>, durationInFrames: 300, fps: 30, width: W, height: H, defaultProps: { id: "009", name: "desk_0047" }, calculateMetadata: calcVideoCheck as any }),
+    // GPU の診断（gpu_diag.mjs）：使っている GPU と WebGL の上限を console に出す
+    React.createElement(Composition, { key: "GL-Info", id: "GL-Info", component: GlInfo, durationInFrames: 1, fps: 30, width: 320, height: 180 }),
     React.createElement(Composition, { key: "Short", id: "Short", component: Short as React.FC<any>, durationInFrames: 300, fps: 30, width: 720, height: 1280, defaultProps: { id: "002a" }, calculateMetadata: calcShort as any }),
   );
 
