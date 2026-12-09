@@ -534,6 +534,7 @@ YouTubeチャンネル（Syncage）の動画を、毎回同じ品質で作るた
 - 本番の書き出しはユーザーの Windows PC（GPUあり）。Remotion は ANGLE（GPU）で描く。`render.py` が自動で選ぶ
   - Windows では `powershell -ExecutionPolicy Bypass -File pipeline\render_windows.ps1 <回>` で書き出し、かかった時間を `build/render_time.json` に残す（今後の見積もりに使う）。
     Claude が使える Windows の作業用シェルは、GPU のない小さな Linux（2コア）なので GPU で書き出せない。このコマンドはユーザーに実行してもらう
+    並列は既定で 3（F-128。既定の 6 では、Blender の部品と服の多い 013 で GPU のメモリが尽き、WebGL の文脈が作れなくなって止まった）。また止まったら `-Concurrency 2`
   - 書き出したあとの音の上限処理と QA は作業用シェルで行う。1回のコマンドに時間の上限があるので、チラつきの検査は
     `python qa/check_video.py <回> --scan-part 開始秒 長さ秒` で区間に分けて回し（結果は build/qa_scan/）、全区間がそろってから本検査を回す
 - **Studio で開いている回を変えずに、別の回を並べて見る・書き出す**（F-095。2026-11-30、004 を Studio で確かめながら 009 も見たいというユーザーの依頼）：

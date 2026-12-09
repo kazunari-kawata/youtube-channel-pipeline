@@ -3,7 +3,9 @@
 # 先に stage.py で準備しておく（current.json の回と同じ回を書き出す）。
 # 出力：episodes\<回>\build\video_render.mp4（音の上限処理と QA はこのあと Claude がつなぐ）、render_time.json（開始・終了・分・GPU・CPU）
 # 解像度・画質は config\channel.yaml の video.render_scale（1.5 → 1920x1080）、render.jpeg_quality（92）、render.crf（18）に合わせている
-param([Parameter(Mandatory = $true)][string]$Episode)
+# 2026-12-09（013）：既定の並列（6）で 1920x1080 を書き出すと、Blender の部品と服の多い場面で GPU のメモリが尽き、
+#   シェーダーの検証の失敗のあと「WebGL context could not be created」で 429 コマ目に止まった。並列は既定で 3（-Concurrency で変えられる）
+param([Parameter(Mandatory = $true)][string]$Episode, [int]$Concurrency = 3)
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $build = Join-Path $root "episodes\$Episode\build"
@@ -13,7 +15,7 @@ if ($cur.episode -ne $Episode) { throw "Remotion に準備されているのは 
 Set-Location (Join-Path $root "remotion")
 $start = Get-Date
 Write-Host "書き出しを始めます：$start"
-npx remotion render src/index.ts Main "$out" --gl=angle --scale=1.5 --jpeg-quality=92 --crf=18
+npx remotion render src/index.ts Main "$out" --gl=angle --scale=1.5 --jpeg-quality=92 --crf=18 --concurrency=$Concurrency
 if ($LASTEXITCODE -ne 0) { throw "書き出しに失敗しました（終了コード $LASTEXITCODE）" }
 $end = Get-Date
 $min = [math]::Round(($end - $start).TotalMinutes, 1)
