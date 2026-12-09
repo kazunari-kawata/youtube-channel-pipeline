@@ -1,0 +1,376 @@
+{
+ "note": "ショートA（2026-12-09、ユーザー指示「013番のショート動画」）。0秒は山場の金庫で台車に現金を載せる後ろ姿（F-064）、一言「1,700万ドル／運び出した」（今の価値の円 F-060）。使える本人の写真・実物の絵がないので、背景は3D（F-120 の実物は判決の書類だけで、0秒の絵としては弱い）。流れ：ひと晩で消えた1,704万ドル → 金庫の責任者、時給8ドル15セント → 持って出たのは3万ドル未満 → メキシコで催促 → 届いたのは紙袋の8,000ドル → 仲間は少しずつ送ると約束し、豪邸へ → 実は殺害を企んでいた（FBI の事務所の録音機と電話。逮捕の場面 cancun_97 c は使わない） → 結末は本編へ・登録（声、F-099）。本編にない文は x_cta_a だけ（short_lines.py）。頭に「、」（F-123）",
+ "title": "1,700万ドルを運び出した金庫番に、届いたのは8,000ドルだった #ルーミス・ファーゴ",
+ "speed": 1.2,
+ "max_pause": 0.12,
+ "gap_sec": 0.14,
+ "lead_sec": 0.12,
+ "max_shot_sec": 3,
+ "hook": {
+  "tag": "1997年 ノースカロライナ",
+  "lines": [
+   "1,700万ドル",
+   "運び出した"
+  ],
+  "hl": [
+   "1,700万ドル"
+  ],
+  "sub": "今の価値で 約57億円"
+ },
+ "end": {
+  "sec": 1.8,
+  "text": "本編はこの下のリンクから",
+  "subscribe": true
+ },
+ "bgm": "assets/bgm/red_shift.mp3",
+ "segments": [
+  {
+   "id": "s003",
+   "visual": {
+    "kind": "insert",
+    "scene": "vault_97",
+    "var": "b",
+    "zoom": 0.6
+   },
+   "sfx": [
+    {
+     "file": "low_hit_1.wav",
+     "level": "mid",
+     "at": 0.0
+    }
+   ],
+   "captions": [
+    "現金を扱う会社の",
+    "金庫から",
+    "1,704万4200ドルが",
+    "ひと晩で消えました"
+   ],
+   "hl": [
+    "1,704万4200ドル"
+   ],
+   "notes": {
+    "1,704万4200ドルが": "今の価値で 約57億円"
+   },
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "insert",
+     "scene": "vault_97",
+     "var": "d",
+     "zoom": 0.6
+    }
+   }
+  },
+  {
+   "id": "s005",
+   "visual": {
+    "kind": "doc",
+    "src": "ca4_ghantt_caption",
+    "ja": [
+     "控訴審の判決の表紙（2000年）",
+     "「アメリカ合衆国 対 デヴィッド・スコット・ガント」"
+    ]
+   },
+   "sfx": [
+    {
+     "file": "paper_1.wav",
+     "level": "light",
+     "at": 0.1
+    }
+   ],
+   "captions": [
+    "運び出したのは",
+    "その金庫の責任者",
+    "デヴィッド・",
+    "スコット・ガント",
+    "27歳",
+    "時給は",
+    "8ドル15セントでした"
+   ],
+   "hl": [
+    "8ドル15セント"
+   ],
+   "notes": {
+    "8ドル15セントでした": "今の価値で 時給約2,700円"
+   },
+   "cut": [
+    {
+     "at": 0.38,
+     "visual": {
+      "kind": "insert",
+      "scene": "loomis_office",
+      "var": "a",
+      "zoom": 0.6
+     }
+    },
+    {
+     "at": 0.7,
+     "visual": {
+      "kind": "insert",
+      "scene": "vault_97",
+      "var": "e",
+      "zoom": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "s030",
+   "sentences": 1,
+   "visual": {
+    "kind": "insert",
+    "scene": "bus_night_97",
+    "var": "a",
+    "zoom": 0.6
+   },
+   "captions": [
+    "判決によると",
+    "ガントが持って出たのは",
+    "3万ドルに",
+    "満たないお金"
+   ],
+   "hl": [
+    "3万ドル"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "insert",
+     "scene": "airport_closed_97",
+     "var": "a",
+     "zoom": 0.6
+    }
+   }
+  },
+  {
+   "id": "s054",
+   "visual": {
+    "kind": "insert",
+    "scene": "cancun_97",
+    "var": "e",
+    "zoom": 0.6
+   },
+   "sfx": [
+    {
+     "file": "amb_room_1.wav",
+     "level": "bed"
+    }
+   ],
+   "captions": [
+    "お金が減ってくると",
+    "ガントは",
+    "小さなヨットを買おうと",
+    "早く送るよう",
+    "電話で催促した",
+    "と話しています"
+   ],
+   "hl": [
+    "催促"
+   ],
+   "cut": [
+    {
+     "at": 0.34,
+     "visual": {
+      "kind": "insert",
+      "scene": "cancun_97",
+      "var": "f",
+      "zoom": 0.6
+     }
+    },
+    {
+     "at": 0.68,
+     "visual": {
+      "kind": "insert",
+      "scene": "cancun_97",
+      "var": "d",
+      "zoom": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "s056",
+   "visual": {
+    "kind": "insert",
+    "scene": "cancun_97",
+    "var": "b",
+    "zoom": 0.6
+   },
+   "captions": [
+    "ガントの手元に",
+    "届いたのは",
+    "わずかでした",
+    "ガントは紙袋の中は",
+    "8,000ドルほどだった",
+    "と話しています"
+   ],
+   "hl": [
+    "8,000ドル"
+   ],
+   "cut": {
+    "at": 0.5,
+    "visual": {
+     "kind": "insert",
+     "scene": "cancun_97",
+     "var": "a",
+     "zoom": 0.6
+    }
+   }
+  },
+  {
+   "id": "s057",
+   "visual": {
+    "kind": "insert",
+    "scene": "stone_house",
+    "var": "a",
+    "zoom": 0.6
+   },
+   "sfx": [
+    {
+     "file": "photo_1.wav",
+     "level": "light",
+     "at": 0.0
+    }
+   ],
+   "captions": [
+    "FBIの記録によると",
+    "チェンバースは",
+    "ほとぼりが冷めるまで",
+    "少しずつ送る",
+    "とガントに",
+    "約束していました"
+   ],
+   "hl": [
+    "少しずつ送る"
+   ],
+   "cut": [
+    {
+     "at": 0.34,
+     "visual": {
+      "kind": "insert",
+      "scene": "stone_house",
+      "var": "b",
+      "zoom": 0.6
+     }
+    },
+    {
+     "at": 0.68,
+     "visual": {
+      "kind": "insert",
+      "scene": "bank_97",
+      "var": "d",
+      "zoom": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "s058",
+   "visual": {
+    "kind": "insert",
+    "scene": "fbi_office_97",
+    "var": "d",
+    "zoom": 0.6
+   },
+   "sfx": [
+    {
+     "file": "low_hit_1.wav",
+     "level": "mid",
+     "at": 0.0
+    }
+   ],
+   "captions": [
+    "けれど同じ記録には",
+    "チェンバースが実は",
+    "ガントの殺害を",
+    "企んでいた",
+    "とあります"
+   ],
+   "hl": [
+    "殺害"
+   ],
+   "cut": {
+    "at": 0.55,
+    "visual": {
+     "kind": "insert",
+     "scene": "fbi_office_97",
+     "var": "g",
+     "zoom": 0.6
+    }
+   }
+  },
+  {
+   "id": "x_cta_a",
+   "text": "、命を狙われたガントは、どうなったのか。答えは本編で。このチャンネルでは、世界の犯罪の記録やミステリーを紹介しています。チャンネル登録をして、次の事件もご覧ください。",
+   "visual": "same",
+   "captions": [
+    "命を狙われたガントは",
+    "どうなったのか",
+    "答えは本編で",
+    "このチャンネルでは",
+    "世界の犯罪の記録や",
+    "ミステリーを",
+    "紹介しています",
+    "チャンネル登録をして",
+    "次の事件も",
+    "ご覧ください"
+   ],
+   "hl": [
+    "チャンネル登録"
+   ],
+   "cut": [
+    {
+     "at": 0.05,
+     "visual": {
+      "kind": "cta",
+      "style": "value",
+      "lines": [
+       "連邦の判決",
+       "FBIの記録"
+      ],
+      "docs": [
+       "cta_ghantt_p1"
+      ]
+     }
+    },
+    {
+     "at": 0.33,
+     "visual": {
+      "kind": "cta",
+      "style": "value",
+      "lines": [
+       "連邦の判決",
+       "FBIの記録"
+      ],
+      "docs": [
+       "cta_ghantt_p1",
+       "cta_chambers_p2",
+       "cta_ghantt_p2"
+      ]
+     }
+    },
+    {
+     "at": 0.6,
+     "visual": {
+      "kind": "cta",
+      "style": "subscribe",
+      "lines": [
+       "見逃さないように"
+      ]
+     }
+    },
+    {
+     "at": 0.82,
+     "visual": {
+      "kind": "cta",
+      "style": "subscribe",
+      "lines": [
+       "本物の記録で",
+       "事件をたどる"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
