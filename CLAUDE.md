@@ -531,7 +531,8 @@ YouTubeチャンネル（Syncage）の動画を、毎回同じ品質で作るた
 
 ## 書き出し環境
 
-- 本番の書き出しはユーザーの Windows PC（GPUあり）。Remotion は ANGLE（GPU）で描く。`render.py` が自動で選ぶ
+- 本番の書き出しはユーザーの Windows PC（GPUあり）。Remotion は Vulkan で NVIDIA の RTX 3050 を使って描く（`config/channel.yaml` の `render.gl_windows`。`render.py`・`render_chunks.py` が自動で選ぶ）。
+    ANGLE（`--gl=angle`）では Chrome が内蔵の Intel UHD を選ぶ（F-128：2026-12-09 の `remotion/gpu_diag.mjs` で確かめた。angle-egl は Microsoft Basic Render Driver ＝ソフトの描き方）。013 は Intel UHD で 429 コマ目に WebGL の文脈が失われて止まった。GPU の名前は `node gpu_diag.mjs` の report.txt で確かめる
   - Windows では `powershell -ExecutionPolicy Bypass -File pipeline\render_windows.ps1 <回>` で書き出し、かかった時間を `build/render_time.json` に残す（今後の見積もりに使う）。
     Claude が使える Windows の作業用シェルは、GPU のない小さな Linux（2コア）なので GPU で書き出せない。このコマンドはユーザーに実行してもらう
     並列は既定で 3。60秒ずつ新しいブラウザで書き出してつなぎ（`pipeline/render_chunks.py --final`）、音は別に書き出して重ねる（F-128。013 を1回で書き出すと、6並列で GPU、3並列で Chrome のメモリが尽きて止まった）。止まっても同じコマンドで続きから。また止まったら `-Concurrency 2`

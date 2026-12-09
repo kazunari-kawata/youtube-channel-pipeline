@@ -5,7 +5,7 @@
 # 解像度・画質は config\channel.yaml の video.render_scale（1.5 → 1920x1080）、render.jpeg_quality（92）、render.crf（18）に合わせている
 # 2026-12-09（013）：既定の並列（6）で 1920x1080 を書き出すと、Blender の部品と服の多い場面で GPU のメモリが尽き、
 #   シェーダーの検証の失敗のあと「WebGL context could not be created」で 429 コマ目に止まった。並列は既定で 3（-Concurrency で変えられる）
-# -Gl：GPU の描き方（既定 angle）。angle で WebGL の文脈が失われて止まるときは vulkan、それでもだめなら swangle（CPU。遅いが確実）
+# -Gl：GPU の描き方（既定は config/channel.yaml の gl_windows = vulkan。NVIDIA の RTX 3050 で描く）。angle は Chrome が内蔵の Intel UHD を選ぶので使わない（F-128）
 param([Parameter(Mandatory = $true)][string]$Episode, [int]$Concurrency = 3, [string]$Gl = "")
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot

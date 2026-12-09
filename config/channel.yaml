@@ -124,7 +124,7 @@ names:
 
 render:
   gl_linux: swangle    # クラウド（GPUなし）
-  gl_windows: angle    # Windows（GPUあり）
+  gl_windows: vulkan   # Windows（GPUあり）。angle は Chrome が内蔵の Intel UHD を選び、重い回で止まった。vulkan は RTX 3050 で描く（F-128、2026-12-09 の gpu_diag.mjs）
   gl_mac: angle
   jpeg_quality: 92
   crf: 18

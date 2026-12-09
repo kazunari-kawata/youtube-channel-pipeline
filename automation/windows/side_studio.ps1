@@ -22,7 +22,7 @@ $pub = "side/$Episode/public"
 if ($Render) {
   $out = Join-Path $root "episodes\$Episode\build\draft.mp4"
   $t0 = Get-Date
-  npx remotion render $entry Main "$out" --public-dir $pub --gl=angle --scale=1 --jpeg-quality=80 --crf=23
+  npx remotion render $entry Main "$out" --public-dir $pub --gl=vulkan --scale=1 --jpeg-quality=80 --crf=23
   Write-Host ("書き出し：{0}（{1:N1}分）" -f $out, ((Get-Date) - $t0).TotalMinutes)
 } else {
   Write-Host "ブラウザで http://localhost:$Port を開き、Main を選んでください（止めるときは Ctrl+C）"

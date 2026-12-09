@@ -86,7 +86,7 @@ foreach ($ep in $eps) {
     Set-Location (Join-Path $root "remotion")
     $start = Get-Date
     Log "$ep：書き出しを始めます（1280x720、声なし）"
-    npx remotion render src/index.ts Main "$out" --gl=angle --scale=1 --jpeg-quality=80 --crf=23 2>&1 | Select-Object -Last 3 | ForEach-Object { Log "  $_" }
+    npx remotion render src/index.ts Main "$out" --gl=vulkan --scale=1 --jpeg-quality=80 --crf=23 2>&1 | Select-Object -Last 3 | ForEach-Object { Log "  $_" }
     if ($LASTEXITCODE -ne 0) { throw "書き出しに失敗しました（終了コード $LASTEXITCODE）" }
     Set-Location $root
     $min = [math]::Round(((Get-Date) - $start).TotalMinutes, 1)
