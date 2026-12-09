@@ -594,7 +594,8 @@ export const InsertDepotDock014: React.FC<SceneProps> = ({ variant = "a" }) => {
       {variant === "d" ? (
         <>
           {/* かがんだ捜査官は画面の上の奥に、膝と手の先だけが入る（手が主役の寄りにしない：visuals.md） */}
-          <Figure clip="Crouch_Idle_Loop" position={[14.78, 0.02, 9.62]} rotationY={Math.atan2(-0.58, -0.84)} build={AGENT_97} glasses={false} />
+          {/* 画面に入るのは靴の先だけ。Blender の服の靴は、かがむ動きで縁が床と明暗を入れ替えてチラついた（2026-12-09、2コマ）ので、この角度は前の作りの服 */}
+          <Figure clip="Crouch_Idle_Loop" position={[14.78, 0.02, 9.62]} rotationY={Math.atan2(-0.58, -0.84)} build={{ ...AGENT_97, outfit: undefined }} glasses={false} />
           <EvidenceBag014 position={[13.98, 0.02, 8.86]} rotY={0.5} />
         </>
       ) : null}

@@ -24,7 +24,7 @@ for (const item of listArg.split(",")) {
   // 2026-12-01（013 の visuals）：クラウドの swangle で concurrency 2 にすると、2つ目のタブのコマだけ画面が2×2に崩れ、チラつきと誤って判定された。
   // 2コアでは 1 でも時間はほぼ同じ（240コマで約130秒）なので、既定は 1。変えるときは SCENE_CLIPS_CONCURRENCY
   const concurrency = Number(process.env.SCENE_CLIPS_CONCURRENCY ?? 1);
-  await renderMedia({ serveUrl, composition, codec: "h264", crf: 16, outputLocation: output, inputProps, browserExecutable, chromiumOptions: { gl }, concurrency });
+  await renderMedia({ serveUrl, composition, codec: "h264", crf: 16, outputLocation: output, inputProps, browserExecutable, chromiumOptions: { gl }, concurrency, timeoutInMilliseconds: Number(process.env.SCENE_CLIPS_TIMEOUT ?? 120000) });
   console.log(`${output}（${Math.round((Date.now() - t0) / 1000)}秒）`);
 }
 fs.rmSync(serveUrl.replace("file://", ""), { recursive: true, force: true });
