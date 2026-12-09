@@ -19,7 +19,7 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
 const inputProps = process.env.PROPS ? JSON.parse(process.env.PROPS) : {};
-const composition = await selectComposition({ serveUrl, id: process.env.COMP ?? "Main", inputProps, browserExecutable, chromiumOptions: { gl } });
+const composition = await selectComposition({ serveUrl, id: process.env.COMP ?? "Main", inputProps, browserExecutable, chromiumOptions: { gl }, timeoutInMilliseconds: 120000 });
 const per = Math.round(Number(chunkSecArg) * composition.fps);
 const n = Math.ceil(composition.durationInFrames / per);
 fs.writeFileSync(path.join(outDir, "plan.json"), JSON.stringify({ frames: composition.durationInFrames, per, n }));
@@ -37,6 +37,7 @@ for (let i = 0; i < n; i++) {
     serveUrl, composition, inputProps: composition.props, codec: "h264", crf: Number(process.env.CRF ?? 20), outputLocation: tmp, frameRange: [a, b],
     jpegQuality: process.env.JPEG_QUALITY ? Number(process.env.JPEG_QUALITY) : undefined,
     concurrency: process.env.CONCURRENCY ? Number(process.env.CONCURRENCY) : null,
+    timeoutInMilliseconds: Number(process.env.RENDER_TIMEOUT ?? 120000),
     scale: Number(scaleArg), browserExecutable, chromiumOptions: { gl }, muted: true,
     onBrowserLog: (l) => { if (l.type === "error") console.log("[browser]", l.text); },
   });
